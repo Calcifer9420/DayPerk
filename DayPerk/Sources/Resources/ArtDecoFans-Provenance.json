@@ -1,0 +1,14 @@
+{
+  "title": "ArtDecoFans",
+  "kind": "original-generated-artwork",
+  "source": "https://openai.com/policies/terms-of-use/",
+  "license": "Original generated artwork; governed by OpenAI Terms of Use; not a third-party Public Domain or CC0 image.",
+  "generator": "Built-in image_gen",
+  "prompt": "Use case: stylized-concept.\nAsset type: a complete vertical digital Art Deco wallpaper for a sophisticated desktop app, portrait 1024 by 1536.\nPrimary request: professional original 1920s American Art Deco decorative illustration with elegance of fine marquetry and printed geometric ornament, unmistakable Art Deco rather than a street photograph.\nComposition: a continuous deep petrol-green ground with a large restrained champagne-gold stepped sunburst rising from the bottom left, overlapping ivory and gold fan-shaped arcs, a few tall stepped angular bands sweeping along the right and top edges. The ornament should occupy about 40 percent, with a calm but not empty central ground. Shapes are balanced and asymmetrical; elegant layered geometry with considered negative space, not a repetitive tile.\nStyle: precisely drafted flat digital poster art, sharp clean edges, delicate parallel engraved outlines, controlled hierarchy of line weights, matte screen-print color fields, richly composed but quiet, no physical texture or faux ageing.\nPalette: midnight green #102B2C, muted teal #23464A, pale antique gold #D9BD7F, small ivory #EDE4CF accents. Gold lines remain visible but restrained.\nThe image is background artwork only. No UI, numbers, labels, text, logo, watermark, border around the whole image, people, faces, eyes, actual buildings, street scene, photographs, 3D render, glowing neon, lens flare, grunge, or random little triangles. No joins or visible tiling seams.",
+  "notes": "Created for DayPerk from a text prompt without third-party image input. Preserve as generated digital artwork; do not attribute to a historical artist or museum.",
+  "sha256": "afaa789cc170b10f0d165691a5f9892becc2abf8f3f158a2b0cbf1b9e39b1b10",
+  "bytes": 1803514,
+  "width": 1024,
+  "height": 1536,
+  "originalGeneratedFilename": "exec-517e7fa2-68d5-4a88-a88e-9e2c45af1865.png"
+}

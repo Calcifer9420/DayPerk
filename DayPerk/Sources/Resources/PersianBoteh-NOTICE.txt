@@ -1,0 +1,9 @@
+Simple paisley
+Creator: Aliraeisdanaei (2024)
+Source: https://commons.wikimedia.org/wiki/File:Simple_paisley.svg
+License: CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+PersianBoteh-Original.svg contains the original graphic data without generator comments.
+The upstream original and bundled-file checksums are recorded separately in PersianBoteh-Provenance.json.
+PersianBoteh-Mask.svg uses the original outer contour as a filled clipping silhouette.
+Boteh is documented in Iranian termeh textiles and is not claimed as exclusive to Iran.

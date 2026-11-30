@@ -1,0 +1,24 @@
+{
+  "title": "Fish and water weeds",
+  "artist": "Unidentified artist; formerly attributed to Zhu Zhanji, Emperor Xuande",
+  "date": "Ming dynasty, 1368–1644",
+  "collection": "National Museum of Asian Art, Smithsonian Institution",
+  "accessionNumber": "F1911.226",
+  "creditLine": "Gift of Charles Lang Freer",
+  "source": "https://www.si.edu/object/fish-and-water-weeds:fsg_F1911.226",
+  "image": "https://ids.si.edu/ids/iiif/FS-8236_09/full/1600,/0/default.jpg",
+  "license": "CC0-1.0 / Public Domain",
+  "licenseEvidence": "https://www.si.edu/object/fish-and-water-weeds:fsg_F1911.226",
+  "originalPixels": [
+    8640,
+    5410
+  ],
+  "bundledPixels": [
+    1600,
+    1001
+  ],
+  "sha256": "37f2091f55b95e0c1adeffd8270ca526cbee699f0349dac62d2d92f0acca7764",
+  "sourceBytes": 535904,
+  "sourceUnmodified": true,
+  "presentation": "Exact official 1600px IIIF rendition, sufficient for the small tertiary help panel; display-time crop removes mounting and paper tone. Main panel uses a continuous fish-and-shrimp detail from Zhou Dongqing’s The Pleasures of Fishes, not this work."
+}

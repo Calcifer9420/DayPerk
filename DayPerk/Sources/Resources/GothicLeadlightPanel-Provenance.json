@@ -1,0 +1,21 @@
+{
+  "title": "GothicLeadlightPanel",
+  "sourceKind": "original-generation",
+  "creator": "Generated for DayPerk using built-in image_gen.imagegen",
+  "assetRole": "主浮窗竖幅",
+  "generationPromptFile": "GothicLeadlightPanel-Prompt.txt",
+  "generationPromptSha256": "6b877a016cd963cb6e6afd2c891b4b249cfb7a108e2f8ebec946dd0ce84a903f",
+  "originalGeneratedFilename": "exec-cc986e35-c2e4-4298-8b5b-a5d86d05abb0.png",
+  "externalReferenceImages": [],
+  "derivedFromHistoricalArtifact": false,
+  "rightsNote": "Original generated digital illustration. Not a historical stained-glass artifact, museum photograph, public-domain scan, or a CC0 stock asset. Output use is governed by the applicable generation-service terms; no third-party artist or museum endorsement is claimed.",
+  "presentation": "Original generated PNG bytes copied without re-encoding, retouching, recoloring, or compositing. Nonfigurative Gothic tracery and glass-pane illustration. Each layer uses a separately generated composition.",
+  "sha256": "8d80222a3708842d68be1fc5aa67640cae7452675a0c90d60433710e17ed044d",
+  "bundledPixels": [
+    1024,
+    1536
+  ],
+  "bytes": 2706080,
+  "generatedWith": "Built-in image_gen.imagegen; no CLI fallback",
+  "recordedAt": "2026-11-30T01:14:38+08:00"
+}

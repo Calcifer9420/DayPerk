@@ -1,4 +1,4 @@
-// 界面文本与动态模板；各语言使用相同资源键。
+
 "11 novembre" = "停战纪念日";
 "14 juillet" = "国庆日";
 "1er janvier" = "元旦";
@@ -419,8 +419,8 @@
 "ui.1_2.d4b085ae" = "个人公积金 %1$@ 元%2$@";
 "ui.1_2_3.40e21d2f" = "%1$@ 年 %2$@ 月 · %3$@";
 "ui.1_2_3_4.6f872eb4" = "%1$@\n上下班跨度 %2$@ 小时\n− 参考休息 %3$@ 小时\n= 每日参考计费 %4$@ 小时\n\n取自防休眠与自动计费设置，仅用于折算时薪。实际工时由工作开关记录。";
-"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "默认凌晨 04:00 开始新的一天。此前的工作计入前一天。修改薪酬参数后，当天已记录的时长立即按新参数重算；已结束日期保持结算结果，只有手动刷新历史才重新计算。修改分日时间不会移动已经保存的历史记录。";
-"ui.a_positive_balance_is_time_value_ga.546054ae" = "差额为正：赚回时间价值；差额为负：无偿加班。未来日期差额为零，汇总只算到今天；金额不代表工资已到账。";
+"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "默认凌晨 04:00 为一天开始时间，此前的工作计入前一天。连续计费跨过该时间仍归原工作日；关闭后在设置的防误触时长内重开仍接着原日，超过该时长再开启才计入新一天。修改薪酬参数会重算当前计费日；已结束日期只在手动刷新历史时重算。修改分日时间不会移动已保存的历史记录。";
+"ui.a_positive_balance_is_time_value_ga.546054ae" = "差额为正：摸鱼赚了\n差额为负：无偿加班";
 "ui.a_total_break_duration_affects_the.d22ff989" = "总休息时长用于折算时薪，不指定具体休息时刻，因此无法自动识别午休。若需咖啡因联动避开午休，请改选指定休息时段。";
 "ui.about_employer_rates.8b284cdc" = "单位比例说明";
 "ui.accidental_tap_protection.2367f5df" = "计时防误触";
@@ -621,7 +621,7 @@
 "ui.enrolled_in_kiwisaver.fa6e5125" = "参加 KiwiSaver";
 "ui.enter_a_benefit_name_and_a_valid_no.cef26c0d" = "请填写收入名称和有效的非负月金额。";
 "ui.enter_a_complete_number_without_cur.9f19b108" = "请填写完整的数字；不要输入货币符号或百分号。";
-"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "计时须为一天以内的有效时长。";
+"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "工时须为 0 至 9999:59:59 范围内的有效时长。";
 "ui.enter_a_valid_hire_date_for_bonus_p.a008c8cd" = "请填写有效的年终奖折算入职日期。";
 "ui.enter_and_confirm_your_assessed_con.96b4e38d" = "请先按账单填写并确认个人缴费，再估算独立执业收入";
 "ui.enter_eligible_rent_mortgage_educat.f08b9f10" = "租房、房贷、子女教育、赡养老人等符合条件的专项附加扣除填写于此；不清楚先填 0。历史月份可分别补录，最终以税务记录为准。";
@@ -784,7 +784,7 @@
 "ui.pay_church_tax.533dbad1" = "缴纳教会税";
 "ui.pay_data_protection.2684cbc1" = "薪资隐私保护";
 "ui.pay_frequency.69918bf2" = "计薪周期";
-"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "遇休息日提前到最近工作日";
+"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "遇节假日或休息日提前发薪";
 "ui.pay_package_includes_employer_super.b4e4d83b" = "薪酬包已包含单位养老金";
 "ui.pay_schedule.40744a36" = "发薪安排";
 "ui.payday.3ea9afa9" = "本月发薪日";
@@ -949,7 +949,7 @@
 "ui.use_fixed_monthly_employer_amount.ea656a87" = "单位缴费按固定月金额";
 "ui.use_generic_calculation.c4c4898b" = "改用通用计算规则";
 "ui.use_image_background.bf07114a" = "启用图片背景";
-"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "按工作日历判断，包含节假日、调休和自定义工作日；个人登记加班不会改变发薪日。固定日期超过当月天数时按月底处理。此项记录预计发薪时间，不改变工资所属月或实际已缴税额。";
+"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "按工作日历判断，包含节假日、调休和自定义工作日；个人登记加班不会改变发薪日。此项记录预计发薪时间，不改变工资所属月或实际已缴税额。";
 "ui.utc_offset.3784056b" = "手动设置时区";
 "ui.verified.efbe0e16" = "（已核对）";
 "ui.vertical_position.63e59c9a" = "上下位置";
@@ -1032,7 +1032,7 @@
 "靛蓝" = "靛蓝";
 "鸢尾紫" = "鸢尾紫";
 
-// 请假
+
 "leave.title" = "休假";
 "leave.paid" = "带薪";
 "leave.unpaid" = "无薪";
@@ -1062,7 +1062,7 @@
 "leave.unpaid_time" = "无薪休假";
 "leave.report_help" = "• 休假按天数显示，半天记为 0.5 天\n• 带薪保留收入，无薪按休假份额扣薪\n• 实际工作时长由计时器记录，不把休假时长加到工时里";
 
-"schedule.title" = "工作安排与休假";
+"schedule.title" = "工作与发薪安排";
 
 "linking.title" = "防休眠与自动计费";
 
@@ -1340,7 +1340,7 @@
 
 "benefits.demo_item" = "人才补贴";
 
-"correction.title" = "修正数据";
+"correction.title" = "数据修正与补录";
 
 "correction.choose_date" = "选择日期";
 
@@ -1370,7 +1370,7 @@
 
 "correction.invalid_dates" = "请选择今天或以前的有效日期范围。";
 
-"correction.invalid_record" = "请选择今天或以前的日期，工时不能超过 24 小时。";
+"correction.invalid_record" = "请选择今天或以前的日期，工时须在 0 至 9999:59:59 之间。";
 
 "correction.currency_mismatch" = "该日使用其他币种，请先切换到对应的薪酬地区。";
 
@@ -1438,3 +1438,43 @@
 "schedule.day_arrangement_help" = "调休上班只用于原本休息或休假的日期。新安排会覆盖旧安排；恢复默认时不会恢复已覆盖的休假。";
 
 "dashboard.showcase_help" = "浮窗只展示今日价值差额，薪资和工时均遮盖；时间价值不超过期望收入的 10% 时，差额也会遮盖。";
+
+
+"style.title" = "风格";
+"style.active" = "使用主题风格";
+"style.scope" = "选择一套风格，同时更换配色、背景和控件造型。";
+"style.custom_only" = "请先切换到自定义外观，再导入图片。";
+"style.selected" = "已选中";
+"style.custom.title" = "自定义";
+"style.custom.detail" = "自行选择主题色与背景";
+"style.cyberpunk.title" = "赛博都市";
+"style.cyberpunk.detail" = "霓虹描边 · 切角控件";
+"style.monet.title" = "后印象";
+"style.monet.detail" = "星月夜 · 夜行路 · 透光画框";
+"style.ink.title" = "水墨";
+"style.ink.detail" = "墨色山岸 · 烟波水面 · 纸白控件";
+"style.gothic.title" = "哥特彩窗";
+"style.gothic.detail" = "尖拱金框 · 彩窗透光 · 宝石开关";
+"style.ukiyoe.title" = "浮世绘";
+"style.ukiyoe.detail" = "北斋原画 · 普鲁士蓝 · 木版留白";
+"style.anime.title" = "动漫手绘";
+"style.anime.detail" = "手绘山径 · 轻透晴空 · 圆润控件";
+"style.artDeco.title" = "摩登装饰";
+"style.artDeco.detail" = "菱形镶嵌 · 黄铜金线 · 阶梯控件";
+"style.bauhaus.title" = "包豪斯";
+"style.bauhaus.detail" = "红黄蓝 · 圆方三角 · 无衬线字";
+"style.porcelain.title" = "青花雅韵";
+"style.porcelain.detail" = "冷白瓷釉 · 细腻开片 · 淡青缠枝";
+"style.diner.title" = "西部牛仔";
+"style.diner.detail" = "西部胶片 · 皮革牌面 · 黄铜细边";
+
+"style.artNouveau.title" = "立体主义";
+"style.artNouveau.detail" = "多视角静物 · 拼纸切面 · 赭色画框";
+"style.persian.title" = "波斯纹饰";
+"style.persian.detail" = "地毯花框 · 弯头水滴纹 · 金边釉色";
+
+"correction.work_time_tab" = "工时与排班";
+
+"correction.income_tab" = "历史收入";
+
+"correction.records_help" = "在这里修正已记录的工时、调整过去的排班，或补录工资单上的实际收入与扣款。历史收入需验证身份后查看。";

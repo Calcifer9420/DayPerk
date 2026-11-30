@@ -107,7 +107,6 @@ struct WorkPlan {
     }
 
     func timeValueRate(dailyIncome: Double, for key: String) -> Double {
-        // 时间规则改变每天的分母，不改变日工资；请假单独影响收入和剩余应工作时长。
         let seconds = scheduledReferenceSeconds(for: key)
         return seconds > 0 ? dailyIncome / seconds : 0
     }
@@ -126,7 +125,7 @@ struct WorkPlan {
               let date = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12)) else { return 0 }
         let hasBudget = isScheduledWorkday(date, calendar: calendar) || overtimeDates[day.id] != nil
         let planned = hasBudget ? max(0, referenceSeconds(for: day.id)) : 0
-        // 旧快照优先；未登记上班的休息日没有应工作时长。
+
         if preservingExisting, let frozen = day.referenceSeconds, frozen.isFinite, frozen >= 0,
            hasBudget || (day.expectedIncome ?? 0) > 0 || day.overtimeSeconds > 0 || (day.overtimeMultiplier ?? 0) > 0 { return frozen }
         return planned
@@ -163,7 +162,6 @@ struct WorkPlan {
     }
 
     func amount(for day: WorkDayTotal) -> Double {
-        // 时间价值始终按基础时薪计；登记加班的报酬由工资预测独立计算。
         max(0, day.seconds * (dayRates[day.id] ?? ratePerSecond) + (day.manualAdjustment ?? 0))
     }
 
@@ -203,7 +201,6 @@ struct WorkPlan {
         }
     }
 
-    /// 日历和发薪日使用民用日期，不受凌晨业务日边界或个人加班登记影响。
     func isScheduledWorkday(_ date: Date, calendar: Calendar) -> Bool {
         dateOverrides[Self.dayKey(date, calendar: calendar)] ?? (rhythm.enabled ? rhythm.isWorkday(date, calendar: calendar) : weekdays.contains(calendar.component(.weekday, from: date)))
     }
@@ -240,7 +237,6 @@ struct WorkPlan {
     }
 
     func isNearRestStart(_ date: Date, calendar: Calendar) -> Bool {
-        // 短休息的开始与结束窗口可能重叠；临近结束时优先保留计费。
         let bounds = shiftBounds(for: date, calendar: calendar)
         let starts = bounds.breaks.filter { !isNearBoundary(date, minutes: [$0.upperBound], calendar: calendar) }.map(\.lowerBound)
         return isNearBoundary(date, minutes: [bounds.end] + starts, calendar: calendar)
@@ -288,7 +284,6 @@ struct WorkPlan {
     }
 
     func stamp(_ day: inout WorkDayTotal, calendar: Calendar, preservingExisting: Bool = false) {
-        // 旧日期缺少参考工时快照时不猜测，只有主动重算该日期时才补齐。
         if !preservingExisting {
             day.referenceSeconds = referenceSeconds(for: day.id); day.currencyCode = currencyCode
             day.registeredDailyGross = registeredDailyGross
@@ -322,12 +317,24 @@ struct PaydayRule: Codable, Equatable {
     var day = 10
     var advanceOnRestDay = false
 
+    func displayDate(on date: Date, plan: WorkPlan, calendar: Calendar) -> Date? {
+        var currentMonth: Date?
+        for offset in 0 ... (advanceOnRestDay ? 1 : 0) {
+            guard let month = calendar.date(byAdding: .month, value: offset, to: date),
+                  let payday = self.date(year: calendar.component(.year, from: month),
+                      month: calendar.component(.month, from: month), plan: plan, calendar: calendar) else { continue }
+            if offset == 0 { currentMonth = payday }
+            if calendar.isDate(date, inSameDayAs: payday) { return payday }
+        }
+        return currentMonth
+    }
+
     func date(year: Int, month: Int, plan: WorkPlan, calendar: Calendar) -> Date? {
         guard let first = calendar.date(from: DateComponents(year: year, month: month, day: 1, hour: 12)),
               let days = calendar.range(of: .day, in: .month, for: first),
               var result = calendar.date(from: DateComponents(year: year, month: month, day: usesLastDay ? days.count : min(days.count, max(1, day)), hour: 12)) else { return nil }
         guard advanceOnRestDay else { return result }
-        // 限制查找范围，避免整个日历没有工作日时无限回退。
+
         for _ in 0 ..< 370 {
             if plan.isScheduledWorkday(result, calendar: calendar) {
                 return result
@@ -339,7 +346,6 @@ struct PaydayRule: Codable, Equatable {
     }
 }
 
-/// 只有显式状态变更才联动；每秒刷新不会覆盖用户手动暂停的决定。
 struct WorkPause: Codable, Equatable {
     var at: Date
     var days: [WorkDayTotal]
@@ -358,35 +364,41 @@ struct WorkTrackingState: Codable, Equatable {
     var pendingClockOut: WorkPause?
     var securedSurplusDay: String?
     var activeWorkday: String?
+    var lastWorkday: String?
+    var lastStoppedAt: Date?
+
+    func workdayKey(at now: Date, plan: WorkPlan, calendar: Calendar) -> String {
+        if let workday = activeWorkday ?? lastWorkday, isWorking || lastStoppedAt.map({
+            (0 ... plan.automation.protectionInterval).contains(now.timeIntervalSince($0))
+        }) == true {
+            return workday
+        }
+        return plan.businessDayKey(now, calendar: calendar)
+    }
 
     mutating func checkDepartureSurplus(at now: Date, plan: WorkPlan, calendar: Calendar) {
-        let key = plan.businessDayKey(now, calendar: calendar)
-        guard securedSurplusDay != key, plan.isWorkday(now, calendar: calendar) else { return }
-        let start = plan.businessDayStart(for: now, calendar: calendar)
-        let endOffset = plan.shiftBounds(for: now, calendar: calendar).end
-        let endMinute = endOffset % 1440
-        let endDay = calendar.date(byAdding: .day, value: endOffset / 1440, to: calendar.startOfDay(for: start))
-        guard let endDay,
-              let end = calendar.date(bySettingHour: endMinute / 60, minute: endMinute % 60, second: 0, of: endDay) else { return }
-        let remaining = end.timeIntervalSince(now)
+        let key = workdayKey(at: now, plan: plan, calendar: calendar)
+        guard securedSurplusDay != key, let shift = plan.scheduledInterval(for: key, calendar: calendar),
+              plan.isWorkday(shift.start, calendar: calendar) else { return }
+        let remaining = shift.end.timeIntervalSince(now)
         let rate = plan.dayRates[key] ?? plan.ratePerSecond
         let expected = plan.expectedIncome(for: key, calendar: calendar)
         let earned = days.first { $0.id == key }?.earned ?? 0
         guard (0 ... 1800).contains(remaining), rate.isFinite, rate > 0,
               expected.isFinite, earned.isFinite else { return }
-        // 按持续计时至下班作保守预测；触发结果独立于片段撤销，保留至业务日结束。
+
         if expected - earned - remaining * rate > 1800 * rate {
             securedSurplusDay = key
         }
     }
 
     func isSettled(at date: Date, plan: WorkPlan, calendar: Calendar) -> Bool {
-        days.first { $0.id == plan.businessDayKey(date, calendar: calendar) }?.settledAt != nil
+        days.first { $0.id == workdayKey(at: date, plan: plan, calendar: calendar) }?.settledAt != nil
     }
 
     mutating func finishToday(at now: Date, plan: WorkPlan, calendar: Calendar) {
         accrue(until: now, plan: plan, calendar: calendar)
-        let key = plan.businessDayKey(now, calendar: calendar)
+        let key = workdayKey(at: now, plan: plan, calendar: calendar)
         guard !isSettled(at: now, plan: plan, calendar: calendar) else { return }
         pendingClockOut = isWorking ? WorkPause(at: now, days: days, sessionStartedAt: sessionStartedAt, sessionBaseline: sessionBaseline) : nil
         if !days.contains(where: { $0.id == key }) { days.append(WorkDayTotal(id: key)) }
@@ -395,9 +407,9 @@ struct WorkTrackingState: Codable, Equatable {
             days[i].earned = plan.amount(for: days[i])
             days[i].settledAt = now
         }
-        // 结算立即落盘；短时间撤回只恢复同一业务日的计费片段。
+
         isWorking = false; lastTick = nil
-        activeWorkday = nil
+        activeWorkday = nil; lastWorkday = key; lastStoppedAt = now
         sessionStartedAt = nil; sessionBaseline = nil; pendingPause = nil
     }
 
@@ -405,10 +417,12 @@ struct WorkTrackingState: Codable, Equatable {
         guard enabled != isWorking else { return }
         accrue(until: now, plan: plan, calendar: calendar)
         if enabled {
-            let key = plan.businessDayKey(now, calendar: calendar)
-            activeWorkday = key
+            let key = workdayKey(at: now, plan: plan, calendar: calendar)
+            let previousKey = activeWorkday ?? lastWorkday
+            activeWorkday = key; lastStoppedAt = nil
             if plan.automation.bridgeShortPauses, let pause = pendingClockOut,
-               (0 ... plan.automation.protectionInterval).contains(now.timeIntervalSince(pause.at)), plan.businessDayKey(pause.at, calendar: calendar) == key {
+               (0 ... plan.automation.protectionInterval).contains(now.timeIntervalSince(pause.at)),
+               (previousKey ?? plan.businessDayKey(pause.at, calendar: calendar)) == key {
                 days = pause.days; sessionStartedAt = pause.sessionStartedAt; sessionBaseline = pause.sessionBaseline
                 isWorking = true; lastTick = pause.at; pendingClockOut = nil; pendingPause = nil
                 reprice(using: plan, at: now, calendar: calendar)
@@ -420,7 +434,9 @@ struct WorkTrackingState: Codable, Equatable {
                 days[i].settledAt = nil
                 reprice(using: plan, at: now, calendar: calendar)
             }
-            if plan.automation.bridgeShortPauses, let pause = pendingPause, (0 ... plan.automation.protectionInterval).contains(now.timeIntervalSince(pause.at)) {
+            if plan.automation.bridgeShortPauses, let pause = pendingPause,
+               (0 ... plan.automation.protectionInterval).contains(now.timeIntervalSince(pause.at)),
+               (previousKey ?? plan.businessDayKey(pause.at, calendar: calendar)) == key {
                 days = pause.days
                 sessionStartedAt = pause.sessionStartedAt
                 sessionBaseline = pause.sessionBaseline
@@ -440,6 +456,8 @@ struct WorkTrackingState: Codable, Equatable {
                 days.append(day)
             }
         } else {
+            lastWorkday = activeWorkday
+            lastStoppedAt = now
             pendingPause = WorkPause(at: now, days: days, sessionStartedAt: sessionStartedAt, sessionBaseline: sessionBaseline)
             if plan.automation.discardShortSessions, let start = sessionStartedAt, (0 ... plan.automation.protectionInterval).contains(now.timeIntervalSince(start)), let baseline = sessionBaseline {
                 days = baseline
@@ -461,7 +479,6 @@ struct WorkTrackingState: Codable, Equatable {
     }
 
     mutating func suspend(at now: Date, plan: WorkPlan, calendar: Calendar) {
-        // 系统事件分别遵守两个开关，不借咖啡因联动绕过计费暂停选项。
         if plan.automation.caffeineOffOnSystemLock { caffeineEnabled = false }
         if plan.automation.pauseOnSystemLock { setWorking(false, at: now, plan: plan, calendar: calendar) }
         pendingPause = nil; pendingClockOut = nil
@@ -469,47 +486,29 @@ struct WorkTrackingState: Codable, Equatable {
 
     mutating func accrue(until now: Date, plan: WorkPlan, calendar: Calendar) {
         guard isWorking, let previous = lastTick, now > previous else { return }
-        var cursor = previous
-        while cursor < now {
-            let dayStart = plan.businessDayStart(for: cursor, calendar: calendar)
-            guard let nextMidnight = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: dayStart)) else { break }
-            let minute = min(1439, max(0, plan.dayStartMinute))
-            guard let nextDay = calendar.date(bySettingHour: minute / 60, minute: minute % 60, second: 0, of: nextMidnight), nextDay > cursor else { break }
-            let end = min(nextDay, now)
-            let elapsed = end.timeIntervalSince(cursor)
-            let key = plan.businessDayKey(cursor, calendar: calendar)
-            let index: Int
-            if let existing = days.firstIndex(where: { $0.id == key }) {
-                index = existing
-            } else {
-                days.append(WorkDayTotal(id: key, referenceSeconds: plan.referenceSeconds(for: key))); index = days.count - 1
-            }
-            let isCurrentDay = key == plan.businessDayKey(now, calendar: calendar)
-            plan.stamp(&days[index], calendar: calendar, preservingExisting: !isCurrentDay)
-            days[index].seconds += elapsed
-            if isCurrentDay {
-                days[index].overtimeSeconds = plan.overtimeDates[key] == nil ? 0 : days[index].seconds
-                days[index].earned = plan.amount(for: days[index])
-            } else {
-                if (days[index].overtimeMultiplier ?? 0) > 0 {
-                    days[index].overtimeSeconds += elapsed
-                }
-                days[index].earned += elapsed * (days[index].ratePerSecond ?? 0)
-            }
-            cursor = end
+        let key = activeWorkday ?? plan.businessDayKey(previous, calendar: calendar)
+        activeWorkday = key
+        let index: Int
+        if let existing = days.firstIndex(where: { $0.id == key }) {
+            index = existing
+        } else {
+            days.append(WorkDayTotal(id: key, referenceSeconds: plan.referenceSeconds(for: key))); index = days.count - 1
         }
+        plan.stamp(&days[index], calendar: calendar)
+        days[index].seconds += now.timeIntervalSince(previous)
+        days[index].overtimeSeconds = plan.overtimeDates[key] == nil ? 0 : days[index].seconds
+        days[index].earned = plan.amount(for: days[index])
         lastTick = now
-        activeWorkday = plan.businessDayKey(now, calendar: calendar)
     }
 
     mutating func reprice(using plan: WorkPlan, at now: Date, calendar: Calendar, refreshHistory: Bool = false, leaveChangedDays: Set<String> = [], updateCurrentDay: Bool = false, correctedDays: Set<String> = []) {
-        let currentKey = plan.businessDayKey(now, calendar: calendar)
+        let currentKey = workdayKey(at: now, plan: plan, calendar: calendar)
         func update(_ totals: inout [WorkDayTotal]) {
             for i in totals.indices {
                 let sameCurrency = (totals[i].currencyCode ?? "CNY") == plan.currencyCode
                 let shouldReprice = ((refreshHistory || correctedDays.contains(totals[i].id)) && sameCurrency)
                     || (totals[i].id == currentKey && (totals[i].settledAt == nil || updateCurrentDay))
-                // 旧记录只补快照；既有金额和加班不因打开设置而改变。
+
                 plan.stamp(&totals[i], calendar: calendar, preservingExisting: !shouldReprice)
                 if leaveChangedDays.contains(totals[i].id), sameCurrency {
                     totals[i].referenceSeconds = plan.referenceSeconds(for: totals[i].id)
@@ -562,7 +561,7 @@ struct WorkTrackingState: Codable, Equatable {
     }
 
     mutating func recoverAfterRelaunch(discardShortSessions: Bool = true, protectionInterval: TimeInterval = 10) {
-        // 短误触撤销整个片段；其余只保留已落盘工时，不追计关闭期间。
+        if isWorking { lastWorkday = activeWorkday; lastStoppedAt = lastTick }
         if discardShortSessions, let start = sessionStartedAt, let tick = lastTick,
            (0 ... protectionInterval).contains(tick.timeIntervalSince(start)), let baseline = sessionBaseline
         {
@@ -637,7 +636,6 @@ final class WorkTrackingController: ObservableObject {
         persist()
     }
 
-    /// 导入完成后丢弃旧实例，不能让退出清理把旧账本写回新数据。
     func discardForRestore() { timer?.invalidate(); timer = nil; releaseAssertion() }
 
     func updateCalendar(_ value: Calendar, at now: Date = Date()) {
@@ -645,6 +643,7 @@ final class WorkTrackingController: ObservableObject {
         state.accrue(until: now, plan: plan, calendar: calendar)
         state.pendingPause = nil; state.pendingClockOut = nil
         state.sessionStartedAt = nil; state.sessionBaseline = nil
+        state.lastStoppedAt = nil
         calendar = value
         persist()
     }
@@ -663,11 +662,11 @@ final class WorkTrackingController: ObservableObject {
     }
 
     func correctToday(seconds: Double, at now: Date = Date()) throws {
-        guard seconds.isFinite, (0 ... 86400).contains(seconds) else {
+        guard seconds.isFinite, (0 ... Double(WorkDurationInput.maximumSeconds)).contains(seconds) else {
             throw DayPerkInputError(message: L10n.text("ui.enter_a_valid_duration_of_no_more_t.6e00b440"))
         }
         state.accrue(until: now, plan: plan, calendar: calendar)
-        let key = plan.businessDayKey(now, calendar: calendar)
+        let key = state.workdayKey(at: now, plan: plan, calendar: calendar)
         state.pendingPause = nil; state.pendingClockOut = nil
         let previous = state.days.first { $0.id == key }
         var day = WorkDayTotal(id: key, seconds: seconds, overtimeSeconds: plan.overtimeDates[key] == nil ? 0 : seconds, settledAt: previous?.settledAt, clockedInAt: previous?.clockedInAt)
@@ -678,7 +677,7 @@ final class WorkTrackingController: ObservableObject {
         } else {
             state.days.append(day)
         }
-        // 修正值是新的权威基线，不能被旧片段撤销或暂停防抖覆盖。
+
         state.sessionStartedAt = nil
         state.sessionBaseline = nil
         state.lastTick = state.isWorking ? now : nil
@@ -690,7 +689,7 @@ final class WorkTrackingController: ObservableObject {
         let old = state.days.first { $0.id == key }
         var day = old ?? WorkDayTotal(id: key)
         (pricingPlan ?? plan).stamp(&day, calendar: calendar,
-            preservingExisting: old != nil && key != plan.businessDayKey(now, calendar: calendar))
+            preservingExisting: old != nil && key != state.workdayKey(at: now, plan: plan, calendar: calendar))
         day.seconds = seconds; day.manualAdjustment = nil
         day.overtimeSeconds = (day.overtimeMultiplier ?? 0) > 0 ? seconds : 0
         day.earned = seconds * (day.ratePerSecond ?? 0)
@@ -700,10 +699,10 @@ final class WorkTrackingController: ObservableObject {
     func correctDay(_ key: String, seconds: Double, using pricingPlan: WorkPlan? = nil, at now: Date = Date()) throws {
         let currentKey = plan.businessDayKey(now, calendar: calendar)
         guard key <= currentKey, ChinaHolidayCalendar.date(key) != nil,
-              seconds.isFinite, (0 ... 86400).contains(seconds) else {
+              seconds.isFinite, (0 ... Double(WorkDurationInput.maximumSeconds)).contains(seconds) else {
             throw DayPerkInputError(message: L10n.text("correction.invalid_record"))
         }
-        if key == currentKey { try correctToday(seconds: seconds, at: now); return }
+        if key == state.workdayKey(at: now, plan: plan, calendar: calendar) { try correctToday(seconds: seconds, at: now); return }
         let old = state.days.first { $0.id == key }
         guard old == nil || (old?.currencyCode ?? "CNY") == plan.currencyCode else {
             throw DayPerkInputError(message: L10n.text("correction.currency_mismatch"))
@@ -730,10 +729,11 @@ final class WorkTrackingController: ObservableObject {
         guard plan.automation.lockPausesWork, plan.isNearRestStart(now, calendar: calendar) else { return }
         state.accrue(until: now, plan: plan, calendar: calendar)
         state.isWorking = false
+        state.lastStoppedAt = now
         state.lastTick = nil
         state.sessionStartedAt = nil
         state.sessionBaseline = nil
-        // 已暂停时也撤销防误触补计，避免重新开工把隐藏或锁定期间的时间补回来。
+
         state.pendingPause = nil; state.pendingClockOut = nil
         persist()
     }
@@ -746,8 +746,8 @@ final class WorkTrackingController: ObservableObject {
 
     func finishToday(at now: Date = Date(), expectedIncome: ((WorkDayTotal) -> Double)? = nil) {
         errorMessage = nil
+        let key = state.workdayKey(at: now, plan: plan, calendar: calendar)
         state.finishToday(at: now, plan: plan, calendar: calendar)
-        let key = plan.businessDayKey(now, calendar: calendar)
         if let expectedIncome, let i = state.days.firstIndex(where: { $0.id == key }) {
             state.days[i].expectedIncome = expectedIncome(state.days[i])
         }
@@ -768,7 +768,6 @@ final class WorkTrackingController: ObservableObject {
     }
 
     func setWorkingForStatus(_ enabled: Bool, at now: Date = Date()) {
-        // 选状态是明确操作，不撤销短片段，也不把休息补记成工作。
         state.sessionStartedAt = nil; state.sessionBaseline = nil
         state.pendingPause = nil; state.pendingClockOut = nil
         setWorking(enabled, at: now)
@@ -808,7 +807,6 @@ final class WorkTrackingController: ObservableObject {
     }
 
     func shutdown() {
-        // 退出必须释放断言并停止工作，不能由系统锁屏偏好阻止清理。
         state.setWorking(false, at: Date(), plan: plan, calendar: calendar)
         state.caffeineEnabled = false
         state.pendingPause = nil; state.pendingClockOut = nil
@@ -816,7 +814,6 @@ final class WorkTrackingController: ObservableObject {
     }
 
     private func tick() {
-        // 正常刷新间隔超过 5 秒说明调度有中断；保守暂停，不追计可能的睡眠时间。
         if state.isWorking, let last = state.lastTick, Date().timeIntervalSince(last) > 5 {
             releaseAssertion()
             state.recoverAfterRelaunch(discardShortSessions: plan.automation.discardShortSessions, protectionInterval: plan.automation.protectionInterval)
@@ -847,8 +844,9 @@ final class WorkTrackingController: ObservableObject {
     }
 }
 
-/// 修正入口使用明确的时分秒，不把日期输入组件当作时长。
 enum WorkDurationInput {
+    static let maximumSeconds = 9999 * 3600 + 3599
+
     static func wholeSeconds(_ seconds: Double) -> Int {
         guard seconds.isFinite, seconds > 0 else { return 0 }
         return Int(min(seconds + 0.000001, Double(Int.max / 2)))
@@ -868,7 +866,7 @@ enum WorkDurationInput {
         let parts = text.trimmingCharacters(in: .whitespacesAndNewlines).split(separator: ":", omittingEmptySubsequences: false)
         guard parts.count == 3, parts.allSatisfy({ !$0.isEmpty && $0.allSatisfy(\.isNumber) }),
               let h = Int(parts[0]), let m = Int(parts[1]), let s = Int(parts[2]),
-              (0 ... 24).contains(h), (0 ... 59).contains(m), (0 ... 59).contains(s), h * 3600 + m * 60 + s <= 86400
+              (0 ... 9999).contains(h), (0 ... 59).contains(m), (0 ... 59).contains(s)
         else {
             throw DayPerkInputError(message: L10n.text("ui.enter_hours_minutes_seconds_for_exa.62260422"))
         }

@@ -1,7 +1,6 @@
 import Combine
 import Foundation
 
-/// 已申报收入独立保存；劳务报酬不抵扣当前单位工资的累计预扣税。
 struct PayrollIncomeRecord: Codable, Identifiable, Equatable {
     var id: UUID = .init()
     var year: Int
@@ -45,7 +44,6 @@ struct PayrollPolicy: Codable, Equatable {
     var cityTemplateID: String?
 }
 
-/// 所有个人数据仅保存在本机，不随源码分发。
 final class PayrollDeductionSettings: ObservableObject {
     static let shared = PayrollDeductionSettings()
     @Published var isEnabled: Bool {
@@ -171,6 +169,51 @@ final class PayrollDeductionSettings: ObservableObject {
         )
     }
 
+    func recordDueSalaries(gross: Double, payday: PaydayRule, plan: WorkPlan, calendar: Calendar, at now: Date = Date(),
+                          extraIncome: (Int) -> [Int: Double] = { _ in [:] },
+                          unpaidLeave: (Int) -> [Int: Double] = { _ in [:] }) {
+        guard gross.isFinite, gross > 0, gross <= 1_000_000_000,
+              (2020 ... 2100).contains(employmentStartYear), (1 ... 12).contains(employmentStartMonth),
+              var month = calendar.date(from: DateComponents(year: employmentStartYear, month: employmentStartMonth, day: 1)),
+              let currentMonth = calendar.dateInterval(of: .month, for: now)?.start,
+              let lastMonth = calendar.date(byAdding: .month, value: 1, to: currentMonth) else { return }
+        let today = calendar.startOfDay(for: now)
+        var dueMonths: [Date] = []
+        while month <= lastMonth {
+            if let date = payday.date(year: calendar.component(.year, from: month), month: calendar.component(.month, from: month),
+                                      plan: plan, calendar: calendar), calendar.startOfDay(for: date) <= today {
+                dueMonths.append(month)
+            }
+            guard let next = calendar.date(byAdding: .month, value: 1, to: month) else { return }
+            month = next
+        }
+        guard let latestDue = dueMonths.last else { return }
+        let latestRecorded = records.filter { $0.isSalary && (2020 ... 2100).contains($0.year) && (1 ... 12).contains($0.month) }
+            .compactMap { calendar.date(from: DateComponents(year: $0.year, month: $0.month, day: 1)) }
+            .filter { dueMonths.contains($0) }.max()
+        let firstMissing = latestRecorded.flatMap { calendar.date(byAdding: .month, value: 1, to: $0) } ?? latestDue
+        var updated = records
+        var config = configuration
+        config.isEnabled = true
+        for date in dueMonths where date >= firstMissing {
+            config.taxYear = calendar.component(.year, from: date)
+            config.taxMonth = calendar.component(.month, from: date)
+            guard !updated.contains(where: { $0.isSalary && $0.year == config.taxYear && $0.month == config.taxMonth }) else { continue }
+            config.records = updated
+            config.estimatedExtraIncomeByMonth = extraIncome(config.taxYear)
+            config.estimatedUnpaidLeaveByMonth = unpaidLeave(config.taxYear)
+            let result = PayrollCalculator.calculate(grossMonthlyIncome: gross, configuration: config)
+            let funds = PayrollCalculator.trackingBasis(gross: gross, configuration: config, includeHousingFund: true).housingFund
+            updated.append(PayrollIncomeRecord(year: config.taxYear, month: config.taxMonth, isSalary: true,
+                income: result.grossMonthlyIncome, paidTax: result.individualIncomeTax,
+                employeeDeductions: PayrollCalculator.money(result.employeeSocialInsurance + result.housingFund),
+                personalSocialInsurance: result.employeeSocialInsurance, personalHousingFund: result.housingFund,
+                employerHousingFund: PayrollCalculator.money(max(0, funds - result.housingFund)),
+                specialAdditionalDeduction: config.monthlySpecialAdditionalDeduction, basicDeduction: 5000, otherDeduction: 0))
+        }
+        if updated.count != records.count { records = updated }
+    }
+
     func reloadFromStorage() {
         let value = PayrollDeductionSettings(defaults: defaults)
         reloading = true
@@ -273,7 +316,6 @@ struct CompensationBasis: Equatable {
 }
 
 enum PayrollCalculator {
-    // 杭州企业职工个人缴费参考参数；2026 政策原文部分受访问限制，需按工资条复核。
     static let socialBaseRange = 5122.0 ... 25611.0
     static let housingBaseRange = 2660.0 ... 42151.0
 
@@ -282,7 +324,7 @@ enum PayrollCalculator {
         let extra = nonnegative(configuration.estimatedExtraIncomeByMonth[configuration.taxMonth] ?? 0)
         let gross = max(0, baseGross - nonnegative(configuration.estimatedUnpaidLeaveByMonth[configuration.taxMonth] ?? 0)) + extra
         let bonus = configuration.includeAnnualBonus ? annualBonusGross(for: configuration) : 0
-        // 单独计税政策有效至 2027 年底，后续年份未经更新不计入预测。
+
         let supportedBonus = configuration.taxYear <= 2027 ? bonus : 0
         let bonusTax = configuration.isEnabled ? annualBonusTax(for: supportedBonus) : 0
         let bonusAccrual = money(max(0, supportedBonus - bonusTax) / 12)
@@ -309,7 +351,7 @@ enum PayrollCalculator {
         let social = money(pension + medical + unemployment)
         let fundBase = clamp(configuration.housingFundBase > 0 ? configuration.housingFundBase : baseGross, to: housingLow ... housingHigh)
         let rate = min(1, nonnegative(configuration.housingFundRate))
-        // 杭州公积金个人月缴存额按元四舍五入；只减个人部分，不重复减单位部分。
+
         let fund = housingContribution(base: fundBase, basic: rate, supplementary: configuration.policy.supplementaryFundRate ?? 0)
         let currentDeduction = money(social + fund)
         let additional = nonnegative(configuration.monthlySpecialAdditionalDeduction)
@@ -334,7 +376,7 @@ enum PayrollCalculator {
                 cumulativeAllowances += nonnegative(actual.first?.basicDeduction ?? 5000)
                     + nonnegative(actual.first?.specialAdditionalDeduction ?? additional)
                 let taxable = max(0, cumulativeIncome - cumulativeDeductions - cumulativeAllowances)
-                // 已申报税额是事实；缺失月份才预测，不能把历史工资全部替换为当前月薪。
+
                 let due = actual.isEmpty ? max(0, money(tax(for: taxable)) - cumulativePaidTax)
                     : actual.reduce(0) { $0 + nonnegative($1.paidTax) }
                 cumulativePaidTax = money(cumulativePaidTax + due)
@@ -353,7 +395,6 @@ enum PayrollCalculator {
                                 annualBonusGross: supportedBonus, annualBonusTax: bonusTax, monthlyBonusAccrual: bonusAccrual)
     }
 
-    /// 计费口径与实际申报分离；公积金是税外展示项，不再次参与个税。
     static func trackingBasis(gross: Double, configuration: PayrollDeductionConfiguration, includeHousingFund: Bool) -> CompensationBasis {
         let actual = configuration.records.filter { $0.isSalary && $0.year == configuration.taxYear && $0.month == configuration.taxMonth }
         let income = actual.isEmpty ? gross : actual.reduce(0) { $0 + $1.income }
@@ -377,7 +418,6 @@ enum PayrollCalculator {
         return (base * first).rounded(.toNearestOrAwayFromZero) + (base * second).rounded(.toNearestOrAwayFromZero)
     }
 
-    /// 入职当月包含入职当天，按自然日折算；之后完整月份按月计至该年年底。
     static func annualBonusProrationFactor(for configuration: PayrollDeductionConfiguration,
                                           calendar: Calendar = Calendar(identifier: .gregorian)) -> Double {
         guard configuration.prorateAnnualBonus else { return 1 }
@@ -391,13 +431,11 @@ enum PayrollCalculator {
         return (Double(12 - month) + Double(days - day + 1) / Double(days)) / 12
     }
 
-    /// 预计奖金独立于是否摊入计费，供设置预览及计费共用。
     static func annualBonusGross(for configuration: PayrollDeductionConfiguration) -> Double {
         money(nonnegative(configuration.annualBonusBase) * nonnegative(configuration.annualBonusMonths)
             * annualBonusProrationFactor(for: configuration))
     }
 
-    /// 奖金除以 12 只用于选税率；税额按奖金总额计算，速算扣除数使用月度值。
     static func annualBonusTax(for amount: Double) -> Double {
         let value = nonnegative(amount)
         let result: Double

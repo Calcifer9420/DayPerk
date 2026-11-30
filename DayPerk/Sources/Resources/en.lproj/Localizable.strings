@@ -1,4 +1,4 @@
-// 界面文本与动态模板；各语言使用相同资源键。
+
 "11 novembre" = "Armistice Day";
 "14 juillet" = "National Day";
 "1er janvier" = "New Year's Day";
@@ -419,8 +419,8 @@
 "ui.1_2.d4b085ae" = "Employee housing fund %1$@ CNY %2$@";
 "ui.1_2_3.40e21d2f" = "%1$@-%2$@ · %3$@";
 "ui.1_2_3_4.6f872eb4" = "%1$@\nSchedule span: %2$@ hours\n− Reference breaks: %3$@ hours\n= Daily reference: %4$@ hours\n\nFrom Work & Caffeine settings. Reference hours set your rate; the work switch records actual time.";
-"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "A new day starts at 04:00 by default. Earlier work belongs to the previous day. Pay changes recalculate today's tracked time immediately. Closed days remain frozen until you explicitly recalculate history. Changing this boundary does not move saved history records.";
-"ui.a_positive_balance_is_time_value_ga.546054ae" = "A positive balance is time value gained; a negative balance is unpaid overtime. Future dates show zero balance, and totals run through today. These amounts are not payroll payments.";
+"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "The day starts at 04:00 by default; earlier work belongs to the previous day. A continuous session stays on its original workday past this boundary. Resume within your configured tap-protection interval to keep that workday; resume after the interval to start the current workday. Pay changes recalculate the active workday. Closed days remain frozen until you recalculate history. Changing this boundary does not move saved records.";
+"ui.a_positive_balance_is_time_value_ga.546054ae" = "Positive balance: Paid to kick back\nNegative balance: Unpaid overtime";
 "ui.a_total_break_duration_affects_the.d22ff989" = "A total break duration affects the hourly rate but cannot identify actual lunch breaks. Use break time ranges to exclude them from caffeine-linked work starts.";
 "ui.about_employer_rates.8b284cdc" = "About Employer Rates";
 "ui.accidental_tap_protection.2367f5df" = "Accidental tap protection";
@@ -621,7 +621,7 @@
 "ui.enrolled_in_kiwisaver.fa6e5125" = "Enrolled in KiwiSaver";
 "ui.enter_a_benefit_name_and_a_valid_no.cef26c0d" = "Enter an income name and a valid nonnegative monthly amount.";
 "ui.enter_a_complete_number_without_cur.9f19b108" = "Enter a complete number without currency or percent symbols.";
-"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "Enter a valid duration of no more than one day.";
+"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "Enter a valid duration between 0 and 9999:59:59.";
 "ui.enter_a_valid_hire_date_for_bonus_p.a008c8cd" = "Enter a valid hire date for bonus proration.";
 "ui.enter_and_confirm_your_assessed_con.96b4e38d" = "Enter and confirm your assessed contribution bills before estimating self-employed income.";
 "ui.enter_eligible_rent_mortgage_educat.f08b9f10" = "Enter eligible rent, mortgage, education or elderly-care deductions. Use zero if unknown. Historical months can be entered separately; tax records remain authoritative.";
@@ -784,7 +784,7 @@
 "ui.pay_church_tax.533dbad1" = "Pay church tax";
 "ui.pay_data_protection.2684cbc1" = "Pay Data Protection";
 "ui.pay_frequency.69918bf2" = "Pay frequency";
-"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "Pay on Previous Workday if Due on a Day Off";
+"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "Advance payday for holidays or days off";
 "ui.pay_package_includes_employer_super.b4e4d83b" = "Pay package includes employer super";
 "ui.pay_schedule.40744a36" = "Pay Schedule";
 "ui.payday.3ea9afa9" = "Payday";
@@ -949,7 +949,7 @@
 "ui.use_fixed_monthly_employer_amount.ea656a87" = "Use fixed monthly employer amount";
 "ui.use_generic_calculation.c4c4898b" = "Use generic calculation";
 "ui.use_image_background.bf07114a" = "Use Image Background";
-"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "Uses holidays, makeup workdays and custom workdays. Personal overtime does not change payday. A day beyond month-end uses the last day. This is an estimated payment date, not a change to the salary or tax month.";
+"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "Uses holidays, makeup workdays and custom workdays. Personal overtime does not change payday. This is an estimated payment date, not a change to the salary or tax month.";
 "ui.utc_offset.3784056b" = "Manual time zone";
 "ui.verified.efbe0e16" = "(verified)";
 "ui.vertical_position.63e59c9a" = "Vertical Position";
@@ -1032,7 +1032,7 @@
 "靛蓝" = "Indigo";
 "鸢尾紫" = "Iris Purple";
 
-// 请假
+
 "leave.title" = "Time off";
 "leave.paid" = "Paid";
 "leave.unpaid" = "Unpaid";
@@ -1062,7 +1062,7 @@
 "leave.unpaid_time" = "Unpaid time off";
 "leave.report_help" = "• Leave is shown in days; a half-day counts as 0.5 days\n• Paid leave keeps income; unpaid leave deducts its share of pay\n• Work time comes from the timer and excludes leave hours";
 
-"schedule.title" = "Schedule & time off";
+"schedule.title" = "Work & payday";
 
 "linking.title" = "Keep-awake & auto tracking";
 
@@ -1340,7 +1340,7 @@
 
 "benefits.demo_item" = "Talent grant";
 
-"correction.title" = "Correct data";
+"correction.title" = "Corrections & history";
 
 "correction.choose_date" = "Select a date";
 
@@ -1370,7 +1370,7 @@
 
 "correction.invalid_dates" = "Choose a valid date range ending today or earlier.";
 
-"correction.invalid_record" = "Choose today or an earlier date and a duration of no more than 24 hours.";
+"correction.invalid_record" = "Choose today or an earlier date and a duration between 0 and 9999:59:59.";
 
 "correction.currency_mismatch" = "This record uses another currency. Switch to its payroll region first.";
 
@@ -1438,3 +1438,43 @@
 "schedule.day_arrangement_help" = "Make-up work is only available on rest days or dates with time off. A new arrangement replaces the old one; returning to the default does not restore replaced time off.";
 
 "dashboard.showcase_help" = "Share only today's balance in the floating panel. Pay and hours stay masked; the balance is also masked when time value is at most 10% of expected income.";
+
+
+"style.title" = "Visual style";
+"style.active" = "Style preset";
+"style.scope" = "Choose a style for colors, backgrounds and control shapes.";
+"style.custom_only" = "Switch to Custom appearance before importing an image.";
+"style.selected" = "Selected";
+"style.custom.title" = "Custom";
+"style.custom.detail" = "Your own colors and background";
+"style.cyberpunk.title" = "Cyberpunk";
+"style.cyberpunk.detail" = "Neon edges · cut corners";
+"style.monet.title" = "Post-Impressionism";
+"style.monet.detail" = "Starry Night · Night road · Translucent frames";
+"style.ink.title" = "Ink Painting";
+"style.ink.detail" = "Ink mountains · Misty water · Paper controls";
+"style.gothic.title" = "Gothic stained glass";
+"style.gothic.detail" = "Pointed arches · Stained light · Jewel switches";
+"style.ukiyoe.title" = "Ukiyo-e waves";
+"style.ukiyoe.detail" = "Hokusai artwork · Prussian blue · Woodblock paper";
+"style.anime.title" = "Anime sketch";
+"style.anime.detail" = "Painted mountain path · Open sky · Rounded controls";
+"style.artDeco.title" = "Art Deco";
+"style.artDeco.detail" = "Diamond inlay · Brass lines · Stepped controls";
+"style.bauhaus.title" = "Bauhaus";
+"style.bauhaus.detail" = "Red, yellow, blue · Circles, squares, triangles";
+"style.porcelain.title" = "Blue-and-white porcelain";
+"style.porcelain.detail" = "Cool white glaze · Fine crackle · Pale cobalt scrolls";
+"style.diner.title" = "Western cowboy";
+"style.diner.detail" = "Western cinema · Leather signs · Brass trim";
+
+"style.artNouveau.title" = "Cubism";
+"style.artNouveau.detail" = "Still-life facets · Collage planes · Ochre frames";
+"style.persian.title" = "Persian ornament";
+"style.persian.detail" = "Carpet border · Boteh motifs · Enamel accents";
+
+"correction.work_time_tab" = "Hours & schedules";
+
+"correction.income_tab" = "Past income";
+
+"correction.records_help" = "Correct recorded hours and past schedules, or add actual payslip income and deductions. Authenticate to view past income.";

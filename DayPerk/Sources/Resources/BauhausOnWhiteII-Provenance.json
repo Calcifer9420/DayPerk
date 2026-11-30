@@ -1,0 +1,26 @@
+{
+  "title": "Auf Weiss II (Sur blanc II; On White II)",
+  "creator": "Wassily Kandinsky",
+  "creatorDates": "1866–1944",
+  "date": "February–April 1923",
+  "collection": "Musée national d’art moderne, Centre Pompidou, AM 1976-855",
+  "source": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1923_-_On_White_II.jpg",
+  "artworkEvidence": "https://www.centrepompidou.fr/fr/ressources/oeuvre/cKaan6A",
+  "digitization": "Centre Pompidou, via Wikimedia Commons; current source reproduction uploaded 22 November 2025",
+  "license": "Public Domain Mark 1.0; PD-Art; PD-old-80-expired",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Vassily_Kandinsky%2C_1923_-_On_White_II.jpg",
+  "bundledPixels": [
+    3730,
+    4000
+  ],
+  "bytes": 6970597,
+  "sha256": "0d89c9b96d3891af627b9d97950d1ea9dff3f64851f00bf6a8c152a25b628b71",
+  "sourcePixels": [
+    3730,
+    4000
+  ],
+  "fileLicenseEvidence": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1923_-_On_White_II.jpg#Licensing",
+  "licenseEvidence": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "presentation": "Downloaded JPEG preserved byte-for-byte. The project does not recolor, resize, sharpen, or crop the bundled source file; presentation may use native aspect-preserving fill.",
+  "placeOfCreation": "Weimar, Germany"
+}

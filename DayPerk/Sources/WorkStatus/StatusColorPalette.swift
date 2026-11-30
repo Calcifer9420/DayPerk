@@ -6,12 +6,13 @@ struct StatusColorSample: View {
     @ObservedObject private var appearance = AppearanceSettings.shared
     var body: some View {
         RoundedRectangle(cornerRadius: 5).fill(color)
-            .background(appearance.theme.surface, in: RoundedRectangle(cornerRadius: 5))
+            .background(appearance.palette.surface, in: RoundedRectangle(cornerRadius: 5))
             .overlay(RoundedRectangle(cornerRadius: 5).stroke(.secondary.opacity(0.6), lineWidth: 1))
     }
 }
 
 struct StatusColorPalette: View {
+    @ObservedObject private var appearance = AppearanceSettings.shared
     @Binding var color: Color
     var close: () -> Void
     @Environment(\.locale) private var locale
@@ -42,7 +43,9 @@ struct StatusColorPalette: View {
             component("workstatus.color_saturation", value: $saturation, tint: .accentColor)
             component("workstatus.color_brightness", value: $brightness, tint: .accentColor)
             component("workstatus.color_opacity", value: $opacity, tint: .accentColor)
-        }.padding(16).frame(width: 270).preferredColorScheme(.dark)
+        }.padding(16).frame(width: 270).background(BrewSecondarySurface())
+            .preferredColorScheme(appearance.palette.scheme).tint(appearance.palette.color)
+            .presentationBackground(.clear)
             .onAppear { load(color) }
             .onChange(of: hue) { _, _ in updateColor() }
             .onChange(of: saturation) { _, _ in updateColor() }

@@ -1,4 +1,4 @@
-// 界面文本与动态模板；各语言使用相同资源键。
+
 "11 novembre" = "休戦記念日";
 "14 juillet" = "建国記念の日";
 "1er janvier" = "元日";
@@ -419,8 +419,8 @@
 "ui.1_2.d4b085ae" = "本人の住宅積立金 %1$@ CNY %2$@";
 "ui.1_2_3.40e21d2f" = "%1$@年%2$@月 · %3$@";
 "ui.1_2_3_4.6f872eb4" = "%1$@\n勤務帯：%2$@時間\n− 基準休憩：%3$@時間\n= 1日の基準：%4$@時間\n\nスリープ防止と自動計時の設定から単価を計算します。実時間は勤務スイッチで記録します";
-"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "初期値は午前04:00で、それ以前は前日の仕事として扱います。給与変更は当日だけ再計算し、完了日は手動更新まで保持します。区切り時刻を変えても保存済み履歴の日付は移動しません";
-"ui.a_positive_balance_is_time_value_ga.546054ae" = "差額がプラスなら時間価値の得、マイナスなら無給残業です。未来の日付の差額はゼロで、集計は今日までです。給与の入金額ではありません。";
+"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "初期値は午前04:00で、それ以前の勤務は前日に計上します。計測を続ける場合は、この時刻を過ぎても元の勤務日に計上します。停止後、設定した誤操作防止時間内に再開すると元の勤務日を継続し、超えてから再開すると新しい勤務日になります。給与変更は計測中の勤務日を再計算し、終了した日は履歴を手動更新するまで保持します。区切り時刻の変更で保存済みの履歴は移動しません。";
+"ui.a_positive_balance_is_time_value_ga.546054ae" = "差額がプラス：ひと息ついて得した分\n差額がマイナス：サービス残業";
 "ui.a_total_break_duration_affects_the.d22ff989" = "合計休憩時間は単価計算用で休憩時刻を指定しません。昼休みの連動除外には「休憩時間帯を指定」を使ってください";
 "ui.about_employer_rates.8b284cdc" = "雇用主負担率について";
 "ui.accidental_tap_protection.2367f5df" = "誤操作対策";
@@ -621,7 +621,7 @@
 "ui.enrolled_in_kiwisaver.fa6e5125" = "KiwiSaver に加入";
 "ui.enter_a_benefit_name_and_a_valid_no.cef26c0d" = "収入名と有効な0以上の月額を入力してください。";
 "ui.enter_a_complete_number_without_cur.9f19b108" = "数字を最後まで入力し、通貨記号や%は含めないでください";
-"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "1日以内の有効な時間を指定してください";
+"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "0から9999:59:59までの有効な勤務時間を入力してください。";
 "ui.enter_a_valid_hire_date_for_bonus_p.a008c8cd" = "賞与按分用の入社日を正しく入力してください";
 "ui.enter_and_confirm_your_assessed_con.96b4e38d" = "自営業収入の計算前に、実際の保険料を入力して確認してください";
 "ui.enter_eligible_rent_mortgage_educat.f08b9f10" = "家賃・住宅ローン・子の教育・高齢者扶養など対象の特別控除を入力します。不明なら0とし、過去の月は別に記録してください。税務記録が基準です";
@@ -784,7 +784,7 @@
 "ui.pay_church_tax.533dbad1" = "教会税を支払う";
 "ui.pay_data_protection.2684cbc1" = "給与データの保護";
 "ui.pay_frequency.69918bf2" = "給与の周期";
-"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "休日は直前の勤務日に繰り上げる";
+"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "祝日・休日は給料日を繰り上げる";
 "ui.pay_package_includes_employer_super.b4e4d83b" = "給与総額に雇用主の年金拠出を含む";
 "ui.pay_schedule.40744a36" = "給料日の設定";
 "ui.payday.3ea9afa9" = "今月の給料日";
@@ -949,7 +949,7 @@
 "ui.use_fixed_monthly_employer_amount.ea656a87" = "雇用主負担を月額固定にする";
 "ui.use_generic_calculation.c4c4898b" = "汎用ルールを使用";
 "ui.use_image_background.bf07114a" = "画像背景を使う";
-"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "祝日・振替・独自勤務日を含む勤務カレンダーに従います。個別登録の残業では給料日を変えません。存在しない日は月末扱いです。予想日だけを記録し、給与の所属月や実納税額は変えません";
+"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "祝日・振替・独自勤務日を含む勤務カレンダーに従います。個別登録の残業では給料日を変えません。予想日だけを記録し、給与の所属月や実納税額は変えません";
 "ui.utc_offset.3784056b" = "タイムゾーンを手動設定";
 "ui.verified.efbe0e16" = "（照合済み）";
 "ui.vertical_position.63e59c9a" = "上下の位置";
@@ -1032,7 +1032,7 @@
 "靛蓝" = "インディゴ";
 "鸢尾紫" = "アイリスパープル";
 
-// 请假
+
 "leave.title" = "休暇";
 "leave.paid" = "有給";
 "leave.unpaid" = "無給";
@@ -1062,7 +1062,7 @@
 "leave.unpaid_time" = "無給休暇";
 "leave.report_help" = "• 休暇は日数で表示し、半日は0.5日です\n• 有給は収入を維持し、無給は該当分を差し引きます\n• 実労働時間はタイマーの記録で、休暇時間を加算しません";
 
-"schedule.title" = "勤務予定と休暇";
+"schedule.title" = "勤務・給料日";
 
 "linking.title" = "スリープ防止と自動計時";
 
@@ -1340,7 +1340,7 @@
 
 "benefits.demo_item" = "人材支援金";
 
-"correction.title" = "データを修正";
+"correction.title" = "データ修正・追加";
 
 "correction.choose_date" = "日付を選択";
 
@@ -1370,7 +1370,7 @@
 
 "correction.invalid_dates" = "今日以前の有効な期間を選択してください。";
 
-"correction.invalid_record" = "今日以前の日付と、24時間以内の勤務時間を指定してください。";
+"correction.invalid_record" = "今日以前の日付と、0から9999:59:59までの勤務時間を指定してください。";
 
 "correction.currency_mismatch" = "この記録は別の通貨です。対応する給与地域に切り替えてください。";
 
@@ -1438,3 +1438,43 @@
 "schedule.day_arrangement_help" = "振替出勤は休日または休暇の日にのみ設定できます。新しい予定は以前の予定を置き換えます。既定に戻しても、置き換えられた休暇は復元されません。";
 
 "dashboard.showcase_help" = "フローティングパネルでは今日の差額のみを表示します。給与と勤務時間は隠し、時間価値が予定収入の10%以下の場合は差額も隠します。";
+
+
+"style.title" = "ビジュアルスタイル";
+"style.active" = "スタイルプリセット";
+"style.scope" = "配色、背景、コントロールの形をまとめて切り替えます。";
+"style.custom_only" = "画像を読み込む前にカスタム外観へ切り替えてください。";
+"style.selected" = "選択中";
+"style.custom.title" = "カスタム";
+"style.custom.detail" = "お好みの配色と背景";
+"style.cyberpunk.title" = "サイバーパンク";
+"style.cyberpunk.detail" = "ネオンの縁取り・カットコーナー";
+"style.monet.title" = "ポスト印象派";
+"style.monet.detail" = "星月夜 · 夜の道 · 透ける額縁";
+"style.ink.title" = "水墨画";
+"style.ink.detail" = "墨の山岸 · 霞む水面 · 白い紙の操作部";
+"style.gothic.title" = "ゴシックの彩色窓";
+"style.gothic.detail" = "尖頭アーチ · 彩色光 · 宝石スイッチ";
+"style.ukiyoe.title" = "浮世絵の波";
+"style.ukiyoe.detail" = "北斎の原画 · プルシアンブルー · 版画の余白";
+"style.anime.title" = "アニメスケッチ";
+"style.anime.detail" = "手描きの山道 · 澄んだ空 · 丸いコントロール";
+"style.artDeco.title" = "アール・デコ";
+"style.artDeco.detail" = "菱形の象嵌 · 真鍮の細線 · 階段状の操作部";
+"style.bauhaus.title" = "バウハウス";
+"style.bauhaus.detail" = "赤・黄・青 · 円・四角・三角";
+"style.porcelain.title" = "青花のやすらぎ";
+"style.porcelain.detail" = "白い釉薬 · 繊細な貫入 · 淡い藍の唐草";
+"style.diner.title" = "西部のカウボーイ";
+"style.diner.detail" = "西部劇フィルム · 革のプレート · 真鍮の縁取り";
+
+"style.artNouveau.title" = "キュビスム";
+"style.artNouveau.detail" = "多視点の静物 · コラージュ · 黄土色の枠";
+"style.persian.title" = "ペルシャ文様";
+"style.persian.detail" = "絨毯の縁飾り・ボテ文様・エナメル";
+
+"correction.work_time_tab" = "勤務時間・シフト";
+
+"correction.income_tab" = "過去の収入";
+
+"correction.records_help" = "記録した勤務時間や過去のシフトを修正し、給与明細の収入や控除を追加できます。過去の収入を表示するには本人認証が必要です。";

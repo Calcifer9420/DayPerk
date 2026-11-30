@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension LeaveKind {
-    var color: Color { self == .compensatory ? .purple : .cyan }
+    var color: Color { self == .compensatory ? AppearanceSettings.shared.palette.compensatory : AppearanceSettings.shared.palette.leave }
 }
 
 enum CalendarDayKind {
@@ -11,10 +11,10 @@ enum CalendarDayKind {
         case .leave: return LeaveKind.general.color
         case .compensatoryLeave: return LeaveKind.compensatory.color
         case .work: return .secondary
-        case .rest: return .mint
-        case .holiday: return .green
-        case .makeup: return .orange
-        case .overtime: return .red
+        case .rest: return AppearanceSettings.shared.palette.rest
+        case .holiday: return AppearanceSettings.shared.palette.holiday
+        case .makeup: return AppearanceSettings.shared.palette.makeup
+        case .overtime: return AppearanceSettings.shared.palette.danger
         }
     }
     var title: String {
@@ -31,6 +31,7 @@ enum CalendarDayKind {
 }
 
 struct HolidayCalendarView: View {
+    @ObservedObject private var appearance = AppearanceSettings.shared
     @Binding var overrides: [String: Bool]
     @Binding var selectedDate: Date
     var overtimeDates: [String: Double]
@@ -210,13 +211,13 @@ struct HolidayCalendarView: View {
                 ZStack {
                     Text("\(calendar.component(.day, from: date))").font(.callout).monospacedDigit()
                     if rhythm.observesPublicHolidays == false && official(date)?.off == true {
-                        Circle().fill(.green).frame(width: 4, height: 4).offset(x: 18)
+                        Circle().fill(appearance.palette.holiday).frame(width: 4, height: 4).offset(x: 18)
                     }
                 }.frame(width: 26, height: 24)
-                    .overlay(Circle().stroke(confirmedRange.map { contains(date, in: $0) } == true ? Color.cyan.opacity(0.8) : .clear, lineWidth: 1.5))
+                    .overlay(Circle().stroke(confirmedRange.map { contains(date, in: $0) } == true ? appearance.palette.leave.opacity(0.8) : .clear, lineWidth: 1.5))
                 Text(label).font(.system(size: 10)).foregroundStyle(status.color).lineLimit(1).minimumScaleFactor(0.7).frame(height: 12)
             }.frame(maxWidth: .infinity).frame(height: 48)
-                .background((selected || last) ? Color.accentColor.opacity(0.23) : inRange ? Color.accentColor.opacity(0.12) : Color.secondary.opacity(0.06), in: RoundedRectangle(cornerRadius: 7))
+                .background((selected || last) ? Color.accentColor.opacity(0.23) : inRange ? Color.accentColor.opacity(0.12) : Color.secondary.opacity(0.06), in: BrewContour(style: appearance.style))
                 .background {
                     if let range = confirmedRange, contains(date, in: range) {
                         GeometryReader { geometry in
@@ -228,11 +229,11 @@ struct HolidayCalendarView: View {
                                 if !calendar.isDate(date, inSameDayAs: range.upperBound) {
                                     path.move(to: CGPoint(x: center + 15, y: 16.5)); path.addLine(to: CGPoint(x: geometry.size.width + 3, y: 16.5))
                                 }
-                            }.stroke(Color.cyan.opacity(0.65), lineWidth: 2)
+                            }.stroke(appearance.palette.leave.opacity(0.65), lineWidth: 2)
                         }
                     }
                 }
-                .overlay(RoundedRectangle(cornerRadius: 7).stroke((selected || last) ? Color.accentColor : .clear))
+                .overlay(BrewContour(style: appearance.style).stroke((selected || last) ? Color.accentColor : .clear))
                 .contentShape(Rectangle())
         }.buttonStyle(.plain).disabled(selectionBounds.map { !contains(date, in: $0) } ?? false)
             .accessibilityLabel(key(date) + " " + L10n.text(status.title) + " " + label)

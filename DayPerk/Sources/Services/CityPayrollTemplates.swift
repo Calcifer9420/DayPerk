@@ -76,7 +76,6 @@ struct CityPayrollTemplate: Codable, Identifiable {
     }
 }
 
-/// 企业职工可编辑默认方案；估算费率与一类工伤基准单独说明，不充当单位实际核定值。
 enum CityPayrollTemplates {
     static let all: [CityPayrollTemplate] = PayrollCatalog.bundled.mainlandChinaCities
 }

@@ -9,18 +9,11 @@ struct PaydayCelebrationState: Equatable, Identifiable {
 
 extension PaydayRule {
     func includes(_ date: Date, plan: WorkPlan, calendar: Calendar) -> Bool {
-        // 下月发薪日可能提前到本月，不能只检查当前月份。
-        for offset in 0 ... 1 {
-            guard let month = calendar.date(byAdding: .month, value: offset, to: date),
-                  let payday = self.date(year: calendar.component(.year, from: month),
-                                        month: calendar.component(.month, from: month), plan: plan, calendar: calendar) else { continue }
-            if calendar.isDate(date, inSameDayAs: payday) { return true }
-        }
-        return false
+        guard let payday = displayDate(on: date, plan: plan, calendar: calendar) else { return false }
+        return calendar.isDate(date, inSameDayAs: payday)
     }
 }
 
-/// 真实界面渐变虚化，庆祝图形单独叠在上方，不替换或隐藏原有控件。
 struct PaydayBackdrop: ViewModifier {
     let started: Date?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -45,10 +38,10 @@ struct PaydayBackdrop: ViewModifier {
     }
 }
 
-/// 用系统 WebKit 离线播放已确认的逐字矢量动画，不传入薪资或工作记录。
 struct PaydayCelebrationView: NSViewRepresentable {
     let language: String
     let theme: BrewTheme
+    var accent: NSColor? = nil
     var didStart: () -> Void
     var didFinish: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -60,7 +53,8 @@ struct PaydayCelebrationView: NSViewRepresentable {
     func makeNSView(context: Context) -> PassiveWebView {
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .nonPersistent()
-        let color = theme.nsColor.usingColorSpace(.sRGB) ?? theme.nsColor
+        let tint = accent ?? theme.nsColor
+        let color = tint.usingColorSpace(.sRGB) ?? tint
         let options: [String: Any] = ["language": language,
             "accent": String(format: "#%02X%02X%02X", Int((color.redComponent * 255).rounded()),
                              Int((color.greenComponent * 255).rounded()), Int((color.blueComponent * 255).rounded())),

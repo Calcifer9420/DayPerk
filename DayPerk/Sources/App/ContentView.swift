@@ -1,6 +1,6 @@
-// DayPerk，许可条款见仓库 LICENSE。
 import AppKit
 import Combine
+import QuartzCore
 import SwiftUI
 
 final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
@@ -23,7 +23,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
 
     override init() {
         super.init()
-        // 首次空库可直接设置；已有数据时先上锁，再建立任何金额界面。
+
         if !model.access.settingsUnlocked { model.access.lockAllData() }
         bindModel()
         popover.behavior = .applicationDefined
@@ -32,7 +32,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
         let hosting = NSHostingController(rootView: DayPerkDashboardView(model: model) { [weak self] page in
             self?.showSettingsWindow(page: page)
         })
-        // 固定尺寸由 AppKit 管理，避免系统反复按 SwiftUI 内容调整窗口形成布局循环。
+
         hosting.sizingOptions = []; hosting.safeAreaRegions = []
         (hosting.view as? NSHostingView<DayPerkDashboardView>)?.sizingOptions = []
         popover.contentViewController = hosting
@@ -109,6 +109,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
                 preferencesWindow?.orderOut(nil)
                 NSApp.activate(ignoringOtherApps: true)
                 popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+                updatePanelWindowAppearance()
                 popover.contentViewController?.view.window?.makeKey()
                 monitorOutsideClicks()
             } else {
@@ -201,6 +202,9 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
             hosting.sizingOptions = []; hosting.safeAreaRegions = []
             (hosting.view as? NSHostingView<DayPerkDashboardView>)?.sizingOptions = []
             let window = NSWindow(contentViewController: hosting)
+            window.appearance = model.appearance.style.palette(custom: model.appearance.theme).appKitAppearance
+            window.backgroundColor = .clear
+            window.isOpaque = false
             window.setContentSize(NSSize(width: 430, height: model.preferredPanelHeight))
             window.delegate = self
             window.title = LocalPreviewMode.enabled ? L10n.text("ui.dayperk_preview_sample_data.73e6329b") : L10n.text("ui.dayperk_work_panel.951a3ff9")
@@ -255,11 +259,12 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
         if let window = dashboardWindow, window.contentView?.frame.size != size { window.setContentSize(size) }
         preferencesWindow?.title = LocalPreviewMode.enabled ? L10n.text("ui.dayperk_preview_sample_data.73e6329b") : L10n.text("ui.dayperk_settings.0718069b")
         dashboardWindow?.title = LocalPreviewMode.enabled ? L10n.text("ui.dayperk_preview_sample_data.73e6329b") : L10n.text("ui.dayperk_work_panel.951a3ff9")
-        preferencesWindow?.backgroundColor = model.appearance.theme.canvasNSColor
-        dashboardWindow?.backgroundColor = model.appearance.theme.canvasNSColor
+        preferencesWindow?.backgroundColor = model.appearance.palette.canvasNSColor
+        preferencesWindow?.appearance = model.appearance.palette.appKitAppearance
+        updatePanelWindowAppearance()
         guard let button = item.button else { return }
         button.image = model.tracking.state.caffeineEnabled ? activeIcon : inactiveIcon
-        // 杯子保持模板图，由系统决定黑白；警示色仅赋给数字。
+
         button.contentTintColor = nil
         let amount = StatusBarPresentation.amount(model.today.earned, privateMode: model.privacy.isPrivacyModeEnabled || model.access.isDataLocked, showcase: model.privacy.isStatisticsShowcaseEnabled, decimalPlaces: model.currency.menuBarDecimalPlaces, isWorking: model.tracking.state.isWorking, hideWhenPaused: model.access.hideWhenPaused, retainForCelebration: model.clockOutCelebration?.retainsMenuAmount(at: Date()) == true)
         let displayAmount = LocalPreviewMode.enabled ? "TEST" + (amount.isEmpty ? "" : " · " + amount) : amount
@@ -272,9 +277,38 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
         button.setAccessibilityLabel(L10n.text("ui.dayperk_caffeine_and_work_tracking.01026205"))
         button.setAccessibilityValue(button.toolTip)
     }
+
+    private func updatePanelWindowAppearance() {
+        let palette = model.appearance.style.palette(custom: model.appearance.theme)
+        dashboardWindow?.backgroundColor = .clear
+        dashboardWindow?.isOpaque = false
+        dashboardWindow?.appearance = palette.appKitAppearance
+        popover.appearance = palette.appKitAppearance
+        popover.contentViewController?.view.window?.backgroundColor = .clear
+        popover.contentViewController?.view.window?.isOpaque = false
+
+        if let host = popover.contentViewController?.view,
+           let frame = host.window?.contentView?.superview {
+            frame.wantsLayer = true
+            CATransaction.begin(); CATransaction.setDisableActions(true)
+            if model.appearance.style == .gothic {
+                let content = host.convert(host.bounds, to: frame)
+                let shape = BrewGothicWindowShape().path(in: CGRect(origin: .zero, size: content.size)).cgPath
+                var transform = CGAffineTransform(translationX: content.minX,
+                    y: frame.isFlipped ? content.minY : content.maxY)
+                    .scaledBy(x: 1, y: frame.isFlipped ? 1 : -1)
+                let mask = CAShapeLayer(); mask.frame = frame.bounds
+                mask.path = shape.copy(using: &transform)
+                frame.layer?.mask = mask
+            } else {
+                frame.layer?.mask = nil
+            }
+            CATransaction.commit()
+            host.window?.invalidateShadow()
+        }
+    }
 }
 
-/// 使用较短的组合点击窗口；第二次按下即取消单击，双击只静默锁定。
 final class StatusItemClickHandler {
     private var pending: DispatchWorkItem?
     private let interval: TimeInterval

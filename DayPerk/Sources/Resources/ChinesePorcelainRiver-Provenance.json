@@ -1,0 +1,20 @@
+{
+  "kind": "original-generated-artwork",
+  "title": "Chinese Porcelain Riverbank",
+  "generator": "Built-in image_gen",
+  "generationDate": "2026-11-30",
+  "prompt": "Use case: stylized-concept\nAsset type: an original nonfigurative blue-and-white porcelain-style digital illustration for a small horizontal desktop information popover. Landscape 3:2, 1536 x 1024, full-bleed illustration only, no UI.\nPrimary request: a refined Chinese blue-and-white underglaze painting of ONE coherent meandering river and its natural banks. This is a newly created original illustration, not a historical artifact, a museum reproduction, or a photograph of an object.\nComposition: a single gently curving river passes across the central area from the left-middle distance toward the right foreground, with fine hand-painted flowing water marks and small ripples. A low natural bank with sparse reeds and a few slender bamboo leaves enters softly from one lower corner, while a different cluster of riverbank grasses and small stones balances the opposite outer edge. The river itself occupies most of the image and has delicate continuous detail throughout; keep the center quiet enough for dark body text but avoid a large blank white hole. Natural connected geography, no floating mountain, no repeated horizontal shoreline bands, no scenic collage. No flowers and no birds, so this is visually distinct from floral and bird-themed companion backgrounds.\nStyle: beautiful professional hand-painted cobalt underglaze brushwork translated into a crisp premium digital illustration. Fine brush-tip lines, subtle layered light-blue pigment, gentle natural variations in blue density, deliberate composition with believable water flow and graceful plants. Nothing should look like crude vector ovals or programming primitives. Avoid the feel of an AI fantasy painting.\nPalette and surface: cool very pale celadon-white porcelain ground, softly translucent pale-blue river washes, deeper restrained cobalt-blue details. The ground should look clean and cool-white rather than yellow or dirty brown. Flat illustration, not shiny 3D pottery, no photographed bowl or vase. The entire illustration should stay light enough to sit behind black text without needing a heavy white mask.\nAvoid UI, text, calligraphy, captions, letters, numbers, logos, watermarks, picture frames, paper margins, fake cracks, decorative border, boats, bridges, pagodas, mountains, flowers, birds, koi or tied-fish symbols, Buddhist or other religious symbols, Japanese great-wave curls, cherry blossoms, flags, people, 3D, photography, oil-paint texture, dirty paper, gold details, black shadows, dramatic lighting, giant blank patches, repeated stripes or bands. One original completed horizontal artwork.\n",
+  "promptFile": "ChinesePorcelainRiver-Prompt.txt",
+  "promptSha256": "e624206525caeb95daa6dacc833f567d069fec1257f33672bfe0ae9a26211b45",
+  "terms": "https://openai.com/policies/terms-of-use/",
+  "rightsNote": "Original generated artwork governed by the applicable generation-service terms; not a Public Domain or CC0 museum reproduction.",
+  "bundledFile": "ChinesePorcelainRiver.png",
+  "bundledPixels": [
+    1536,
+    1024
+  ],
+  "bundledBytes": 2601844,
+  "sha256": "6418c3aabd80cb02e129b746c37281123d038a527ce469badee0bad3d7d0cb96",
+  "presentation": "Original generated PNG bytes preserved without re-encoding. Used as the third-level porcelain help background, showing one connected river with flowing water marks, reeds, grasses and stones; distinct from the main floral motifs and the second-level historical bird motifs.",
+  "historicalScope": "New original digital illustration inspired by cobalt underglaze brushwork. It is not represented as an antique ceramic object, historical Chinese painting or artifact from a named dynasty."
+}

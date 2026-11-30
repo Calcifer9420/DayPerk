@@ -1,0 +1,44 @@
+{
+  "title": "Vintage Persian Floral Frame",
+  "creator": "GDJ",
+  "published": "2019-03-29",
+  "source": "https://openclipart.org/detail/317579/vintage-persian-floral-frame",
+  "originalImage": "https://openclipart.org/download/317579/1553890005.svg",
+  "mirrorPage": "https://freesvg.org/vintage-persian-floral-frame",
+  "license": "CC0-1.0",
+  "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenseEvidence": [
+    "https://openclipart.org/share",
+    "https://freesvg.org/vintage-persian-floral-frame"
+  ],
+  "original": {
+    "bundledFile": "PersianFloral-Original.svg",
+    "viewBox": [
+      0,
+      0,
+      1248.422,
+      1618.937
+    ],
+    "bytes": 1903556,
+    "sha256": "d4a4151ed5b712b862ba4ffcb8e804baf553cadc6101b3a083c62dbe35ec9ae5",
+    "pathCount": 2764,
+    "embeddedRasterCount": 0,
+    "scriptCount": 0,
+    "textNodeCount": 0,
+    "externalHrefCount": 0
+  },
+  "raster": {
+    "bundledFile": "PersianFloral.png",
+    "pixels": [
+      2005,
+      2600
+    ],
+    "bytes": 2244916,
+    "sha256": "e606f867363bcf175829571d82bfc95c00762f17c70df2800faf835c2ba1c810",
+    "colorSpace": "sRGB",
+    "hasAlpha": true,
+    "verifiedCenterAlpha": 0,
+    "conversion": "Rendered directly from the original SVG with the macOS native NSImage vector representation into a transparent Core Graphics canvas. Full SVG viewBox retained; no square preview padding, low-resolution enlargement, recoloring, or redraw."
+  },
+  "historicalScope": "Modern CC0 Persian-style floral frame. The creator page does not establish a particular historical artifact or era."
+}

@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// 联动规则独立于作息编辑，沿用同一份已校验配置。
 struct WorkLinkingView: View {
     @Binding var config: DayPerkConfiguration
     @ObservedObject private var launchAtLogin = LaunchAtLoginManager.shared
@@ -51,7 +50,7 @@ struct WorkLinkingView: View {
                     InfoHelp(text: L10n.text("automation.seconds_help")).frame(width: 18, height: 18)
                     Spacer()
                     TextField(L10n.text("automation.seconds"), value: Binding(get: { config.automation.tapProtectionSeconds ?? 10 }, set: { config.automation.tapProtectionSeconds = $0 }), format: .number.grouping(.never))
-                        .labelsHidden().textFieldStyle(.roundedBorder).multilineTextAlignment(.trailing).frame(width: 80)
+                        .labelsHidden().textFieldStyle(BrewTextFieldStyle()).multilineTextAlignment(.trailing).frame(width: 80)
                     Text(L10n.text("automation.seconds_unit"))
                 }
                 option(L10n.text("ui.discard_sessions_stopped_within_ten.2cfa4ab1"), value: $config.automation.discardShortSessions,

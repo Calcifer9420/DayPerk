@@ -1,7 +1,6 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// 时间价值取实际工时记录，预计收入由工资规则独立提供；两者不混记。
 enum WorkReportPeriod: String, CaseIterable, Identifiable {
     case day, week, month
     var id: Self {
@@ -31,9 +30,9 @@ struct WorkReportDay: Identifiable {
 struct WorkReport {
     var interval: DateInterval
     var days: [WorkReportDay]
-    // 未来日期只展示计划，不提前计入截至今天的工时与收入汇总。
+
     private var accountedDays: [WorkReportDay] { days.filter { !$0.isFuture } }
-    // 按单日整数秒汇总，确保明细、合计和导出一致。
+
     var workSeconds: Int { accountedDays.reduce(0) { $0 + WorkDurationInput.wholeSeconds($1.total.seconds) } }
     var expectedWorkSeconds: Int { accountedDays.reduce(0) { $0 + WorkDurationInput.wholeSeconds($1.expectedWorkSeconds) } }
     var timeDifferenceSeconds: Int { workSeconds - expectedWorkSeconds }
@@ -129,42 +128,48 @@ struct WorkReport {
 
 enum WorkBalancePresentation {
     static func timeColor(for seconds: Int) -> Color {
-        seconds > 0 ? .red : seconds < 0 ? .green : .secondary
+        seconds > 0 ? AppearanceSettings.shared.palette.danger : seconds < 0 ? AppearanceSettings.shared.palette.success : .secondary
     }
 
     static func color(for balance: Double, visible: Bool, decimalPlaces: Int = 2) -> Color {
         guard visible else { return .secondary }
         let value = MoneyDisplaySettings.normalizedForDisplay(balance, decimalPlaces: decimalPlaces)
-        return value > 0 ? .green : value < 0 ? .red : .secondary
+        return value > 0 ? AppearanceSettings.shared.palette.success : value < 0 ? AppearanceSettings.shared.palette.danger : .secondary
     }
 }
 
 enum WorkReportPresentation {
-    /// 只替换数字，保留货币符号、正负号、小数与分组分隔符。
     static func maskNumbers(_ formatted: String) -> String {
         String(formatted.map { $0.isNumber ? Character("X") : $0 })
     }
 
     static func canShareBalance(expectedIncome: Double, timeValue: Double) -> Bool {
-        // 时间价值不超过期望收入的一成时，差额过于接近日薪，仍须遮盖。
         expectedIncome <= 0 || timeValue > expectedIncome * 0.1
     }
 
     static func canShareBalance(_ report: WorkReport) -> Bool {
-        // 汇总也须遮住，否则可减去其余日期的差额来还原这一天的工资。
         report.days.allSatisfy { $0.isFuture || canShareBalance(expectedIncome: $0.expectedIncome, timeValue: $0.total.earned) }
     }
 
-    static func money(_ formatted: String, showcase: Bool, unlocked: Bool, privacyEnabled: Bool, isBalance: Bool = false, balanceIsIncome: Bool = false) -> String {
+    static func money(_ formatted: String, showcase: Bool, unlocked: Bool, privacyEnabled: Bool, isBalance: Bool = false, balanceIsIncome: Bool = false,
+                      row: WorkReport? = nil, expected: Bool = false) -> String {
         if showcase {
+            if !isBalance, let day = restDay(in: row), (expected ? day.expectedIncome : day.total.earned) == 0 { return formatted }
             return isBalance && unlocked && !balanceIsIncome ? formatted : maskNumbers(formatted)
         }
         return unlocked && !privacyEnabled ? formatted : "•••"
     }
 
-    static func duration(_ seconds: Int, showcase: Bool, expected: Bool = false, signed: Bool = false) -> String {
+    static func duration(_ seconds: Int, showcase: Bool, expected: Bool = false, signed: Bool = false, row: WorkReport? = nil) -> String {
         let text = WorkDurationInput.formatSeconds(seconds, signed: signed)
-        return showcase && !expected ? maskNumbers(text) : text
+        let restZero = seconds == 0 && restDay(in: row).map { $0.total.seconds == 0 && $0.total.overtimeSeconds == 0 } == true
+        return showcase && !expected && !restZero ? maskNumbers(text) : text
+    }
+
+    private static func restDay(in row: WorkReport?) -> WorkReportDay? {
+        guard let row, row.days.count == 1, let day = row.days.first,
+              day.expectedWorkSeconds == 0, day.expectedIncome == 0 else { return nil }
+        return day
     }
 }
 
@@ -184,11 +189,7 @@ struct WorkStatisticsView: View {
     }
 
     static func currentBusinessDate(model: DayPerkModel) -> Date {
-        let key = model.tracking.plan.businessDayKey(Date(), calendar: model.workCalendar)
-        let parts = key.split(separator: "-").compactMap { Int($0) }
-        guard parts.count == 3 else { return Date() }
-        // 这里只把业务日期键转回日历日期，报表聚合不再次减去业务日起点。
-        return model.workCalendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12)) ?? Date()
+        model.businessDate
     }
 
     private var report: WorkReport {
@@ -208,29 +209,30 @@ struct WorkStatisticsView: View {
             calendar: model.workCalendar, dayStartMinute: model.dayStartMinute)
     }
 
-    private func money(_ value: Double) -> String {
+    private func money(_ value: Double, row: WorkReport? = nil, expected: Bool = false) -> String {
         WorkReportPresentation.money(model.currency.formatAmount(value), showcase: showcaseMode,
-            unlocked: model.access.settingsUnlocked, privacyEnabled: model.privacy.isPrivacyModeEnabled)
+            unlocked: model.access.settingsUnlocked, privacyEnabled: model.privacy.isPrivacyModeEnabled, row: row, expected: expected)
     }
 
-    private func duration(_ seconds: Int, expected: Bool = false, signed: Bool = false) -> String {
-        WorkReportPresentation.duration(seconds, showcase: showcaseMode, expected: expected, signed: signed)
+    private func duration(_ seconds: Int, expected: Bool = false, signed: Bool = false, row: WorkReport? = nil) -> String {
+        WorkReportPresentation.duration(seconds, showcase: showcaseMode, expected: expected, signed: signed, row: row)
     }
 
     var body: some View {
         let report = report
         let rows = report.rows(byWeek: period == .month, calendar: model.workCalendar)
+        let summaryZeroContext = period == .day ? report : nil
         return GeometryReader { geometry in
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 HStack(spacing: 8) {
                     Text(model.activeCurrencyCode).font(.caption).foregroundStyle(.secondary)
                     HStack(spacing: 6) {
-                        Picker(L10n.text("ui.report_period.f4f09df9"), selection: $period) {
-                            Text(L10n.text("ui.daily.21087896")).tag(WorkReportPeriod.day)
-                            Text(L10n.text("ui.weekly.949ded34")).tag(WorkReportPeriod.week)
-                            Text(L10n.text("ui.monthly.797f6f9c")).tag(WorkReportPeriod.month)
-                        }.labelsHidden().pickerStyle(.segmented).controlSize(.small).fixedSize()
+                        BrewSegmentedControl(title: L10n.text("ui.report_period.f4f09df9"), selection: $period, options: [
+                            .init(value: WorkReportPeriod.day, title: L10n.text("ui.daily.21087896")),
+                            .init(value: WorkReportPeriod.week, title: L10n.text("ui.weekly.949ded34")),
+                            .init(value: WorkReportPeriod.month, title: L10n.text("ui.monthly.797f6f9c")),
+                        ], showsLabel: false).controlSize(.small).fixedSize()
                         InfoHelp(text: L10n.text("report.balance_help")).frame(width: 18, height: 18)
                     }.fixedSize()
                     Spacer()
@@ -252,18 +254,25 @@ struct WorkStatisticsView: View {
                     }
                 }
                 .anchorPreference(key: PanelAreaAnchors.self, value: .bounds) { ["statistics-toolbar": $0] }
-                Text(dateRange + " · " + L10n.text("ui.days_worked.f3fc9fe6") + " \(report.workedDays)").font(.headline).foregroundStyle(.secondary).frame(maxWidth: .infinity)
+                Text(dateRange + " · " + L10n.text("ui.days_worked.f3fc9fe6") + " \(report.workedDays)")
+                    .font(.headline).foregroundStyle(.secondary)
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background {
+                        if appearance.style != .custom || appearance.usesBackgroundImage {
+                            BrewContour(style: appearance.style, radius: 6).fill(appearance.palette.surface.opacity(0.96))
+                        }
+                    }.frame(maxWidth: .infinity)
                 VStack(spacing: 12) {
                     HStack(spacing: 12) {
-                        metric(L10n.text("ui.expected_income.7b122310"), value: money(report.expectedIncome))
-                        metric(L10n.text("ui.time_value.a472b6c3"), value: money(report.earned))
+                        metric(L10n.text("ui.expected_income.7b122310"), value: money(report.expectedIncome, row: summaryZeroContext, expected: true))
+                        metric(L10n.text("ui.time_value.a472b6c3"), value: money(report.earned, row: summaryZeroContext))
                         metric(L10n.text("ui.balance_income_value.7c914572"), value: signedMoney(report),
                                valueColor: WorkBalancePresentation.color(for: report.balance, visible: balancesVisible, decimalPlaces: model.currency.displayDecimalPlaces))
                     }
                     HStack(spacing: 12) {
                         metric(L10n.text("report.expected_work_time"), value: duration(report.expectedWorkSeconds, expected: true))
-                        metric(L10n.text("ui.work_time.1a0937e5"), value: duration(report.workSeconds))
-                        metric(L10n.text("report.time_difference"), value: duration(report.timeDifferenceSeconds, signed: true),
+                        metric(L10n.text("ui.work_time.1a0937e5"), value: duration(report.workSeconds, row: summaryZeroContext))
+                        metric(L10n.text("report.time_difference"), value: duration(report.timeDifferenceSeconds, signed: true, row: summaryZeroContext),
                                valueColor: WorkBalancePresentation.timeColor(for: report.timeDifferenceSeconds))
                     }
                 }
@@ -280,10 +289,11 @@ struct WorkStatisticsView: View {
                     Divider()
                     ForEach(rows, id: \.interval.start) { row in
                         let selected = activityDate.map { model.workCalendar.isDate($0, inSameDayAs: row.interval.start) } == true
+                        let zeroContext = period == .month ? nil : row
                         let content = columns([period == .month ? weekLabel(row.interval) : dayLabel(row.interval.start),
-                                 duration(row.expectedWorkSeconds, expected: true), duration(row.workSeconds), duration(row.timeDifferenceSeconds, signed: true),
-                                 money(row.expectedIncome), money(row.earned), signedMoney(row)], balance: row.balance, timeDifference: row.timeDifferenceSeconds, leave: leaveLabel(row))
-                            .background(selected && period == .week ? appearance.theme.color.opacity(0.14) : .clear)
+                                 duration(row.expectedWorkSeconds, expected: true), duration(row.workSeconds, row: zeroContext), duration(row.timeDifferenceSeconds, signed: true, row: zeroContext),
+                                 money(row.expectedIncome, row: zeroContext, expected: true), money(row.earned, row: zeroContext), signedMoney(row)], balance: row.balance, timeDifference: row.timeDifferenceSeconds, leave: leaveLabel(row))
+                            .background(selected && period == .week ? appearance.palette.color.opacity(0.14) : .clear)
                         if period == .week, model.workStatus.data.enabled {
                             Button { activityDate = selected ? nil : row.interval.start } label: { content }
                                 .buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
@@ -292,7 +302,7 @@ struct WorkStatisticsView: View {
                             Divider().padding(.horizontal, 14)
                         }
                     }
-                }.background(appearance.theme.surface.opacity(appearance.background.enabled ? 0.72 : 1), in: RoundedRectangle(cornerRadius: 12))
+                }.background(BrewSurface(appearance: appearance))
                     .anchorPreference(key: PanelAreaAnchors.self, value: .bounds) { ["statistics-table": $0] }
                 if model.workStatus.data.enabled {
                     WorkStatusStatisticsView(controller: model.workStatus, interval: activityInterval, plan: model.businessPlan,
@@ -368,13 +378,12 @@ struct WorkStatisticsView: View {
         return "\(formatter.string(from: interval.start)) – \(formatter.string(from: end))"
     }
 
-    /// 表头和数据共用等宽列，避免日期被额外空白撑开。
     private func columns(_ values: [String], header: Bool = false, balance: Double? = nil, timeDifference: Int = 0, leave: String? = nil) -> some View {
         HStack(spacing: 12) {
             ForEach(values.indices, id: \.self) { index in
                 VStack(spacing: 4) {
                     Text(values[index])
-                        // 数字和遮罩共用等宽字体，替换后不会触发更小的自动缩放。
+
                         .font(header || index == 0 ? nil : .system(.body, design: .monospaced))
                     if index == 0, let leave { Text(leave).font(.system(.caption2, design: .monospaced)).foregroundStyle(.cyan).lineLimit(2) }
                 }
@@ -404,6 +413,6 @@ struct WorkStatisticsView: View {
             Text(title).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
             Text(value).font(.system(.title3, design: .monospaced).weight(.semibold)).foregroundStyle(valueColor).lineLimit(1).minimumScaleFactor(0.6)
         }.frame(maxWidth: .infinity, alignment: .center).padding(16)
-            .background(appearance.theme.surface.opacity(appearance.background.enabled ? 0.72 : 1), in: RoundedRectangle(cornerRadius: 12))
+            .background(BrewSurface(appearance: appearance))
     }
 }

@@ -1,0 +1,14 @@
+{
+  "title": "ArtDecoInlays",
+  "kind": "original-generated-artwork",
+  "source": "https://openai.com/policies/terms-of-use/",
+  "license": "Original generated artwork; governed by OpenAI Terms of Use; not a third-party Public Domain or CC0 image.",
+  "generator": "Built-in image_gen",
+  "prompt": "Use case: stylized-concept. Asset: original professional flat digital Art Deco wallpaper for a desktop nested tooltip, landscape 1536 by 1024. Premium 1920s decorative graphic design: a distinctly new geometric composition with long stepped chevrons and broad interlocking circular arcs in opposing corners, diamond inlays and elegant narrow golden parallel keylines. Fine marquetry-like rhythm with 3 levels of line weight, architectural precision without showing actual buildings. Midnight green #102B2C with smoky deep teal fields #23464A and restrained champagne #D9BD7F lines; just a few small ivory trapezoid inlays near the edges. Medium-density edges; understated continuous geometry across the interior for a backdrop behind light text. Precise clean digital illustration with crisp edges and flat colors, not a physical photo or a repeated fabric texture. Balanced, polished, period-appropriate Art Deco rather than generic minimal circles. No UI, text, logos, watermark, city, street, figures, faces, eyes, neon, fake gilded 3D, glow, lens flare, noise, visible tiling seams or giant blank middle.",
+  "notes": "Created for DayPerk from a text prompt without third-party image input. Preserve as generated digital artwork; do not attribute to a historical artist or museum.",
+  "sha256": "834aabf69b4a467742cc196c0f429f745376d7d087b2a89398a0594b2fe6904e",
+  "bytes": 1578894,
+  "width": 1536,
+  "height": 1024,
+  "originalGeneratedFilename": "exec-b9df5540-7e52-4c01-aa07-5f50cb4e7094.png"
+}

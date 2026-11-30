@@ -12,7 +12,7 @@ struct WorkDataCorrectionView: View {
 
     init(model: DayPerkModel) {
         self.model = model
-        let day = model.tracking.plan.businessDayStart(for: Date(), calendar: model.workCalendar)
+        let day = model.workCalendar.startOfDay(for: model.businessDate)
         _selectedDate = State(initialValue: day); _endDate = State(initialValue: day)
     }
     private var key: String { WorkPlan.dayKey(selectedDate, calendar: model.workCalendar) }
@@ -56,7 +56,7 @@ struct WorkDataCorrectionView: View {
                 Text(L10n.text("ui.tracked_time_hh_mm_ss.9fa0699c"))
                 Spacer()
                 TextField("00:00:00", text: $time).labelsHidden().multilineTextAlignment(.trailing)
-                    .monospacedDigit().textFieldStyle(.roundedBorder).frame(width: 150)
+                    .monospacedDigit().textFieldStyle(BrewTextFieldStyle()).frame(width: 150)
                     .accessibilityLabel(L10n.text("ui.tracked_time_hh_mm_ss.9fa0699c"))
             }
             LabeledContent(L10n.text("report.expected_work_time"), value: WorkDurationInput.format(expectedSeconds)).monospacedDigit()
@@ -83,13 +83,13 @@ struct WorkDataCorrectionView: View {
 
     private var scheduleSection: some View {
         Section {
-            Picker(L10n.text("correction.method"), selection: $useRule) {
-                Text(L10n.text("correction.manual_schedule")).tag(false)
-                Text(L10n.text("correction.use_rule")).tag(true)
-            }.pickerStyle(.segmented)
+            BrewSegmentedControl(title: L10n.text("correction.method"), selection: $useRule, options: [
+                .init(value: false, title: L10n.text("correction.manual_schedule")),
+                .init(value: true, title: L10n.text("correction.use_rule")),
+            ])
             if useRule {
                 if let selectedRule {
-                    Picker(L10n.text("correction.select_rule"), selection: Binding(get: { self.selectedRule?.id ?? selectedRule.id }, set: { ruleID = $0 })) {
+                    BrewMenuPicker(L10n.text("correction.select_rule"), selection: Binding(get: { self.selectedRule?.id ?? selectedRule.id }, set: { ruleID = $0 })) {
                         ForEach(matchingRules) { rule in
                             let index = (model.rhythm.scheduleRules ?? []).firstIndex { $0.id == rule.id } ?? 0
                             Text(rule.name.isEmpty ? L10n.format("schedule.rule_number", String(index + 1)) : rule.name).tag(rule.id)

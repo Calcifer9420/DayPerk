@@ -11,13 +11,12 @@ struct AppDataArchive: Codable {
     let checksum: String
 }
 
-/// 原始备份只包含应用拥有的数据键，不导出系统设置、授权会话或凭据。
 enum AppDataBackup {
     static let keys: Set<String> = [
         "launchAtLoginEnabled",
         WorkStatusController.storageKey,
         LeaveRequests.storageKey,
-        "userProfile_current", "workSchedule_current", "manualWorkTrackingV1", "appLanguage", "appCurrency", "amountDecimalPlaces", "menuBarDecimalPlaces", "brewTheme", "brewBackground",
+        "userProfile_current", "workSchedule_current", "manualWorkTrackingV1", "appLanguage", "appCurrency", "amountDecimalPlaces", "menuBarDecimalPlaces", "brewTheme", "brewBackground", "brewVisualStyle",
         "isPrivacyModeEnabled", "isMenuBarAmountHidden", "allDataLocked", "salaryDashboardProtected", "hideAmountWhenPaused", "statisticsShowcaseEnabled", SalaryAccessController.durationKey,
         "dayperkLeaveDays", "dayperkBaseSalary", "includeHousingFundInRate", "includeHousingFundInEstimate", "dayperkBreakMode", "dayperkBreakPeriods", "dayperkLinkCaffeine", "dayperkOvertimeDates", "dayperkDailyBreakMinutes", "dayperkDayStartMinute", "dayperkPaydayRule", "dayperkWorkRhythm", "dayperkAutomationRules", "dayperkOvertimeMultiplier", "dayperkWorkdayOverrides",
         "payrollFollowsCurrentMonth", "payrollPolicyV1", "payrollIncludeAnnualBonus", "payrollAnnualBonusBase", "payrollAnnualBonusMonths", "payrollDeductionEnabled", "payrollContributionBase", "payrollHousingFundBase", "payrollHousingFundRate", "payrollMonthlySpecialAdditionalDeduction", "payrollTaxMonth", "payrollTaxYear", "payrollEmploymentStartMonth", "payrollEmploymentStartYear", "payrollProrateAnnualBonus", "payrollAnnualBonusStartDate", "payrollIncomeRecords",
@@ -98,6 +97,9 @@ enum AppDataBackup {
         _ = try decode("dayperkPaydayRule", PaydayRule.self)
         _ = try decode("dayperkBreakPeriods", [WorkBreak].self)
         _ = try decode("brewBackground", BackgroundPreferences.self)
+        if let value = values["brewVisualStyle"] {
+            guard let name = value as? String, BrewVisualStyle(rawValue: name) != nil else { throw invalid() }
+        }
         for (key, value) in values {
             if let n = value as? NSNumber, !n.doubleValue.isFinite { throw invalid() }
             if key == "dayperkWorkTimeZone", let zone = value as? String, TimeZone(identifier: zone) == nil { throw invalid() }
@@ -107,7 +109,7 @@ enum AppDataBackup {
     static func restore(_ archive: AppDataArchive, defaults: any UserDataPreferences = UserDataStore.shared, domain: String = Bundle.main.bundleIdentifier!, backgroundURL: URL = backgroundURL) throws {
         let values = try validate(archive)
         let previousImage = FileManager.default.fileExists(atPath: backgroundURL.path) ? try Data(contentsOf: backgroundURL) : nil
-        // 所有可能失败的文件操作先完成；随后一次替换应用数据域，保留系统和无关键。
+
         if let image = archive.backgroundPNG {
             try FileManager.default.createDirectory(at: backgroundURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             try image.write(to: backgroundURL, options: .atomic)

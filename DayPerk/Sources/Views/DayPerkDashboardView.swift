@@ -6,7 +6,6 @@ struct HelpOption {
     var change: (Bool) -> Void
 }
 
-/// 文档标注读取真实布局边界，不按语言或金额长度猜位置。
 struct PanelAreaAnchors: PreferenceKey {
     static let defaultValue: [String: Anchor<CGRect>] = [:]
     static func reduce(value: inout [String: Anchor<CGRect>], nextValue: () -> [String: Anchor<CGRect>]) {
@@ -26,32 +25,70 @@ enum RuleHelpText {
 
 struct InfoHelp: NSViewRepresentable {
     @ObservedObject private var language = LocalizationManager.shared
+    @ObservedObject private var appearance = AppearanceSettings.shared
     let text: String
     var formula: [HelpFormulaRow]? = nil
     var options: [HelpOption] = []
     var hours: WorkHoursExplanation? = nil
     var preferredEdge: NSRectEdge? = nil
     var access: SalaryAccessController? = nil
+    var maskValues = false
     func makeNSView(context _: Context) -> HoverHelpButton {
         HoverHelpButton()
     }
 
     func updateNSView(_ button: HoverHelpButton, context _: Context) {
         button.access = access
-        button.explanation = L10n.text(text)
-        button.formula = formula?.map { var row = $0; row.label = row.resolvedLabel(translate: L10n.text); return row }
-        button.options = options.map { HelpOption(title: L10n.text($0.title), isOn: $0.isOn, change: $0.change) }
-        button.hours = hours.map { WorkHoursExplanation(title: L10n.text($0.title), detail: L10n.text($0.detail), rows: $0.rows.map { HelpFormulaRow(amount: L10n.text($0.amount), label: L10n.text($0.label), isTotal: $0.isTotal) }) }
+        button.explanation = protectedText(text)
+        button.formula = formula?.map {
+            var row = $0; row.label = protectedText(row.resolvedLabel(translate: L10n.text))
+            row.amount = protectedText(row.amount); return row
+        }
+        button.options = options.map { HelpOption(title: protectedText($0.title), isOn: $0.isOn, change: $0.change) }
+        button.hours = hours.map { WorkHoursExplanation(title: protectedText($0.title), detail: protectedText($0.detail), rows: $0.rows.map { HelpFormulaRow(amount: protectedText($0.amount), label: protectedText($0.label), isTotal: $0.isTotal) }) }
         button.preferredEdge = preferredEdge
-        button.setAccessibilityLabel(access?.canViewIncomeDetails == false ? L10n.text("ui.unlock_income_breakdown.aedc0dfa") : L10n.text(text))
+        button.setAccessibilityLabel(access?.canViewIncomeDetails == false ? L10n.text("ui.unlock_income_breakdown.aedc0dfa") : button.explanation)
         button.refreshIfVisible()
     }
+
+    func protectedText(_ value: String) -> String {
+        let resolved = L10n.text(value)
+        return maskValues ? WorkReportPresentation.maskNumbers(resolved) : resolved
+    }
+}
+
+private final class HelpBackdropHostingView: NSHostingView<BrewSecondarySurface> {
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
 }
 
 private final class HelpContainer: NSView {
     var entered: (() -> Void)?
     var exited: (() -> Void)?
     private var area: NSTrackingArea?
+    private let backdrop = HelpBackdropHostingView(rootView: BrewSecondarySurface())
+    var showsBackdrop = true { didSet { backdrop.isHidden = !showsBackdrop } }
+    var pointer: HelpBubblePointer? { didSet { refreshBackdrop() } }
+    var level = 1 { didSet { refreshBackdrop() } }
+
+    private func refreshBackdrop() {
+        var surface = BrewSecondarySurface()
+        surface.pointer = pointer; surface.level = level
+        backdrop.rootView = surface
+    }
+    override var isOpaque: Bool { false }
+
+    override init(frame frameRect: NSRect) {
+        super.init(frame: frameRect)
+        backdrop.sizingOptions = []
+        backdrop.frame = bounds
+        backdrop.autoresizingMask = [.width, .height]
+        addSubview(backdrop)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("帮助背景不支持归档初始化")
+    }
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
         if let area {
@@ -70,9 +107,9 @@ private final class HelpContainer: NSView {
     }
 }
 
-/// 原生悬浮与点击入口；交互面板允许移入勾选，点击外部关闭。
 final class HoverHelpButton: NSButton {
     private weak static var activeHelp: HoverHelpButton?
+    private weak static var pendingHelp: HoverHelpButton?
     var explanation = ""
     var formula: [HelpFormulaRow]?
     var formulaTitle = "ui.monthly_take_home_estimate.9787e060"
@@ -84,11 +121,16 @@ final class HoverHelpButton: NSButton {
     private weak var parentHelp: HoverHelpButton?
     private weak var childHelp: HoverHelpButton?
     private var tracking: NSTrackingArea?
-    private var helpPopover: NSPopover?
+    private var helpPanel: HelpBubblePanel?
     private var localClicks: Any?
     private var globalClicks: Any?
     private var deactivate: NSObjectProtocol?
     private var pendingClose: DispatchWorkItem?
+    private var pendingShow: DispatchWorkItem?
+    private var hoverMonitor: Any?
+    private var globalMoves: Any?
+    private var lastPointerLocation: NSPoint?
+    private var pointerWasInside = false
     private var rendered = ""
 
     init() {
@@ -113,11 +155,52 @@ final class HoverHelpButton: NSButton {
     }
 
     override func mouseEntered(with _: NSEvent) {
-        pendingClose?.cancel(); showExplanation()
+        pointerWasInside = true
+        keepBranchOpen()
+        scheduleShow()
+    }
+
+    private func scheduleShow() {
+        guard pendingShow == nil, helpPanel?.isVisible != true else { return }
+        cancelClose(); Self.pendingHelp?.pendingShow?.cancel()
+        Self.pendingHelp?.pendingShow = nil
+        Self.pendingHelp = self
+        let task = DispatchWorkItem { [weak self] in
+            self?.pendingShow = nil
+            guard let self, self.window?.isVisible == true, !self.isHiddenOrHasHiddenAncestor else { return }
+            self.showExplanation()
+        }
+        pendingShow = task
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.22, execute: task)
     }
 
     override func mouseExited(with _: NSEvent) {
+        pointerWasInside = false
+        pendingShow?.cancel(); pendingShow = nil
         scheduleClose()
+    }
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        if let hoverMonitor { NSEvent.removeMonitor(hoverMonitor); self.hoverMonitor = nil }
+        guard let window else { return }
+        window.acceptsMouseMovedEvents = true
+
+        hoverMonitor = NSEvent.addLocalMonitorForEvents(matching: .mouseMoved) { [weak self] event in
+            guard let self, !self.isHiddenOrHasHiddenAncestor,
+                  event.window === self.window || self.helpPanel?.isVisible == true else { return event }
+            let local = self.convert(event.locationInWindow, from: nil)
+            let onButton = event.window === self.window && self.isEnabled
+                && self.visibleRect.contains(local) && self.bounds.contains(local)
+            let screenPoint = event.window?.convertPoint(toScreen: event.locationInWindow) ?? NSEvent.mouseLocation
+            self.trackPointer(at: screenPoint, onButton: onButton)
+            return event
+        }
+    }
+
+    deinit {
+        if let hoverMonitor { NSEvent.removeMonitor(hoverMonitor) }
+        if let globalMoves { NSEvent.removeMonitor(globalMoves) }
     }
 
     override func viewWillMove(toWindow newWindow: NSWindow?) {
@@ -128,13 +211,13 @@ final class HoverHelpButton: NSButton {
     }
 
     private var fingerprint: String {
-        AppearanceSettings.shared.theme.rawValue + String(access?.canViewIncomeDetails ?? true) + String(access?.settingsUnlocked ?? false) + String(access?.isAuthenticating ?? false) + explanation + (hours?.title ?? "") + (hours?.detail ?? "") + (formula ?? []).map { $0.amount + $0.label }.joined() + options.map { $0.title + String($0.isOn) }.joined()
+        AppearanceSettings.shared.style.rawValue + AppearanceSettings.shared.theme.rawValue + String(access?.canViewIncomeDetails ?? true) + String(access?.settingsUnlocked ?? false) + String(access?.isAuthenticating ?? false) + explanation + (hours?.title ?? "") + (hours?.detail ?? "") + (formula ?? []).map { $0.amount + $0.label }.joined() + options.map { $0.title + String($0.isOn) }.joined()
     }
 
     @objc private func showExplanation() {
-        guard let window, let host = window.contentView else { return }
-        pendingClose?.cancel()
-        guard helpPopover?.isShown != true else { return }
+        guard let window else { return }
+        keepBranchOpen()
+        guard helpPanel?.isVisible != true else { return }
         if let parentHelp {
             parentHelp.childHelp?.closeExplanation()
             parentHelp.childHelp = self
@@ -142,106 +225,107 @@ final class HoverHelpButton: NSButton {
             Self.activeHelp?.rootHelp.closeExplanation()
         }
         Self.activeHelp = self
-        let content = makeContent()
-        let targetSize = content.frame.size
-        let controller = NSViewController(); controller.view = content
-        controller.preferredContentSize = targetSize
-        let popup = NSPopover(); popup.behavior = .applicationDefined; popup.animates = false
-        popup.appearance = NSAppearance(named: .darkAqua); popup.contentViewController = controller
-        popup.contentSize = targetSize
-        helpPopover = popup; rendered = fingerprint
-        if parentHelp == nil, window.identifier?.rawValue == "DayPerk-preferences" {
-            popup.show(relativeTo: bounds, of: self, preferredEdge: preferredEdge ?? .maxX)
-        } else {
-            // 主浮窗与每一级说明都作为避让区域，不能让系统翻转方向后压住已有窗口。
-            // 原生说明窗的箭头和边框也占空间，锚点必须包含完整外框。
-            var frameView = host
-            while let superview = frameView.superview { frameView = superview }
-            var obstacles = [window.frame]
-            var ancestor = parentHelp
-            while let help = ancestor {
-                if let frame = help.window?.frame { obstacles.append(frame) }
-                ancestor = help.parentHelp
-            }
-            guard showOutside(popup, host: frameView, obstacles: obstacles) else {
-                closeExplanation()
-                return
-            }
-        }
-        controller.view.window?.identifier = NSUserInterfaceItemIdentifier("DayPerk-help")
+        let panel = HelpBubblePanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        panel.isReleasedWhenClosed = false; panel.isOpaque = false; panel.backgroundColor = .clear
+        panel.hasShadow = true; panel.hidesOnDeactivate = false; panel.level = .popUpMenu
+        panel.acceptsMouseMovedEvents = true
+        panel.identifier = NSUserInterfaceItemIdentifier("DayPerk-help")
+        guard position(panel) else { closeExplanation(); return }
+        helpPanel = panel; rendered = fingerprint
+        contentTintColor = AppearanceSettings.shared.palette.nsColor
+        window.addChildWindow(panel, ordered: .above); panel.orderFront(nil)
         monitorClicks()
     }
 
-    private func showOutside(_ popup: NSPopover, host: NSView, obstacles: [NSRect]) -> Bool {
-        guard let screen = window?.screen?.visibleFrame else { return false }
-        let question = host.convert(bounds, from: self)
-        let leading = question.midX - host.bounds.minX <= host.bounds.maxX - question.midX
-        let nearest = preferredEdge ?? (leading ? NSRectEdge.minX : .maxX)
-        let outerWidth = popup.contentSize.width + 40
-        let columns = [question.midX, host.bounds.minX + outerWidth / 2, host.bounds.maxX - outerWidth / 2]
-        for edge in [nearest, nearest == .minX ? .maxX : .minX, .minY, .maxY] {
-            let horizontal = edge == .maxX || edge == .minX
-            let anchors = horizontal
-                ? [NSRect(x: host.bounds.minX, y: question.minY, width: host.bounds.width, height: question.height)]
-                : columns.map { NSRect(x: min(host.bounds.maxX - 1, max(host.bounds.minX, $0)), y: host.bounds.minY, width: 1, height: host.bounds.height) }
-            for anchor in anchors {
-                popup.show(relativeTo: anchor, of: host, preferredEdge: edge)
-                if let frame = popup.contentViewController?.view.window?.frame,
-                   screen.insetBy(dx: -1, dy: -1).contains(frame),
-                   obstacles.allSatisfy({ !$0.intersects(frame) }) {
-                    return true
-                }
-                popup.close()
-            }
+    private var idealContentWidth: CGFloat { formula != nil ? 378 : 342 }
+    private var minimumContentWidth: CGFloat {
+        if let access, !access.canViewIncomeDetails { return 342 }
+        if formula != nil { return 340 }
+        return options.isEmpty && hours == nil ? 240 : 320
+    }
+
+    private func position(_ panel: HelpBubblePanel) -> Bool {
+        guard let source = window, let screen = source.screen?.visibleFrame else { return false }
+        let question = source.convertToScreen(convert(bounds, to: nil))
+        let local = parentHelp == nil && source.identifier?.rawValue == "DayPerk-preferences"
+        let edge = preferredEdge ?? (question.midX < source.frame.midX ? NSRectEdge.minX : .maxX)
+        var obstacles: [NSRect] = local ? [] : [source.frame]
+        if local, preferredEdge == .maxX {
+            obstacles += HelpBubbleLayout.preferencesHeaderObstacles(source: source.frame, question: question,
+                sidebarWidth: PreferencesWindowLayout.sidebarWidth)
         }
-        return false
+        var ancestor = parentHelp
+        while let help = ancestor {
+            if let frame = help.helpPanel?.frame { obstacles.append(frame) }
+            ancestor = help.parentHelp
+        }
+
+        guard let frame = HelpBubbleLayout.frame(screen: screen, anchor: local ? question.integral : source.frame,
+            question: question, preferred: edge, idealWidth: idealContentWidth + 2 * HelpBubblePointer.inset,
+            minimumWidth: minimumContentWidth + 2 * HelpBubblePointer.inset, obstacles: obstacles, allowsLocalFallback: parentHelp == nil && !local,
+            measure: { self.makeContent(width: $0 - 2 * HelpBubblePointer.inset).frame.height + 2 * HelpBubblePointer.inset }) else { return false }
+        let inset = HelpBubblePointer.inset
+        let bodyFrame = NSRect(origin: .zero, size: frame.size).insetBy(dx: inset, dy: inset)
+        let content = makeContent(width: bodyFrame.width)
+        (content as? HelpContainer)?.showsBackdrop = false
+        let wrapper = HelpContainer(frame: NSRect(origin: .zero, size: frame.size))
+        wrapper.level = parentHelp == nil ? 1 : 2
+        let pointer = HelpBubblePointer.make(frame: frame, question: question)
+        wrapper.pointer = pointer; panel.pointer = pointer
+        wrapper.entered = { [weak self] in self?.keepBranchOpen() }
+        wrapper.exited = { [weak self] in self?.scheduleClose() }
+        panel.appearance = AppearanceSettings.shared.palette.appKitAppearance
+        if content.frame.height > bodyFrame.height + 0.5 {
+            let scroll = NSScrollView(frame: bodyFrame)
+            scroll.drawsBackground = false; scroll.hasVerticalScroller = true; scroll.autohidesScrollers = true
+            scroll.documentView = content
+            scroll.contentView.scroll(to: NSPoint(x: 0, y: content.frame.height - bodyFrame.height))
+            wrapper.addSubview(scroll)
+        } else { content.frame.origin = bodyFrame.origin; wrapper.addSubview(content) }
+        panel.contentView = wrapper
+        panel.setFrame(frame, display: false)
+        return true
     }
 
     func refreshIfVisible() {
-        guard let helpPopover, helpPopover.isShown, rendered != fingerprint else { return }
-        let content = makeContent()
-        let targetSize = content.frame.size
-        // 先记录新尺寸；赋给旧控制器会把新内容压回解锁页的旧尺寸。
-        if targetSize != helpPopover.contentSize {
-            closeExplanation()
-            showExplanation()
-            return
-        }
+        guard let helpPanel, helpPanel.isVisible, rendered != fingerprint else { return }
+        guard position(helpPanel) else { closeExplanation(); return }
         rendered = fingerprint
-        helpPopover.contentViewController?.view = content
-        helpPopover.contentViewController?.preferredContentSize = targetSize
-        helpPopover.contentSize = targetSize
-        content.window?.identifier = NSUserInterfaceItemIdentifier("DayPerk-help")
     }
 
-    func makeContent() -> NSView {
+    func makeContent(width requestedWidth: CGFloat? = nil) -> NSView {
         if let access, !access.canViewIncomeDetails {
-            let view = NSHostingView(rootView: SalaryUnlockView(access: access).frame(width: 342, height: 230))
+            let view = NSHostingView(rootView: SalaryUnlockView(access: access).frame(width: 342, height: 230)
+                .preferredColorScheme(AppearanceSettings.shared.palette.scheme))
             view.sizingOptions = []
             view.frame = NSRect(x: 0, y: 0, width: 342, height: 230)
             return view
         }
-        let width: CGFloat = formula != nil ? 378 : (options.isEmpty && hours == nil ? explanationWidth : 342)
+        let width = requestedWidth ?? idealContentWidth
         let bodyWidth = width - 32
         let label = NSTextField(wrappingLabelWithString: RuleHelpText.bulleted(explanation))
         label.font = .systemFont(ofSize: 13); label.textColor = .labelColor
         let textHeight = ceil(label.cell?.cellSize(forBounds: NSRect(x: 0, y: 0, width: bodyWidth, height: 1200)).height ?? 18)
         let optionHeight = options.isEmpty ? 0 : CGFloat(options.count) * 26 + 14
         let showsRevoke = access?.settingsUnlocked == true
-        let footerWidth = bodyWidth - (showsRevoke ? 100 : 0)
+        let revoke = showsRevoke ? NSButton(title: L10n.text("ui.revoke_access.1d966710"), target: self, action: #selector(revokeAuthorization)) : nil
+        revoke?.bezelStyle = .rounded
+        let revokeWidth = min(bodyWidth, max(88, ceil(revoke?.fittingSize.width ?? 0) + 12))
+        let footerWidth = max(1, bodyWidth - (showsRevoke ? revokeWidth + 12 : 0))
         let footer = NSTextField(wrappingLabelWithString: L10n.text(formulaFooter))
         footer.font = .systemFont(ofSize: 11); footer.textColor = .secondaryLabelColor
         let footerHeight = max(showsRevoke ? 24 : 0, ceil(footer.cell?.cellSize(forBounds: NSRect(x: 0, y: 0, width: footerWidth, height: 200)).height ?? 16))
         let rowHeights = formula?.map { row -> CGFloat in
             let name = NSTextField(wrappingLabelWithString: row.label)
             name.font = .systemFont(ofSize: 13, weight: row.isTotal ? .semibold : .regular)
-            return max(22, ceil(name.cell?.cellSize(forBounds: NSRect(x: 0, y: 0, width: 196, height: 400)).height ?? 18) + 4)
+            return max(22, ceil(name.cell?.cellSize(forBounds: NSRect(x: 0, y: 0, width: bodyWidth - 150, height: 400)).height ?? 18) + 4)
         } ?? []
         let bodyHeight = formula.map { _ in 18 + 12 + rowHeights.reduce(0, +) + 12 + footerHeight } ?? textHeight
         let hoursHeight: CGFloat = hours == nil ? 0 : 34
         let height = 32 + optionHeight + hoursHeight + bodyHeight
         let view = HelpContainer(frame: NSRect(x: 0, y: 0, width: width, height: height))
-        view.entered = { [weak self] in self?.pendingClose?.cancel() }
+        view.level = parentHelp == nil ? 1 : 2
+        view.entered = { [weak self] in self?.keepBranchOpen() }
         view.exited = { [weak self] in self?.scheduleClose() }
         var y = height - 16
         for (index, option) in options.enumerated() {
@@ -284,32 +368,22 @@ final class HoverHelpButton: NSButton {
                 amount.frame = NSRect(x: 16, y: y + (rowHeight - 18) / 2, width: 136, height: 18)
                 let name = NSTextField(wrappingLabelWithString: row.label)
                 name.font = .systemFont(ofSize: 13, weight: row.isTotal ? .semibold : .regular)
-                name.frame = NSRect(x: 166, y: y + 2, width: 196, height: rowHeight - 4)
+                name.frame = NSRect(x: 166, y: y + 2, width: bodyWidth - 150, height: rowHeight - 4)
                 if row.isTotal {
-                    amount.textColor = AppearanceSettings.shared.theme.nsColor; name.textColor = AppearanceSettings.shared.theme.nsColor
+                    amount.textColor = .labelColor; name.textColor = .labelColor
                 }
                 view.addSubview(amount); view.addSubview(name)
             }
             footer.frame = NSRect(x: 16, y: 16, width: footerWidth, height: footerHeight); view.addSubview(footer)
-            if showsRevoke {
-                let revoke = NSButton(title: L10n.text("ui.revoke_access.1d966710"), target: self, action: #selector(revokeAuthorization))
+            if let revoke {
                 revoke.setAccessibilityLabel(L10n.text("ui.revoke_all_access.47d109d6"))
-                revoke.bezelStyle = .rounded
-                revoke.frame = NSRect(x: width - 104, y: 16, width: 88, height: 24)
+                revoke.frame = NSRect(x: width - 16 - revokeWidth, y: 16, width: revokeWidth, height: 24)
                 view.addSubview(revoke)
             }
         } else {
             label.frame = NSRect(x: 16, y: 16, width: bodyWidth, height: textHeight); view.addSubview(label)
         }
         return view
-    }
-
-    private var explanationWidth: CGFloat {
-        guard let window, let screen = window.screen else { return 342 }
-        let buttonFrame = window.convertToScreen(convert(bounds, to: nil))
-        let available = max(screen.visibleFrame.maxX - buttonFrame.maxX, buttonFrame.minX - screen.visibleFrame.minX)
-        // 空间不足时仍保留可读宽度，不能把说明压成逐字换行的细长条。
-        return min(342, max(280, available - 32))
     }
 
     @objc private func changeOption(_ sender: NSButton) {
@@ -321,11 +395,37 @@ final class HoverHelpButton: NSButton {
         access?.revokeAuthorization()
     }
 
+    private func cancelClose() {
+        pendingClose?.cancel(); pendingClose = nil
+    }
+
+    private func keepBranchOpen() {
+        cancelClose(); parentHelp?.keepBranchOpen()
+    }
+
+    private func trackPointer(at point: NSPoint, onButton: Bool) {
+        lastPointerLocation = point
+        if onButton {
+            pointerWasInside = true
+            keepBranchOpen(); scheduleShow()
+        } else {
+            if pointerWasInside {
+                pointerWasInside = false
+                pendingShow?.cancel(); pendingShow = nil
+            }
+            guard helpPanel?.isVisible == true else { return }
+            if containsInBranch(point) { keepBranchOpen() }
+            else { scheduleClose() }
+        }
+    }
+
     private func scheduleClose() {
-        pendingClose?.cancel()
+        guard pendingClose == nil else { return }
         let task = DispatchWorkItem { [weak self] in
-            guard let self, self.access?.isHandlingSystemAuthentication != true else { return }
-            let point = NSEvent.mouseLocation
+            guard let self else { return }
+            self.pendingClose = nil
+            guard self.access?.isHandlingSystemAuthentication != true else { return }
+            let point = self.lastPointerLocation ?? NSEvent.mouseLocation
             let onButton = self.window.map { $0.convertToScreen(self.convert(self.bounds, to: nil)).contains(point) } ?? false
             let inPanel = self.containsInBranch(point)
             if !onButton && !inPanel {
@@ -348,21 +448,32 @@ final class HoverHelpButton: NSButton {
             }
             self.closeExplanation(); return event
         }
-        globalClicks = NSEvent.addGlobalMonitorForEvents(matching: mask) { [weak self] _ in DispatchQueue.main.async {
-            guard self?.access?.isHandlingSystemAuthentication != true else { return }
-            self?.closeExplanation()
-        } }
-        deactivate = NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
-            guard self?.access?.isHandlingSystemAuthentication != true else { return }
-            self?.closeExplanation()
+
+        if window?.ignoresMouseEvents == false {
+            globalClicks = NSEvent.addGlobalMonitorForEvents(matching: mask) { [weak self] _ in DispatchQueue.main.async {
+                guard self?.access?.isHandlingSystemAuthentication != true else { return }
+                self?.closeExplanation()
+            } }
+            globalMoves = NSEvent.addGlobalMonitorForEvents(matching: .mouseMoved) { [weak self] _ in
+                guard let self, self.helpPanel?.isVisible == true else { return }
+                let point = NSEvent.mouseLocation
+                self.trackPointer(at: point, onButton: false)
+                if let pending = Self.pendingHelp, pending !== self { pending.trackPointer(at: point, onButton: false) }
+            }
+            deactivate = NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
+                guard self?.access?.isHandlingSystemAuthentication != true else { return }
+                self?.closeExplanation()
+            }
         }
     }
 
     private func closeExplanation() {
-        pendingClose?.cancel()
+        pendingShow?.cancel(); pendingShow = nil
+        cancelClose()
         childHelp?.closeExplanation(); childHelp = nil
-        helpPopover?.close()
-        helpPopover = nil
+        if let helpPanel { helpPanel.parent?.removeChildWindow(helpPanel); helpPanel.orderOut(nil) }
+        helpPanel = nil
+        contentTintColor = .secondaryLabelColor
         if Self.activeHelp === self {
             Self.activeHelp = parentHelp
         }
@@ -375,12 +486,17 @@ final class HoverHelpButton: NSButton {
         if let globalClicks {
             NSEvent.removeMonitor(globalClicks)
         }; globalClicks = nil
+        if let globalMoves {
+            NSEvent.removeMonitor(globalMoves)
+        }; globalMoves = nil
+        lastPointerLocation = nil
         if let deactivate {
             NotificationCenter.default.removeObserver(deactivate)
         }; deactivate = nil
     }
 
     static func closeActive() {
+        pendingHelp?.pendingShow?.cancel(); pendingHelp?.pendingShow = nil; pendingHelp = nil
         activeHelp?.rootHelp.closeExplanation()
     }
 
@@ -389,17 +505,24 @@ final class HoverHelpButton: NSButton {
     }
 
     private func containsInBranch(_ point: NSPoint) -> Bool {
-        (helpPopover?.isShown == true && (helpPopover?.contentViewController?.view.window?.frame.contains(point) ?? false))
-            || (childHelp?.containsInBranch(point) ?? false)
+        if let panel = helpPanel, panel.isVisible {
+            if panel.frame.contains(point) { return true }
+            if let source = window, let pointer = panel.pointer {
+                let question = source.convertToScreen(convert(bounds, to: nil))
+                if HelpBubbleLayout.hoverBridge(question: question, frame: panel.frame, pointer: pointer).contains(point) { return true }
+            }
+        }
+        return childHelp?.containsInBranch(point) ?? false
     }
 
     private func isWindowInBranch(_ window: NSWindow?) -> Bool {
-        window != nil && (window === helpPopover?.contentViewController?.view.window || (childHelp?.isWindowInBranch(window) ?? false))
+        window != nil && (window === helpPanel || (childHelp?.isWindowInBranch(window) ?? false))
     }
 }
 
 struct SalaryUnlockView: View {
     @ObservedObject private var appearance = AppearanceSettings.shared
+    @Environment(\.brewPaletteOverride) private var paletteOverride
     @ObservedObject var access: SalaryAccessController
     var settings = false
     var openSettings: (() -> Void)?
@@ -407,7 +530,7 @@ struct SalaryUnlockView: View {
 
     var body: some View {
         VStack(spacing: 18) {
-            Image(systemName: "lock.shield").font(.system(size: 38)).foregroundStyle(appearance.theme.color)
+            Image(systemName: "lock.shield").font(.system(size: 38)).foregroundStyle((paletteOverride ?? appearance.palette).color)
             Text(access.isDataLocked ? L10n.text("ui.all_data_locked.4d971861") : settings ? L10n.text("ui.personal_pay_data_locked.7c5c22a5") : L10n.text("ui.income_breakdown_locked.d9f49566")).font(.title3.weight(.semibold))
             Text(L10n.text("ui.unlock_with_touch_id_or_your_mac_lo.63a2ffa2")).foregroundStyle(.secondary)
             Button(L10n.text("ui.unlock.7bf1885f")) {
@@ -445,6 +568,10 @@ struct DayPerkDashboardView: View {
     @ObservedObject var model: DayPerkModel
     @ObservedObject private var language = LocalizationManager.shared
     var openSettings: (PreferencePage) -> Void
+    private var panelPalette: BrewPalette { appearance.style.palette(custom: appearance.theme) }
+    private var dashboardLabelColor: Color {
+        [.custom, .cyberpunk, .gothic].contains(appearance.style) ? .secondary : .primary.opacity(0.86)
+    }
     private var showcaseMode: Bool { model.privacy.isStatisticsShowcaseEnabled }
     private var workStatus: DashboardWorkStatus {
         DashboardWorkStatus(isWorking: model.tracking.state.isWorking, isSettled: model.isTodaySettled,
@@ -458,23 +585,26 @@ struct DayPerkDashboardView: View {
             } else {
                 dashboardContent
             }
-        }.fixedSize(horizontal: false, vertical: true)
+        }.padding(.top, appearance.style == .gothic ? 34 : 0).fixedSize(horizontal: false, vertical: true)
             .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["panel-content"] = anchor }
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
-                // 只测量内容，窗口仍由 AppKit 手动定尺寸。
+
                 model.recordPanelContentHeights([model.panelLayoutMode: height])
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .preferredColorScheme(.dark).tint(appearance.theme.color).environment(\.locale, language.currentLocale)
+            .preferredColorScheme(panelPalette.scheme).tint(panelPalette.color).environment(\.locale, language.currentLocale)
             .buttonStyle(BrewButtonStyle()).toggleStyle(BrewToggleStyle())
             .background(BrewBackground(appearance: appearance, panel: true))
+            .fontDesign(appearance.style.fontDesign)
+            .overlay(BrewPanelTrim(appearance: appearance, panel: true))
+            .onChange(of: appearance.style) { _, _ in HoverHelpButton.closeActive() }
             .modifier(PaydayBackdrop(started: model.paydayCelebration?.started))
             .overlay {
                 if let celebration = model.clockOutCelebration, !model.access.isDataLocked, !model.privacy.isPrivacyModeEnabled {
                     ClockOutCelebration(started: celebration.started).allowsHitTesting(false).accessibilityHidden(true)
                 }
                 if let celebration = model.paydayCelebration, !model.access.isDataLocked, !model.privacy.isPrivacyModeEnabled {
-                    PaydayCelebrationView(language: language.effectiveLanguageCode, theme: appearance.theme,
+                    PaydayCelebrationView(language: language.effectiveLanguageCode, theme: appearance.theme, accent: panelPalette.nsColor,
                         didStart: { model.paydayAnimationDidStart(id: celebration.id) },
                         didFinish: { model.endPaydayCelebration(id: celebration.id) })
                         .id(celebration.id).allowsHitTesting(false).accessibilityHidden(true)
@@ -491,23 +621,40 @@ struct DayPerkDashboardView: View {
             }
             .onChange(of: model.access.isDataLocked) { _, locked in if locked { model.endClockOutCelebration() } }
             .onChange(of: showcaseMode) { _, _ in HoverHelpButton.closeActive() }
+            .clipShape(BrewPanelOutline(style: appearance.style))
+            .environment(\.brewPaletteOverride, panelPalette)
     }
 
     private var dashboardContent: some View {
         VStack(alignment: .leading, spacing: 20) {
             HStack(alignment: .center) {
-                OverflowAmount(text: amount(model.today.earned, currencyCode: model.today.currencyCode), size: 38, weight: .medium)
-                    .foregroundStyle(appearance.theme.color)
+                let earned = amount(model.today.earned, currencyCode: model.today.currencyCode)
+                OverflowAmount(text: earned, size: 38, weight: .medium)
+                    .foregroundStyle(panelPalette.color)
+                    .background(alignment: .leading) {
+                        GeometryReader { geometry in
+                            BrewDashboardSurface(appearance: appearance, placement: .heading)
+                                .frame(width: min(geometry.size.width, OverflowAmount.width(earned, size: 38, weight: .medium)))
+                        }
+                    }
                 Spacer()
                 Text(L10n.text(workStatus.titleKey))
                     .font(.system(size: 21, weight: .medium))
-                    .foregroundStyle(workStatus == .unpaidOvertime ? Color.red : workStatus == .clockedOut ? .green : workStatus == .paused ? .gray : appearance.theme.color)
+                    .foregroundStyle(workStatus == .unpaidOvertime ? panelPalette.danger : workStatus == .clockedOut ? panelPalette.success : workStatus == .paused ? .gray : panelPalette.color)
                     .lineLimit(1).fixedSize(horizontal: true, vertical: false)
+                    .background(BrewDashboardSurface(appearance: appearance, placement: .heading))
             }.transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["header"] = anchor }
             HStack {
                 let summary = L10n.text(model.today.trackingSummary(registeredOvertime: model.overtimeDates[model.today.id] != nil))
                 Text(showcaseMode ? WorkReportPresentation.maskNumbers(summary) : summary)
-                    .font(.system(size: 14, weight: .medium)).foregroundStyle(.secondary).monospacedDigit()
+                    .font(.system(size: 14, weight: .medium)).foregroundStyle(appearance.style == .custom ? Color.secondary : Color.primary).monospacedDigit()
+                    .background {
+                        if appearance.style == .cubism {
+                            Capsule().fill(panelPalette.surface.opacity(0.88)).padding(.horizontal, -6).padding(.vertical, -3)
+                        } else if appearance.style == .western {
+                            BrewDashboardSurface(appearance: appearance, placement: .heading)
+                        }
+                    }
                 Spacer()
             }.transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["tracking-summary"] = anchor }
             VStack(spacing: 16) {
@@ -516,9 +663,7 @@ struct DayPerkDashboardView: View {
                 Divider()
                 switchRow(L10n.text("ui.working_track_earnings.6c6c56ea"), value: Binding(get: { model.tracking.state.isWorking }, set: { model.tracking.setWorking($0) }),
                           help: model.trackingRuleExplanation)
-            }.padding(16).background(appearance.theme.surface.opacity(appearance.background.enabled ? 0.72 : 1), in: RoundedRectangle(cornerRadius: 12)).transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["work-controls"] = anchor }
-            Divider()
-            // 两套内容共同决定卡片尺寸，结算只切换可见内容，底部按钮不随之跳动。
+            }.padding(16).background(BrewDashboardSurface(appearance: appearance)).transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["work-controls"] = anchor }
             ZStack {
                 VStack(spacing: 14) {
                     GeometryReader { geometry in
@@ -533,6 +678,7 @@ struct DayPerkDashboardView: View {
                                 .multilineTextAlignment(.trailing).frame(width: titleWidth, alignment: .trailing)
                             OverflowAmount(text: value, size: 30).foregroundStyle(balanceColor).frame(width: valueWidth)
                         }.fixedSize(horizontal: true, vertical: false)
+                            .background(BrewDashboardSurface(appearance: appearance, placement: .readout))
                             .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in
                                 if model.isTodaySettled { value["daily-balance"] = anchor }
                             }
@@ -547,8 +693,8 @@ struct DayPerkDashboardView: View {
                 }.opacity(model.isTodaySettled ? 1 : 0)
                     .allowsHitTesting(model.isTodaySettled).accessibilityHidden(!model.isTodaySettled)
                 VStack(spacing: 14) {
-                    HStack(alignment: .top, spacing: 16) { rateMetric(large: true); monthMetric(large: true) }
-                    HStack(alignment: .top, spacing: 16) {
+                    HStack(alignment: .lastTextBaseline, spacing: 16) { rateMetric(large: true); monthMetric(large: true) }
+                    HStack(alignment: .lastTextBaseline, spacing: 16) {
                         expectedMetric(large: true)
                         metric(L10n.text("dashboard.today_balance"), value: amount(model.settledBalance, currencyCode: model.today.currencyCode, isBalance: true), alignment: .center,
                                help: L10n.text("ui.a_positive_balance_is_time_value_ga.546054ae"),
@@ -560,36 +706,55 @@ struct DayPerkDashboardView: View {
                     }
                 }.opacity(model.isTodaySettled ? 0 : 1)
                     .allowsHitTesting(!model.isTodaySettled).accessibilityHidden(model.isTodaySettled)
-            }.padding(16).background(appearance.theme.surface.opacity(appearance.background.enabled ? 0.72 : 1), in: RoundedRectangle(cornerRadius: 12)).transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["daily-summary"] = anchor }
+            }.padding(16).background(BrewDashboardSurface(appearance: appearance)).transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["daily-summary"] = anchor }
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text(L10n.text("ui.estimated_take_home_pay.c2558b90")).font(.caption).foregroundStyle(.secondary)
-                    InfoHelp(text: model.salaryExplanation, formula: model.salaryFormulaRows, options: model.withdrawableBenefits.map { item in
-                        HelpOption(title: L10n.format("benefits.show_item", item.displayName), isOn: item.showInEstimate) {
-                            model.updateBenefitOptions(id: item.id, showInEstimate: $0)
-                        }
-                    }, access: model.access).frame(width: 18, height: 18)
-                        .opacity(showcaseMode ? 0 : 1).allowsHitTesting(!showcaseMode).accessibilityHidden(showcaseMode)
+                    HStack(spacing: 8) {
+                        Text(L10n.text("ui.estimated_take_home_pay.c2558b90")).font(.caption)
+                            .foregroundStyle(dashboardLabelColor)
+                        InfoHelp(text: model.salaryExplanation, formula: model.salaryFormulaRows, options: model.withdrawableBenefits.map { item in
+                            HelpOption(title: L10n.format("benefits.show_item", item.displayName), isOn: item.showInEstimate) {
+                                model.updateBenefitOptions(id: item.id, showInEstimate: $0)
+                            }
+                        }, access: model.access, maskValues: showcaseMode).frame(width: 18, height: 18)
+                    }.background(BrewDashboardSurface(appearance: appearance, placement: .readout))
                     Spacer()
-                    Text(L10n.text("ui.payday.3ea9afa9")).font(.caption).foregroundStyle(.secondary)
-                    Text(model.paydayLabel).font(.caption).monospacedDigit()
+                    Button { openSettings(.work) } label: {
+                        HStack(spacing: 6) {
+                            Text(L10n.text("ui.payday.3ea9afa9")).font(.caption)
+                                .foregroundStyle(dashboardLabelColor)
+                            Text(model.paydayLabel).font(.caption).monospacedDigit()
+                            Image(systemName: "chevron.right").font(.system(size: 8, weight: .semibold))
+                        }.contentShape(Rectangle())
+                    }.buttonStyle(.plain).help(L10n.text("ui.pay_schedule.40744a36"))
+                        .accessibilityLabel(L10n.text("ui.pay_schedule.40744a36"))
+                        .accessibilityValue(model.paydayLabel)
+                        .background(BrewDashboardSurface(appearance: appearance, placement: .readout))
                 }
-                OverflowAmount(text: model.takeHomeEstimateFormula, size: model.benefitForEstimate > 0 ? 14 : 17, weight: .medium)
-
-            }.transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["pay-summary"] = anchor }
+                let estimate = model.takeHomeEstimateFormula
+                let estimateSize: CGFloat = model.benefitForEstimate > 0 ? 14 : 17
+                OverflowAmount(text: estimate, size: estimateSize, weight: .medium)
+                    .background(alignment: .leading) {
+                        GeometryReader { geometry in
+                            BrewDashboardSurface(appearance: appearance, placement: .readout)
+                                .frame(width: min(geometry.size.width, OverflowAmount.width(estimate, size: estimateSize, weight: .medium)))
+                        }
+                    }
+            }.padding(.horizontal, 8).background(BrewDashboardSurface(appearance: appearance, placement: .estimate))
+                .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["pay-summary"] = anchor }
             HStack(spacing: 6) {
                 settingsButton; lockButton; privacyButton
                 if model.workStatus.data.enabled { WorkStatusMenu(controller: model.workStatus) }
                 Spacer(minLength: 0)
                 clockOutButton
-                ShowcaseModeButton(model: model, helpKey: "dashboard.showcase_help")
+                ShowcaseModeButton(model: model, helpKey: "dashboard.showcase_help", showsFeedback: false)
                     .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["showcase"] = anchor }
                 quitButton
                     .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["quit"] = anchor }
             }.controlSize(.small).lineLimit(1)
                 .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["footer"] = anchor }
 
-        }.padding(22).frame(width: 430).preferredColorScheme(.dark).tint(appearance.theme.color)
+        }.padding(22).frame(width: 430).preferredColorScheme(panelPalette.scheme).tint(panelPalette.color)
             .environment(\.locale, language.currentLocale)
     }
 
@@ -613,8 +778,8 @@ struct DayPerkDashboardView: View {
 
     private var balanceColor: Color {
         guard !model.privacy.isPrivacyModeEnabled || showcaseMode else { return .primary }
-        if model.settledBalance < -0.005 { return .red }
-        return model.settledBalance > 0.005 ? .green : .primary
+        if model.settledBalance < -0.005 { return panelPalette.danger }
+        return model.settledBalance > 0.005 ? panelPalette.success : .primary
     }
     private var settingsButton: some View {
         Button { openSettings(.salary) } label: {
@@ -634,23 +799,26 @@ struct DayPerkDashboardView: View {
             .help(Text(LocalizedStringKey(model.privacy.isPrivacyModeEnabled ? L10n.text("ui.show_sensitive.43068b4c") : L10n.text("ui.hide_sensitive.f436386c"))))
     }
     private var clockOutButton: some View {
-        Button(LocalizedStringKey(model.isTodaySettled ? L10n.text("ui.back_to_work.671b04a8") : L10n.text(model.tracking.plan.hasReachedShiftEnd(Date(), calendar: model.workCalendar) ? "clockout.action" : "ui.clock_out_early.6b901f17"))) {
+        Button(LocalizedStringKey(model.isTodaySettled ? L10n.text("ui.back_to_work.671b04a8") : L10n.text(model.hasReachedShiftEnd ? "clockout.action" : "ui.clock_out_early.6b901f17"))) {
             if model.isTodaySettled { model.endClockOutCelebration(); model.tracking.setWorking(true) }
             else { model.finishToday() }
         }.buttonStyle(BrewButtonStyle(prominent: true))
-            .disabled(!model.tracking.plan.canClockOut(Date(), calendar: model.workCalendar))
+            .fixedSize(horizontal: true, vertical: false)
+            .disabled(!model.canClockOut)
             .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["clock-out"] = anchor }
     }
     private var quitButton: some View {
         Button(role: .destructive) { NSApplication.shared.terminate(nil) } label: {
-            Label(L10n.text("ui.quit.498e1d59"), systemImage: "power").labelStyle(.iconOnly).frame(width: 16, height: 16).foregroundStyle(.red)
+            Label(L10n.text("ui.quit.498e1d59"), systemImage: "power").labelStyle(.iconOnly).frame(width: 16, height: 16).foregroundStyle(panelPalette.danger)
         }.help(Text(L10n.text("ui.quit.498e1d59")))
     }
 
     private func switchRow(_ title: String, value: Binding<Bool>, help: String) -> some View {
         HStack {
-            Text(LocalizedStringKey(title)).font(.headline)
-            InfoHelp(text: help).frame(width: 18, height: 18)
+            HStack(spacing: 8) {
+                Text(LocalizedStringKey(title)).font(.headline)
+                InfoHelp(text: help).frame(width: 18, height: 18)
+            }.background(BrewDashboardSurface(appearance: appearance, placement: .readout))
             Spacer(minLength: 12)
             Toggle(LocalizedStringKey(title), isOn: value).labelsHidden().toggleStyle(BrewToggleStyle(showsLabel: false))
                 .accessibilityLabel(Text(LocalizedStringKey(title))).fixedSize()
@@ -660,13 +828,15 @@ struct DayPerkDashboardView: View {
     private func metric(_ title: String, value: String, alignment: HorizontalAlignment, help: String? = nil, options: [HelpOption] = [], hours: WorkHoursExplanation? = nil, preferredEdge: NSRectEdge? = nil, warning: Bool = false, success: Bool = false, large: Bool = false) -> some View {
         VStack(alignment: alignment, spacing: large ? 8 : 7) {
             HStack(spacing: 5) {
-                Text(LocalizedStringKey(title)).font(.system(size: large ? 14 : 12, weight: large ? .medium : .regular)).foregroundStyle(.secondary).lineLimit(2).multilineTextAlignment(.center)
-                if let help, !showcaseMode {
-                    InfoHelp(text: help, options: options, hours: hours, preferredEdge: preferredEdge).frame(width: 18, height: 18)
+                Text(LocalizedStringKey(title)).font(.system(size: large ? 14 : 12, weight: large ? .medium : .regular)).foregroundStyle(dashboardLabelColor).lineLimit(2).multilineTextAlignment(.center)
+                if let help {
+                    InfoHelp(text: help, options: options, hours: hours, preferredEdge: preferredEdge,
+                        maskValues: showcaseMode).frame(width: 18, height: 18)
                 }
-            }.frame(minHeight: 28)
-            OverflowAmount(text: value, size: large ? 21 : 15, weight: large ? .semibold : .medium, alignment: .center).foregroundStyle(success ? Color.green : warning ? Color.red : Color.primary)
+            }.frame(minHeight: 20)
+            OverflowAmount(text: value, size: large ? 21 : 15, weight: large ? .semibold : .medium, alignment: .center).foregroundStyle(success ? panelPalette.success : warning ? panelPalette.danger : Color.primary)
         }.frame(maxWidth: .infinity)
+            .background(BrewDashboardSurface(appearance: appearance, placement: .readout))
     }
 
     private func amount(_ value: Double, currencyCode: String? = nil, isBalance: Bool = false) -> String {
@@ -681,14 +851,17 @@ struct DayPerkDashboardView: View {
 struct ShowcaseModeButton: View {
     @ObservedObject var model: DayPerkModel
     var helpKey = "report.showcase_help"
+    var showsFeedback = true
 
     var body: some View {
         Button {
             HoverHelpButton.closeActive()
             model.privacy.isStatisticsShowcaseEnabled.toggle()
-            // 先遮盖再验证，验证完成之前不公开差额。
+
             if model.privacy.isStatisticsShowcaseEnabled && !model.access.settingsUnlocked { model.access.unlockSettings() }
-            ActionToastCenter.shared.show(L10n.text(model.privacy.isStatisticsShowcaseEnabled ? "report.showcase_on" : "report.showcase_off"))
+            if showsFeedback {
+                ActionToastCenter.shared.show(L10n.text(model.privacy.isStatisticsShowcaseEnabled ? "report.showcase_on" : "report.showcase_off"))
+            } else { ActionToastCenter.shared.dismiss() }
         } label: {
             Image(systemName: "camera").frame(width: 16, height: 16)
         }.buttonStyle(BrewButtonStyle(prominent: model.privacy.isStatisticsShowcaseEnabled))
@@ -709,14 +882,12 @@ enum StatusBarPresentation {
     }
 }
 
-/// 咖啡杯交互与蒸汽造型参考 domzilla/Caffeine（MIT），许可随应用分发。
-/// 从应用图标提炼侧斜杯口、右侧杯把与双层杯碟；模板只使用透明度，不固化黑白颜色。
 enum CoffeeStatusIcon {
     static func make(active: Bool) -> NSImage {
         let image = NSImage(size: NSSize(width: 24, height: 20), flipped: false) { _ in
             NSColor.black.set()
             NSGraphicsContext.saveGraphicsState()
-            // 两种状态共用杯身坐标，开关仅增减热气，避免图标上下跳动。
+
             let tilt = AffineTransform(translationByX: 12, byY: 8)
             var transform = tilt
             transform.rotate(byDegrees: 3)
@@ -725,7 +896,7 @@ enum CoffeeStatusIcon {
             saucer.appendOval(in: NSRect(x: 3.2, y: 3.1, width: 16.8, height: 2.5))
             saucer.windingRule = .evenOdd
             saucer.transform(using: transform); saucer.fill()
-            // 杯身与杯把使用连续轮廓和相切曲线，消除拼接处的折角与底部凸起。
+
             let cup = NSBezierPath()
             cup.move(to: NSPoint(x: 3.7, y: 12))
             cup.curve(to: NSPoint(x: 17.5, y: 13.05), controlPoint1: NSPoint(x: 3.7, y: 15.2), controlPoint2: NSPoint(x: 15.6, y: 15.2))
@@ -746,7 +917,7 @@ enum CoffeeStatusIcon {
             cup.close()
             cup.windingRule = .evenOdd
             cup.transform(using: transform); cup.fill()
-            // 镂空细线区分杯沿和杯脚，保留模板在浅色、深色菜单栏中的反转能力。
+
             NSGraphicsContext.saveGraphicsState()
             cup.addClip()
             NSGraphicsContext.current?.compositingOperation = .destinationOut
@@ -776,7 +947,6 @@ enum CoffeeStatusIcon {
     }
 }
 
-/// 状态取计时和结算结果，超过参考工时优先显示无偿加班。
 enum DashboardWorkStatus: Equatable {
     case working, paused, overtime, unpaidOvertime, clockedOut
     init(isWorking: Bool, isSettled: Bool, isRegisteredOvertime: Bool, exceededReference: Bool) {

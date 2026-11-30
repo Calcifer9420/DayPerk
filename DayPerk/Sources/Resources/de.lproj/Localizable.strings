@@ -1,4 +1,4 @@
-// 界面文本与动态模板；各语言使用相同资源键。
+
 "11 novembre" = "Waffenstillstandstag";
 "14 juillet" = "Nationalfeiertag";
 "1er janvier" = "Neujahr";
@@ -419,8 +419,8 @@
 "ui.1_2.d4b085ae" = "Arbeitnehmer-Wohnungsfonds %1$@ CNY %2$@";
 "ui.1_2_3.40e21d2f" = "%2$@/%1$@ · %3$@";
 "ui.1_2_3_4.6f872eb4" = "%1$@\nZeitspanne: %2$@ Stunden\n− Referenzpausen: %3$@ Stunden\n= Tagesreferenz: %4$@ Stunden\n\nDie Planung bestimmt den Satz. Der Arbeitsschalter erfasst die tatsächliche Zeit";
-"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "Der neue Tag beginnt standardmäßig um 04:00 Uhr. Frühere Arbeit gehört zum Vortag. Neue Gehaltswerte berechnen den heutigen Zeitwert sofort neu. Abgeschlossene Tage bleiben gespeichert, bis du den Verlauf neu berechnest. Eine andere Tagesgrenze verschiebt keine gespeicherten Einträge.";
-"ui.a_positive_balance_is_time_value_ga.546054ae" = "Ein positiver Saldo steht für gewonnenen Zeitwert, ein negativer für unbezahlte Mehrarbeit. Künftige Tage haben einen Saldo von null; Summen reichen bis heute. Die Beträge sind keine Lohnzahlungen.";
+"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "Der Tag beginnt standardmäßig um 04:00 Uhr; frühere Arbeit gehört zum Vortag. Eine laufende Sitzung bleibt nach dieser Grenze ihrem ursprünglichen Arbeitstag zugeordnet. Innerhalb des eingestellten Fehlauslösungsschutzes setzt ein Neustart denselben Arbeitstag fort; nach Ablauf beginnt der aktuelle Arbeitstag. Gehaltsänderungen berechnen den aktiven Arbeitstag neu. Abgeschlossene Tage bleiben bis zur manuellen Neuberechnung des Verlaufs unverändert. Eine andere Tagesgrenze verschiebt keine gespeicherten Einträge.";
+"ui.a_positive_balance_is_time_value_ga.546054ae" = "Positiver Saldo: Geld fürs Durchatmen\nNegativer Saldo: Unbezahlte Überstunden";
 "ui.a_total_break_duration_affects_the.d22ff989" = "Eine gesamte Pausendauer beeinflusst den Stundensatz, erkennt aber keine konkrete Mittagspause. Lege Pausenzeiten fest, damit die Koffein-Automatik sie berücksichtigt.";
 "ui.about_employer_rates.8b284cdc" = "Arbeitgeberanteile erklärt";
 "ui.accidental_tap_protection.2367f5df" = "Schutz vor Fehlklicks";
@@ -621,7 +621,7 @@
 "ui.enrolled_in_kiwisaver.fa6e5125" = "Bei KiwiSaver angemeldet";
 "ui.enter_a_benefit_name_and_a_valid_no.cef26c0d" = "Geben Sie einen Namen und einen gültigen monatlichen Betrag ab null ein.";
 "ui.enter_a_complete_number_without_cur.9f19b108" = "Gib eine vollständige Zahl ohne Währungs- oder Prozentzeichen ein.";
-"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "Gib eine gültige Dauer von höchstens einem Tag ein.";
+"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "Gib eine gültige Dauer zwischen 0 und 9999:59:59 ein.";
 "ui.enter_a_valid_hire_date_for_bonus_p.a008c8cd" = "Gib ein gültiges Eintrittsdatum für den anteiligen Bonus ein.";
 "ui.enter_and_confirm_your_assessed_con.96b4e38d" = "Trage deine tatsächlich festgesetzten Beiträge ein und bestätige sie, bevor selbstständiges Einkommen geschätzt wird.";
 "ui.enter_eligible_rent_mortgage_educat.f08b9f10" = "Erfasse zulässige Abzüge etwa für Miete, Immobilienkredite, Bildung oder Altenpflege. Unbekannte Werte bleiben null. Frühere Monate können separat erfasst werden; Steuerunterlagen bleiben maßgeblich.";
@@ -784,7 +784,7 @@
 "ui.pay_church_tax.533dbad1" = "Kirchensteuer zahlen";
 "ui.pay_data_protection.2684cbc1" = "Schutz der Gehaltsdaten";
 "ui.pay_frequency.69918bf2" = "Auszahlungsrhythmus";
-"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "An freien Tagen am vorherigen Arbeitstag zahlen";
+"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "An Feiertagen oder freien Tagen früher zahlen";
 "ui.pay_package_includes_employer_super.b4e4d83b" = "Gehaltspaket enthält Arbeitgeber-Superannuation";
 "ui.pay_schedule.40744a36" = "Zahltag";
 "ui.payday.3ea9afa9" = "Zahltag";
@@ -949,7 +949,7 @@
 "ui.use_fixed_monthly_employer_amount.ea656a87" = "Festen Arbeitgeberbetrag pro Monat verwenden";
 "ui.use_generic_calculation.c4c4898b" = "Generische Berechnung verwenden";
 "ui.use_image_background.bf07114a" = "Hintergrundbild verwenden";
-"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "Berücksichtigt Feiertage, Ausgleichstage und eigene Arbeitstage. Persönliche Überstunden ändern den Zahltag nicht. Bei einem Datum hinter dem Monatsende gilt der letzte Tag. Dies schätzt nur den Zahlungstermin und ändert keinen Gehalts- oder Steuermonat.";
+"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "Berücksichtigt Feiertage, Ausgleichstage und eigene Arbeitstage. Persönliche Überstunden ändern den Zahltag nicht. Dies schätzt nur den Zahlungstermin und ändert keinen Gehalts- oder Steuermonat.";
 "ui.utc_offset.3784056b" = "Manuelle Zeitzone";
 "ui.verified.efbe0e16" = "(geprüft)";
 "ui.vertical_position.63e59c9a" = "Vertikale Position";
@@ -1032,7 +1032,7 @@
 "靛蓝" = "Indigo";
 "鸢尾紫" = "Irisviolett";
 
-// 请假
+
 "leave.title" = "Urlaub";
 "leave.paid" = "Bezahlt";
 "leave.unpaid" = "Unbezahlt";
@@ -1062,7 +1062,7 @@
 "leave.unpaid_time" = "Unbezahlter Urlaub";
 "leave.report_help" = "• Urlaub wird in Tagen angezeigt; ein halber Tag zählt als 0,5 Tage\n• Bezahlter Urlaub erhält das Einkommen; unbezahlter zieht seinen Anteil ab\n• Arbeitszeit kommt vom Timer und enthält keine Urlaubsstunden";
 
-"schedule.title" = "Arbeitsplan & Urlaub";
+"schedule.title" = "Arbeit & Zahltag";
 
 "linking.title" = "Wachhalten & automatische Zeiterfassung";
 
@@ -1340,7 +1340,7 @@
 
 "benefits.demo_item" = "Fachkräftezuschuss";
 
-"correction.title" = "Daten korrigieren";
+"correction.title" = "Korrekturen & Verlauf";
 
 "correction.choose_date" = "Datum auswählen";
 
@@ -1370,7 +1370,7 @@
 
 "correction.invalid_dates" = "Wählen Sie einen gültigen Zeitraum bis spätestens heute.";
 
-"correction.invalid_record" = "Wählen Sie heute oder ein früheres Datum und höchstens 24 Stunden.";
+"correction.invalid_record" = "Wähle heute oder ein früheres Datum und eine Dauer zwischen 0 und 9999:59:59.";
 
 "correction.currency_mismatch" = "Dieser Eintrag verwendet eine andere Währung. Wechseln Sie zuerst zur passenden Gehaltsregion.";
 
@@ -1438,3 +1438,43 @@
 "schedule.day_arrangement_help" = "Nachholarbeit ist nur an Ruhe- oder Urlaubstagen möglich. Eine neue Planung ersetzt die bisherige; beim Zurücksetzen wird ersetzter Urlaub nicht wiederhergestellt.";
 
 "dashboard.showcase_help" = "Im schwebenden Fenster nur den heutigen Geldsaldo zeigen. Gehalt und Arbeitszeit bleiben verdeckt; bei einem Zeitwert von höchstens 10 % des erwarteten Einkommens wird auch der Saldo verdeckt.";
+
+
+"style.title" = "Gestaltung";
+"style.active" = "Stilvorlage";
+"style.scope" = "Ein Stil gestaltet Farben, Hintergrund und Bedienelemente gemeinsam.";
+"style.custom_only" = "Wechseln Sie vor dem Bildimport zur eigenen Gestaltung.";
+"style.selected" = "Ausgewählt";
+"style.custom.title" = "Eigene Gestaltung";
+"style.custom.detail" = "Eigene Farben und Hintergrund";
+"style.cyberpunk.title" = "Cyberpunk";
+"style.cyberpunk.detail" = "Neonkanten · abgeschrägte Ecken";
+"style.monet.title" = "Postimpressionismus";
+"style.monet.detail" = "Sternennacht · Nachtweg · Lichtdurchlässige Rahmen";
+"style.ink.title" = "Tuschemalerei";
+"style.ink.detail" = "Tuscheberge · Nebliges Wasser · Papierflächen";
+"style.gothic.title" = "Gotische Glasfenster";
+"style.gothic.detail" = "Spitzbögen · Farbiges Licht · Juwelenschalter";
+"style.ukiyoe.title" = "Ukiyo-e-Wellen";
+"style.ukiyoe.detail" = "Hokusais Original · Preußischblau · Holzschnittpapier";
+"style.anime.title" = "Anime-Skizze";
+"style.anime.detail" = "Gemalter Bergpfad · Weiter Himmel · Runde Elemente";
+"style.artDeco.title" = "Art déco";
+"style.artDeco.detail" = "Rautenintarsien · Messinglinien · Gestufte Elemente";
+"style.bauhaus.title" = "Bauhaus";
+"style.bauhaus.detail" = "Rot, Gelb, Blau · Kreis, Quadrat, Dreieck";
+"style.porcelain.title" = "Blau-weißes Porzellan";
+"style.porcelain.detail" = "Kühle weiße Glasur · Feines Krakelee · Blasse Kobaltranken";
+"style.diner.title" = "Wilder Westen";
+"style.diner.detail" = "Westernfilm · Lederschilder · Messingkanten";
+
+"style.artNouveau.title" = "Kubismus";
+"style.artNouveau.detail" = "Stillleben · Collageflächen · Ockerrahmen";
+"style.persian.title" = "Persische Ornamente";
+"style.persian.detail" = "Teppichbordüre · Boteh-Motive · Emaille";
+
+"correction.work_time_tab" = "Zeit & Dienstplan";
+
+"correction.income_tab" = "Frühere Einkünfte";
+
+"correction.records_help" = "Erfasste Arbeitszeiten und frühere Dienstpläne korrigieren oder tatsächliche Einkünfte und Abzüge nachtragen. Frühere Einkünfte sind erst nach der Authentifizierung sichtbar.";

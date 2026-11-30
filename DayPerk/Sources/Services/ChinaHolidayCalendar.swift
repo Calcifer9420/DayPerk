@@ -47,7 +47,6 @@ struct ChinaHolidayCache: Codable {
     var updatedAt: Date?
 }
 
-/// 只下载公开放假计划；本机工时和自定义日期例外不会上传。
 @MainActor final class ChinaHolidayCalendar: ObservableObject {
     static let shared = ChinaHolidayCalendar()
     nonisolated static var calendar: Calendar {
@@ -105,7 +104,6 @@ struct ChinaHolidayCache: Codable {
         return cache.plans.keys.sorted().compactMap { cache.plans[$0]?.days.first { $0.date == key } }.last
     }
 
-    /// 仅替换上次导入且未被用户改动的日期；自定义例外和其他年份保持不变。
     nonisolated static func merging(_ plans: [ChinaHolidayPlan], into overrides: [String: Bool], imported: [String: Bool]) -> (overrides: [String: Bool], imported: [String: Bool]) {
         var updated = overrides
         var managed = imported

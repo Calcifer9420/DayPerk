@@ -1,4 +1,3 @@
-// DayPerk，许可条款见仓库 LICENSE。
 import ServiceManagement
 import SwiftUI
 

@@ -1,4 +1,3 @@
-# DayPerk，许可条款见仓库 LICENSE。
 name: Build and Test DayPerk
 on:
   workflow_dispatch:

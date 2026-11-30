@@ -23,7 +23,7 @@ struct DataTransferView: View {
                 }.fixedSize(horizontal: false, vertical: true).disabled(model.access.isAuthenticating)
                 Divider()
                 HStack(spacing: 10) {
-                    Image(systemName: "folder").foregroundStyle(appearance.theme.color)
+                    Image(systemName: "folder").foregroundStyle(appearance.palette.color)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(L10n.text("backup.local_folder")).font(.headline)
                         Text(L10n.text("backup.local_detail")).font(.callout).foregroundStyle(.secondary)
@@ -32,7 +32,7 @@ struct DataTransferView: View {
                     Button(L10n.text("backup.open_folder")) { NSWorkspace.shared.open(UserDataStore.directory) }
                 }
             }.padding(22).frame(maxWidth: .infinity, alignment: .leading)
-                .background(appearance.theme.surface, in: RoundedRectangle(cornerRadius: 12)).padding(24)
+                .background(appearance.palette.surface, in: RoundedRectangle(cornerRadius: 12)).padding(24)
         }
         .actionFeedback($message, isError: isError)
         .alert(L10n.text("backup.confirm_title"), isPresented: $confirmingImport) {
@@ -51,13 +51,13 @@ struct DataTransferView: View {
     }
     private func transferCard(_ title: String, detail: String, symbol: String, action: @escaping () -> Void) -> some View {
         VStack(spacing: 14) {
-            Image(systemName: symbol).font(.system(size: 26)).foregroundStyle(appearance.theme.color)
+            Image(systemName: symbol).font(.system(size: 26)).foregroundStyle(appearance.palette.color)
             Text(L10n.text(detail)).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
             Spacer(minLength: 0)
             Button(L10n.text(title), action: action)
         }.padding(20).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .background(appearance.theme.sidebar.opacity(0.6), in: RoundedRectangle(cornerRadius: 10))
+            .background(appearance.palette.sidebar.opacity(0.6), in: RoundedRectangle(cornerRadius: 10))
     }
     private func exportBackup() {
         guard allowed else { return }

@@ -4,7 +4,7 @@ enum WorkTimeZoneOptions {
     static let explanationKey = "ui.regional_presets_use_the_local_time.951e9a21"
     static var explanation: String { L10n.text(explanationKey) }
     static let cities = Array(Set(PayrollCatalog.bundled.policies.map(\.timeZone) + ["Asia/Shanghai"])).sorted()
-    // 现行民用时区的固定偏移，含南北半球夏令时；不凭空组合十五分钟值。
+
     static let offsets = (Array(stride(from: -12 * 3600, through: 14 * 3600, by: 3600)) +
         [-570, -210, -150, 210, 270, 330, 390, 570, 630, 345, 525, 765, 825].map { $0 * 60 }).sorted()
     static func label(_ seconds: Int) -> String {
@@ -31,18 +31,18 @@ struct WorkTimeZonePicker: View {
     }
     var body: some View {
         HStack(spacing: 8) {
-            Picker(L10n.text("ui.time_zone_mode.7760fd87"), selection: mode) {
+            BrewMenuPicker(L10n.text("ui.time_zone_mode.7760fd87"), selection: mode) {
                 Text(L10n.text("ui.common_cities.fbb40c6b")).tag(false)
                 Text(L10n.text("ui.utc_offset.3784056b")).tag(true)
             }.labelsHidden().fixedSize()
             if fixed {
-                Picker(L10n.text("time_zone.fixed_offset"), selection: Binding(get: { seconds }, set: { offset in
+                BrewMenuPicker(L10n.text("time_zone.fixed_offset"), selection: Binding(get: { seconds }, set: { offset in
                     if let id = WorkTimeZoneOptions.fixedIdentifier(offset) { identifier = id }
                 })) {
                     ForEach(WorkTimeZoneOptions.offsets, id: \.self) { Text(WorkTimeZoneOptions.label($0)).tag($0) }
                 }.labelsHidden().monospacedDigit().fixedSize()
             } else {
-                Picker(L10n.text("ui.city_time_zone.66ff1401"), selection: $identifier) {
+                BrewMenuPicker(L10n.text("ui.city_time_zone.66ff1401"), selection: $identifier) {
                     ForEach(Array(Set(WorkTimeZoneOptions.cities + [identifier])).sorted(), id: \.self) { Text($0).tag($0) }
                 }.labelsHidden().fixedSize()
             }
@@ -92,7 +92,7 @@ struct RegionalPayrollView: View {
                     text(L10n.text("ui.payroll_region.6e425cd7"))
                     InfoHelp(text: L10n.text("ui.presets_are_editable_starting_point.e4270f35")).frame(width: 18, height: 18)
                     Spacer()
-                    Picker("", selection: $region) { ForEach(PayrollRegion.allCases) { text($0.name).tag($0) } }
+                    BrewMenuPicker("", selection: $region) { ForEach(PayrollRegion.allCases) { text($0.name).tag($0) } }
                         .labelsHidden().accessibilityLabel(L10n.text("ui.payroll_region.6e425cd7")).fixedSize()
                 }
                 if region != .china {
@@ -102,7 +102,7 @@ struct RegionalPayrollView: View {
                                 text(L10n.text("ui.employment_arrangement.bf548d26"))
                                 InfoHelp(text: L10n.text("ui.choose_the_legal_income_arrangement.47a8755d")).frame(width: 18, height: 18)
                                 Spacer()
-                                Picker(selection: Binding(get: { policy.effectiveEmploymentKind }, set: { kind in
+                                BrewMenuPicker(selection: Binding(get: { policy.effectiveEmploymentKind }, set: { kind in
                                     if let selected = choices.first(where: { $0.effectiveEmploymentKind == kind && $0.city == policy.city }) ?? choices.first(where: { $0.effectiveEmploymentKind == kind }) {
                                         policy = selected
                                         if kind == .domesticWorker { input.cpfStatus = "foreigner"; input.frequency = .monthly }
@@ -113,7 +113,7 @@ struct RegionalPayrollView: View {
                                     .labelsHidden().accessibilityLabel(L10n.text("ui.employment_arrangement.bf548d26")).fixedSize()
                             }
                         }
-                        Picker(selection: Binding(get: { policy.id }, set: { id in
+                        BrewMenuPicker(selection: Binding(get: { policy.id }, set: { id in
                             if let selected = cityChoices.first(where: { $0.id == id }) { policy = selected; timeZone = selected.timeZone }
                         })) { ForEach(cityChoices) { text($0.city).tag($0.id) } } label: { text(L10n.text("ui.city_jurisdiction.3c3b13f6")) }
                     }
@@ -123,7 +123,7 @@ struct RegionalPayrollView: View {
                         Spacer()
                         Text("\(policy.taxYear.formatted(.number.grouping(.never))) · \(policy.currency) · \(policy.subdivision)").foregroundStyle(.secondary)
                     }
-                    contributionPreview
+                    DisclosureGroup(L10n.text("ui.policy_details.00e33950")) { contributionPreview }
                 }
                 HStack {
                     text(L10n.text("ui.work_time_zone.150fd218"))
@@ -138,7 +138,7 @@ struct RegionalPayrollView: View {
             if region != .china {
                 if canShowAmounts {
                     Section {
-                        Picker(selection: $input.frequency) { ForEach(PayFrequency.allCases) { text($0.rawValue).tag($0) } } label: { text(L10n.text("ui.pay_frequency.69918bf2")) }
+                        BrewMenuPicker(selection: $input.frequency) { ForEach(PayFrequency.allCases) { text($0.rawValue).tag($0) } } label: { text(L10n.text("ui.pay_frequency.69918bf2")) }
                         number(policy.effectiveEmploymentKind == .selfEmployed ? L10n.text("ui.business_profit_per_period_before_p.3a8b8f24") : L10n.text("ui.gross_pay_per_period.8050bbe1"), value: $input.amount)
                         number(L10n.text("ui.annual_bonus.59651e78"), value: $input.annualBonus)
                         number(L10n.text("ui.hours_per_week.6321dbb4"), value: $input.hoursPerWeek)
@@ -171,7 +171,7 @@ struct RegionalPayrollView: View {
                             Toggle(isOn: $input.hasPrivateHospitalCover) { text(L10n.text("ui.eligible_private_hospital_cover.a6ffa375")) }
                         }
                         if region == .singapore && policy.effectiveEmploymentKind == .employee {
-                            Picker(L10n.text("payroll.cpf"), selection: $input.cpfStatus) {
+                            BrewMenuPicker(L10n.text("payroll.cpf"), selection: $input.cpfStatus) {
                                 text("payroll.cpf_citizen").tag("citizen"); text(L10n.text("ui.permanent_resident_third_year_onwar.cab0e546")).tag("pr-third"); text("payroll.cpf_foreigner").tag("foreigner")
                             }
                         }
@@ -187,13 +187,15 @@ struct RegionalPayrollView: View {
                     withdrawableBenefitSection
                     Section {
                         if let result = estimate {
-                            LabeledContent { Text(money(result.annualGross)) } label: { text(L10n.text("ui.annual_gross_pay.c8ba8c11")) }
-                            LabeledContent { Text(money(result.annualIncomeTax)) } label: { text(L10n.text("ui.income_tax.de2ae4a1")) }
-                            LabeledContent { Text(money(result.annualRegionalTax)) } label: { text(L10n.text("ui.regional_income_tax.10b35ff3")) }
-                            LabeledContent { Text(money(result.employeeContributions)) } label: { text(L10n.text("ui.employee_contributions.f40a4a7f")) }
-                            LabeledContent { Text(money(result.employerContributions)) } label: { text(L10n.text("ui.employer_contributions.402dc5da")) }
-                            LabeledContent { Text(money(result.cashNet)) } label: { text(L10n.text("ui.estimated_annual_net.10ffab13")) }
-                            LabeledContent { Text(money(result.cashNet / 12)).foregroundStyle(model.appearance.theme.color) } label: { text(L10n.text("ui.estimated_monthly_net.5949c66d")) }
+                            VStack(spacing: 14) {
+                                LabeledContent { Text(money(result.annualGross)).foregroundStyle(.primary).monospacedDigit() } label: { text(L10n.text("ui.annual_gross_pay.c8ba8c11")) }
+                                LabeledContent { Text(money(result.annualIncomeTax)).foregroundStyle(.primary).monospacedDigit() } label: { text(L10n.text("ui.income_tax.de2ae4a1")) }
+                                LabeledContent { Text(money(result.annualRegionalTax)).foregroundStyle(.primary).monospacedDigit() } label: { text(L10n.text("ui.regional_income_tax.10b35ff3")) }
+                                LabeledContent { Text(money(result.employeeContributions)).foregroundStyle(.primary).monospacedDigit() } label: { text(L10n.text("ui.employee_contributions.f40a4a7f")) }
+                                LabeledContent { Text(money(result.employerContributions)).foregroundStyle(.primary).monospacedDigit() } label: { text(L10n.text("ui.employer_contributions.402dc5da")) }
+                                LabeledContent { Text(money(result.cashNet)).foregroundStyle(.primary).monospacedDigit() } label: { text(L10n.text("ui.estimated_annual_net.10ffab13")) }
+                                LabeledContent { Text(money(result.cashNet / 12)).foregroundStyle(.primary).monospacedDigit().fontWeight(.semibold) } label: { text(L10n.text("ui.estimated_monthly_net.5949c66d")) }
+                            }.padding(12).background(BrewDashboardSurface(appearance: model.appearance))
                         } else {
                             Text(estimateError).foregroundStyle(.orange)
                         }
@@ -213,7 +215,7 @@ struct RegionalPayrollView: View {
                 } header: { text(L10n.text("ui.official_sources.0d08e0a9")) }
             }
         }.formStyle(.grouped).buttonStyle(BrewButtonStyle()).toggleStyle(BrewToggleStyle())
-            .scrollContentBackground(.hidden).background(model.appearance.theme.canvas)
+            .scrollContentBackground(.hidden)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 VStack(spacing: 0) {
                     Divider()
@@ -223,7 +225,7 @@ struct RegionalPayrollView: View {
                             .buttonStyle(BrewButtonStyle(prominent: true))
                             .disabled(!model.access.settingsUnlocked || model.privacy.isPrivacyModeEnabled)
                     }.padding(14)
-                }.background(model.appearance.theme.canvas)
+                }.background(model.appearance.palette.surface.opacity(0.18))
             }
             .actionFeedback($message, isError: isError)
             .onChange(of: region) { _, value in
@@ -235,7 +237,7 @@ struct RegionalPayrollView: View {
     private var chinaRules: some View {
         Group {
             Section(L10n.text("ui.city_contribution_presets.24e8ec2f")) {
-                Picker(L10n.text("ui.city.317f75c9"), selection: Binding(get: { china.payroll.policy.cityTemplateID ?? "beijing" }, set: { id in
+                BrewMenuPicker(L10n.text("ui.city.317f75c9"), selection: Binding(get: { china.payroll.policy.cityTemplateID ?? "beijing" }, set: { id in
                     if let template = CityPayrollTemplates.all.first(where: { $0.id == id }) { china = template.applying(to: china) }
                 })) {
                     ForEach(CityPayrollTemplates.all) { Text(L10n.text($0.name)).tag($0.id) }
@@ -304,7 +306,7 @@ struct RegionalPayrollView: View {
     @ViewBuilder private var policyEditor: some View {
         if region == .custom {
             TextField(L10n.text("ui.city_jurisdiction.3c3b13f6"), text: $policy.city)
-            Picker(selection: $policy.currency) { ForEach(SupportedCurrency.allCases.filter { $0 != .system }) { Text($0.displayName).tag($0.rawValue) } } label: { text(L10n.text("ui.currency.6f11660c")) }
+            BrewMenuPicker(selection: $policy.currency) { ForEach(SupportedCurrency.allCases.filter { $0 != .system }) { Text($0.displayName).tag($0.rawValue) } } label: { text(L10n.text("ui.currency.6f11660c")) }
         } else {
             HStack {
                 InfoHelp(text: L10n.text("ui.the_country_module_applies_local_re.47683ccb")).frame(width: 18, height: 18)
@@ -369,7 +371,7 @@ struct RegionalPayrollView: View {
         LabeledContent {
             TextField("0", value: value, format: .number.grouping(.never).precision(.fractionLength(0 ... 2)))
                 .labelsHidden().accessibilityLabel(L10n.text(title))
-                .multilineTextAlignment(.trailing).textFieldStyle(.roundedBorder).frame(width: 155)
+                .multilineTextAlignment(.trailing).textFieldStyle(BrewTextFieldStyle()).frame(width: 155)
         } label: { text(title) }
     }
     private func apply() {

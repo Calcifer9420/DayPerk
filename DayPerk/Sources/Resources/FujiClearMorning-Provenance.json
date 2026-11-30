@@ -1,0 +1,28 @@
+{
+  "title": "South Wind, Clear Sky, from Thirty-Six Views of Mount Fuji",
+  "creator": "Katsushika Hokusai (1760–1849)",
+  "date": "early 1830s",
+  "collection": "The Cleveland Museum of Art",
+  "accessionNumber": "1930.189",
+  "source": "https://www.clevelandart.org/art/1930.189",
+  "originalImage": "https://openaccess-cdn.clevelandart.org/1930.189/1930.189_print.jpg",
+  "license": "CC0 1.0 Universal",
+  "licenseEvidence": "https://www.clevelandart.org/art/1930.189",
+  "openAccessPolicy": "https://www.clevelandart.org/open-access",
+  "legalCode": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "rightsEvidence": "The artwork page explicitly permits copying, modifying and distributing the work without permission. The museum Open Access policy identifies its high-resolution public-domain artwork images as CC0.",
+  "publicRepositoryRedistribution": true,
+  "commercialRedistribution": true,
+  "attributionRequired": false,
+  "sourcePixels": [
+    3400,
+    2329
+  ],
+  "bundledPixels": [
+    3400,
+    2329
+  ],
+  "bytes": 3613854,
+  "sha256": "cfcc5c5b94307bf8d97ba0a9dfe0374e0fb541b49f2939b6cd16b33b4e0aaaf2",
+  "presentation": "Exact original museum _print.jpg bytes preserved, including original paper margins; no recoloring, generated variants, resizing or cropping. Display-time crop is separate."
+}

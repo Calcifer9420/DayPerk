@@ -20,6 +20,11 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 
 final class LocalizationManager: ObservableObject {
     static let shared = LocalizationManager()
+    private static let bundles: [String: Bundle] = Dictionary(uniqueKeysWithValues: ["en", "zh-Hans", "zh-Hant", "ja", "ko", "fr", "de"].compactMap { code in
+        guard let path = Bundle.main.path(forResource: code, ofType: "lproj"), let bundle = Bundle(path: path) else { return nil }
+        return (code, bundle)
+    })
+    private let strings = NSCache<NSString, NSString>()
     @Published private(set) var currentLanguage: AppLanguage
     @Published private(set) var currentLocale: Locale
 
@@ -60,11 +65,13 @@ final class LocalizationManager: ObservableObject {
     }
 
     func string(for key: String, language: String) -> String {
+        let cacheKey = (language + ":" + key) as NSString
+        if let cached = strings.object(forKey: cacheKey) { return cached as String }
         for code in [language, "en"] {
-            guard let path = Bundle.main.path(forResource: code, ofType: "lproj"), let bundle = Bundle(path: path) else { continue }
+            guard let bundle = Self.bundles[code] else { continue }
             let missing = "\u{001F}dayperk-missing:" + key
             let result = bundle.localizedString(forKey: key, value: missing, table: "Localizable")
-            if result != missing { return result }
+            if result != missing { strings.setObject(result as NSString, forKey: cacheKey); return result }
         }
         return key
     }

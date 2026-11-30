@@ -28,7 +28,7 @@ struct WorkStatusTimeline {
             cursor = next
         }
         guard var bounds else { return nil }
-        // 跨夜班次可能越过业务日边界，连着记录的片段保留到实际结束；空档不追填。
+
         for segment in segments.filter({ $0.end > bounds.start && $0.seconds > 0 }).sorted(by: { $0.start < $1.start }) {
             if segment.start > bounds.end { break }
             if segment.end > bounds.end { bounds.end = segment.end }

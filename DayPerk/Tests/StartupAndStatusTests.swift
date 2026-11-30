@@ -79,7 +79,6 @@ struct StartupAndStatusTests {
             return Data(bytes: data, count: bitmap.bytesPerRow * bitmap.pixelsHigh)
         }
 
-        // 分别验证普通与 Retina 栅格，杯身区域逐像素一致，热气区域才有差异。
         for scale in [1, 2, 4] {
             #expect(try pixels(off, scale: scale, height: 14) == pixels(on, scale: scale, height: 14))
             #expect(try pixels(off, scale: scale, height: 20) != pixels(on, scale: scale, height: 20))

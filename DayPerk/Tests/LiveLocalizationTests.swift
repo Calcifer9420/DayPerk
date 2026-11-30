@@ -22,7 +22,7 @@ struct LiveLocalizationTests {
         defer { window.orderOut(nil); window.close() }
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("DayPerkLiveLanguageReview")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        // 同一个窗口连续切换，不能靠重新创建宿主绕过旧文案缓存。
+
         for language in [AppLanguage.english, .french, .german, .traditionalChinese, .japanese, .korean, .chinese] {
             manager.setLanguage(language)
             RunLoop.main.run(until: Date().addingTimeInterval(0.25)); host.layoutSubtreeIfNeeded()

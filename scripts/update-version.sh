@@ -1,5 +1,4 @@
 #!/bin/bash
-# 仅修改本地版本号，不创建提交、标签或执行推送。
 set -euo pipefail
 python3 - "$@" <<'PYTHON'
 import re, sys

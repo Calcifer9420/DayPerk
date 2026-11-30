@@ -1,6 +1,5 @@
 import Foundation
 
-/// 内部演示开关；公开源码始终关闭，样例文件由本机单独提供。
 enum LocalPreviewMode {
     static let enabled = false
     static let bundleIdentifier = "app.dayperk.local-preview"
@@ -11,7 +10,6 @@ enum LocalPreviewMode {
 
     static func requiresInitialSeed(defaults: any UserDataPreferences = UserDataStore.shared,
                                     bundleID: String? = Bundle.main.bundleIdentifier) -> Bool {
-        // 测试版也保留用户配置；只有首次启动且存储全空时才能铺样例。
         bundleID == bundleIdentifier && defaults.dictionaryRepresentation().isEmpty
     }
 
@@ -33,13 +31,12 @@ enum LocalPreviewMode {
         var overtimeMultiplier: Double?
     }
 
-    /// 必须先验证独立标识，再建立演示历史，禁止读写正式应用的域。
     static func prepare(_ seed: Seed, defaults: any UserDataPreferences = UserDataStore.shared,
                         bundleID: String? = Bundle.main.bundleIdentifier, now: Date = Date()) throws {
         guard permitsSampleData(bundleIdentifier: bundleID) else {
             throw DayPerkInputError(message: L10n.text("ui.sample_data_is_only_allowed_in_the.82793ddb"))
         }
-        // 仅演示域重置地区，避免沿用上次体验的海外配置；正式域已在入口拒绝。
+
         let regional = RegionalPayrollSettings(defaults: defaults)
         if let policyID = seed.policyID {
             guard let policy = PayrollCatalog.bundled.policies.first(where: { $0.id == policyID }) else {
@@ -131,19 +128,21 @@ enum LocalPreviewMode {
         }
         try model.saveConfiguration(config)
         if !model.usesChinaPayroll { model.currency.setCurrency(SupportedCurrency(rawValue: model.activeCurrencyCode) ?? .usd) }
-        model.payroll.records = []
+        var payrollRecords: [PayrollIncomeRecord] = []
         for offset in (1 ... max(1, seed.payrollMonths)).reversed() where offset <= seed.payrollMonths {
             guard let date = calendar.date(byAdding: .month, value: -offset, to: today) else { continue }
             var calculation = config.payroll
+            calculation.records = payrollRecords
             calculation.taxYear = calendar.component(.year, from: date)
             calculation.taxMonth = calendar.component(.month, from: date)
             let result = PayrollCalculator.calculate(grossMonthlyIncome: seed.monthlySalary + seed.allowance, configuration: calculation)
-            try model.upsertRecord(PayrollIncomeRecord(year: calculation.taxYear, month: calculation.taxMonth, isSalary: true,
+            payrollRecords = try DayPerkModel.upserting(PayrollIncomeRecord(year: calculation.taxYear, month: calculation.taxMonth, isSalary: true,
                 income: result.grossMonthlyIncome, paidTax: result.individualIncomeTax,
                 employeeDeductions: result.employeeSocialInsurance + result.housingFund, deductionsConfirmed: true,
                 personalSocialInsurance: result.employeeSocialInsurance, personalHousingFund: result.housingFund,
-                employerHousingFund: result.housingFund, housingFundConfirmed: true))
+                employerHousingFund: result.housingFund, housingFundConfirmed: true), into: payrollRecords)
         }
+        model.payroll.records = payrollRecords
         model.refreshHistoricalData()
         if !model.usesChinaPayroll, let estimate = model.regionalEstimate {
             var records: [RegionalIncomeRecord] = []

@@ -117,7 +117,6 @@ struct WorkAutomationTests {
     }
 }
 
-// 行为测试显式选择全开场景，避免默认值改变时掩盖联动回归。
 extension WorkAutomationRules {
     static var enabledForTesting: Self {
         Self(caffeineStartsWork: true, caffeineStopsWork: true, caffeineBuffer: true, lockPausesWork: true, unlockStartsWork: true,

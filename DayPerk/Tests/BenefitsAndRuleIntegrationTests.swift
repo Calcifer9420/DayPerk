@@ -4,7 +4,6 @@ import SwiftUI
 import Testing
 @testable import DayPerk
 
-/// 涉及模型单例和原生截图的检查只在独立文档宿主中运行。
 struct BenefitsAndRuleIntegrationTests {
     @MainActor @Test(.enabled(if: Bundle.main.bundleIdentifier == "app.dayperk.documentation.interaction"))
     func incomeCanBeEnteredAndSavedThroughTheNativeEditor() async throws {

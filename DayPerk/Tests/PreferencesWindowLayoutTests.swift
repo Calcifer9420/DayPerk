@@ -4,6 +4,17 @@ import Testing
 @testable import DayPerk
 
 struct PreferencesWindowLayoutTests {
+    @MainActor @Test func openingALightStyleCannotResetItsNativeControlsToDark() throws {
+        let window = NSWindow(contentRect: NSRect(origin: .zero, size: PreferencesWindowLayout.defaultSize),
+            styleMask: [.titled, .closable], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        defer { window.close() }
+        let view = NSHostingView(rootView: Text("test"))
+        PreferencesWindowLayout.install(view, in: window, appearance: BrewVisualStyle.ink.palette().appKitAppearance)
+        #expect(window.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .aqua)
+        #expect(view.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .aqua)
+    }
+
     @MainActor @Test func tallContentAndReplacementCannotResizeTheWindow() async throws {
         let window = NSWindow(contentRect: NSRect(origin: .zero, size: PreferencesWindowLayout.defaultSize),
             styleMask: [.titled, .closable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)

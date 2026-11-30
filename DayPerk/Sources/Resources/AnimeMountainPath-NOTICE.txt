@@ -1,0 +1,27 @@
+Mountain Path — Day
+Creator: heartpunch!
+Asset pack: Hand Painted Nature Backgrounds
+
+Original author and license statement:
+https://heartpunchstudio.itch.io/hand-painted-nature-backgrounds-pack
+Author's jam submission with a direct CC0 link:
+https://itch.io/jam/make-visual-novels-assets-jam/rate/3209159
+
+License: CC0 1.0 Universal (public-domain dedication).
+https://creativecommons.org/publicdomain/zero/1.0/
+Legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+The author states that these backgrounds were hand painted from scratch using
+digital art software. The asset page is marked "No generative AI was used".
+CC0 permits copying, modification and redistribution, including commercial
+distribution and inclusion of the original image in a public source repository.
+Attribution is not required; this notice preserves the source and authorship.
+
+Original download archive: Hand Painted Nature Backgrounds.zip
+Archive member: Hand Painted Nature Backgrounds/mountainpath_day.png
+Bundled rendition: 1920 x 1080 pixels; original PNG bytes unchanged.
+SHA-256: 38088e5176e159d64614782b8a809a4c270b3bdd66fb6b3af09623581b0a7f20
+
+The character sprites and UI in the author's demonstration screenshot are
+explicitly excluded from the pack and its license. They are not bundled here.
+No endorsement by the creator or itch.io is implied.

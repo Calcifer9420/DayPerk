@@ -1,6 +1,5 @@
 import Foundation
 
-/// 每种语言只读取一份 Localizable.strings；动态值通过占位符注入，不做文案片段替换。
 enum L10n {
     static func text(_ key: String) -> String { LocalizationManager.shared.localizedString(for: key) }
 

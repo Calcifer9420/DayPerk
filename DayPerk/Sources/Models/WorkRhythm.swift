@@ -22,7 +22,6 @@ struct DayWorkSchedule: Codable, Equatable {
         if breakMode == .timeRanges {
             rest = breakRanges.reduce(0) { $0 + max(0, min(split, $1.upperBound) - $1.lowerBound) }
         } else {
-            // 只有总休息时长时优先从后半段扣除；具体休息时段按实际交集计算。
             rest = max(0, restMinutes - (spanMinutes - split))
         }
         return max(0, min(referenceMinutes, split - rest))
@@ -44,7 +43,6 @@ struct DayWorkSchedule: Codable, Equatable {
     }
 }
 
-/// 按工作地的民用日期匹配；数组中靠前的规则优先，不改变当天是否需要上班。
 struct WorkScheduleRule: Codable, Equatable, Identifiable {
     var id = UUID()
     var name = ""
@@ -60,7 +58,6 @@ struct WorkScheduleRule: Codable, Equatable, Identifiable {
         return matchesRecurrence(day)
     }
 
-    /// 手动修正历史时只核对星期和周次，允许主动套用创建前的规则。
     func matchesRecurrence(_ day: String) -> Bool {
         guard enabled, intervalWeeks > 0,
               let date = ChinaHolidayCalendar.date(day), let anchor = ChinaHolidayCalendar.date(anchorDay) else { return false }
@@ -83,7 +80,6 @@ struct WorkScheduleRule: Codable, Equatable, Identifiable {
     }
 }
 
-/// 以锚点所在周的星期一为第一周，负数周差也保持稳定循环。
 struct WorkRhythm: Codable, Equatable {
     var enabled = false
     var anchorDay = "2026-01-05"
@@ -91,14 +87,22 @@ struct WorkRhythm: Codable, Equatable {
     var cycleDays: [Bool]?
     var daySchedules: [String: DayWorkSchedule]?
     var observesPublicHolidays: Bool?
-    // 可选字段让旧配置和旧备份继续使用统一时间；两种循环的键分开保留。
+
     var cycleSchedules: [String: DayWorkSchedule]?
     var scheduleRules: [WorkScheduleRule]?
 
     static func daySlot(_ index: Int) -> String { "day:\(index)" }
     static func weekSlot(_ index: Int, weekday: Int) -> String { "week:\(index):\(weekday)" }
 
-    /// 旧规则保留原记录；新规则只从创建当天起自动匹配，编辑和排序不重置生效日。
+    mutating func mergeSavedDaySchedules(from previous: [String: DayWorkSchedule]?, to saved: [String: DayWorkSchedule]?) {
+        let before = previous ?? [:], after = saved ?? [:]
+        let changed = Set(before.keys).union(after.keys).filter { before[$0] != after[$0] }
+        guard !changed.isEmpty else { return }
+        var merged = daySchedules ?? [:]
+        for key in changed { merged[key] = after[key] }
+        daySchedules = merged.isEmpty ? nil : merged
+    }
+
     mutating func startNewRules(comparedTo previous: WorkRhythm, on day: String) {
         guard var rules = scheduleRules else { return }
         for index in rules.indices {
@@ -111,7 +115,6 @@ struct WorkRhythm: Codable, Equatable {
         scheduleRules = rules
     }
 
-    /// 只调整顺序，按稳定标识保留规则内容和当前编辑对象。
     @discardableResult mutating func moveScheduleRule(_ id: UUID, to targetID: UUID) -> Bool {
         guard var rules = scheduleRules,
               let source = rules.firstIndex(where: { $0.id == id }),

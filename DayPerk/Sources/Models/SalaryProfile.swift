@@ -1,6 +1,5 @@
 import Foundation
 
-/// 个人资料的数据格式：字段名保持兼容，防止更新后丢失既有账本。
 struct SalaryProfile: Codable, Identifiable {
     var id = UUID()
     var name: String

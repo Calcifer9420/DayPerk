@@ -29,7 +29,7 @@ private struct ActionFeedback: ViewModifier {
         content.onChange(of: message) { _, text in
             guard !text.isEmpty else { return }
             ActionToastCenter.shared.show(text, isError: isError)
-            // 清空后再次点击同一个按钮也会重新提示。
+
             message = ""
         }
     }
@@ -45,10 +45,10 @@ private struct ActionToastHost: ViewModifier {
             if let toast = center.current {
                 HStack(spacing: 10) {
                     Image(systemName: toast.isError ? "exclamationmark.circle.fill" : "checkmark.circle.fill")
-                        .foregroundStyle(toast.isError ? Color.red : Color.green)
+                        .foregroundStyle(toast.isError ? appearance.palette.danger : appearance.palette.success)
                     Text(toast.text).foregroundStyle(.primary).fixedSize(horizontal: false, vertical: true)
                 }.font(.callout.weight(.medium)).padding(.horizontal, 18).padding(.vertical, 12)
-                    .background(appearance.theme.surface, in: RoundedRectangle(cornerRadius: 10))
+                    .background(appearance.palette.surface, in: RoundedRectangle(cornerRadius: 10))
                     .overlay(RoundedRectangle(cornerRadius: 10).stroke(.white.opacity(0.15)))
                     .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["action-toast"] = anchor }
                     .shadow(color: .black.opacity(0.25), radius: 12, y: 4)

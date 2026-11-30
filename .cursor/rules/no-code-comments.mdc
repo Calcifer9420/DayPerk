@@ -1,0 +1,6 @@
+---
+description: 本项目代码不写注释
+alwaysApply: true
+---
+
+遵守仓库根目录 AGENTS.md 的代码约定：代码、测试、脚本与配置文件不添加任何注释。

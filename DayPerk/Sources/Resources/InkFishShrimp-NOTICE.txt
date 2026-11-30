@@ -1,0 +1,15 @@
+The Pleasures of Fishes
+Zhou Dongqing, 1291
+The Metropolitan Museum of Art, New York, 47.18.10 (object 40393).
+From the Collection of A. W. Bahr, Purchase, Fletcher Fund, 1947
+Source artwork: https://www.metmuseum.org/art/collection/search/40393
+Object API: https://collectionapi.metmuseum.org/public/collection/v1/objects/40393
+The object API identifies the work as isPublicDomain=true.
+Specific official additional image: https://images.metmuseum.org/CRDImages/as/original/DP-18551-005.jpg
+Rights: CC0 1.0 / Public Domain under the Met Open Access policy.
+Policy: https://www.metmuseum.org/policies/image-resources
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+Original JPEG: 4000 x 1945 pixels; 1050707 bytes, preserved unchanged.
+SHA256: c2437d82867c5fb4bb427a85d0dd78ed900a5f09b7308a5eaf68fefbce91a76d
+This is one continuous original handscroll detail, not a collage of animals.
+No museum or artist endorsement of DayPerk is implied.

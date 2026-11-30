@@ -221,7 +221,7 @@ struct LeaveTests {
         #expect(value.referenceSeconds(for: "2026-11-23") == 6.5 * 3600)
         #expect(!value.isWithinWorkHours(date(23, 11), calendar: calendar))
         #expect(value.isWithinWorkHours(date(23, 15), calendar: calendar))
-        // 请假不改变原始时薪的月参考分母。
+
         #expect(value.monthlyReferenceSeconds(year: 2026, month: 11, calendar: calendar) == plan.monthlyReferenceSeconds(year: 2026, month: 11, calendar: calendar))
     }
 

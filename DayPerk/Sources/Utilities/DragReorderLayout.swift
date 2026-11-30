@@ -1,6 +1,5 @@
 import Foundation
 
-/// 拖动中保持原始布局，用整个条目的位移预览排序，松手后才写回条目顺序。
 struct DragReorderLayout {
     let source: Int
     let target: Int

@@ -1,5 +1,5 @@
-// DayPerk，许可条款见仓库 LICENSE。
-// !$*UTF8*$!
+
+
 {
 	archiveVersion = 1;
 	classes = {
@@ -7,170 +7,170 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-/* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		0ABF8FB12CA40C0C00C5F520 /* PBXContainerItemProxy */ = {
+
+
+
+		0ABF8FB12CA40C0C00C5F520   = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 0ABF8F952CA40C0900C5F520 /* Project object */;
+			containerPortal = 0ABF8F952CA40C0900C5F520  ;
 			proxyType = 1;
 			remoteGlobalIDString = 0ABF8F9C2CA40C0900C5F520;
 			remoteInfo = DayPerk;
 		};
-		0ABF8FBB2CA40C0C00C5F520 /* PBXContainerItemProxy */ = {
+		0ABF8FBB2CA40C0C00C5F520   = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 0ABF8F952CA40C0900C5F520 /* Project object */;
+			containerPortal = 0ABF8F952CA40C0900C5F520  ;
 			proxyType = 1;
 			remoteGlobalIDString = 0ABF8F9C2CA40C0900C5F520;
 			remoteInfo = DayPerk;
 		};
-/* End PBXContainerItemProxy section */
 
-/* Begin PBXFileReference section */
-		0ABF8F9D2CA40C0900C5F520 /* DayPerk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DayPerk.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		0ABF8FB02CA40C0C00C5F520 /* DayPerkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DayPerkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		0ABF8FBA2CA40C0C00C5F520 /* DayPerkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DayPerkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-/* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		0ABF8F9F2CA40C0900C5F520 /* DayPerk */ = {
+
+		0ABF8F9D2CA40C0900C5F520   = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DayPerk.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0ABF8FB02CA40C0C00C5F520   = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DayPerkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0ABF8FBA2CA40C0C00C5F520   = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DayPerkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+
+
+
+		0ABF8F9F2CA40C0900C5F520   = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Sources;
 			sourceTree = "<group>";
 		};
-		0ABF8FB32CA40C0C00C5F520 /* DayPerkTests */ = {
+		0ABF8FB32CA40C0C00C5F520   = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Tests;
 			sourceTree = "<group>";
 		};
-		0ABF8FBD2CA40C0C00C5F520 /* DayPerkUITests */ = {
+		0ABF8FBD2CA40C0C00C5F520   = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = UITests;
 			sourceTree = "<group>";
 		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
-/* Begin PBXFrameworksBuildPhase section */
-		0ABF8F9A2CA40C0900C5F520 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0ABF8FAD2CA40C0C00C5F520 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0ABF8FB72CA40C0C00C5F520 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
 
-/* Begin PBXGroup section */
+
+		0ABF8F9A2CA40C0900C5F520   = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0ABF8FAD2CA40C0C00C5F520   = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0ABF8FB72CA40C0C00C5F520   = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+
+
 		0ABF8F942CA40C0900C5F520 = {
 			isa = PBXGroup;
 			children = (
-				0ABF8F9F2CA40C0900C5F520 /* DayPerk */,
-				0ABF8FB32CA40C0C00C5F520 /* DayPerkTests */,
-				0ABF8FBD2CA40C0C00C5F520 /* DayPerkUITests */,
-				0ABF8F9E2CA40C0900C5F520 /* Products */,
+				0ABF8F9F2CA40C0900C5F520  ,
+				0ABF8FB32CA40C0C00C5F520  ,
+				0ABF8FBD2CA40C0C00C5F520  ,
+				0ABF8F9E2CA40C0900C5F520  ,
 			);
 			sourceTree = "<group>";
 		};
-		0ABF8F9E2CA40C0900C5F520 /* Products */ = {
+		0ABF8F9E2CA40C0900C5F520   = {
 			isa = PBXGroup;
 			children = (
-				0ABF8F9D2CA40C0900C5F520 /* DayPerk.app */,
-				0ABF8FB02CA40C0C00C5F520 /* DayPerkTests.xctest */,
-				0ABF8FBA2CA40C0C00C5F520 /* DayPerkUITests.xctest */,
+				0ABF8F9D2CA40C0900C5F520  ,
+				0ABF8FB02CA40C0C00C5F520  ,
+				0ABF8FBA2CA40C0C00C5F520  ,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-/* End PBXGroup section */
 
-/* Begin PBXNativeTarget section */
-		0ABF8F9C2CA40C0900C5F520 /* DayPerk */ = {
+
+
+		0ABF8F9C2CA40C0900C5F520   = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 0ABF8FC42CA40C0C00C5F520 /* Build configuration list for PBXNativeTarget "DayPerk" */;
+			buildConfigurationList = 0ABF8FC42CA40C0C00C5F520  ;
 			buildPhases = (
-				0ABF8F992CA40C0900C5F520 /* Sources */,
-				0ABF8F9A2CA40C0900C5F520 /* Frameworks */,
-				0ABF8F9B2CA40C0900C5F520 /* Resources */,
+				0ABF8F992CA40C0900C5F520  ,
+				0ABF8F9A2CA40C0900C5F520  ,
+				0ABF8F9B2CA40C0900C5F520  ,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				0ABF8F9F2CA40C0900C5F520 /* DayPerk */,
+				0ABF8F9F2CA40C0900C5F520  ,
 			);
 			name = DayPerk;
 			packageProductDependencies = (
 			);
 			productName = DayPerk;
-			productReference = 0ABF8F9D2CA40C0900C5F520 /* DayPerk.app */;
+			productReference = 0ABF8F9D2CA40C0900C5F520  ;
 			productType = "com.apple.product-type.application";
 		};
-		0ABF8FAF2CA40C0C00C5F520 /* DayPerkTests */ = {
+		0ABF8FAF2CA40C0C00C5F520   = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 0ABF8FC72CA40C0C00C5F520 /* Build configuration list for PBXNativeTarget "DayPerkTests" */;
+			buildConfigurationList = 0ABF8FC72CA40C0C00C5F520  ;
 			buildPhases = (
-				0ABF8FAC2CA40C0C00C5F520 /* Sources */,
-				0ABF8FAD2CA40C0C00C5F520 /* Frameworks */,
-				0ABF8FAE2CA40C0C00C5F520 /* Resources */,
+				0ABF8FAC2CA40C0C00C5F520  ,
+				0ABF8FAD2CA40C0C00C5F520  ,
+				0ABF8FAE2CA40C0C00C5F520  ,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				0ABF8FB22CA40C0C00C5F520 /* PBXTargetDependency */,
+				0ABF8FB22CA40C0C00C5F520  ,
 			);
 			fileSystemSynchronizedGroups = (
-				0ABF8FB32CA40C0C00C5F520 /* DayPerkTests */,
+				0ABF8FB32CA40C0C00C5F520  ,
 			);
 			name = DayPerkTests;
 			packageProductDependencies = (
 			);
 			productName = DayPerkTests;
-			productReference = 0ABF8FB02CA40C0C00C5F520 /* DayPerkTests.xctest */;
+			productReference = 0ABF8FB02CA40C0C00C5F520  ;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		0ABF8FB92CA40C0C00C5F520 /* DayPerkUITests */ = {
+		0ABF8FB92CA40C0C00C5F520   = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 0ABF8FCA2CA40C0C00C5F520 /* Build configuration list for PBXNativeTarget "DayPerkUITests" */;
+			buildConfigurationList = 0ABF8FCA2CA40C0C00C5F520  ;
 			buildPhases = (
-				0ABF8FB62CA40C0C00C5F520 /* Sources */,
-				0ABF8FB72CA40C0C00C5F520 /* Frameworks */,
-				0ABF8FB82CA40C0C00C5F520 /* Resources */,
+				0ABF8FB62CA40C0C00C5F520  ,
+				0ABF8FB72CA40C0C00C5F520  ,
+				0ABF8FB82CA40C0C00C5F520  ,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				0ABF8FBC2CA40C0C00C5F520 /* PBXTargetDependency */,
+				0ABF8FBC2CA40C0C00C5F520  ,
 			);
 			fileSystemSynchronizedGroups = (
-				0ABF8FBD2CA40C0C00C5F520 /* DayPerkUITests */,
+				0ABF8FBD2CA40C0C00C5F520  ,
 			);
 			name = DayPerkUITests;
 			packageProductDependencies = (
 			);
 			productName = DayPerkUITests;
-			productReference = 0ABF8FBA2CA40C0C00C5F520 /* DayPerkUITests.xctest */;
+			productReference = 0ABF8FBA2CA40C0C00C5F520  ;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
-/* End PBXNativeTarget section */
 
-/* Begin PBXProject section */
-		0ABF8F952CA40C0900C5F520 /* Project object */ = {
+
+
+		0ABF8F952CA40C0900C5F520   = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
@@ -190,7 +190,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 0ABF8F982CA40C0900C5F520 /* Build configuration list for PBXProject "DayPerk" */;
+			buildConfigurationList = 0ABF8F982CA40C0900C5F520  ;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -208,80 +208,80 @@
 			packageReferences = (
 			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 0ABF8F9E2CA40C0900C5F520 /* Products */;
+			productRefGroup = 0ABF8F9E2CA40C0900C5F520  ;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				0ABF8F9C2CA40C0900C5F520 /* DayPerk */,
-				0ABF8FAF2CA40C0C00C5F520 /* DayPerkTests */,
-				0ABF8FB92CA40C0C00C5F520 /* DayPerkUITests */,
+				0ABF8F9C2CA40C0900C5F520  ,
+				0ABF8FAF2CA40C0C00C5F520  ,
+				0ABF8FB92CA40C0C00C5F520  ,
 			);
 		};
-/* End PBXProject section */
 
-/* Begin PBXResourcesBuildPhase section */
-		0ABF8F9B2CA40C0900C5F520 /* Resources */ = {
+
+
+		0ABF8F9B2CA40C0900C5F520   = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		0ABF8FAE2CA40C0C00C5F520 /* Resources */ = {
+		0ABF8FAE2CA40C0C00C5F520   = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		0ABF8FB82CA40C0C00C5F520 /* Resources */ = {
+		0ABF8FB82CA40C0C00C5F520   = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-/* End PBXResourcesBuildPhase section */
 
-/* Begin PBXSourcesBuildPhase section */
-		0ABF8F992CA40C0900C5F520 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0ABF8FAC2CA40C0C00C5F520 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0ABF8FB62CA40C0C00C5F520 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXSourcesBuildPhase section */
 
-/* Begin PBXTargetDependency section */
-		0ABF8FB22CA40C0C00C5F520 /* PBXTargetDependency */ = {
+
+		0ABF8F992CA40C0900C5F520   = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0ABF8FAC2CA40C0C00C5F520   = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0ABF8FB62CA40C0C00C5F520   = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+
+
+		0ABF8FB22CA40C0C00C5F520   = {
 			isa = PBXTargetDependency;
-			target = 0ABF8F9C2CA40C0900C5F520 /* DayPerk */;
-			targetProxy = 0ABF8FB12CA40C0C00C5F520 /* PBXContainerItemProxy */;
+			target = 0ABF8F9C2CA40C0900C5F520  ;
+			targetProxy = 0ABF8FB12CA40C0C00C5F520  ;
 		};
-		0ABF8FBC2CA40C0C00C5F520 /* PBXTargetDependency */ = {
+		0ABF8FBC2CA40C0C00C5F520   = {
 			isa = PBXTargetDependency;
-			target = 0ABF8F9C2CA40C0900C5F520 /* DayPerk */;
-			targetProxy = 0ABF8FBB2CA40C0C00C5F520 /* PBXContainerItemProxy */;
+			target = 0ABF8F9C2CA40C0900C5F520  ;
+			targetProxy = 0ABF8FBB2CA40C0C00C5F520  ;
 		};
-/* End PBXTargetDependency section */
 
-/* Begin XCBuildConfiguration section */
-		0ABF8FC22CA40C0C00C5F520 /* Debug */ = {
+
+
+		0ABF8FC22CA40C0C00C5F520   = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -342,7 +342,7 @@
 			};
 			name = Debug;
 		};
-		0ABF8FC32CA40C0C00C5F520 /* Release */ = {
+		0ABF8FC32CA40C0C00C5F520   = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -395,7 +395,7 @@
 			};
 			name = Release;
 		};
-		0ABF8FC52CA40C0C00C5F520 /* Debug */ = {
+		0ABF8FC52CA40C0C00C5F520   = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -431,7 +431,7 @@
 			};
 			name = Debug;
 		};
-		0ABF8FC62CA40C0C00C5F520 /* Release */ = {
+		0ABF8FC62CA40C0C00C5F520   = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -466,7 +466,7 @@
 			};
 			name = Release;
 		};
-		0ABF8FC82CA40C0C00C5F520 /* Debug */ = {
+		0ABF8FC82CA40C0C00C5F520   = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -485,7 +485,7 @@
 			};
 			name = Debug;
 		};
-		0ABF8FC92CA40C0C00C5F520 /* Release */ = {
+		0ABF8FC92CA40C0C00C5F520   = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -504,7 +504,7 @@
 			};
 			name = Release;
 		};
-		0ABF8FCB2CA40C0C00C5F520 /* Debug */ = {
+		0ABF8FCB2CA40C0C00C5F520   = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -522,7 +522,7 @@
 			};
 			name = Debug;
 		};
-		0ABF8FCC2CA40C0C00C5F520 /* Release */ = {
+		0ABF8FCC2CA40C0C00C5F520   = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -540,50 +540,50 @@
 			};
 			name = Release;
 		};
-/* End XCBuildConfiguration section */
 
-/* Begin XCConfigurationList section */
-		0ABF8F982CA40C0900C5F520 /* Build configuration list for PBXProject "DayPerk" */ = {
+
+
+		0ABF8F982CA40C0900C5F520   = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				0ABF8FC22CA40C0C00C5F520 /* Debug */,
-				0ABF8FC32CA40C0C00C5F520 /* Release */,
+				0ABF8FC22CA40C0C00C5F520  ,
+				0ABF8FC32CA40C0C00C5F520  ,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0ABF8FC42CA40C0C00C5F520 /* Build configuration list for PBXNativeTarget "DayPerk" */ = {
+		0ABF8FC42CA40C0C00C5F520   = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				0ABF8FC52CA40C0C00C5F520 /* Debug */,
-				0ABF8FC62CA40C0C00C5F520 /* Release */,
+				0ABF8FC52CA40C0C00C5F520  ,
+				0ABF8FC62CA40C0C00C5F520  ,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0ABF8FC72CA40C0C00C5F520 /* Build configuration list for PBXNativeTarget "DayPerkTests" */ = {
+		0ABF8FC72CA40C0C00C5F520   = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				0ABF8FC82CA40C0C00C5F520 /* Debug */,
-				0ABF8FC92CA40C0C00C5F520 /* Release */,
+				0ABF8FC82CA40C0C00C5F520  ,
+				0ABF8FC92CA40C0C00C5F520  ,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0ABF8FCA2CA40C0C00C5F520 /* Build configuration list for PBXNativeTarget "DayPerkUITests" */ = {
+		0ABF8FCA2CA40C0C00C5F520   = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				0ABF8FCB2CA40C0C00C5F520 /* Debug */,
-				0ABF8FCC2CA40C0C00C5F520 /* Release */,
+				0ABF8FCB2CA40C0C00C5F520  ,
+				0ABF8FCC2CA40C0C00C5F520  ,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-/* End XCConfigurationList section */
+
 
 
 
 
 	};
-	rootObject = 0ABF8F952CA40C0900C5F520 /* Project object */;
+	rootObject = 0ABF8F952CA40C0900C5F520  ;
 }

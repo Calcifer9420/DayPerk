@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// 日期入口统一跟随主题，日历只负责选日期，不改排班或结算数据。
 struct BrewDatePicker: View {
     var title: String
     @Binding var selection: Date
@@ -40,7 +39,7 @@ struct BrewDatePicker: View {
             }.fixedSize()
         }.buttonStyle(BrewButtonStyle()).accessibilityLabel(title)
             .accessibilityValue(label(selection, template: monthsOnly ? "yMMMM" : "yMMMd"))
-            .popover(isPresented: $presented, arrowEdge: .bottom) { calendarPanel }
+            .popover(isPresented: $presented, arrowEdge: .bottom) { calendarPanel.presentationBackground(.clear) }
     }
     var calendarPanel: some View {
         VStack(spacing: 14) {
@@ -80,14 +79,15 @@ struct BrewDatePicker: View {
                     .labelStyle(.iconOnly).help(L10n.text("ui.cancel.2cd0f3be")).keyboardShortcut(.cancelAction)
             }
         }.padding(16).frame(width: 312)
-            .foregroundStyle(.primary).background(appearance.theme.canvas)
-            .preferredColorScheme(.dark).tint(appearance.theme.color).buttonStyle(BrewButtonStyle())
+
+            .foregroundStyle(.primary).background(BrewSecondarySurface(level: appearance.style == .cubism ? 2 : 1))
+            .preferredColorScheme(appearance.palette.scheme).tint(appearance.palette.color).buttonStyle(BrewButtonStyle())
     }
     private var dayGrid: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 4) {
             ForEach(0 ..< 7) { index in
                 Text(localizedCalendar.veryShortStandaloneWeekdaySymbols[(index + 1) % 7])
-                    .font(.caption).foregroundStyle(.secondary).frame(height: 22)
+                    .font(.caption).foregroundStyle(appearance.style == .cubism ? Color.primary : Color.secondary).frame(height: 22)
             }
             ForEach(Array(Self.days(in: month, calendar: localizedCalendar).enumerated()), id: \.offset) { _, date in
                 if let date {
@@ -95,9 +95,9 @@ struct BrewDatePicker: View {
                     Button { choose(date) } label: {
                         Text(String(localizedCalendar.component(.day, from: date))).monospacedDigit()
                             .frame(maxWidth: .infinity).frame(height: 32)
-                            .foregroundStyle(selected ? Color.black : .primary)
-                            .background(selected ? appearance.theme.color : .clear, in: RoundedRectangle(cornerRadius: 7))
-                            .overlay(RoundedRectangle(cornerRadius: 7).stroke(localizedCalendar.isDateInToday(date) ? appearance.theme.color : .clear))
+                            .foregroundStyle(selected ? appearance.palette.onAccent : .primary)
+                            .background(selected ? appearance.palette.color : .clear, in: BrewContour(style: appearance.style))
+                            .overlay(BrewContour(style: appearance.style).stroke(localizedCalendar.isDateInToday(date) ? appearance.palette.color : .clear))
                     }.buttonStyle(.plain).disabled(!isAllowed(date)).opacity(isAllowed(date) ? 1 : 0.25)
                         .accessibilityLabel(label(date, template: "yMMMMdEEEE"))
                         .accessibilityAddTraits(selected ? .isSelected : [])
@@ -113,8 +113,8 @@ struct BrewDatePicker: View {
                 Button { choose(date) } label: {
                     Text(localizedCalendar.shortStandaloneMonthSymbols[number - 1]).lineLimit(1)
                         .frame(maxWidth: .infinity).frame(height: 32)
-                        .foregroundStyle(selected ? Color.black : appearance.theme.color)
-                        .background(appearance.theme.color.opacity(selected ? 1 : 0.1), in: RoundedRectangle(cornerRadius: 7))
+                        .foregroundStyle(selected ? appearance.palette.onAccent : appearance.palette.color)
+                        .background(appearance.palette.color.opacity(selected ? 1 : 0.1), in: BrewContour(style: appearance.style))
                 }.buttonStyle(.plain).disabled(!isAllowed(date))
                     .accessibilityAddTraits(selected ? .isSelected : [])
             }

@@ -1,9 +1,7 @@
-// DayPerk，许可条款见仓库 LICENSE。
 import Foundation
 import LocalAuthentication
 import SwiftUI
 
-/// 仅保存显示和有效期偏好；验证结果只驻留内存，不保存或接触系统密码。
 final class SalaryAccessController: ObservableObject {
     static let durationKey = "salaryAuthorizationSeconds"
     static let maximumDuration = 9999 * 3600 + 3599
@@ -79,7 +77,6 @@ final class SalaryAccessController: ObservableObject {
     }
 
     func handleSystemInterruption() {
-        // 手动锁定模式不因息屏或睡眠提前撤回，限时授权仍沿用系统中断保护。
         if authenticatedUntil != .distantFuture { lockAll() }
     }
 
@@ -141,7 +138,6 @@ final class SalaryAccessController: ObservableObject {
             dashboardProtected = true
             defaults.set(true, forKey: "salaryDashboardProtected")
         } else if dashboardProtected {
-            // 关闭保护始终重新验证，不能复用已打开页面的解锁状态。
             verify(L10n.text("ui.turn_off_authentication_protection.b7092b4e")) {
                 self.dashboardProtected = false
                 self.defaults.set(false, forKey: "salaryDashboardProtected")
@@ -176,7 +172,7 @@ final class SalaryAccessController: ObservableObject {
                 completion(nil)
             } catch { completion(error) }
         }
-        // 重置也不能绕过“展示敏感信息”的验证要求。
+
         if privacy.isPrivacyModeEnabled { verify(L10n.text("display.reset_auth"), success: apply) }
         else { apply() }
     }
@@ -227,7 +223,7 @@ final class SalaryAccessController: ObservableObject {
                 } else {
                     self.authenticationMessage = L10n.text("ui.not_unlocked_please_try_again.1c83719a")
                 }
-                // 系统验证结束会异步交还焦点；避免迟到的失焦事件收起原界面。
+
                 self.authenticationInteractionUntil = self.now().addingTimeInterval(1)
                 self.authenticationDidFinish?()
                 self.isAuthenticating = false

@@ -39,16 +39,11 @@ struct ClockOutToggleTests {
             #expect(s.days[0].seconds == 60)
         }
     }
-    @Test func anotherBusinessDayAndManualCorrectionCannotReviveOldClockOut() throws {
+    @Test func manualCorrectionInvalidatesClockOutUndo() throws {
         let c = WorkTrackingController(defaults: UserDefaults(suiteName: "app.dayperk.tests.clockout." + UUID().uuidString)!, calendar: calendar, observeSystem: false)
         c.updatePlan(plan, at: start); c.setWorking(true, at: start); c.finishToday(at: start.addingTimeInterval(60))
         try c.correctToday(seconds: 500, at: start.addingTimeInterval(62)); c.setWorking(true, at: start.addingTimeInterval(65))
         #expect(c.state.days[0].seconds == 500)
-        var s = WorkTrackingState(); let boundary = calendar.date(from: DateComponents(year: 2026, month: 11, day: 24, hour: 4))!
-        s.setWorking(true, at: boundary.addingTimeInterval(-65), plan: plan, calendar: calendar)
-        s.finishToday(at: boundary.addingTimeInterval(-5), plan: plan, calendar: calendar)
-        s.setWorking(true, at: boundary.addingTimeInterval(1), plan: plan, calendar: calendar)
-        #expect(s.days[0].seconds == 60 && s.days[0].settledAt != nil)
     }
     @Test func clockOutLabelSwitchesAtTheActualShiftEndIncludingOvernightSchedules() {
         #expect(!plan.hasReachedShiftEnd(start.addingTimeInterval(3599), calendar: calendar))

@@ -1,0 +1,20 @@
+{
+  "title": "Autumn Mountains",
+  "artist": "Dong Qichang (Chinese, 1555–1636)",
+  "period": "Ming dynasty (1368–1644)",
+  "collection": "The Metropolitan Museum of Art",
+  "accessionNumber": "1989.363.101",
+  "creditLine": "Bequest of John M. Crawford Jr., 1988",
+  "source": "https://www.metmuseum.org/art/collection/search/51872",
+  "metadata": "https://collectionapi.metmuseum.org/public/collection/v1/objects/51872",
+  "image": "https://images.metmuseum.org/CRDImages/as/original/DP-35743-002.jpg",
+  "license": "CC0-1.0",
+  "isPublicDomain": true,
+  "licenseEvidence": "https://www.metmuseum.org/policies/image-resources",
+  "sourcePixels": [2421, 4000],
+  "sourceBytes": 2513139,
+  "sha256": "964a5b6eb046573785650fece53714cc9ddddff176ccc98d109c20fa3e120866",
+  "sourceUnmodified": true,
+  "runtimeCrop": {"x": 0.17, "y": 0.25, "width": 0.67, "height": 0.70},
+  "presentation": "Original Chinese hanging-scroll composition retained without montage; native decoding limits the longest edge to 3840 pixels, removes the mounting and upper inscription, and converts paper color to neutral ink transparency on a white canvas."
+}

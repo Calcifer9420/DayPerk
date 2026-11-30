@@ -207,10 +207,11 @@ struct DayPerkConfigurationTests {
     }
 
     @Test func nonsensitivePagesDoNotRequireWholePageUnlockAndThemesArePersistent() {
-        #expect(!PreferencePage.salary.requiresWholePageUnlock)
-        #expect(!PreferencePage.today.requiresWholePageUnlock)
-        #expect(!PreferencePage.statistics.requiresWholePageUnlock)
-        #expect(PreferencePage.history.requiresWholePageUnlock)
+        for page in [PreferencePage.salary, .today, .statistics] {
+            #expect(!page.blocksContent(dataLocked: false, salaryUnlocked: false))
+        }
+        #expect(!CorrectionTab.workTime.blocksContent(dataLocked: false, salaryUnlocked: false))
+        #expect(CorrectionTab.income.blocksContent(dataLocked: false, salaryUnlocked: false))
         let store = defaults()
         let appearance = AppearanceSettings(defaults: store)
         #expect(BrewTheme.allCases.count >= 10)
@@ -244,7 +245,7 @@ struct DayPerkConfigurationTests {
         #expect(StatusBarPresentation.amount(123, privateMode: false, isWorking: false).isEmpty)
         #expect(StatusBarPresentation.amount(123, privateMode: false, isWorking: false, hideWhenPaused: false) == "123")
         #expect(StatusBarPresentation.amount(123, privateMode: true, isWorking: true).isEmpty)
-        #expect(PreferencePage.salary.containsSalaryData && PreferencePage.history.containsSalaryData && PreferencePage.today.containsSalaryData && PreferencePage.statistics.containsSalaryData)
+        #expect(PreferencePage.salary.containsSalaryData && PreferencePage.today.containsSalaryData && PreferencePage.statistics.containsSalaryData)
         #expect(!PreferencePage.work.containsSalaryData && !PreferencePage.display.containsSalaryData)
     }
 

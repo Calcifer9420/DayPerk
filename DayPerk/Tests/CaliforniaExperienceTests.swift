@@ -21,7 +21,7 @@ struct CaliforniaExperienceTests {
         let calendar = model.workCalendar, now = Date()
         let today = model.businessPlan.businessDayStart(for: now, calendar: calendar)
         var config = model.configuration
-        // 演示假日加班使用明确登记，休息日不伪装成普通工作日。
+
         if !model.businessPlan.isWorkday(today, calendar: calendar) { config.overtimeDates[WorkPlan.dayKey(today, calendar: calendar)] = 2 }
         for offset in stride(from: -12, through: -150, by: -28) {
             let date = calendar.date(byAdding: .day, value: offset, to: today)!

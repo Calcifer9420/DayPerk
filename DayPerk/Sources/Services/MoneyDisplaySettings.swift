@@ -1,7 +1,6 @@
 import Combine
 import Foundation
 
-/// 货币只影响显示；税务计算继续按对应规则使用的币种执行。
 final class MoneyDisplaySettings: ObservableObject {
     static let shared = MoneyDisplaySettings()
     @Published private(set) var currentCurrency: SupportedCurrency
@@ -34,7 +33,6 @@ final class MoneyDisplaySettings: ObservableObject {
         UserDataStore.shared.set(menuBarDecimalPlaces, forKey: "menuBarDecimalPlaces")
     }
 
-    /// 仅消除显示精度下的正负零，非零值保留原始精度供后续计算。
     static func normalizedForDisplay(_ amount: Double, decimalPlaces: Int) -> Double {
         guard amount.isFinite else { return 0 }
         let scale = pow(10.0, Double(min(2, max(0, decimalPlaces))))

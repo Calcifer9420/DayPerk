@@ -166,7 +166,7 @@ struct WorkScheduleRulesTests {
         var plan = WorkPlan(dateOverrides: ["2026-11-26": false], defaultDailyExpectedIncome: 800, referenceSeconds: 8 * 3600, rhythm: rhythm)
         plan.rhythm.daySchedules = ["2026-11-27": DayWorkSchedule(startMinute: 540, endMinute: 1020, breakMinutes: 60)]
         #expect(plan.regularWorkdays(year: 2026, month: 11, calendar: calendar) == 20)
-        // 21 个工作日：4 个周五及 2 个隔周周三各少 2 小时，节假日少 8 小时，指定日再加回 1 小时。
+
         #expect(plan.monthlyReferenceSeconds(year: 2026, month: 11, calendar: calendar) == 149 * 3600)
         #expect(plan.expectedIncome(for: "2026-11-04", calendar: calendar) == 800)
         #expect(plan.expectedIncome(for: "2026-11-11", calendar: calendar) == 800)

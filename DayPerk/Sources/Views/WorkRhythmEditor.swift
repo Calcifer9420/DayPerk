@@ -40,11 +40,12 @@ struct WorkRhythmEditor: View {
         }
         if rhythm.enabled {
             BrewDatePicker(title: L10n.text(rhythm.cycleDays == nil ? "ui.first_cycle_week.e2fadb6d" : "ui.first_cycle_day.17a01630"), selection: anchor, calendar: calendar)
-            Picker(selection: Binding(get: { rhythm.cycleDays != nil }, set: { value in
+            BrewSegmentedControl(title: L10n.text("ui.repeat_by.b63c4b31"), selection: Binding(get: { rhythm.cycleDays != nil }, set: { value in
                 if value != (rhythm.cycleDays != nil) { rhythm.cycleDays = value ? [true, false] : nil; editingCycleSlot = nil }
-            })) {
-                title(L10n.text("ui.weeks.cf64435f")).tag(false); title(L10n.text("ui.days.e08c0aa8")).tag(true)
-            } label: { title(L10n.text("ui.repeat_by.b63c4b31")) }.pickerStyle(.segmented)
+            }), options: [
+                .init(value: false, title: L10n.text("ui.weeks.cf64435f")),
+                .init(value: true, title: L10n.text("ui.days.e08c0aa8")),
+            ])
             if let days = rhythm.cycleDays {
                 HStack {
                     title("ui.cycle_days.04e5bae5")
@@ -137,7 +138,7 @@ struct WorkRhythmEditor: View {
         } label: {
             Text(custom.map(\.timeSummary) ?? L10n.text("schedule.default_hours"))
                 .font(.system(size: 10)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.75)
-                .foregroundStyle(custom == nil ? Color.secondary : AppearanceSettings.shared.theme.color)
+                .foregroundStyle(custom == nil ? Color.secondary : AppearanceSettings.shared.palette.color)
                 .frame(maxWidth: .infinity, minHeight: 20)
         }.buttonStyle(.plain).disabled(!enabled).opacity(enabled ? 1 : 0.35)
             .accessibilityLabel(cycleSlotTitle(slot) + ": " + L10n.text("schedule.edit_hours"))
@@ -180,7 +181,6 @@ struct DayScheduleEditor: View {
     }
 }
 
-/// 日期、循环和规则共用一套时间编辑，休息时段与跨午夜校验保持一致。
 struct DayWorkScheduleFields: View {
     @Binding var schedule: DayWorkSchedule
     var calendar: Calendar
@@ -190,9 +190,8 @@ struct DayWorkScheduleFields: View {
     }
     var body: some View {
             ScheduleTimeRange(startTitle: "ui.shift_starts.a9a90d2f", endTitle: "ui.shift_ends.03ef2368", start: time($schedule.startMinute), end: time($schedule.endMinute))
-            Picker(L10n.text("ui.break_mode.0cbad458"), selection: $schedule.breakMode) {
-                ForEach(WorkBreakMode.allCases, id: \.self) { Text(L10n.text($0.rawValue)).tag($0) }
-            }.pickerStyle(.segmented)
+            BrewSegmentedControl(title: L10n.text("ui.break_mode.0cbad458"), selection: $schedule.breakMode,
+                options: WorkBreakMode.allCases.map { .init(value: $0, title: L10n.text($0.rawValue)) })
             if schedule.breakMode == .totalHours {
                 LabeledContent(L10n.text("ui.daily_reference_break.8e206a2b")) {
                     TextField("", value: Binding(get: { Double(schedule.breakMinutes) / 60 }, set: {
@@ -221,7 +220,6 @@ struct DayWorkScheduleFields: View {
     }
 }
 
-/// 标签紧跟各自的时间，避免表单把开始时间挤到结束标签旁边。
 struct ScheduleTimeRange: View {
     var startTitle: String
     var endTitle: String

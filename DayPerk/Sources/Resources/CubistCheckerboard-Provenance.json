@@ -1,0 +1,24 @@
+{
+  "title": "Glass and Checkerboard",
+  "creator": "Juan Gris",
+  "creatorDates": "1887–1927",
+  "date": "c. 1917",
+  "collection": "National Gallery of Art, Washington, Woodner Collection. Gift of Dian Woodner, 2017.122.1",
+  "source": "https://www.nga.gov/artworks/166491-glass-and-checkerboard",
+  "digitization": "Courtesy National Gallery of Art, Washington",
+  "license": "CC0 1.0; Public Domain",
+  "download": "https://api.nga.gov/iiif/d4ca2b12-bdf1-4360-a3de-4fb2b1927481/full/full/0/default.jpg",
+  "bundledPixels": [
+    4096,
+    3056
+  ],
+  "bytes": 2978098,
+  "sha256": "4023d8377c283bc287486ae49c4e6b53f889916b03650385e3bb7f6dd8657b61",
+  "sourcePixels": [
+    4096,
+    3056
+  ],
+  "fileLicenseEvidence": "https://www.nga.gov/artworks/166491-glass-and-checkerboard",
+  "licenseEvidence": "https://www.nga.gov/terms-and-notices",
+  "presentation": "Downloaded JPEG preserved byte-for-byte. The project does not recolor, resize, sharpen, or crop the bundled source file; presentation may use native aspect-preserving fill."
+}

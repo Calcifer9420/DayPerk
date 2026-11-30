@@ -1,4 +1,4 @@
-// 界面文本与动态模板；各语言使用相同资源键。
+
 "11 novembre" = "Armistice";
 "14 juillet" = "Fête nationale";
 "1er janvier" = "Jour de l’An";
@@ -419,8 +419,8 @@
 "ui.1_2.d4b085ae" = "Fonds logement salarié %1$@ CNY %2$@";
 "ui.1_2_3.40e21d2f" = "%2$@/%1$@ · %3$@";
 "ui.1_2_3_4.6f872eb4" = "%1$@\nPlage : %2$@ heures\n− Pauses de référence : %3$@ heures\n= Référence du jour : %4$@ heures\n\nLes horaires règlent le taux. Le suivi enregistre le temps réel";
-"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "La journée commence par défaut à 04:00 ; le travail antérieur compte pour la veille. Les règles recalculent le jour courant, les jours clos attendent une actualisation manuelle. Changer la limite ne déplace pas l’historique enregistré";
-"ui.a_positive_balance_is_time_value_ga.546054ae" = "Un solde positif représente du temps gagné, un solde négatif des heures non rémunérées. Les dates futures affichent un solde nul et les totaux s’arrêtent à aujourd’hui. Ces montants ne sont pas des versements de salaire.";
+"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "La journée commence à 04:00 par défaut ; le travail antérieur compte pour la veille. Une session continue reste rattachée à sa journée initiale après cette limite. Une reprise dans le délai anti-erreur configuré conserve cette journée ; une reprise après ce délai commence la journée courante. Les changements de salaire recalculent la journée active. Les journées closes restent inchangées jusqu’au recalcul manuel de l’historique. Modifier cette limite ne déplace pas les enregistrements sauvegardés.";
+"ui.a_positive_balance_is_time_value_ga.546054ae" = "Solde positif : Payé pour lever le pied\nSolde négatif : Heures sup non payées";
 "ui.a_total_break_duration_affects_the.d22ff989" = "La pause totale sert au taux horaire sans fixer d’heure. Pour exclure le déjeuner de la liaison caféine, définissez des créneaux de pause";
 "ui.about_employer_rates.8b284cdc" = "À propos des taux patronaux";
 "ui.accidental_tap_protection.2367f5df" = "Protection contre les fausses manipulations";
@@ -621,7 +621,7 @@
 "ui.enrolled_in_kiwisaver.fa6e5125" = "Adhésion à KiwiSaver";
 "ui.enter_a_benefit_name_and_a_valid_no.cef26c0d" = "Saisissez un nom de revenu et un montant mensuel valide supérieur ou égal à zéro.";
 "ui.enter_a_complete_number_without_cur.9f19b108" = "Saisissez un nombre complet, sans symbole monétaire ni pourcentage";
-"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "La durée doit être valide et inférieure ou égale à une journée";
+"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "Saisissez une durée valide entre 0 et 9999:59:59.";
 "ui.enter_a_valid_hire_date_for_bonus_p.a008c8cd" = "Indiquez une date d’embauche valide pour le prorata de prime";
 "ui.enter_and_confirm_your_assessed_con.96b4e38d" = "Renseignez et confirmez vos cotisations réelles avant d’estimer le revenu indépendant";
 "ui.enter_eligible_rent_mortgage_educat.f08b9f10" = "Saisissez les déductions admissibles pour loyer, prêt, éducation ou dépendance. Laissez zéro si inconnu. Les mois passés se saisissent séparément ; les documents fiscaux font foi";
@@ -784,7 +784,7 @@
 "ui.pay_church_tax.533dbad1" = "Payer l’impôt religieux";
 "ui.pay_data_protection.2684cbc1" = "Protection des données salariales";
 "ui.pay_frequency.69918bf2" = "Fréquence de paie";
-"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "Avancer au jour travaillé précédent";
+"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "Avancer la paie en cas de jour férié ou de repos";
 "ui.pay_package_includes_employer_super.b4e4d83b" = "Le package inclut la retraite patronale";
 "ui.pay_schedule.40744a36" = "Calendrier de paie";
 "ui.payday.3ea9afa9" = "Paie de ce mois";
@@ -949,7 +949,7 @@
 "ui.use_fixed_monthly_employer_amount.ea656a87" = "Montant mensuel fixe pour l’employeur";
 "ui.use_generic_calculation.c4c4898b" = "Utiliser le calcul générique";
 "ui.use_image_background.bf07114a" = "Utiliser l’image de fond";
-"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "Le calendrier inclut fériés, reports et jours personnalisés. Les heures supplémentaires ne changent pas la paie. Un jour dépassant la fin du mois devient le dernier jour. Seule la date attendue change, sans modifier mois salarial ou impôt payé";
+"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "Le calendrier inclut fériés, reports et jours personnalisés. Les heures supplémentaires ne changent pas la paie. Seule la date attendue change, sans modifier mois salarial ou impôt payé";
 "ui.utc_offset.3784056b" = "Fuseau horaire manuel";
 "ui.verified.efbe0e16" = "(vérifié)";
 "ui.vertical_position.63e59c9a" = "Position verticale";
@@ -1032,7 +1032,7 @@
 "靛蓝" = "Indigo";
 "鸢尾紫" = "Violet iris";
 
-// 请假
+
 "leave.title" = "Congés";
 "leave.paid" = "Payé";
 "leave.unpaid" = "Sans solde";
@@ -1062,7 +1062,7 @@
 "leave.unpaid_time" = "Congés sans solde";
 "leave.report_help" = "• Les congés sont affichés en jours ; une demi-journée vaut 0,5 jour\n• Un congé payé conserve le revenu ; sans solde, sa part est déduite\n• Le travail vient du chronomètre et n’inclut pas les heures de congé";
 
-"schedule.title" = "Horaires et congés";
+"schedule.title" = "Travail et paie";
 
 "linking.title" = "Anti-veille et suivi automatique";
 
@@ -1340,7 +1340,7 @@
 
 "benefits.demo_item" = "Aide aux talents";
 
-"correction.title" = "Corriger les données";
+"correction.title" = "Corrections et historique";
 
 "correction.choose_date" = "Choisir une date";
 
@@ -1370,7 +1370,7 @@
 
 "correction.invalid_dates" = "Choisissez une période valide se terminant au plus tard aujourd’hui.";
 
-"correction.invalid_record" = "Choisissez une date passée ou aujourd’hui et une durée maximale de 24 heures.";
+"correction.invalid_record" = "Choisissez aujourd’hui ou une date antérieure et une durée entre 0 et 9999:59:59.";
 
 "correction.currency_mismatch" = "Ce relevé utilise une autre devise. Sélectionnez d’abord sa région de paie.";
 
@@ -1438,3 +1438,43 @@
 "schedule.day_arrangement_help" = "Le travail de rattrapage est réservé aux jours de repos ou de congé. Le nouveau planning remplace l’ancien ; le retour au planning par défaut ne rétablit pas les congés remplacés.";
 
 "dashboard.showcase_help" = "Partager uniquement l’écart du jour dans le panneau flottant. La paie et les heures restent masquées ; l’écart l’est aussi si la valeur du temps ne dépasse pas 10 % du revenu attendu.";
+
+
+"style.title" = "Style visuel";
+"style.active" = "Style prédéfini";
+"style.scope" = "Choisissez un style pour les couleurs, le fond et la forme des commandes.";
+"style.custom_only" = "Passez en apparence personnalisée avant d’importer une image.";
+"style.selected" = "Sélectionné";
+"style.custom.title" = "Personnalisé";
+"style.custom.detail" = "Vos couleurs et votre fond";
+"style.cyberpunk.title" = "Ville cyberpunk";
+"style.cyberpunk.detail" = "Néons · angles biseautés";
+"style.monet.title" = "Postimpressionnisme";
+"style.monet.detail" = "Nuit étoilée · Chemin nocturne · Cadres translucides";
+"style.ink.title" = "Peinture à l’encre";
+"style.ink.detail" = "Montagnes à l’encre · Eaux brumeuses · Commandes papier";
+"style.gothic.title" = "Vitraux gothiques";
+"style.gothic.detail" = "Arcs brisés · Lumière colorée · Interrupteurs précieux";
+"style.ukiyoe.title" = "Vagues ukiyo-e";
+"style.ukiyoe.detail" = "Œuvre de Hokusai · Bleu de Prusse · Papier gravé";
+"style.anime.title" = "Croquis manga";
+"style.anime.detail" = "Sentier peint · Ciel ouvert · Commandes arrondies";
+"style.artDeco.title" = "Art déco";
+"style.artDeco.detail" = "Marqueterie en losanges · Laiton · Commandes à gradins";
+"style.bauhaus.title" = "Bauhaus";
+"style.bauhaus.detail" = "Rouge, jaune, bleu · Cercle, carré, triangle";
+"style.porcelain.title" = "Porcelaine bleu et blanc";
+"style.porcelain.detail" = "Émail blanc · Fines craquelures · Rinceaux bleu pâle";
+"style.diner.title" = "Western";
+"style.diner.detail" = "Cinéma western · Plaques de cuir · Fins liserés de laiton";
+
+"style.artNouveau.title" = "Cubisme";
+"style.artNouveau.detail" = "Nature morte · Plans collés · Cadres ocre";
+"style.persian.title" = "Motifs persans";
+"style.persian.detail" = "Bordure de tapis · Motifs boteh · Émail";
+
+"correction.work_time_tab" = "Heures et horaires";
+
+"correction.income_tab" = "Revenus passés";
+
+"correction.records_help" = "Corrigez les heures enregistrées et les anciens horaires, ou ajoutez les revenus et retenues de vos fiches de paie. Les revenus passés nécessitent une authentification.";

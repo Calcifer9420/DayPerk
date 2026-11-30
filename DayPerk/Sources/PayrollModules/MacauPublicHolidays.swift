@@ -1,9 +1,7 @@
 import Foundation
 
-/// 自行计算法定公众假期，不复制政府入口网站的日历编排或仅适用于公务员的豁免、补假。
 enum MacauPublicHolidays {
     static func days(year: Int) throws -> [RegionalHoliday] {
-        // 与内置薪酬、节假日资料的有效年度一致；新年度需核查清明和冬至日期后扩展。
         guard [2026, 2027].contains(year) else { throw DayPerkInputError(message: L10n.text("holiday.year_unavailable")) }
         var calendar = Calendar(identifier: .gregorian); calendar.timeZone = TimeZone(identifier: "Asia/Macau")!
         var chinese = Calendar(identifier: .chinese); chinese.timeZone = calendar.timeZone
@@ -25,7 +23,7 @@ enum MacauPublicHolidays {
             let parts = chinese.dateComponents([.month, .day, .isLeapMonth], from: date)
             if parts.isLeapMonth != true, let name = lunarNames["\(parts.month!)-\(parts.day!)"] { add(date, name) }
         }
-        // 格里高利历复活节计算，耶稣受难日和复活节前日分别提前两天、一天。
+
         let a = year % 19, b = year / 100, c = year % 100
         let d = b / 4, e = b % 4, f = (b + 8) / 25, g = (b - f + 1) / 3
         let h = (19 * a + b - d - g + 15) % 30, i = c / 4, k = c % 4

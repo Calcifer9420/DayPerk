@@ -28,7 +28,7 @@ extension WorkStatusDefinition {
             }
             return true
         }
-        // 原生菜单会把模板符号统一着色，实色图保留用户选择的颜色。
+
         image.isTemplate = false
         return image
     }
@@ -102,13 +102,13 @@ struct WorkStatusSettingsView: View {
                 }
             }
             Section {
-                TextField(L10n.text("workstatus.name"), text: $name).textFieldStyle(.roundedBorder).disabled(editingID == WorkStatusDefinition.rest.id)
+                TextField(L10n.text("workstatus.name"), text: $name).textFieldStyle(BrewTextFieldStyle()).disabled(editingID == WorkStatusDefinition.rest.id)
                 HStack(spacing: 10) {
                     Text(L10n.text("workstatus.kind"))
-                    Picker(L10n.text("workstatus.kind"), selection: $isWorking) {
-                        Text(L10n.text("workstatus.working")).tag(true)
-                        Text(L10n.text("workstatus.nonworking")).tag(false)
-                    }.labelsHidden().pickerStyle(.segmented).fixedSize()
+                    BrewSegmentedControl(title: L10n.text("workstatus.kind"), selection: $isWorking, options: [
+                        .init(value: true, title: L10n.text("workstatus.working")),
+                        .init(value: false, title: L10n.text("workstatus.nonworking")),
+                    ], showsLabel: false).fixedSize()
                         .disabled(editingID == WorkStatusDefinition.rest.id)
                     Spacer(minLength: 24)
                     Text(L10n.text("workstatus.color"))
@@ -201,8 +201,8 @@ struct WorkStatusSettingsView: View {
             }.padding(.vertical, 10).padding(.horizontal, 6)
             if index < statuses.count - 1 { Divider() }
         }
-        .background(draggingID == status.id ? appearance.theme.surface : .clear, in: RoundedRectangle(cornerRadius: 8))
-        .overlay(RoundedRectangle(cornerRadius: 8).stroke(appearance.theme.color.opacity(draggingID == status.id ? 0.9 : 0), lineWidth: 2))
+        .background(draggingID == status.id ? appearance.palette.surface : .clear, in: RoundedRectangle(cornerRadius: 8))
+        .overlay(RoundedRectangle(cornerRadius: 8).stroke(appearance.palette.color.opacity(draggingID == status.id ? 0.9 : 0), lineWidth: 2))
         .shadow(color: .black.opacity(draggingID == status.id ? 0.24 : 0), radius: 8, y: 4)
     }
 
@@ -235,6 +235,7 @@ struct WorkStatusSettingsView: View {
 
 struct WorkStatusStatisticsView: View {
     @ObservedObject var controller: WorkStatusController
+    @ObservedObject private var appearance = AppearanceSettings.shared
     var interval: DateInterval
     var plan: WorkPlan
     var days: [WorkDayTotal]
@@ -244,6 +245,7 @@ struct WorkStatusStatisticsView: View {
     var selectionBounds: ClosedRange<Date>? = nil
     var snapshotDate: Date? = nil
     @Environment(\.locale) private var locale
+    @Environment(\.brewPaletteOverride) private var paletteOverride
     @State private var hoveredStatus: String?
     @State private var hoveredSegment: UUID?
     var body: some View {
@@ -327,7 +329,14 @@ struct WorkStatusStatisticsView: View {
                         calendar: calendar, hoveredStatus: $hoveredStatus, hoveredSegment: $hoveredSegment)
                 }
             }.padding(18)
-                .background(AppearanceSettings.shared.theme.surface, in: RoundedRectangle(cornerRadius: 12))
+                .background {
+                    if appearance.style == .custom && !appearance.usesBackgroundImage {
+                        RoundedRectangle(cornerRadius: 12).fill((paletteOverride ?? appearance.palette).surface)
+                    } else {
+                        BrewSurface(appearance: appearance)
+                            .opacity((paletteOverride ?? appearance.palette).isDark ? 0.54 : 0.62)
+                    }
+                }
                 .onChange(of: interval) { _, _ in hoveredStatus = nil; hoveredSegment = nil }
         }
 

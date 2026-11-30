@@ -533,7 +533,7 @@
 "schedule.calendar" = "工作日曆";
 "schedule.one_on_one_off" = "上一休一";
 "schedule.tab" = "工作安排";
-"schedule.title" = "工作安排與休假";
+"schedule.title" = "工作與發薪安排";
 "seniorAllowance" = "65 歲起豁免額";
 "settings.language_display_theme" = "語言顯示與主題";
 "standardDeductionRate" = "收入固定扣減比例";
@@ -559,8 +559,8 @@
 "ui.1_2.d4b085ae" = "個人公積金 %1$@ 元%2$@";
 "ui.1_2_3.40e21d2f" = "%1$@ 年 %2$@ 月 · %3$@";
 "ui.1_2_3_4.6f872eb4" = "%1$@\n上下班跨度 %2$@ 小時\n− 參考休息 %3$@ 小時\n= 每日參考計費 %4$@ 小時\n\n取自防休眠與自動計費設定，僅用於折算時薪。實際工時由工作開關記錄。";
-"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "預設凌晨 04:00 開始新的一天。此前的工作計入前一天。修改薪酬參數後，當天已記錄的時長立即按新參數重算；已結束日期保持結算結果，只有手動刷新曆史才重新計算。修改分日時間不會移動已經儲存的歷史記錄。";
-"ui.a_positive_balance_is_time_value_ga.546054ae" = "差額為正：賺回時間價值；差額為負：無償加班。未來日期差額為零，彙總只算到今天；金額不代表薪資已入帳。";
+"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "預設凌晨 04:00 為一天開始時間，此前的工作計入前一天。連續計費跨過該時間仍歸原工作日；關閉後在設定的防誤觸時長內重開仍接著原日，超過該時長再開啟才計入新一天。修改薪酬參數會重算目前計費日；已結束日期只在手動重新整理歷史時重算。修改分日時間不會移動已儲存的歷史記錄。";
+"ui.a_positive_balance_is_time_value_ga.546054ae" = "差額為正：輕鬆賺到\n差額為負：無薪加班";
 "ui.a_total_break_duration_affects_the.d22ff989" = "總休息時長用於折算時薪，不指定具體休息時刻，因此無法自動識別午休。若需咖啡因聯動避開午休，請改選指定休息時段。";
 "ui.about_employer_rates.8b284cdc" = "單位比例說明";
 "ui.accidental_tap_protection.2367f5df" = "計時防誤觸";
@@ -761,7 +761,7 @@
 "ui.enrolled_in_kiwisaver.fa6e5125" = "參加 KiwiSaver";
 "ui.enter_a_benefit_name_and_a_valid_no.cef26c0d" = "請填寫收入名稱和有效的非負每月金額。";
 "ui.enter_a_complete_number_without_cur.9f19b108" = "請填寫完整的數字；不要輸入貨幣符號或百分號。";
-"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "計時須為一天以內的有效時長。";
+"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "工時須為 0 至 9999:59:59 範圍內的有效時長。";
 "ui.enter_a_valid_hire_date_for_bonus_p.a008c8cd" = "請填寫有效的年終獎折算入職日期。";
 "ui.enter_and_confirm_your_assessed_con.96b4e38d" = "請先按帳單填寫並確認個人繳費，再估算獨立執業收入";
 "ui.enter_eligible_rent_mortgage_educat.f08b9f10" = "租房、房貸、子女教育、贍養老人等符合條件的專項附加扣除填寫於此；不清楚先填 0。歷史月份可分別補錄，最終以稅務記錄為準。";
@@ -924,7 +924,7 @@
 "ui.pay_church_tax.533dbad1" = "繳納教會稅";
 "ui.pay_data_protection.2684cbc1" = "薪資隱私保護";
 "ui.pay_frequency.69918bf2" = "計薪週期";
-"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "遇休息日提前到最近工作日";
+"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "遇假日或休息日提前發薪";
 "ui.pay_package_includes_employer_super.b4e4d83b" = "薪酬包已包含單位養老金";
 "ui.pay_schedule.40744a36" = "發薪安排";
 "ui.payday.3ea9afa9" = "本月發薪日";
@@ -1089,7 +1089,7 @@
 "ui.use_fixed_monthly_employer_amount.ea656a87" = "單位繳費按固定月金額";
 "ui.use_generic_calculation.c4c4898b" = "改用通用計算規則";
 "ui.use_image_background.bf07114a" = "啓用圖片背景";
-"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "按工作日曆判斷，包含節假日、調休和自定義工作日；個人登記加班不會改變發薪日。固定日期超過當月天數時按月底處理。此項記錄預計發薪時間，不改變工資所屬月或實際已繳稅額。";
+"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "按工作日曆判斷，包含節假日、調休和自定義工作日；個人登記加班不會改變發薪日。此項記錄預計發薪時間，不改變工資所屬月或實際已繳稅額。";
 "ui.utc_offset.3784056b" = "手動設定時區";
 "ui.verified.efbe0e16" = "（已核對）";
 "ui.vertical_position.63e59c9a" = "上下位置";
@@ -1298,7 +1298,7 @@
 
 "benefits.demo_item" = "人才補貼";
 
-"correction.title" = "修正資料";
+"correction.title" = "資料修正與補登";
 
 "correction.choose_date" = "選擇日期";
 
@@ -1328,7 +1328,7 @@
 
 "correction.invalid_dates" = "請選擇今天或以前的有效日期範圍。";
 
-"correction.invalid_record" = "請選擇今天或以前的日期，工時不能超過 24 小時。";
+"correction.invalid_record" = "請選擇今天或以前的日期，工時須在 0 至 9999:59:59 之間。";
 
 "correction.currency_mismatch" = "該日使用其他幣別，請先切換到對應的薪酬地區。";
 
@@ -1396,3 +1396,43 @@
 "schedule.day_arrangement_help" = "調休上班僅適用於原本休息或休假的日期。新安排會覆蓋舊安排；恢復預設時不會恢復已覆蓋的休假。";
 
 "dashboard.showcase_help" = "浮窗只顯示今日價值差額，薪資和工時均遮蓋；時間價值不超過期望收入的 10% 時，差額也會遮蓋。";
+
+
+"style.title" = "風格";
+"style.active" = "使用主題風格";
+"style.scope" = "選擇一套風格，同時更換配色、背景與控制項造型。";
+"style.custom_only" = "請先切換至自訂外觀，再匯入圖片。";
+"style.selected" = "已選取";
+"style.custom.title" = "自訂";
+"style.custom.detail" = "自行選擇主題色與背景";
+"style.cyberpunk.title" = "賽博都市";
+"style.cyberpunk.detail" = "霓虹描邊 · 切角控制項";
+"style.monet.title" = "後印象";
+"style.monet.detail" = "星月夜 · 夜行路 · 透光畫框";
+"style.ink.title" = "水墨";
+"style.ink.detail" = "墨色山岸 · 煙波水面 · 紙白控制項";
+"style.gothic.title" = "哥德彩窗";
+"style.gothic.detail" = "尖拱金框 · 彩窗透光 · 寶石開關";
+"style.ukiyoe.title" = "浮世繪";
+"style.ukiyoe.detail" = "北齋原畫 · 普魯士藍 · 木版留白";
+"style.anime.title" = "動漫手繪";
+"style.anime.detail" = "手繪山徑 · 輕透晴空 · 圓潤控制項";
+"style.artDeco.title" = "摩登裝飾";
+"style.artDeco.detail" = "菱形鑲嵌 · 黃銅金線 · 階梯控制項";
+"style.bauhaus.title" = "包浩斯";
+"style.bauhaus.detail" = "紅黃藍 · 圓方三角 · 無襯線字";
+"style.porcelain.title" = "青花雅韻";
+"style.porcelain.detail" = "冷白瓷釉 · 細膩開片 · 淡青纏枝";
+"style.diner.title" = "西部牛仔";
+"style.diner.detail" = "西部膠片 · 皮革牌面 · 黃銅細邊";
+
+"style.artNouveau.title" = "立體主義";
+"style.artNouveau.detail" = "多視角靜物 · 拼紙切面 · 赭色畫框";
+"style.persian.title" = "波斯紋飾";
+"style.persian.detail" = "地毯花框 · 彎頭水滴紋 · 金邊釉色";
+
+"correction.work_time_tab" = "工時與排班";
+
+"correction.income_tab" = "歷史收入";
+
+"correction.records_help" = "在這裡修正已記錄的工時、調整過去的排班，或補登薪資單上的實際收入與扣款。歷史收入須驗證身分後查看。";

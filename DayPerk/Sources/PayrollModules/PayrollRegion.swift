@@ -215,7 +215,6 @@ final class RegionalPayrollSettings: ObservableObject {
         return values
     }
 
-    /// 只把旧版已选择的公积金提取额转为固定手填收入，之后不再随缴费联动。
     func migrateHousingFundIncome(monthlyAmount: Double, currency: String) throws {
         let key = Self.benefitKey(region: .china, currency: currency)
         var values = withdrawableBenefits(region: .china, currency: currency)

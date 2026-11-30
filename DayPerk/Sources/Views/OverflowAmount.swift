@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// 仅溢出时循环滚动；隐私模式传入圆点，不在视图中保留原金额。
 struct OverflowAmount: View {
     let text: String
     var size: CGFloat
@@ -16,7 +15,7 @@ struct OverflowAmount: View {
     }
 
     private var label: some View {
-        Text(text).font(.system(size: size, weight: weight == .medium ? .medium : .semibold)).monospacedDigit().fixedSize()
+        Text(text).font(.system(size: size, weight: weight == .medium ? .medium : .semibold)).monospacedDigit().fontDesign(.default).fixedSize()
     }
 
     var body: some View {
@@ -39,7 +38,6 @@ struct OverflowAmount: View {
                     if inside {
                         manualOffset = min(max(0, length - geometry.size.width), MarqueeOffset.value(textWidth: length, elapsed: Date().timeIntervalSince(started)))
                     } else {
-                        // 从手动停留的位置继续，不跳回金额开头。
                         started = Date().addingTimeInterval(-1.2 - manualOffset / 28)
                     }
                     hovering = inside
@@ -80,8 +78,6 @@ private struct AmountScrollInput: NSViewRepresentable {
     }
 }
 
-/// 面板内的纸屑和彩带：两侧短促喷出，顶部错峰落下，空气阻力减缓落速。
-/// 自行绘制矢量纸片，不使用图片、第三方素材或系统外的粒子窗口。
 enum ClockOutConfetti {
     static let duration = 5.8
     private static let colors: [Color] = [
@@ -122,7 +118,7 @@ enum ClockOutConfetti {
             particle.opacity = min(1, max(0, (duration - elapsed) / 0.65))
             particle.translateBy(x: position.x, y: position.y)
             particle.rotate(by: .radians(phase + age * (ribbon ? 0.7 : 2.1) * (left ? 1 : -1)))
-            // 翻转时看到纸边，正反面明暗交替，避免所有纸片像平面的发光方块。
+
             let flip = cos(phase + age * (ribbon ? 2.2 : 5.0))
             particle.scaleBy(x: max(0.16, abs(flip)), y: 1)
             let color = colors[Int(random(index, 8) * Double(colors.count)) % colors.count]
@@ -145,7 +141,6 @@ enum ClockOutConfetti {
     }
 
     private static func drawRibbon(in context: GraphicsContext, color: Color, length: Double, width: Double, phase: Double) {
-        // 连续曲线构成卷曲彩带；分段明暗表现转折，不用散点拼接。
         let count = 12
         let amplitude = 4.5
         func center(_ y: Double) -> Double { sin(y / length * .pi * 2.3 + phase) * amplitude }
@@ -174,7 +169,6 @@ struct ClockOutCelebrationState {
     func retainsMenuAmount(at date: Date) -> Bool { menuAmountWasVisible && date >= started && date < endsAt }
 }
 
-/// 播放生命周期由共享的下班状态管理，菜单栏和礼花同时结束。
 struct ClockOutCelebration: View {
     let started: Date
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

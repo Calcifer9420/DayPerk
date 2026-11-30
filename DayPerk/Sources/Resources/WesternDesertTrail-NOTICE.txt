@@ -1,0 +1,12 @@
+WesternDesertTrail
+Original generated artwork for DayPerk.
+Generator: Built-in image_gen
+Created with a text-to-image Built-in image_gen call.
+An invented late-nineteenth-century American West scene with a restrained color 35mm film photographic treatment.
+Not a historical photograph, museum scan, reproduced film frame, CC0 asset, or Public Domain asset.
+No specific film, recognizable actor, or third-party reference photograph was supplied.
+Use of generated output follows the applicable generation-service terms.
+The complete generation and any edit prompts are preserved in WesternDesertTrail-Prompt.txt and WesternDesertTrail-Provenance.json.
+Selected output PNG preserved byte-for-byte without local re-encoding or retouching.
+Dimensions: 1536 x 1024 pixels
+SHA256: 1b37da5423bdf4f869f3a63c8cd4d6203975cfdf4543ce4d87ee949f3df6e68b

@@ -1,7 +1,5 @@
-// DayPerk，许可条款见仓库 LICENSE。
 import Foundation
 
-/// 保留既有键名前缀与编码方式，不迁移或删除用户历史配置。
 final class UserDefaultsRepository<T: Codable> {
     private let keyPrefix: String
     init(keyPrefix: String) { self.keyPrefix = keyPrefix }

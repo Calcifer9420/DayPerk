@@ -12,7 +12,7 @@ struct WorkStatusDefinition: Codable, Equatable, Identifiable {
     var usesPresetName: Bool {
         guard let name else { return true }
         guard Self.presets.contains(where: { $0.id == id }) else { return false }
-        // 旧版改颜色时可能保存了内置译名，显示时仍跟随语言，不改用户自定名称。
+
         return AppLanguage.allCases.contains { $0 != .system && LocalizationManager.shared.string(for: "workstatus.preset." + id, language: $0.rawValue) == name }
     }
     var title: String { usesPresetName ? L10n.text("workstatus.preset." + id) : name! }
@@ -73,7 +73,6 @@ struct WorkStatusData: Codable, Equatable {
     static func invalid() -> DayPerkInputError { DayPerkInputError(message: L10n.text("workstatus.invalid")) }
 }
 
-/// 记录在岗期间的工作与休息；切换类型通过现有计费入口联动，不追填历史。
 final class WorkStatusController: ObservableObject {
     static let storageKey = "dayperkWorkStatusV1"
     @Published private(set) var data: WorkStatusData
@@ -142,7 +141,7 @@ final class WorkStatusController: ObservableObject {
         var next = data
         if let index = next.definitions.firstIndex(where: { $0.id == id }) {
             let definition = next.definitions[index]
-            // 内置名称未改动时保留翻译键，改颜色或类型不会把当前译名写死。
+
             next.definitions[index].name = definition.isRest || (definition.usesPresetName && name == definition.title) ? nil : name
             next.definitions[index].colorHex = colorHex
             next.definitions[index].countsAsWork = next.definitions[index].isRest ? false : isWorking
@@ -189,7 +188,6 @@ final class WorkStatusController: ObservableObject {
     }
 
     private func requestWorking(at now: Date) {
-        // 计费状态会发布中间步骤，联动完成前保留用户刚选的具体状态。
         requestingWorkChange = true
         workingRequested?(data.selected.isWorking, now)
         requestingWorkChange = false

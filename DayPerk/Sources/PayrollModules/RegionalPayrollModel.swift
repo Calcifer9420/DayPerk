@@ -8,7 +8,7 @@ extension DayPerkModel {
             let periods = input.frequency.periods(hoursPerWeek: input.hoursPerWeek)
             if periods > 0 { input.amount = max(0, input.amount - unpaidLeave * 12 / periods) }
         }
-        // 加班只增加当年应税工资，不重算已声明的固定缴费基数。
+
         let policy = regional.selectedPolicy
         let baseline = try InternationalPayrollCalculator().estimate(input: input, policy: policy)
         guard extraMonthly > 0 else { return baseline }
@@ -33,7 +33,7 @@ extension DayPerkModel {
         guard parts.count == 3, let date = c.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12)) else { return 0 }
         let days = workdays(year: parts[0], month: parts[1])
         let baseline = regionalBasis()
-        // 登记加班日同样有基础工时预算；倍率影响加班报酬，不放大可白赚的时间。
+
         let hasReferenceBudget = tracking.plan.isScheduledWorkday(date, calendar: c) || overtimeDates[day.id] != nil
         let value = hasReferenceBudget && days > 0 ? baseline / Double(days) * (activeLeave(for: day.id)?.payableFraction ?? 1) : 0
         return PayrollCalculator.money(value)
@@ -42,10 +42,10 @@ extension DayPerkModel {
     func refreshRegionalPayroll(refreshHistory: Bool, leaveChangedDays: Set<String> = [], updateCurrentDay: Bool = false) {
         do {
             let calendar = workCalendar
-            let business = tracking.plan.businessDayStart(for: Date(), calendar: calendar)
+            let business = businessDate
             let year = calendar.component(.year, from: business), month = calendar.component(.month, from: business)
             let policy = regional.selectedPolicy
-            // 超出政策适用年份时保留时长，金额归零并明确提示，避免沿用过期税率。
+
             let civilKey = WorkPlan.dayKey(business, calendar: calendar)
             guard policy.country == .custom || (civilKey >= policy.validFrom && civilKey <= policy.validThrough) else {
                 throw DayPerkInputError(message: L10n.text("ui.the_selected_policy_does_not_cover.be4d7242"))

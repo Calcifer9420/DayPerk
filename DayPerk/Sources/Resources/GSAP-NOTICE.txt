@@ -4,5 +4,13 @@ GSAP Standard "No Charge" License
 https://gsap.com/standard-license/
 https://gsap.com/community/standard-license/
 
-GSAP is used only to play DayPerk's bundled payday celebration. No animation editor or external service is included. The original copyright and license-link header remains in PaydayGSAP.js.
+GSAP is used only to play DayPerk's bundled payday celebration. No animation editor or external service is included. The original copyright, author, and license-link notice is preserved below.
 The standard license permits commercial digital-interface use at no charge and restricts competing visual animation-building products. GSAP retains its own license and is not covered by DayPerk's PolyForm license.
+
+Original GSAP distribution notice:
+GSAP 3.15.0
+https://gsap.com
+
+@license Copyright 2026, GreenSock. All rights reserved.
+Subject to the terms at https://gsap.com/standard-license.
+@author: Jack Doyle, jack@greensock.com

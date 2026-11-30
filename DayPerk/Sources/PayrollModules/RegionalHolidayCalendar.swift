@@ -18,7 +18,6 @@ struct RegionalHolidaySnapshot: Codable {
     var holidays: [RegionalHoliday]
 }
 
-/// 下载内容只有公共国家、年份和日期，不上传工时或薪酬。
 final class RegionalHolidayCalendar: ObservableObject {
     static let shared = RegionalHolidayCalendar()
     @Published private(set) var snapshots: [RegionalHolidaySnapshot]
@@ -42,7 +41,7 @@ final class RegionalHolidayCalendar: ObservableObject {
     func days(country: String, subdivision: String) -> [RegionalHoliday] {
         snapshots.filter { $0.country == country }.flatMap(\.holidays).filter { day in
             day.types.contains("Public") && (day.counties == nil || day.counties?.contains(subdivision) == true)
-                // Nager 将南坎特伯雷与基督城共用省码；基督城不放南部的 Dominion Day。
+
                 && !(country == "NZ" && subdivision == "NZ-CAN" && day.localName == "Dominion Day")
         }
     }

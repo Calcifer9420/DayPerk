@@ -1,0 +1,10 @@
+GothicLeadlightSecondary
+Original nonfigurative digital artwork generated for DayPerk with built-in image_gen.imagegen.
+This is a generated illustration, not a historical Gothic stained-glass artifact or museum photograph.
+No third-party reference images were supplied to the generation call.
+The image is not presented as a CC0 or public-domain stock asset; use of generated output follows the applicable generation-service terms.
+No museum or artist endorsement is claimed.
+The full production prompt is retained in GothicLeadlightSecondary-Prompt.txt.
+Original generated PNG bytes preserved without retouching or re-encoding.
+Bundled pixels: 1536 x 1024
+SHA256: 913ec7d2eb1d972b04ab0c40678d15bd77198a26e7c14eea27b3e66cceb87b9f

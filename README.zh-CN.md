@@ -20,13 +20,13 @@
 
 ### 1. 别光顾着上班 看看今天赚回了多少
 
-工作时开计时，休息时停一下。同样拿一天工资，摸鱼的时间是你赚回来的，多搭的时间是你倒贴的。「今日价值差额」把这笔时间账折成金额，看看今天这班到底谁赚了
+工作时开计时，休息时停一下。同样拿一天工资，摸鱼的时间是你赚回来的，多搭的时间是你倒贴的。「今日价值差额」把这笔时间账折成金额，看看今天这班到底谁赚了。
 
 <p align="center"><img src="docs/images/zh-CN/dashboard.png" width="430" alt="主面板展示模拟收入、计时和今日价值差额"></p>
 
 ### 2. 多干的那些时间 有多少是在白干
 
-加班费单独估算，无偿多干的时间也有记录。白干了多久，一眼就知道
+加班费单独估算，无偿多干的时间也有记录。白干了多久，一眼就知道。
 
 | 登记加班与无偿加班 | 下班前的绿灯 |
 | --- | --- |
@@ -42,7 +42,7 @@
 
 ### 3. 防休眠与工作计时
 
-防止 Mac 自动息屏和休眠，也能按作息自动开始或暂停计时
+防止 Mac 自动息屏和休眠，也能按作息自动开始或暂停计时。
 
 <p align="center"><img src="docs/images/zh-CN/automation-settings.png" width="790" alt="咖啡因和工作计时的独立联动开关"></p>
 
@@ -50,13 +50,13 @@
 
 ### 1. 社保公积金的功课 帮你先做一遍
 
-北上广深杭的个税、社保与公积金方案已经备好，帮你估算工资到手多少
+北上广深杭的个税、社保与公积金方案已经备好，帮你估算工资到手多少。
 
 <p align="center"><img src="docs/images/zh-CN/payroll.png" width="900" alt="五城缴费方案与个人薪酬配置，金额均为模拟数据"></p>
 
 #### 1.1. 年终奖和额外收入 也别漏算了
 
-年终奖、额外收入也能计入时间价值，收入和扣款一起看清楚
+年终奖、额外收入也能计入时间价值，收入和扣款一起看清楚。
 
 | 选择计费口径 | 到手工资明细 | 年终奖折算 |
 | --- | --- | --- |
@@ -82,7 +82,7 @@
 
 #### 2.1. 换个地方上班 账也能接着算
 
-以下截图使用模拟数据
+以下截图使用模拟数据。
 
 | 北京 · 中国大陆 | 新加坡 |
 |:--:|:--:|
@@ -96,15 +96,15 @@
 
 #### 2.2. 工资怎么发 就怎么记
 
-时薪、月薪、年薪等多种计薪方式都支持
+时薪、月薪、年薪等多种计薪方式都支持。
 
 ### 3. 自定义薪酬规则
 
-现成方案不合适，税费、缴费与福利都能按你的情况调整
+现成方案不合适，税费、缴费与福利都能按你的情况调整。
 
 #### 3.1. 额外收入 一起算进去
 
-人才补贴、自己填写的公积金提取额，都能添加为额外收入
+人才补贴、自己填写的公积金提取额，都能添加为额外收入。
 
 | 收入项目 | 到手合计 |
 | --- | --- |
@@ -114,7 +114,7 @@
 
 ### 1. 大小周还是轮班 都按你的节奏来
 
-大小周、轮班、每周五提前下班，或隔周活动日，都能按实际作息安排。赶工时可设置调休上班，之后再安排调休休假
+大小周、轮班、每周五提前下班，或隔周活动日，都能按实际作息安排。赶工时可设置调休上班，之后再安排调休休假。
 
 | 循环作息 | 日历与逐日加班倍率 |
 | --- | --- |
@@ -124,17 +124,17 @@
 
 #### 1.1. 该休息的日子 别记成了上班
 
-节假日和休息日放在同一本日历里，加班也有记录
+节假日和休息日放在同一本日历里，加班也有记录。
 
 #### 1.2. 凌晨收工 还算昨天那班
 
-跨夜班次也能把工时记在同一个工作日
+工作开关一直开启时，跨过「一天开始时间」也继续记在原工作日。关闭后，在设置的防误触时长内重开仍接着原日；超过该时长再开，才按新的工作日计费。
 
 <p align="center"><img src="docs/images/zh-CN/date-schedule.png" width="790" alt="为单独日期设置跨夜班次与休息时间"></p>
 
 ### 2. 发薪日快到了 该盼哪天一眼就知道
 
-发薪日开启计费时，浮窗会播放庆祝动画。
+在「工作与发薪安排」设置每月固定日期或月底发薪，也可选择遇节假日、休息日提前到最近的工作日。中国大陆薪资会在发薪日自动记入历史收入；应用关闭期间错过的发薪日，在下次打开时补记，已有记录保留。点击浮窗上的发薪日期即可进入设置。发薪日开启计费时，浮窗会播放庆祝动画。
 
 <p align="center"><img src="docs/images/zh-CN/payday-demo.gif" width="430" alt="发薪日庆祝动画：发工资啦，气球与礼花在浮窗内播放"></p>
 
@@ -142,7 +142,7 @@
 
 ### 3. 连着休 分段改
 
-一次安排整段假期，半天、带薪或无薪的变化也能分段处理。休假同步计入薪酬估算和统计
+一次安排整段假期，半天、带薪或无薪的变化也能分段处理。休假同步计入薪酬估算和统计。
 
 <p align="center"><img src="docs/images/zh-CN/leave-calendar.png" width="790" alt="日历圆圈和连线保留整段，选中样式单独表示当前分段"></p>
 
@@ -152,7 +152,7 @@
 
 ### 1. 忙了一周 到底有没有把时间赚回来
 
-按日、周、月回看工时和收入，摸鱼赚回的、无偿加班倒贴的，都记在账上
+按日、周、月回看工时和收入，摸鱼赚回的、无偿加班倒贴的，都记在账上。
 
 | 日报 | 周报 |
 | --- | --- |
@@ -160,7 +160,7 @@
 
 <p align="center"><img src="docs/images/zh-CN/monthly-statistics.png" width="900" alt="按周汇总的模拟月报"></p>
 
-用展示模式分享期望工时和金额差额，可能暴露薪资的数值会自动遮盖。浮窗也有相机按钮，只展示可分享的今日价值差额
+用展示模式分享期望工时和金额差额，可能暴露薪资的数值会自动遮盖。没有期望工时和期望收入的休息日，确定为零的数值保留原格式。浮窗也有相机按钮，只展示可分享的今日价值差额。
 
 <p align="center"><img src="docs/images/zh-CN/statistics-showcase.png" width="900" alt="展示模式保留期望工时与可分享的金额差额，敏感数值用 X 遮盖，数据均为虚构"></p>
 
@@ -168,7 +168,7 @@
 
 ### 2. 时间都花在哪儿了
 
-工作、开会、休息各占多久，一张图就能看清；时间线还能回看各个时段。状态和颜色可以自己定
+工作、开会、休息各占多久，一张图就能看清；时间线还能回看各个时段。状态和颜色可以自己定。
 
 <p align="center"><img src="docs/images/zh-CN/work-status-settings.png" width="900" alt="在岗状态开关、状态类型、颜色与排序手柄"></p>
 
@@ -178,7 +178,7 @@
 
 ### 3. 记错了改一下 以前的收入也能补
 
-漏记的工时、过去的作息和收入，都能补上
+在「数据修正与补录」中切换「工时与排班」和「历史收入」，修正过去的记录，或补录工资单上的实际收入与扣款。
 
 | 按日期修正工时与作息 | 补录历史收入 |
 | --- | --- |
@@ -186,27 +186,44 @@
 
 ### 4. 把这一周的账带走
 
-工时与收入报表可导出为 Excel，时间分布可另存为图片
+工时与收入报表可导出为 Excel，时间分布可另存为图片。
 
 ### 5. 换台 Mac 账本也跟着走
 
-配置和账本一起备份，换台 Mac 也能接着用
+配置和账本一起备份，换台 Mac 也能接着用。
 
 <p align="center"><img src="docs/images/zh-CN/data-backup.png" width="900" alt="导出与导入完整原始数据"></p>
 
 ## V. 外观与语言
 
-### 1. 主题与图片背景
+### 1. 十二套风格
 
-<p align="center"><img src="docs/images/zh-CN/appearance.png" width="900" alt="十二套主题色与晴空青效果"></p>
+水墨、青花雅韵、浮世绘、动漫手绘、后印象、哥特彩窗、包豪斯、摩登装饰、西部牛仔、赛博都市、立体主义和波斯纹饰。每套风格统一配色、背景、控件造型与浮窗边饰。
 
-| 菜单栏背景 | 设置窗口背景 |
-| --- | --- |
-| <img src="docs/images/zh-CN/image-background.png" width="430" alt="图片背景下展示模拟金额的面板"> | <img src="docs/images/zh-CN/image-background-settings.png" width="620" alt="设置窗口的自定义图片背景"> |
+<table>
+<tr><th>水墨</th><th>青花雅韵</th><th>浮世绘</th></tr>
+<tr><td><img src="docs/images/zh-CN/style-ink-panel.png" width="320" alt="水墨一级浮窗"></td><td><img src="docs/images/zh-CN/style-porcelain-panel.png" width="320" alt="青花雅韵一级浮窗"></td><td><img src="docs/images/zh-CN/style-ukiyoe-panel.png" width="320" alt="浮世绘一级浮窗"></td></tr>
+<tr><th>动漫手绘</th><th>后印象</th><th>哥特彩窗</th></tr>
+<tr><td><img src="docs/images/zh-CN/style-anime-panel.png" width="320" alt="动漫手绘一级浮窗"></td><td><img src="docs/images/zh-CN/style-vanGogh-panel.png" width="320" alt="后印象一级浮窗"></td><td><img src="docs/images/zh-CN/style-gothic-panel.png" width="320" alt="哥特彩窗一级浮窗"></td></tr>
+<tr><th>包豪斯</th><th>摩登装饰</th><th>西部牛仔</th></tr>
+<tr><td><img src="docs/images/zh-CN/style-bauhaus-panel.png" width="320" alt="包豪斯一级浮窗"></td><td><img src="docs/images/zh-CN/style-artDeco-panel.png" width="320" alt="摩登装饰一级浮窗"></td><td><img src="docs/images/zh-CN/style-diner-panel.png" width="320" alt="西部牛仔一级浮窗"></td></tr>
+<tr><th>赛博都市</th><th>立体主义</th><th>波斯纹饰</th></tr>
+<tr><td><img src="docs/images/zh-CN/style-cyberpunk-panel.png" width="320" alt="赛博都市一级浮窗"></td><td><img src="docs/images/zh-CN/style-artNouveau-panel.png" width="320" alt="立体主义一级浮窗"></td><td><img src="docs/images/zh-CN/style-persian-panel.png" width="320" alt="波斯纹饰一级浮窗"></td></tr>
+</table>
 
-### 2. 语言和币种 用你习惯的那套
+### 2. 自定义外观
 
-支持简繁中文等多种语言，也能切换币种和工作时区
+风格预设统一管理颜色和背景；切回「自定义」后，恢复此前选择的颜色和图片。也可为菜单栏浮窗和设置窗口配置图片背景。
+
+设置页面和页签会保留编辑内容与滚动位置，切换后可继续操作。
+
+<p align="center"><img src="docs/images/zh-CN/appearance.png" width="900" alt="外观设置中的风格选择与自定义选项"></p>
+
+画作、纹样和素材的来源、授权依据及原件校验值详见 [NOTICE](NOTICE)。原创生成图片保留提示词与来源记录，遵循生成服务的适用条款，不冒充历史原作、电影画面或 CC0 素材。
+
+### 3. 语言、币种与时区
+
+支持简体中文、繁体中文、英文、日文、韩文、德文和法文，可独立选择显示币种与工作时区。
 
 <p align="center"><img src="docs/images/zh-CN/time-zone-picker.png" width="430" alt="选择常用城市或设置 UTC 时差"></p>
 
@@ -214,11 +231,11 @@
 
 ### 1. 点一下就能藏住工资
 
-隐藏工资等敏感金额，工时仍能照常看
+隐藏工资等敏感金额，工时仍能照常看。
 
 ### 2. 双击咖啡杯 不给路过的人看工资
 
-锁住账本，计时和防休眠照常用
+锁住账本，计时和防休眠照常用。
 
 | 隐藏敏感信息 | 锁定全部数据 |
 | --- | --- |
@@ -226,15 +243,15 @@
 
 ### 3. 想看时再解锁 看完随手收起来
 
-Touch ID 或 Mac 登录密码保护个人薪资，解锁时长可自定，也可在本次运行中保持解锁直到手动锁定。配置和账本保存在本机
+Touch ID 或 Mac 登录密码保护个人薪资，解锁时长可自定，也可在本次运行中保持解锁直到手动锁定。配置和账本保存在本机。
 
 ## VII. 构建与许可
 
 ### 1. 自己构建
 
-也可以直接下载 [macOS 安装包](https://github.com/Calcifer9420/DayPerk/releases/latest)
+也可以直接下载 [macOS 安装包](https://github.com/Calcifer9420/DayPerk/releases/latest)。
 
-需要 macOS 14.5 及以上，以及支持 Swift Testing 的 Xcode
+需要 macOS 14.5 及以上，以及支持 Swift Testing 的 Xcode。
 
 ```bash
 git clone https://github.com/Calcifer9420/DayPerk.git
@@ -244,15 +261,15 @@ xcodebuild -project DayPerk/DayPerk.xcodeproj -scheme DayPerk \
   -derivedDataPath build.noindex CODE_SIGNING_ALLOWED=NO build
 ```
 
-产物是 `build.noindex/Build/Products/Release/DayPerk.app`。复制到“应用程序”后打开，点击菜单栏咖啡杯使用
+产物是 `build.noindex/Build/Products/Release/DayPerk.app`。复制到“应用程序”后打开，点击菜单栏咖啡杯使用。
 
 ### 2. 使用与许可
 
-薪酬和税额用于个人估算，实际发放与申报仍以工资条和税务记录为准。地区方案的适用范围可在应用内查看
+薪酬和税额用于个人估算，实际发放与申报仍以工资条和税务记录为准。地区方案的适用范围可在应用内查看。
 
-原创代码使用 [PolyForm Strict 1.0.0](LICENSE)，属于源码公开项目。允许按协议非商业使用，不授予商用、修改代码、衍生或再分发的权利；应用内配置可以自行调整
+原创代码使用 [PolyForm Strict 1.0.0](LICENSE)，属于源码公开项目。允许按协议非商业使用，不授予商用、修改代码、衍生或再分发的权利；应用内配置可以自行调整。
 
-第三方组件保留各自许可，详见 [NOTICE](NOTICE)
+第三方组件保留各自许可，详见 [NOTICE](NOTICE)。
 
 ### 3. 第三方版权声明
 
@@ -260,4 +277,4 @@ xcodebuild -project DayPerk/DayPerk.xcodeproj -scheme DayPerk \
 | --- | --- | --- |
 | [Caffeine](https://github.com/domzilla/Caffeine) | © 2006–2018 Tomas Franzén / Lighthead Software · © 2018 Michael Jones / IntelliScape Computer Solutions · © 2022 Dominic Rodemer | [MIT](DayPerk/Sources/Resources/Caffeine-LICENSE.txt) |
 
-第三方代码和数据来源的完整声明随应用分发，详见 [NOTICE](NOTICE)
+第三方代码和数据来源的完整声明随应用分发，详见 [NOTICE](NOTICE)。

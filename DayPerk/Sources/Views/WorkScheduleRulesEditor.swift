@@ -1,7 +1,6 @@
 import AppKit
 import SwiftUI
 
-/// 规则按列表顺序匹配，编辑始终留在工作安排页面的待保存配置里。
 struct WorkScheduleRulesEditor: View {
     @ObservedObject private var appearance = AppearanceSettings.shared
     @Binding var rhythm: WorkRhythm
@@ -110,7 +109,7 @@ struct WorkScheduleRulesEditor: View {
                 HStack(spacing: 12) {
                     Text(L10n.text("schedule.rule_name"))
                     TextField("", text: value.name, prompt: Text(L10n.text("schedule.rule_name_optional")))
-                        .labelsHidden().textFieldStyle(.roundedBorder).accessibilityLabel(L10n.text("schedule.rule_name"))
+                        .labelsHidden().textFieldStyle(BrewTextFieldStyle()).accessibilityLabel(L10n.text("schedule.rule_name"))
                 }
                 HStack(spacing: 10) {
                     ForEach(0 ..< 7) { offset in
@@ -137,8 +136,8 @@ struct WorkScheduleRulesEditor: View {
                 DayWorkScheduleFields(schedule: value.schedule, calendar: calendar)
             }
         }.padding(14)
-            .background(draggingID == rule.id ? appearance.theme.surface : Color.secondary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(appearance.theme.color.opacity(draggingID == rule.id ? 0.9 : 0), lineWidth: 2))
+            .background(draggingID == rule.id ? appearance.palette.surface : Color.secondary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(appearance.palette.color.opacity(draggingID == rule.id ? 0.9 : 0), lineWidth: 2))
             .shadow(color: .black.opacity(draggingID == rule.id ? 0.24 : 0), radius: 8, y: 4)
     }
 

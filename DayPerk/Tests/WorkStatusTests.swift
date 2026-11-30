@@ -146,7 +146,7 @@ struct WorkStatusTests {
             #expect(!image.isTemplate)
             let bitmap = try #require(image.tiffRepresentation.flatMap(NSBitmapImageRep.init(data:)))
             let pixel = try #require(bitmap.colorAt(x: bitmap.pixelsWide / 2, y: bitmap.pixelsHigh / 2)?.usingColorSpace(.sRGB))
-            // 显示配置可能做色彩转换，检查红绿仍可区分，而不是要求字节完全相同。
+
             #expect(red ? pixel.redComponent > 0.8 && pixel.greenComponent < 0.3 : pixel.greenComponent > 0.8 && pixel.redComponent < 0.3,
                     "\(hex): \(pixel.redComponent), \(pixel.greenComponent), \(pixel.blueComponent), \(pixel.alphaComponent)")
         }

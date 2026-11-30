@@ -1,21 +1,30 @@
 import SwiftUI
 
 enum PreferencePage: String, CaseIterable, Identifiable {
-    case salary = "payroll.settings", today = "correction.title", history = "历史补录", work = "schedule.title", linking = "linking.title", workStatus = "workstatus.title", statistics = "收入与工时统计", display = "settings.language_display_theme", data = "backup.title"
+    case salary = "payroll.settings", work = "schedule.title", today = "correction.title", linking = "linking.title", workStatus = "workstatus.title", statistics = "收入与工时统计", display = "settings.language_display_theme", data = "backup.title"
     var id: String {
         rawValue
     }
 
     var containsSalaryData: Bool {
-        self == .salary || self == .today || self == .history || self == .statistics || self == .data
+        self == .salary || self == .today || self == .statistics || self == .data
     }
 
-    var requiresWholePageUnlock: Bool {
-        self == .history
+    func blocksContent(dataLocked: Bool, salaryUnlocked: Bool) -> Bool {
+        containsSalaryData && dataLocked
     }
 
     var icon: String {
-        switch self { case .workStatus: return "tag"; case .data: return "externaldrive"; case .statistics: return "chart.bar"; case .today: return "clock.arrow.circlepath"; case .salary: return "banknote"; case .history: return "calendar.badge.plus"; case .work: return "calendar"; case .linking: return "cup.and.saucer"; case .display: return "menubar.rectangle" }
+        switch self { case .workStatus: return "tag"; case .data: return "externaldrive"; case .statistics: return "chart.bar"; case .today: return "clock.arrow.circlepath"; case .salary: return "banknote"; case .work: return "calendar"; case .linking: return "cup.and.saucer"; case .display: return "menubar.rectangle" }
+    }
+}
+
+enum CorrectionTab: String, CaseIterable, Identifiable {
+    case workTime = "correction.work_time_tab", income = "correction.income_tab"
+    var id: String { rawValue }
+
+    func blocksContent(dataLocked: Bool, salaryUnlocked: Bool) -> Bool {
+        dataLocked || (self == .income && !salaryUnlocked)
     }
 }
 
@@ -127,6 +136,9 @@ struct DayPerkPreferencesView: View {
     @ObservedObject private var appearance = AppearanceSettings.shared
     @State private var selectedTemplate = "hangzhou"
     @State private var page: PreferencePage = .salary
+    @State private var preparedPages: Set<PreferencePage>
+    @State private var artworkPrepared = false
+    @State private var correctionTab: CorrectionTab = .workTime
     @State private var payRegion: PayrollRegion
     @State private var payTimeZone: String
     @State private var draft: ConfigurationDraft
@@ -138,27 +150,23 @@ struct DayPerkPreferencesView: View {
     @State private var overrideKind = DayArrangement.automatic
     @State private var overrideMultiplier = "2"
 
-    init(model: DayPerkModel, initialPage: PreferencePage = .salary) {
+    init(model: DayPerkModel, initialPage: PreferencePage = .salary, initialCorrectionTab: CorrectionTab = .workTime) {
         self.model = model
         _access = ObservedObject(wrappedValue: model.access)
         _selectedTemplate = State(initialValue: model.payroll.policy.cityTemplateID ?? "hangzhou")
         _page = State(initialValue: initialPage)
+        _preparedPages = State(initialValue: [initialPage])
+        _correctionTab = State(initialValue: initialCorrectionTab)
         _payRegion = State(initialValue: model.regional.region)
         _payTimeZone = State(initialValue: model.regional.timeZoneID)
         _draft = State(initialValue: ConfigurationDraft(model.configuration))
     }
 
     var body: some View {
-        Group {
-            if access.isDataLocked {
-                SalaryUnlockView(access: access, controls: model)
-                    .frame(minWidth: 900, minHeight: 660)
-            } else {
-                preferencesContent
-            }
-        // 刷新现有窗口里的全部译文，外层待保存配置仍保留。
-        }.id(language.effectiveLanguageCode).preferredColorScheme(.dark).tint(appearance.theme.color).environment(\.locale, language.currentLocale).environment(\.timeZone, model.workCalendar.timeZone)
-            .buttonStyle(BrewButtonStyle()).toggleStyle(BrewToggleStyle())
+        preferencesContent
+
+            .id(language.effectiveLanguageCode).preferredColorScheme(appearance.palette.scheme).tint(appearance.palette.color).environment(\.locale, language.currentLocale).environment(\.timeZone, model.workCalendar.timeZone)
+            .buttonStyle(BrewButtonStyle()).toggleStyle(BrewToggleStyle()).textFieldStyle(BrewTextFieldStyle())
             .onChange(of: language.currentLanguage) { _, _ in
                 if let multiplier = LocalizedNumberInput.value(overrideMultiplier, locale: draft.numberLocale) {
                     overrideMultiplier = multiplier.formatted(.number.locale(language.currentLocale).grouping(.never))
@@ -166,13 +174,47 @@ struct DayPerkPreferencesView: View {
                 draft.updateLocale(language.currentLocale)
             }
             .scrollContentBackground(.hidden)
-            .background(BrewBackground(appearance: appearance))
+            .background {
+                if page.blocksContent(dataLocked: access.isDataLocked, salaryUnlocked: access.settingsUnlocked) {
+                    appearance.palette.canvas
+                    if appearance.style != .custom {
+                        BrewStyleBackdrop(style: appearance.style, palette: appearance.palette, panel: false, inkOpacity: 0.30, inkMountainScene: true)
+                        if appearance.style == .postImpressionism { appearance.palette.canvas.opacity(0.30) }
+                    }
+                } else { BrewBackground(appearance: appearance, artwork: .countryRoadNight) }
+            }
+            .fontDesign(appearance.style.fontDesign)
+            .overlay(BrewPanelTrim(appearance: appearance))
+            .onChange(of: appearance.style) { _, _ in HoverHelpButton.closeActive() }
             .actionFeedback($message, isError: isError).actionToastHost()
             .onChange(of: access.authenticationMessage) { _, text in ActionToastCenter.shared.show(text, isError: true) }
-            .onChange(of: access.isDataLocked) { _, _ in ActionToastCenter.shared.dismiss() }
+            .onChange(of: access.isDataLocked) { _, locked in
+                ActionToastCenter.shared.dismiss()
+                if locked {
+                    editingRecord = nil; HoverHelpButton.closeActive()
+                    NSApp.keyWindow?.makeFirstResponder(nil)
+                }
+            }
             .onDisappear { ActionToastCenter.shared.dismiss() }
             .onChange(of: payRegion) { _, value in
                 if value == .china { payTimeZone = "Asia/Shanghai" }
+            }
+            .task {
+                let artwork = Task.detached(priority: .utility) {
+                    BrewInkScene.prepareArtwork()
+                    BrewPorcelainPatternScene.prepareArtwork()
+                    BrewPersianPatternScene.prepareArtwork()
+                    for name in ["StarryNight", "GreatWave", "CubistHarlequin", "AnimeMountainPath", "WesternFrontierTown", "GothicLeadlightPanel", "ArtDecoFans"] {
+                        _ = BrewCollectionPainting.painting(named: name, tone: .original, pixelSize: 512)
+                    }
+                }
+                for item in PreferencePage.allCases where !preparedPages.contains(item) {
+                    try? await Task.sleep(for: .milliseconds(120))
+                    guard !Task.isCancelled else { return }
+                    preparedPages.insert(item)
+                }
+                await artwork.value
+                if !Task.isCancelled { artworkPrepared = true }
             }
     }
 
@@ -181,21 +223,26 @@ struct DayPerkPreferencesView: View {
             ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 Label(L10n.text("ui.dayperk.5a2918b6"), systemImage: "cup.and.saucer.fill").font(.title2.weight(.semibold)).padding(.horizontal, 16)
-                ForEach([PreferencePage.salary, .today, .history, .work, .linking, .workStatus, .statistics, .display, .data]) { item in
-                    Button { page = item; message = "" } label: {
+                ForEach(PreferencePage.allCases) { item in
+                    Button {
+                        HoverHelpButton.closeActive()
+                        NSApp.keyWindow?.makeFirstResponder(nil)
+                        preparedPages.insert(item); page = item; message = ""
+                    } label: {
                         Label(L10n.text(item.rawValue), systemImage: item.icon)
                             .frame(maxWidth: .infinity, alignment: .leading).padding(10)
-                            .background(page == item ? appearance.theme.color.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: 8))
+                            .background(page == item ? appearance.palette.color.opacity(0.16) : .clear, in: BrewContour(style: appearance.style))
                             .contentShape(Rectangle())
                     }.buttonStyle(.plain)
                 }
             }.padding(16).padding(.top, 20)
-            }.frame(width: 190).background(appearance.theme.sidebar.opacity(appearance.background.enabled ? 0.65 : 0.92))
+            }.frame(width: PreferencesWindowLayout.sidebarWidth).background(appearance.palette.sidebar.opacity(!page.blocksContent(dataLocked: access.isDataLocked, salaryUnlocked: access.settingsUnlocked) && appearance.usesBackgroundImage ? 0.65 : 0.92))
+                .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["preferences-sidebar"] = anchor }
             VStack(spacing: 0) {
                 HStack {
                     HStack(spacing: 8) {
-                        Text(L10n.text(page.rawValue)).font(.title2.weight(.semibold)).foregroundStyle(appearance.theme.color)
-                        InfoHelp(text: page == .workStatus ? L10n.text("workstatus.help") : page == .data ? L10n.text("backup.help") : page == .statistics ? L10n.text("ui.totals_use_daily_records_authentica.9faba690") : page == .history ? L10n.text("ui.actual_income_records_inform_later.d404d24c") : page == .display ? L10n.text("ui.theme_background_language_and_preci.32d32254") : L10n.text("ui.save_to_validate_and_apply_changes.a8fac781")).frame(width: 18, height: 18)
+                        Text(L10n.text(page.rawValue)).font(.title2.weight(.semibold)).foregroundStyle(appearance.palette.color)
+                        InfoHelp(text: page == .workStatus ? L10n.text("workstatus.help") : page == .data ? L10n.text("backup.help") : page == .statistics ? L10n.text("ui.totals_use_daily_records_authentica.9faba690") : page == .today ? L10n.text("correction.records_help") : page == .display ? L10n.text("ui.theme_background_language_and_preci.32d32254") : L10n.text("ui.save_to_validate_and_apply_changes.a8fac781"), preferredEdge: .maxX).frame(width: 18, height: 18)
                     }
                     Spacer()
                     if page == .display {
@@ -206,7 +253,7 @@ struct DayPerkPreferencesView: View {
                             }
                         }.labelStyle(.iconOnly).help(L10n.text("display.reset_help"))
                     }
-                    if page == .statistics {
+                    if !access.isDataLocked && page == .statistics {
                         ShowcaseModeButton(model: model)
                     }
                     if page.containsSalaryData {
@@ -221,29 +268,24 @@ struct DayPerkPreferencesView: View {
                     }
                 }.padding(.horizontal, 24).padding(.vertical, 14)
                 Divider()
-                Group {
-                    if page.requiresWholePageUnlock && !access.settingsUnlocked {
-                        SalaryUnlockView(access: access, settings: true)
-                    } else {
-                        switch page {
-                        case .salary: if payRegion == .china { AnyView(salaryForm) } else { AnyView(RegionalPayrollView(model: model, initialRegion: payRegion, onRegionChange: { payRegion = $0 }) { draft = ConfigurationDraft(model.configuration); payTimeZone = model.regional.timeZoneID }) }
-                                                case .today: WorkDataCorrectionView(model: model)
-                        case .history: if model.usesChinaPayroll { AnyView(historyForm) } else { AnyView(RegionalIncomeHistoryView(model: model)) }
-                        case .work: workForm
-                        case .linking: WorkLinkingView(config: $draft.config)
-                        case .workStatus: WorkStatusSettingsView(controller: model.workStatus)
-                        case .statistics: WorkStatisticsView(model: model)
-                        case .data: DataTransferView(model: model)
-                        case .display: displayForm
+                ZStack {
+                    ForEach(PreferencePage.allCases) { item in
+                        if preparedPages.contains(item) {
+                            pageContent(item)
+                                .opacity(page == item ? 1 : 0)
+                                .disabled(page != item)
+                                .allowsHitTesting(page == item)
+                                .accessibilityHidden(page != item)
                         }
                     }
                 }.frame(maxWidth: 1000, maxHeight: .infinity)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["preferences-body"] = anchor }
                 if showsSaveFooter {
                 Divider()
                 HStack {
                     Spacer()
-                    if page != .data && page != .history && page != .today && page != .statistics && !(page == .salary && payRegion != .china) && (!page.requiresWholePageUnlock || access.settingsUnlocked) {
+                    if page != .data && page != .today && page != .statistics && !(page == .salary && payRegion != .china) {
                         Button(L10n.text("ui.discard_changes.93eab398")) { draft = ConfigurationDraft(model.configuration); payRegion = model.regional.region; payTimeZone = model.regional.timeZoneID; message = L10n.text("ui.saved_settings_restored.b295a47e"); isError = false }
                         Button(L10n.text("ui.save_settings.6e584e3d"), systemImage: "checkmark", action: save).buttonStyle(BrewButtonStyle(prominent: true)).keyboardShortcut("s", modifiers: .command).disabled(page == .salary && (!access.settingsUnlocked || model.privacy.isPrivacyModeEnabled))
                     }
@@ -252,7 +294,7 @@ struct DayPerkPreferencesView: View {
             }
         }
         .frame(minWidth: 900, idealWidth: 980, minHeight: 740, idealHeight: 820)
-        .preferredColorScheme(.dark).tint(appearance.theme.color)
+        .preferredColorScheme(appearance.palette.scheme).tint(appearance.palette.color)
         .environment(\.locale, language.currentLocale).environment(\.timeZone, model.workCalendar.timeZone)
         .background(InputFocusDismissal())
         .onChange(of: access.settingsUnlocked) { _, unlocked in
@@ -271,6 +313,9 @@ struct DayPerkPreferencesView: View {
         .onChange(of: model.payroll.isEnabled) { _, value in draft.config.payroll.isEnabled = value }
         .onChange(of: model.includeHousingFundInRate) { _, value in draft.config.includeHousingFundInRate = value }
         .onChange(of: model.includeHousingFundInEstimate) { _, value in draft.config.includeHousingFundInEstimate = value }
+        .onChange(of: model.rhythm.daySchedules) { previous, saved in
+            draft.config.rhythm.mergeSavedDaySchedules(from: previous, to: saved)
+        }
         .onChange(of: draft.config.rhythm.scheduleRules) { _, rules in
             var candidate = model.rhythm; candidate.scheduleRules = rules
             guard (try? candidate.validate()) != nil else { return }
@@ -285,8 +330,53 @@ struct DayPerkPreferencesView: View {
     }
 
     private var showsSaveFooter: Bool {
-        page != .data && page != .history && page != .today && page != .statistics && page != .workStatus
-            && !(page == .salary && payRegion != .china) && (!page.requiresWholePageUnlock || access.settingsUnlocked)
+        !page.blocksContent(dataLocked: access.isDataLocked, salaryUnlocked: access.settingsUnlocked) && page != .data && page != .today && page != .statistics && page != .workStatus
+            && !(page == .salary && payRegion != .china)
+    }
+
+    @ViewBuilder private func pageContent(_ item: PreferencePage) -> some View {
+        if item.blocksContent(dataLocked: access.isDataLocked, salaryUnlocked: access.settingsUnlocked) {
+            PreferencesUnlockCard(access: access).frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            switch item {
+            case .salary:
+                if payRegion == .china { salaryForm }
+                else { RegionalPayrollView(model: model, initialRegion: payRegion, onRegionChange: { payRegion = $0 }) { draft = ConfigurationDraft(model.configuration); payTimeZone = model.regional.timeZoneID } }
+            case .today: correctionContent
+            case .work: workForm
+            case .linking: WorkLinkingView(config: $draft.config)
+            case .workStatus: WorkStatusSettingsView(controller: model.workStatus)
+            case .statistics: WorkStatisticsView(model: model)
+            case .data: DataTransferView(model: model)
+            case .display: displayForm
+            }
+        }
+    }
+
+    private var correctionContent: some View {
+        VStack(spacing: 0) {
+            BrewSegmentedControl(title: L10n.text("correction.title"), selection: $correctionTab,
+                options: CorrectionTab.allCases.map { .init(value: $0, title: L10n.text($0.rawValue)) }, showsLabel: false)
+                .padding(.horizontal, 24).padding(.vertical, 14)
+            ZStack {
+                ForEach(CorrectionTab.allCases) { tab in
+                    Group {
+                        if tab.blocksContent(dataLocked: access.isDataLocked, salaryUnlocked: access.settingsUnlocked) {
+                            PreferencesUnlockCard(access: access).frame(maxWidth: .infinity, maxHeight: .infinity)
+                        } else if tab == .workTime {
+                            WorkDataCorrectionView(model: model)
+                        } else if model.usesChinaPayroll {
+                            historyForm
+                        } else {
+                            RegionalIncomeHistoryView(model: model)
+                        }
+                    }.opacity(correctionTab == tab ? 1 : 0)
+                        .disabled(correctionTab != tab)
+                        .allowsHitTesting(correctionTab == tab)
+                        .accessibilityHidden(correctionTab != tab)
+                }
+            }
+        }.onChange(of: correctionTab) { _, _ in HoverHelpButton.closeActive(); message = "" }
     }
 
     private func breakTime(_ minute: Binding<Int>) -> Binding<Date> {
@@ -299,15 +389,7 @@ struct DayPerkPreferencesView: View {
 
     var paydaySection: some View {
         Section(L10n.text("ui.pay_schedule.40744a36")) {
-                Picker(L10n.text("ui.payday.4f151a17"), selection: $draft.config.payday.usesLastDay) {
-                    Text(L10n.text("ui.fixed_day_of_month.8c3da631")).tag(false)
-                    Text(L10n.text("ui.last_day_of_month.9de7e7f4")).tag(true)
-                }.pickerStyle(.segmented)
-                if !draft.config.payday.usesLastDay {
-                    Picker(L10n.text("ui.day_of_month.992d6e34"), selection: $draft.config.payday.day) {
-                        ForEach(1 ... 31, id: \.self) { day in Text("\(day)").tag(day) }
-                    }
-                }
+                PaydayDatePicker(rule: $draft.config.payday)
                 option(L10n.text("ui.pay_on_previous_workday_if_due_on_a.7024516c"), value: $draft.config.payday.advanceOnRestDay,
                        help: L10n.text("ui.uses_holidays_makeup_workdays_and_c.fa68de76"))
                 LabeledContent(L10n.text("ui.estimated_payday_this_month.cb8d3f59"), value: draftPayday)
@@ -317,7 +399,7 @@ struct DayPerkPreferencesView: View {
     private var salaryForm: some View {
         Form {
             Section {
-                Picker(L10n.text("ui.payroll_region.6e425cd7"), selection: $payRegion) {
+                BrewMenuPicker(L10n.text("ui.payroll_region.6e425cd7"), selection: $payRegion) {
                     ForEach(PayrollRegion.allCases) { Text(L10n.text($0.name)).tag($0) }
                 }
                 HStack {
@@ -334,7 +416,7 @@ struct DayPerkPreferencesView: View {
                         InfoHelp(text: L10n.text("ui.selecting_a_city_previews_its_defau.b30264ba") + "\n" + L10n.text(template.note))
                             .frame(width: 18, height: 18)
                         Spacer()
-                        Picker(L10n.text("ui.city.317f75c9"), selection: $selectedTemplate) {
+                        BrewMenuPicker(L10n.text("ui.city.317f75c9"), selection: $selectedTemplate) {
                             ForEach(CityPayrollTemplates.all) { city in Text(L10n.text(city.name)).tag(city.id) }
                         }.labelsHidden().frame(width: 130)
                         Button(L10n.text("ui.apply_preset.1278b8f6")) {
@@ -347,11 +429,10 @@ struct DayPerkPreferencesView: View {
                             } catch { message = error.localizedDescription; isError = true }
                         }.buttonStyle(BrewButtonStyle(prominent: true))
                     }
-                    cityPreview(template)
+                    DisclosureGroup(L10n.text("ui.policy_details.00e33950")) { cityPreview(template) }
                     ChinaTaxDisclosure(template: template)
                 }
             }
-            paydaySection
             Section(L10n.text("ui.earnings_basis.457f059d")) {
                 option(L10n.text("ui.include_annual_bonus.cd52e941"), value: $draft.config.payroll.includeAnnualBonus,
                        help: L10n.text("ui.spread_the_expected_annual_bonus_ac.696bf43e"))
@@ -453,7 +534,7 @@ struct DayPerkPreferencesView: View {
             if c.taxYear <= 2027 {
                 LabeledContent(L10n.text("ui.estimated_bonus_tax.e334090f"), value: amount(tax)).monospacedDigit()
                 LabeledContent(L10n.text("ui.estimated_net_bonus.8c692d8b"), value: amount(bonus - tax))
-                    .monospacedDigit().foregroundStyle(appearance.theme.color)
+                    .monospacedDigit().foregroundStyle(appearance.palette.color)
             }
             helpRow(L10n.text("ui.how_is_the_bonus_included_in_time_v.d4749db3"), help: L10n.text("ui.the_preview_updates_as_you_type_sav.392e6844"))
         }
@@ -474,12 +555,15 @@ struct DayPerkPreferencesView: View {
     }
 
     private var draftPayday: String {
-        guard let date = draft.config.payday.date(year: draftMonth.year!, month: draftMonth.month!, plan: draftCalendarPlan, calendar: model.workCalendar) else { return "—" }
+        let month = model.workCalendar.dateComponents([.year, .month], from: Date())
+        guard let year = month.year, let number = month.month,
+              let date = draft.config.payday.date(year: year, month: number, plan: draftCalendarPlan, calendar: model.workCalendar) else { return "—" }
         return L10n.payday(date, calendar: model.workCalendar)
     }
 
     private var workForm: some View {
         Form {
+            paydaySection
             Section {
                 HolidayCalendarView(overrides: Binding(get: { draft.config.dateOverrides }, set: {
                     draft.config.dateOverrides = $0; model.updateWorkdayOverrides($0)
@@ -512,9 +596,8 @@ struct DayPerkPreferencesView: View {
             }
             Section(L10n.text("ui.reference_schedule_earnings_rate.d067ffc0")) {
                 ScheduleTimeRange(startTitle: "ui.work_starts.8a53fbd1", endTitle: "ui.work_ends.6d4cffbc", start: $draft.config.startTime, end: $draft.config.endTime)
-                Picker(L10n.text("ui.break_mode.0cbad458"), selection: $draft.config.breakMode) {
-                    ForEach(WorkBreakMode.allCases, id: \.self) { Text(L10n.text($0.rawValue)).tag($0) }
-                }.pickerStyle(.segmented)
+                BrewSegmentedControl(title: L10n.text("ui.break_mode.0cbad458"), selection: $draft.config.breakMode,
+                    options: WorkBreakMode.allCases.map { .init(value: $0, title: L10n.text($0.rawValue)) })
                 if draft.config.breakMode == .totalHours {
                     input(L10n.text("ui.daily_reference_break.8e206a2b"), key: "breakHours", unit: L10n.text("ui.hours.3b6fefc5"), help: L10n.text("ui.a_total_break_duration_affects_the.d22ff989"))
                 } else {
@@ -568,11 +651,8 @@ struct DayPerkPreferencesView: View {
         return Section {
             LabeledContent(L10n.text("correction.selected_date"), value: overrideDate.formatted(.dateTime.year().month().day().locale(language.currentLocale)))
             HStack {
-                Picker(L10n.text("ui.day_type.8646b42e"), selection: $overrideKind) {
-                    ForEach(DayArrangement.allCases.filter { $0 != .makeup || allowsMakeup }) { kind in
-                        Text(kind.title).tag(kind)
-                    }
-                }.pickerStyle(.segmented)
+                BrewSegmentedControl(title: L10n.text("ui.day_type.8646b42e"), selection: $overrideKind,
+                    options: DayArrangement.allCases.filter { $0 != .makeup || allowsMakeup }.map { .init(value: $0, title: $0.title) })
                 Button(L10n.text("schedule.apply_day_arrangement"), systemImage: "checkmark") {
                     do {
                         let multiplier = LocalizedNumberInput.value(overrideMultiplier, locale: language.currentLocale) ?? 0
@@ -587,7 +667,7 @@ struct DayPerkPreferencesView: View {
             if overrideKind == .overtime {
                 HStack {
                     Text(L10n.text("ui.date_specific_overtime_multiplier.a6550a91")); Spacer()
-                    TextField(L10n.text("ui.multiplier.205f1483"), text: $overrideMultiplier).multilineTextAlignment(.trailing).textFieldStyle(.roundedBorder).frame(width: 150)
+                    TextField(L10n.text("ui.multiplier.205f1483"), text: $overrideMultiplier).multilineTextAlignment(.trailing).textFieldStyle(BrewTextFieldStyle()).frame(width: 150)
                     Text(L10n.text("ui.message.16729fb4"))
                 }
             }
@@ -616,7 +696,7 @@ struct DayPerkPreferencesView: View {
                 ForEach(model.payroll.records.sorted { ($0.year, $0.month) > ($1.year, $1.month) }) { record in
                     VStack(alignment: .leading, spacing: 14) {
                         HStack {
-                            Image(systemName: record.isSalary ? "banknote" : "doc.text").foregroundStyle(appearance.theme.color)
+                            Image(systemName: record.isSalary ? "banknote" : "doc.text").foregroundStyle(appearance.palette.color)
                             Text(L10n.format("ui.1_2_3.40e21d2f", String(record.year), String(record.month), L10n.text(record.isSalary ? "ui.salary.7f4e3a98" : "ui.service_income.bdced03d"))).font(.headline)
                             Spacer()
                             Button(L10n.text("ui.edit.05183656"), systemImage: "square.and.pencil") { editingRecord = record }
@@ -639,8 +719,6 @@ struct DayPerkPreferencesView: View {
                                     if let employer = record.employerHousingFund {
                                         LabeledContent(L10n.text("ui.employer_housing_fund_not_deducted.02e83284"), value: historyAmount(employer))
                                     }
-                                    Label(L10n.text(record.deductionsConfirmed ? "ui.verified.efbe0e16" : "ui.estimated_check_payslip.cb2a8276"), systemImage: record.deductionsConfirmed ? "checkmark.circle" : "circle.dashed")
-                                        .foregroundStyle(record.deductionsConfirmed ? Color.green : .secondary)
                                 }.font(.callout).padding(.top, 10)
                             }.font(.callout)
                         }
@@ -669,10 +747,10 @@ struct DayPerkPreferencesView: View {
     var displayPrivacySections: some View {
         Group {
         Section(L10n.text("ui.display_precision.0147b3b3")) {
-                Picker(L10n.text("ui.app_amount_decimal_places.02c84c61"), selection: Binding(get: { model.currency.displayDecimalPlaces }, set: { model.currency.setDisplayPrecision($0) })) {
+                BrewMenuPicker(L10n.text("ui.app_amount_decimal_places.02c84c61"), selection: Binding(get: { model.currency.displayDecimalPlaces }, set: { model.currency.setDisplayPrecision($0) })) {
                     ForEach(0 ... 2, id: \.self) { Text("\($0)").tag($0) }
                 }
-                Picker(L10n.text("ui.menu_bar_decimal_places.ac37c0bf"), selection: Binding(get: { model.currency.menuBarDecimalPlaces }, set: { model.currency.setMenuBarPrecision($0) })) {
+                BrewMenuPicker(L10n.text("ui.menu_bar_decimal_places.ac37c0bf"), selection: Binding(get: { model.currency.menuBarDecimalPlaces }, set: { model.currency.setMenuBarPrecision($0) })) {
                     ForEach(0 ... 2, id: \.self) { Text("\($0)").tag($0) }
                 }
             }
@@ -697,10 +775,12 @@ struct DayPerkPreferencesView: View {
     private var displayForm: some View {
         Form {
             Section(language.languageHeading) {
-                Picker(language.languageHeading, selection: Binding(get: { language.currentLanguage }, set: { language.setLanguage($0) })) {
+                BrewMenuPicker(language.languageHeading, selection: Binding(get: { language.currentLanguage }, set: { language.setLanguage($0) })) {
                     ForEach(AppLanguage.allCases.filter { $0 != .system }) { Text($0.displayName).tag($0) }
                 }.labelsHidden()
             }
+            Section(L10n.text("style.title")) { BrewStylePicker(appearance: appearance, artworkPrepared: artworkPrepared) }
+            if appearance.style == .custom {
             Section(L10n.text("ui.theme_color.7d5ce714")) {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 12) {
                     ForEach(BrewTheme.allCases) { theme in
@@ -720,12 +800,13 @@ struct DayPerkPreferencesView: View {
             Section(L10n.text("ui.background_image.36887d9b")) {
                 BackgroundImageSettingsView(appearance: appearance)
             }
+            }
             Section(L10n.text("ui.currency.6f11660c")) {
                 HStack {
                     Text(L10n.text("ui.currency.745e4182"))
                     InfoHelp(text: L10n.text("ui.currency_selection_changes_display.e7033bec")).frame(width: 18, height: 18)
                     Spacer()
-                    Picker(L10n.text("ui.currency.745e4182"), selection: $draft.config.currency) {
+                    BrewMenuPicker(L10n.text("ui.currency.745e4182"), selection: $draft.config.currency) {
                         ForEach(SupportedCurrency.allCases) { currency in Text(currency.displayName).tag(currency) }
                     }.labelsHidden().fixedSize().id(language.effectiveLanguageCode)
                 }
@@ -747,7 +828,7 @@ struct DayPerkPreferencesView: View {
             } else {
                 TextField(LocalizedStringKey(title), text: Binding(get: { draft.values[key] ?? "" }, set: { draft.values[key] = $0 }))
                     .labelsHidden()
-                    .multilineTextAlignment(.trailing).textFieldStyle(.roundedBorder).frame(width: 150)
+                    .multilineTextAlignment(.trailing).textFieldStyle(BrewTextFieldStyle()).frame(width: 150)
             }
         }
     }
@@ -781,13 +862,84 @@ struct DayPerkPreferencesView: View {
     }
 
     private func save() {
+        guard !page.blocksContent(dataLocked: access.isDataLocked, salaryUnlocked: access.settingsUnlocked) else { return }
         do {
-            let configuration = try draft.validatedConfiguration()
-            if page == .salary { try applyChinaConfiguration(configuration) }
-            else { try model.saveConfiguration(configuration) }
+            if page == .salary {
+                guard access.settingsUnlocked else { return }
+                try applyChinaConfiguration(draft.validatedConfiguration())
+            } else {
+                var configuration = model.configuration
+                switch page {
+                case .work:
+                    configuration.payday = draft.config.payday
+                    configuration.startTime = draft.config.startTime; configuration.endTime = draft.config.endTime
+                    configuration.weekdays = draft.config.weekdays; configuration.rhythm = draft.config.rhythm
+                    configuration.dayStartMinute = draft.config.dayStartMinute
+                    configuration.breakMode = draft.config.breakMode; configuration.breakPeriods = draft.config.breakPeriods
+                    if configuration.breakMode == .totalHours {
+                        let hours = try draft.number("breakHours")
+                        guard hours >= 0, hours < 24 else { throw DayPerkInputError(message: L10n.text("ui.daily_reference_break_must_be_less.779b5bd7")) }
+                        configuration.dailyBreakMinutes = Int((hours * 60).rounded())
+                    }
+                    configuration.overtimeMultiplier = try draft.number("overtime")
+                case .linking:
+                    configuration.linkCaffeine = draft.config.linkCaffeine; configuration.automation = draft.config.automation
+                case .display:
+                    configuration.currency = draft.config.currency
+                default: return
+                }
+                if page == .work { try model.saveWorkConfiguration(configuration) }
+                else { try model.saveConfiguration(configuration) }
+            }
             draft = ConfigurationDraft(model.configuration)
             message = L10n.text("ui.settings_saved_earnings_and_linking.0e5a739a"); isError = false
         } catch { message = error.localizedDescription; isError = true }
+    }
+}
+
+struct PaydayDatePicker: View {
+    @Binding var rule: PaydayRule
+    var body: some View {
+        HStack(spacing: 12) {
+            BrewSegmentedControl(title: L10n.text("ui.payday.4f151a17"), selection: $rule.usesLastDay, options: [
+                .init(value: false, title: L10n.text("ui.fixed_day_of_month.8c3da631")),
+                .init(value: true, title: L10n.text("ui.last_day_of_month.9de7e7f4")),
+            ])
+            BrewMenuPicker(L10n.text("ui.day_of_month.992d6e34"), selection: $rule.day) {
+                ForEach(1 ... 31, id: \.self) { day in Text("\(day)").tag(day) }
+            }.labelsHidden().frame(width: 72)
+                .opacity(rule.usesLastDay ? 0 : 1)
+                .disabled(rule.usesLastDay)
+                .accessibilityHidden(rule.usesLastDay)
+        }
+    }
+}
+
+private struct PreferencesUnlockCard: View {
+    @ObservedObject var access: SalaryAccessController
+    @ObservedObject private var appearance = AppearanceSettings.shared
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Image(systemName: "lock.shield")
+                .font(.system(size: 30, weight: .medium)).foregroundStyle(appearance.palette.color)
+                .frame(width: 64, height: 64)
+                .background(appearance.palette.color.opacity(0.1), in: Circle())
+            VStack(spacing: 9) {
+                Text(L10n.text("ui.personal_pay_data_locked.7c5c22a5"))
+                    .font(.title3.weight(.semibold))
+                Text(L10n.text("ui.unlock_with_touch_id_or_your_mac_lo.63a2ffa2"))
+                    .font(.body).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }.multilineTextAlignment(.center)
+            Button(L10n.text("ui.unlock.7bf1885f")) {
+                if access.isDataLocked { access.unlockAllData() } else { access.unlockSettings() }
+            }.buttonStyle(BrewButtonStyle(prominent: true)).disabled(access.isAuthenticating)
+                .keyboardShortcut(.defaultAction)
+        }.padding(30).frame(maxWidth: 420)
+            .background(BrewSurface(appearance: appearance, radius: 16))
+            .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["preferences-unlock-card"] = anchor }
+            .accessibilityElement(children: .contain).accessibilityIdentifier("preferences-unlock-card")
+            .padding(24)
     }
 }
 
@@ -871,9 +1023,9 @@ struct PayrollRecordEditor: View {
                 Button(L10n.text("ui.save_record.93426c72"), systemImage: "checkmark", action: save)
                     .labelStyle(.iconOnly).help(L10n.text("ui.save_record.93426c72")).buttonStyle(BrewButtonStyle(prominent: true)).disabled(model.privacy.isPrivacyModeEnabled)
             }.padding(18)
-        }.frame(width: 650, height: 650).preferredColorScheme(.dark)
-            .tint(model.appearance.theme.color).buttonStyle(BrewButtonStyle()).toggleStyle(BrewToggleStyle(checkbox: true))
-            .background(model.appearance.theme.canvas)
+        }.frame(width: 650, height: 650).preferredColorScheme(model.appearance.palette.scheme)
+            .tint(model.appearance.palette.color).buttonStyle(BrewButtonStyle()).toggleStyle(BrewToggleStyle(checkbox: true))
+            .background(BrewSecondarySurface(radius: 16))
             .actionFeedback($error, isError: true).actionToastHost()
     }
 
@@ -893,7 +1045,7 @@ struct PayrollRecordEditor: View {
             if model.privacy.isPrivacyModeEnabled {
                 Text("•••").frame(width: 160, alignment: .trailing).help(L10n.text("ui.sensitive_information_is_hidden_sho.c47db71b"))
             } else {
-                TextField(L10n.text("ui.cny.7f77f23a"), text: text).multilineTextAlignment(.trailing).monospacedDigit().textFieldStyle(.roundedBorder).frame(width: 160)
+                TextField(L10n.text("ui.cny.7f77f23a"), text: text).multilineTextAlignment(.trailing).monospacedDigit().textFieldStyle(BrewTextFieldStyle()).frame(width: 160)
             }
         }
     }
@@ -924,7 +1076,6 @@ struct PayrollRecordEditor: View {
     }
 }
 
-/// 在原生输入处理前结束框外点击的编辑，不吞掉按钮、滚动和其他输入框的事件。
 private struct InputFocusDismissal: NSViewRepresentable {
     func makeNSView(context _: Context) -> FocusDismissalView {
         FocusDismissalView()

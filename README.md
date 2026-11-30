@@ -20,13 +20,13 @@
 
 ### 1. Make your workday add up
 
-Start tracking when work begins, pause when you take a break. Keep the same day’s pay while spending part of the day taking it easy, and you’ve won some time back. Work longer for the same pay, and the deal goes the other way. **Today’s balance** puts a price on the difference
+Start tracking when work begins, pause when you take a break. Keep the same day’s pay while spending part of the day taking it easy, and you’ve won some time back. Work longer for the same pay, and the deal goes the other way. **Today’s balance** puts a price on the difference.
 
 <p align="center"><img src="docs/images/en/dashboard.png" width="430" alt="Dashboard with fictional earnings, tracked time and daily balance"></p>
 
 ### 2. Which extra hours actually paid off?
 
-See overtime pay alongside the cost of extra hours worked for free
+See overtime pay alongside the cost of extra hours worked for free.
 
 | Registered and unpaid overtime | A green finish |
 | --- | --- |
@@ -42,7 +42,7 @@ Clock out, see how the day added up, and enjoy a little confetti when you won so
 
 ### 3. Keep-awake and work tracking
 
-Keep your Mac and display awake, and let work tracking follow your schedule
+Keep your Mac and display awake, and let work tracking follow your schedule.
 
 <p align="center"><img src="docs/images/en/automation-settings.png" width="790" alt="Independent caffeine and tracking rules"></p>
 
@@ -50,13 +50,13 @@ Keep your Mac and display awake, and let work tracking follow your schedule
 
 ### 1. Skip the contribution-rate homework in mainland China
 
-Estimate take-home pay with built-in tax, social-insurance and housing-fund plans for Beijing, Shanghai, Guangzhou, Shenzhen and Hangzhou
+Estimate take-home pay with built-in tax, social-insurance and housing-fund plans for Beijing, Shanghai, Guangzhou, Shenzhen and Hangzhou.
 
 <p align="center"><img src="docs/images/en/payroll.png" width="900" alt="Five-city contribution preview and fictional personal pay settings"></p>
 
 #### 1.1. Count your bonus and extra income, too
 
-Include bonuses and extra income in your time value, with income and deductions shown together
+Include bonuses and extra income in your time value, with income and deductions shown together.
 
 | Choose the basis | See take-home deductions | Prorate a bonus |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Include bonuses and extra income in your time value, with income and deductions 
 
 #### 2.1. Local pay setups
 
-These screenshots use fictional data
+These screenshots use fictional data.
 
 | Beijing · Mainland China | Singapore |
 |:--:|:--:|
@@ -96,15 +96,15 @@ These screenshots use fictional data
 
 #### 2.2. Track pay on your schedule
 
-Track hourly, monthly, annual and other pay schedules
+Track hourly, monthly, annual and other pay schedules.
 
 ### 3. Custom pay rules
 
-Adjust taxes, contributions and benefits to match your own pay setup
+Adjust taxes, contributions and benefits to match your own pay setup.
 
 #### 3.1. Bring your extra income into the picture
 
-Add talent grants, manually entered housing fund withdrawals and other extra income, and choose which items to include
+Add talent grants, manually entered housing fund withdrawals and other extra income, and choose which items to include.
 
 | Income items | See the combined total |
 | --- | --- |
@@ -114,7 +114,7 @@ Add talent grants, manually entered housing fund withdrawals and other extra inc
 
 ### 1. A schedule that follows your life
 
-Alternating weekends, rotating shifts, early Fridays or an activity day every other week: build a schedule around your actual working hours. Add make-up workdays during busy periods and compensatory time off later
+Alternating weekends, rotating shifts, early Fridays or an activity day every other week: build a schedule around your actual working hours. Add make-up workdays during busy periods and compensatory time off later.
 
 | Repeating work pattern | Calendar and daily overtime rates |
 | --- | --- |
@@ -124,17 +124,17 @@ Alternating weekends, rotating shifts, early Fridays or an activity day every ot
 
 #### 1.1. Keep your days off straight
 
-Keep holidays, days off and overtime together on your calendar
+Keep holidays, days off and overtime together on your calendar.
 
 #### 1.2. Clock out after midnight, keep the right workday
 
-Keep an overnight shift together as one workday
+An ongoing session stays on its original workday after Day Starts At. Resume within your configured tap-protection interval to keep the same workday; resume after that interval to start the current workday.
 
 <p align="center"><img src="docs/images/en/date-schedule.png" width="790" alt="A custom overnight shift with its own break"></p>
 
 ### 2. Know when payday is coming
 
-Start tracking on payday for a little celebration in the floating panel.
+Set a fixed monthly payday or month-end in Work & payday, with an option to advance holidays and days off to the nearest preceding workday. Mainland China salary history adds a record when payday arrives and catches up missed paydays when you reopen the app, while preserving existing entries. Click the payday in the floating panel to open these settings. Start tracking on payday for a little celebration.
 
 <p align="center"><img src="docs/images/en/payday-demo.gif" width="430" alt="Payday celebration: animated lettering, balloons and confetti over the floating panel"></p>
 
@@ -142,7 +142,7 @@ Start tracking on payday for a little celebration in the floating panel.
 
 ### 3. A month off, without thirty clicks
 
-Book a whole stretch of time off and adjust parts of it for half-days, paid leave or unpaid leave. Your pay estimates and reports include the time off
+Book a whole stretch of time off and adjust parts of it for half-days, paid leave or unpaid leave. Your pay estimates and reports include the time off.
 
 <p align="center"><img src="docs/images/en/leave-calendar.png" width="790" alt="Full leave period connected on the calendar, with a smaller segment selected"></p>
 
@@ -152,7 +152,7 @@ Book a whole stretch of time off and adjust parts of it for half-days, paid leav
 
 ### 1. Did this week give you any time back?
 
-Look back at your hours and income by day, week or month. See the time you got back by taking it easy, and what unpaid overtime cost you
+Look back at your hours and income by day, week or month. See the time you got back by taking it easy, and what unpaid overtime cost you.
 
 | Daily | Weekly |
 | --- | --- |
@@ -160,7 +160,7 @@ Look back at your hours and income by day, week or month. See the time you got b
 
 <p align="center"><img src="docs/images/en/monthly-statistics.png" width="900" alt="Fictional monthly report grouped by week"></p>
 
-Use showcase mode to share expected hours and pay balances while masking figures that could reveal your pay. The floating panel's camera button shares only today's safe-to-share balance.
+Use showcase mode to share expected hours and pay balances while masking figures that could reveal your pay. Exact zero values on rest days with no expected work or income keep their normal formats. The floating panel's camera button shares only today's safe-to-share balance.
 
 <p align="center"><img src="docs/images/en/statistics-showcase.png" width="900" alt="Showcase mode with expected hours and shareable pay balances visible, sensitive figures masked with X; all data is fictional"></p>
 
@@ -168,7 +168,7 @@ Use showcase mode to share expected hours and pay balances while masking figures
 
 ### 2. Where did the hours go?
 
-See how your time splits between work, meetings and breaks, and trace each activity on the timeline. Use your own activities and colors
+See how your time splits between work, meetings and breaks, and trace each activity on the timeline. Use your own activities and colors.
 
 <p align="center"><img src="docs/images/en/work-status-settings.png" width="900" alt="Optional activity recording with colors, work and break types, and reorder handles"></p>
 
@@ -178,7 +178,7 @@ See how your time splits between work, meetings and breaks, and trace each activ
 
 ### 3. Fix a missed hour, bring older pay along
 
-Correct past hours and schedules, or add missing income records
+Open Corrections & history to switch between Hours & schedules and Past income. Correct recorded hours and schedules, or add actual payslip income and deductions.
 
 | Correct hours and schedules by date | Add historical income |
 | --- | --- |
@@ -186,27 +186,44 @@ Correct past hours and schedules, or add missing income records
 
 ### 4. Take your reports with you
 
-Export hours and income reports to Excel, or save your activity chart as an image
+Export hours and income reports to Excel, or save your activity chart as an image.
 
 ### 5. New Mac, same story
 
-Back up your settings and records together, and carry them over to a new Mac
+Back up your settings and records together, and carry them over to a new Mac.
 
 <p align="center"><img src="docs/images/en/data-backup.png" width="900" alt="Export and restore a complete DayPerk backup"></p>
 
 ## V. Appearance and language
 
-### 1. Themes and image backgrounds
+### 1. Twelve complete styles
 
-<p align="center"><img src="docs/images/en/appearance.png" width="900" alt="Twelve themes with Sky Cyan selected"></p>
+Ink Painting, Blue-and-white Porcelain, Ukiyo-e, Anime, Post-Impressionism, Gothic Stained Glass, Bauhaus, Art Deco, Western, Cyberpunk, Cubism, and Persian Ornament. Each style brings coordinated colors, backgrounds, controls, and panel details.
 
-| Menu-panel background | Settings background |
-| --- | --- |
-| <img src="docs/images/en/image-background.png" width="430" alt="Image background with visible fictional amounts"> | <img src="docs/images/en/image-background-settings.png" width="620" alt="Custom image across the settings window"> |
+<table>
+<tr><th>Ink Painting</th><th>Blue-and-white Porcelain</th><th>Ukiyo-e</th></tr>
+<tr><td><img src="docs/images/en/style-ink-panel.png" width="320" alt="Ink Painting main panel"></td><td><img src="docs/images/en/style-porcelain-panel.png" width="320" alt="Blue-and-white Porcelain main panel"></td><td><img src="docs/images/en/style-ukiyoe-panel.png" width="320" alt="Ukiyo-e main panel"></td></tr>
+<tr><th>Anime</th><th>Post-Impressionism</th><th>Gothic Stained Glass</th></tr>
+<tr><td><img src="docs/images/en/style-anime-panel.png" width="320" alt="Anime main panel"></td><td><img src="docs/images/en/style-vanGogh-panel.png" width="320" alt="Post-Impressionism main panel"></td><td><img src="docs/images/en/style-gothic-panel.png" width="320" alt="Gothic Stained Glass main panel"></td></tr>
+<tr><th>Bauhaus</th><th>Art Deco</th><th>Western</th></tr>
+<tr><td><img src="docs/images/en/style-bauhaus-panel.png" width="320" alt="Bauhaus main panel"></td><td><img src="docs/images/en/style-artDeco-panel.png" width="320" alt="Art Deco main panel"></td><td><img src="docs/images/en/style-diner-panel.png" width="320" alt="Western main panel"></td></tr>
+<tr><th>Cyberpunk</th><th>Cubism</th><th>Persian Ornament</th></tr>
+<tr><td><img src="docs/images/en/style-cyberpunk-panel.png" width="320" alt="Cyberpunk main panel"></td><td><img src="docs/images/en/style-artNouveau-panel.png" width="320" alt="Cubism main panel"></td><td><img src="docs/images/en/style-persian-panel.png" width="320" alt="Persian Ornament main panel"></td></tr>
+</table>
 
-### 2. Your language, your money
+### 2. Custom appearance
 
-Choose your language, currency and work time zone
+Style presets manage colors and backgrounds together. Switching back to Custom restores your previous colors and images. You can also choose image backgrounds for the menu panel and settings window.
+
+Settings pages and tabs keep your edits and scroll position when you switch between them.
+
+<p align="center"><img src="docs/images/en/appearance.png" width="900" alt="Appearance settings with style presets and custom options"></p>
+
+Artwork and asset sources, permissions, and original-file checksums are listed in [NOTICE](NOTICE). Original generated images retain their prompts and provenance records and follow the applicable generation-service terms; they are not presented as historical artwork, film frames, or CC0 stock assets.
+
+### 3. Language, currency, and time zone
+
+Choose Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, or French. Display currency and work time zone can be selected independently.
 
 <p align="center"><img src="docs/images/en/time-zone-picker.png" width="430" alt="Choose a familiar city or a fixed UTC offset"></p>
 
@@ -214,11 +231,11 @@ Choose your language, currency and work time zone
 
 ### 1. Hide pay with one click
 
-Hide sensitive amounts while keeping your work time visible
+Hide sensitive amounts while keeping your work time visible.
 
 ### 2. Two clicks and your pay is out of sight
 
-Lock your records while keeping work tracking and keep-awake controls available
+Lock your records while keeping work tracking and keep-awake controls available.
 
 | Hide sensitive information | Lock all data |
 | --- | --- |
@@ -226,7 +243,7 @@ Lock your records while keeping work tracking and keep-awake controls available
 
 ### 3. Open when you need it, lock when you’re done
 
-Protect personal pay details with Touch ID or your Mac login password. Set an unlock duration or stay unlocked for the current session until you lock it manually. Your settings and records stay on your Mac
+Protect personal pay details with Touch ID or your Mac login password. Set an unlock duration or stay unlocked for the current session until you lock it manually. Your settings and records stay on your Mac.
 
 ## VII. Build and license
 
@@ -234,7 +251,7 @@ Protect personal pay details with Touch ID or your Mac login password. Set an un
 
 You can also download the [macOS release](https://github.com/Calcifer9420/DayPerk/releases/latest).
 
-Requires macOS 14.5 or later and Xcode with Swift Testing
+Requires macOS 14.5 or later and Xcode with Swift Testing.
 
 ```bash
 git clone https://github.com/Calcifer9420/DayPerk.git
@@ -244,15 +261,15 @@ xcodebuild -project DayPerk/DayPerk.xcodeproj -scheme DayPerk \
   -derivedDataPath build.noindex CODE_SIGNING_ALLOWED=NO build
 ```
 
-The output is `build.noindex/Build/Products/Release/DayPerk.app`. Copy it to Applications, open it, and click the menu-bar coffee cup
+The output is `build.noindex/Build/Products/Release/DayPerk.app`. Copy it to Applications, open it, and click the menu-bar coffee cup.
 
 ### 2. Use and license
 
-Pay and tax figures are personal estimates. Use payslips and official tax records for actual pay and filing; each regional preset lists its scope in the app
+Pay and tax figures are personal estimates. Use payslips and official tax records for actual pay and filing; each regional preset lists its scope in the app.
 
-Original code uses [PolyForm Strict 1.0.0](LICENSE). This is a source-available project: the license permits noncommercial use under its terms and does not grant commercial use, code modification, derivative-work or redistribution rights. In-app configuration remains editable
+Original code uses [PolyForm Strict 1.0.0](LICENSE). This is a source-available project: the license permits noncommercial use under its terms and does not grant commercial use, code modification, derivative-work or redistribution rights. In-app configuration remains editable.
 
-Third-party components keep their own licenses; see [NOTICE](NOTICE)
+Third-party components keep their own licenses; see [NOTICE](NOTICE).
 
 ### 3. Third-party acknowledgements
 
@@ -260,4 +277,4 @@ Third-party components keep their own licenses; see [NOTICE](NOTICE)
 | --- | --- | --- |
 | [Caffeine](https://github.com/domzilla/Caffeine) | © 2006–2018 Tomas Franzén / Lighthead Software · © 2018 Michael Jones / IntelliScape Computer Solutions · © 2022 Dominic Rodemer | [MIT](DayPerk/Sources/Resources/Caffeine-LICENSE.txt) |
 
-Full notices for third-party code and data sources are included in the app and [NOTICE](NOTICE)
+Full notices for third-party code and data sources are included in the app and [NOTICE](NOTICE).

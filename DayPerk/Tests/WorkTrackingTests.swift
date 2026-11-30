@@ -81,6 +81,38 @@ struct WorkTrackingTests {
         #expect(decoded == rule)
     }
 
+    @Test func paydayPreferencesPreserveDateModeAndHolidayAdvanceWhenEncoded() throws {
+        for rule in [PaydayRule(usesLastDay: false, day: 1, advanceOnRestDay: true),
+                     PaydayRule(usesLastDay: true, day: 31, advanceOnRestDay: true)] {
+            let data = try JSONEncoder().encode(rule)
+            #expect(try JSONDecoder().decode(PaydayRule.self, from: data) == rule)
+        }
+    }
+
+    @Test func paydayUsesRegionalHolidaysAndScheduledMakeupAcrossYearEnd() throws {
+        let name = "DayPerk-payday-calendar-test-" + UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let holidays = RegionalHolidayCalendar(defaults: defaults)
+        var c = calendar; c.timeZone = try #require(TimeZone(identifier: "Europe/Berlin"))
+        let rule = PaydayRule(usesLastDay: false, day: 6, advanceOnRestDay: true)
+        for (state, expected) in [("DE-BY", "2026-01-05"), ("DE-BE", "2026-01-06")] {
+            var p = plan
+            p.dateOverrides = holidays.overrides(country: "DE", subdivision: state, manual: [:])
+            p.overtimeDates["2026-01-06"] = 2
+            let actual = try #require(rule.date(year: 2026, month: 1, plan: p, calendar: c))
+            #expect(WorkPlan.dayKey(actual, calendar: c) == expected)
+        }
+        var p = plan
+        p.dateOverrides = holidays.overrides(country: "DE", subdivision: "DE-BY", manual: [:])
+        let first = PaydayRule(usesLastDay: false, day: 1, advanceOnRestDay: true)
+        let advanced = try #require(first.date(year: 2027, month: 1, plan: p, calendar: c))
+        #expect(WorkPlan.dayKey(advanced, calendar: c) == "2026-12-31")
+        p.dateOverrides = holidays.overrides(country: "DE", subdivision: "DE-BY", manual: ["2027-01-01": true])
+        let makeup = try #require(first.date(year: 2027, month: 1, plan: p, calendar: c))
+        #expect(WorkPlan.dayKey(makeup, calendar: c) == "2027-01-01")
+    }
+
     @Test func paydayAdvancesAcrossHolidaysAndMonthBoundaryButHonorsMakeupDay() throws {
         let rule = PaydayRule(usesLastDay: false, day: 1, advanceOnRestDay: true)
         var p = WorkPlan(dateOverrides: ["2026-10-30": false], overtimeDates: ["2026-10-31": 2])
@@ -164,7 +196,7 @@ struct WorkTrackingTests {
         #expect(state.days[0].seconds == 5400)
     }
 
-    @Test func passiveExtraTimeHasNoOvertimePayAndMidnightSplitsDays() {
+    @Test func passiveExtraTimeHasNoOvertimePayAndMidnightKeepsTheSessionTogether() {
         var state = WorkTrackingState()
         var p = plan; p.overtimeMultiplier = 1.5
         state.setWorking(true, at: date(23, 16, 59), plan: p, calendar: calendar)
@@ -172,8 +204,8 @@ struct WorkTrackingTests {
         #expect(state.days[0].overtimeSeconds == 0 && state.days[0].earned == 120)
         state.setWorking(true, at: date(23, 23, 59), plan: plan, calendar: calendar)
         state.setWorking(false, at: date(24, 0, 1), plan: plan, calendar: calendar)
-        #expect(state.days.count == 2)
-        #expect(state.days[0].seconds == 180 && state.days[1].seconds == 60)
+        #expect(state.days.count == 1)
+        #expect(state.days[0].seconds == 240)
     }
 
     @Test func sleepAndRelaunchCannotResumeOrBackfillBilling() throws {
@@ -252,7 +284,7 @@ struct WorkTrackingTests {
         state.setCaffeine(true, at: start, plan: plan, calendar: calendar)
         state.setWorking(true, at: start, plan: plan, calendar: calendar)
         state.accrue(until: start.addingTimeInterval(5), plan: plan, calendar: calendar)
-        #expect(state.days.count == 2)
+        #expect(state.days.count == 1)
         state.setCaffeine(false, at: start.addingTimeInterval(8), plan: plan, calendar: calendar)
         #expect(state.days.isEmpty)
         state.setCaffeine(true, at: start, plan: plan, calendar: calendar)
@@ -297,7 +329,7 @@ struct WorkTrackingTests {
         #expect(controller.state.days[0].earned == 7200)
         let saved = try #require(defaults.data(forKey: "manualWorkTrackingV1"))
         #expect(try JSONDecoder().decode(WorkTrackingState.self, from: saved).days[0].earned == 7200)
-        #expect(throws: DayPerkInputError.self) { try controller.correctToday(seconds: 86401) }
+        #expect(throws: DayPerkInputError.self) { try controller.correctToday(seconds: Double(WorkDurationInput.maximumSeconds) + 1) }
         #expect(throws: DayPerkInputError.self) { try controller.correctToday(seconds: .nan) }
         try controller.correctToday(seconds: 0, at: date(23, 12))
         #expect(controller.state.days[0].earned == 0 && controller.state.days[0].seconds == 0)
@@ -306,8 +338,10 @@ struct WorkTrackingTests {
     @Test func correctionDurationInputHasExplicitHoursMinutesSeconds() throws {
         #expect(try WorkDurationInput.parse("08:30:00") == 30600)
         #expect(try WorkDurationInput.parse("24:00:00") == 86400)
+        #expect(try WorkDurationInput.parse("36:00:00") == 129600)
+        #expect(try WorkDurationInput.parse("9999:59:59") == Double(WorkDurationInput.maximumSeconds))
         #expect(WorkDurationInput.format(2) == "00:00:02")
-        for invalid in ["1:30", "00:60:00", "24:00:01", "-1:00:00", "NaN", ""] {
+        for invalid in ["1:30", "00:60:00", "10000:00:00", "-1:00:00", "NaN", ""] {
             #expect(throws: DayPerkInputError.self) { try WorkDurationInput.parse(invalid) }
         }
     }
@@ -381,14 +415,14 @@ struct WorkTrackingTests {
         #expect(!early.isWithinWorkHours(date(23, 2), calendar: calendar))
     }
 
-    @Test func accrualSplitsAtConfiguredBusinessBoundaryAndShortRefundStillWorks() {
+    @Test func accrualKeepsItsWorkdayAcrossTheBoundaryAndShortRefundStillWorks() {
         var p = plan; p.dayStartMinute = 240
         var state = WorkTrackingState()
         state.setWorking(true, at: date(24, 3, 59), plan: p, calendar: calendar)
         state.setWorking(false, at: date(24, 4, 1), plan: p, calendar: calendar)
-        #expect(state.days.map(\.id) == ["2026-11-23", "2026-11-24"])
-        #expect(state.days.map(\.seconds) == [60, 60])
-        #expect(state.days.map(\.earned) == [60, 60])
+        #expect(state.days.map(\.id) == ["2026-11-23"])
+        #expect(state.days.map(\.seconds) == [120])
+        #expect(state.days.map(\.earned) == [120])
         let baseline = state.days
         let start = date(25, 3, 59).addingTimeInterval(57)
         state.setWorking(true, at: start, plan: p, calendar: calendar)

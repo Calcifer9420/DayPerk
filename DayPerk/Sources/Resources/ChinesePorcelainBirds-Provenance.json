@@ -1,0 +1,19 @@
+{
+  "title": "Examples of Chinese Ornament, Plate XXVIII",
+  "creator": "Owen Jones (1809–1874)",
+  "publicationYear": 1867,
+  "publication": "Examples of Chinese ornament selected from objects in the South Kensington Museum and other collections, S. & T. Gilbert, London",
+  "source": "https://commons.wikimedia.org/wiki/File:Owen_Jones_-_Examples_of_Chinese_Ornament_-_1867_-_plate_028.png",
+  "originalImage": "https://upload.wikimedia.org/wikipedia/commons/7/76/Owen_Jones_-_Examples_of_Chinese_Ornament_-_1867_-_plate_028.png",
+  "digitizedBook": "https://archive.org/details/examplesofchines00jone",
+  "license": "Public Domain",
+  "licenseTags": ["PD-old-100-expired", "PD-Art", "CC-PD-Mark"],
+  "licenseEvidence": "https://commons.wikimedia.org/wiki/File:Owen_Jones_-_Examples_of_Chinese_Ornament_-_1867_-_plate_028.png#Licensing",
+  "publicDomainMark": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "bundledFile": "ChinesePorcelainBirds.png",
+  "bundledPixels": [2460, 3706],
+  "bundledBytes": 12323051,
+  "sha256": "206b68299524d3b293c8a3cbacbf648e3a10ef97f6bd74c79702d33f4f165f00",
+  "historicalScope": "Jones's 1867 printed illustration depicts decoration from a blue-and-white china bottle. Its source description does not date the bottle to the Song dynasty. This is a faithful reproduction of that two-dimensional printed plate, not a photograph of a three-dimensional object.",
+  "presentation": "Original PNG bytes preserved. Native presentation caches a thumbnail decode with a 3072-pixel longest edge, crops the two bird regions, removes paper tint from those regions, then clips the bird contours. The surrounding ribbons and floral motifs are excluded. Used for the second-level help background, distinct from the Plate XXVI main floral composition and the independently generated third-level riverbank."
+}

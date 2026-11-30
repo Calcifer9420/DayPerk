@@ -1,0 +1,23 @@
+Autumn Mountains
+Artist: Dong Qichang (Chinese, 1555–1636)
+Period: Ming dynasty (1368–1644)
+Medium: Hanging scroll; ink on paper
+Collection: The Metropolitan Museum of Art, 1989.363.101
+Credit: Bequest of John M. Crawford Jr., 1988
+
+Object record: https://www.metmuseum.org/art/collection/search/51872
+Original image: https://images.metmuseum.org/CRDImages/as/original/DP-35743-002.jpg
+Public-domain metadata: https://collectionapi.metmuseum.org/public/collection/v1/objects/51872
+License: Creative Commons CC0 1.0 Universal
+License text: https://creativecommons.org/publicdomain/zero/1.0/
+Museum Open Access policy: https://www.metmuseum.org/policies/image-resources
+
+The Museum marks this work Public Domain and its API reports
+isPublicDomain=true. The Museum's Open Access policy makes eligible images
+available under CC0, including commercial use and redistribution.
+
+The bundled 2421 x 4000 JPEG preserves the source bytes. DayPerk crops away
+the mounting and upper inscription at runtime and converts paper color to
+transparency, retaining the original contiguous mountain, river and tree
+composition on a neutral white canvas. The Museum and artist do not endorse
+DayPerk. This reproduction is not original DayPerk artwork.

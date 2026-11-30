@@ -5,9 +5,8 @@ import Testing
 import WebKit
 @testable import DayPerk
 
-/// README 复用真实面板和随应用分发的动画，只在独立文档沙盒中导出。
 struct DocumentationPaydayDemoTests {
-    @MainActor @Test(.enabled(if: Bundle.main.bundleIdentifier?.hasPrefix("app.dayperk.documentation.") == true))
+    @MainActor @Test(.enabled(if: Bundle.main.bundleIdentifier == "app.dayperk.documentation.styles"))
     func exportBilingualPaydayDemo() async throws {
         try DocumentationScreenshotTests().exportReadmeDetails()
         for language in ["zh-Hans", "en"] {
@@ -19,8 +18,10 @@ struct DocumentationPaydayDemoTests {
             let cgImage = try #require(bitmap.cgImage)
             let source = CIImage(cgImage: cgImage)
             let renderer = CIContext(options: [.cacheIntermediates: false])
+            let style: BrewVisualStyle = language == "zh-Hans" ? .ink : .gothic
+            let palette = style.palette(custom: .cyan)
             var started = false
-            let overlay = NSHostingView(rootView: PaydayCelebrationView(language: language, theme: .cyan,
+            let overlay = NSHostingView(rootView: PaydayCelebrationView(language: language, theme: .cyan, accent: palette.nsColor,
                 didStart: { started = true }, didFinish: {}).frame(width: size.width, height: size.height))
             overlay.sizingOptions = []
             let container = NSView(frame: NSRect(origin: .zero, size: size))
@@ -28,7 +29,7 @@ struct DocumentationPaydayDemoTests {
             container.addSubview(overlay)
             let window = NSWindow(contentRect: container.bounds, styleMask: [.borderless], backing: .buffered, defer: false)
             window.isReleasedWhenClosed = false; window.alphaValue = 0; window.ignoresMouseEvents = true
-            window.appearance = NSAppearance(named: .darkAqua); window.contentView = container; window.orderFront(nil)
+            window.appearance = palette.appKitAppearance; window.contentView = container; window.orderFront(nil)
             defer { window.orderOut(nil); window.close() }
             for _ in 0 ..< 400 {
                 if started { break }
@@ -71,7 +72,7 @@ struct DocumentationPaydayDemoTests {
         defer { NSGraphicsContext.restoreGraphicsState() }
         NSGraphicsContext.current = context
         context.cgContext.scaleBy(x: scale, y: scale)
-        // SwiftUI 离屏缓存不包含 GPU 虚化，用系统滤镜保留原生面板的渐变虚化效果。
+
         let blurred = background.clampedToExtent().applyingGaussianBlur(sigma: blur * scale).cropped(to: background.extent)
         let image = try #require(renderer.createCGImage(blurred, from: background.extent))
         NSImage(cgImage: image, size: size).draw(in: NSRect(origin: .zero, size: size))
@@ -89,7 +90,6 @@ struct DocumentationPaydayDemoTests {
         return 4 * (1 - ease((time - 8.05) / 0.85))
     }
 
-    // 与原生面板相同的 easeInOut 曲线，逐帧导出时不依赖墙上时钟。
     private func ease(_ progress: Double) -> Double {
         let target = min(1, max(0, progress))
         var lower = 0.0, upper = 1.0

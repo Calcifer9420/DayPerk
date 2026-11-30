@@ -89,11 +89,11 @@ window.addEventListener('unhandledrejection',()=>window.webkit?.messageHandlers.
 </div>
 </div><script>
 (async function(){
-// 子场景继承父场景的声明变量，避免只读到子场景自己的空变量表。
+
 const locale=getComputedStyle(document.getElementById('celebration-title')).getPropertyValue('--language').trim()||'zh-Hans';
 const messages={"zh-Hans": "发工资啦！", "zh-Hant": "發薪水啦！", "en": "Payday!", "fr": "Jour de paie !", "de": "Zahltag!", "ja": "給料日！", "ko": "월급날!"};
 const lines={"zh-Hans": ["发工资啦！"], "zh-Hant": ["發薪水啦！"], "en": ["Payday!"], "fr": ["Jour", "de paie !"], "de": ["Zahltag!"], "ja": ["給料日！"], "ko": ["월급날!"]};
-// 每个字是独立 SVG 轮廓，渲染时不依赖字库或文字排版。
+
 const asset=window.PaydayGlyphs[locale]||window.PaydayGlyphs['zh-Hans'];
 const message=messages[locale]||messages['zh-Hans'];
 const heading=document.getElementById('celebration-title');
@@ -112,7 +112,7 @@ heading.replaceChildren(...rows.map(row=>{
     const glyph=asset.glyphs[character];const id='payday-glyph-'+letterIndex++;
     const span=document.createElement('span');span.className='letter';span.dataset.glyph=character;
     span.style.width=glyph.advance*fontSize/100+'px';span.style.height=fontSize*1.12+'px';span.setAttribute('aria-hidden','true');
-    // 保留原字形，沿轮廓内收 1 个字形单位，减细繁体笔画和扩大内部空隙。
+
     const insetMask=locale==='zh-Hant'?`<mask id="${id}-inset" maskUnits="userSpaceOnUse" x="-8" y="${-baseline}" width="${glyph.advance+16}" height="112" style="mask-type:luminance"><path d="${glyph.path}" transform="scale(1 -1)" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/></mask>`:'';
     const insetAttribute=locale==='zh-Hant'?` mask="url(#${id}-inset)"`:'';
     if(glyph.path)span.innerHTML=`<svg viewBox="0 ${-baseline} ${glyph.advance} 112" aria-hidden="true"><defs><linearGradient id="${id}-fill" x1="0" y1="1" x2="0" y2="0"><stop offset="4%" stop-color="#fff9df"/><stop offset="30%" stop-color="#fff0c3"/><stop offset="70%" stop-color="#ffe7b0"/><stop offset="100%" stop-color="#ffdda0"/></linearGradient><linearGradient id="${id}-shine"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity=".44"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="${id}-clip"><path d="${glyph.path}" transform="scale(1 -1)"/></clipPath>${insetMask}</defs><g${insetAttribute}><path class="glyph-body" d="${glyph.path}" transform="scale(1 -1)" fill="url(#${id}-fill)" vector-effect="non-scaling-stroke"/><g clip-path="url(#${id}-clip)"><rect class="glyph-shine" data-advance="${glyph.advance}" x="0" y="${-asset.ascent}" width="${glyph.advance}" height="${asset.ascent+asset.descent}" fill="url(#${id}-shine)"/></g></g></svg>`;
@@ -121,8 +121,8 @@ heading.replaceChildren(...rows.map(row=>{
 }));
 
 const tl=gsap.timeline({paused:true});
-// 只给既有 UI 缓慢虚化，人物、气球和文字始终保持清晰。
-// 粒子画布由可 seek 的时间属性驱动，倒放、跳转和逐帧检查都直接重绘同一帧。
+
+
 const confettiCanvas=document.getElementById('clock-out-confetti');
 Object.defineProperty(confettiCanvas,'celebrationTime',{set(value){ClockOutConfettiPreview.draw(confettiCanvas,value);}});
 tl.fromTo(confettiCanvas,{celebrationTime:-1.05},{celebrationTime:8.95,duration:10,ease:'none'},0);
@@ -130,12 +130,12 @@ tl.fromTo('.letter',{opacity:0,y:24,scale:.65,rotation:-5},{opacity:1,y:0,scale:
 tl.fromTo('.character',{opacity:0,y:35,scale:.85},{opacity:1,y:0,scale:1,duration:.65,ease:'back.out(1.6)'},1.05);
 tl.set('#smiling-eyes',{opacity:0},0);
 tl.set('#head',{svgOrigin:'225 275'},0);tl.set('#hat',{svgOrigin:'215 184'},0);tl.set('#bean-rig',{svgOrigin:'225 369'},0);tl.set('#horn-and-ball',{svgOrigin:'282 281'},0);tl.set('#cheek',{svgOrigin:'276 279'},0);tl.set('#hop-shadow',{svgOrigin:'225 379'},0);
-// 嘴型保持相同的 MQQ 结构，防止路径点数变化时补出从原点连来的斜线。
+
 tl.to('#mouth',{attr:{d:'M221 281 Q225 277 229 281 Q225 285 221 281'},duration:.24},1.7);
 tl.to('#mouth',{attr:{d:'M217 280 Q225 294 233 280 Q225 282 217 280'},duration:.28},2.8);
 tl.to('#mouth',{attr:{d:'M221 281 Q225 277 229 281 Q225 285 221 281'},duration:.24},4.17);
 tl.to('#mouth',{attr:{d:'M217 280 Q225 294 233 280 Q225 282 217 280'},duration:.28},5.28);
-// 眨眼时一起压扁黑眼和高光，不露出留在原位的眼白。
+
 tl.to('#eyebrows',{y:-4,duration:.2,ease:'power2.out'},1.25).to('#eyebrows',{y:0,duration:.25},2.8);
 tl.to('#head',{rotation:3,y:-3,duration:.2},1.3);
 tl.to('#cheek',{scale:1.2,opacity:.5,duration:.25},1.35);
@@ -150,7 +150,7 @@ tl.to('#eyes',{opacity:0,duration:.12},4.43).to('#smiling-eyes',{opacity:1,durat
 tl.to('#smiling-eyes',{opacity:0,duration:.12},4.81).to('#eyes',{opacity:1,duration:.12},4.83);
 tl.to('#eye-left,#eye-right',{scaleY:.12,duration:.08,yoyo:true,repeat:1},5.13);
 tl.to('#eye-left,#eye-right',{scaleY:1,duration:.15},5.31);
-// 头先动、手球后跟，表情只用小幅的眨眼和转向。
+
 tl.to('#head',{rotation:-6,scaleX:.97,y:5,duration:.3},1.63).to('#features',{x:20,duration:.3},1.65);
 tl.to('#horn-and-ball',{x:5,y:2,rotation:-3,duration:.25},1.75);
 tl.to('#left-ball',{x:-7,y:-28,duration:.3,ease:'power2.out'},1.8);
@@ -165,7 +165,7 @@ tl.to('#horn-and-ball',{rotation:17,x:9,y:16,duration:.14},2.75);
 tl.to('#features',{x:0,y:-2,duration:.4},2.8);
 tl.to('#eyes',{opacity:0,duration:.12},2.85).to('#smiling-eyes',{opacity:1,duration:.18},2.9);
 tl.to('#head',{rotation:-9,x:-2,y:-3,duration:.45},2.8);
-// 双手同时向外上举，并让整个黄豆人蓄力、腾空和落下。
+
 tl.to('#left-ball',{x:-14,y:-120,duration:.26,ease:'power2.out'},2.9);
 tl.to('#horn-and-ball',{x:42,y:-108,rotation:-10,duration:.26,ease:'power2.out'},2.92);
 tl.to('#bean-rig',{y:8,scaleX:1.07,scaleY:.93,duration:.13,ease:'power2.in'},2.91)
@@ -197,9 +197,9 @@ tl.to('#hop-shadow',{scaleX:.62,opacity:.09,duration:.25},5.49).to('#hop-shadow'
 tl.to('#left-ball',{x:-20,y:-114,duration:.2},5.86).to('#left-ball',{x:-9,y:-130,duration:.2},6.15).to('#left-ball',{x:0,y:0,duration:.36,ease:'power2.inOut'},6.67);
 tl.to('#horn-and-ball',{x:50,y:-103,rotation:-7,duration:.2},5.88).to('#horn-and-ball',{x:44,y:-118,rotation:-12,duration:.2},6.17).to('#horn-and-ball',{x:12,y:16,rotation:18,duration:.38,ease:'power2.inOut'},6.69);
 tl.to('#hat',{rotation:5,y:-8,duration:.3},5.53).to('#hat',{rotation:-2,y:0,duration:.45},5.95);
-// 两次轻微的文字波浪，保持整句稳定可读。
+
 tl.to('.letter',{y:-8,stagger:{amount:.24},duration:.18,ease:'sine.out',yoyo:true,repeat:1},3.12);
-// 渐变扫光参考 HyperFrames 的 Apache-2.0 text-shimmer，适配为暖金色和逐字节奏。
+
 tl.fromTo('.glyph-shine',{x:(i,node)=>-Number(node.dataset.advance)},{x:(i,node)=>Number(node.dataset.advance),stagger:{amount:.3},duration:1.4,ease:'sine.inOut'},1.55);
 tl.to('.glyph-shine',{x:(i,node)=>-Number(node.dataset.advance),stagger:{amount:.3},duration:1.6,ease:'sine.inOut'},4.85);
 document.querySelectorAll('.twinkle').forEach((star,i)=>{const start=1.5+i*.17;tl.fromTo(star,{opacity:0,scale:.2,rotation:-20},{opacity:.9,scale:1,rotation:15,duration:.28},start).to(star,{opacity:0,scale:.6,duration:.45},start+.3);tl.fromTo(star,{opacity:0,scale:.25,rotation:-20},{opacity:.8,scale:.85,rotation:15,duration:.25},5.5+i*.12).to(star,{opacity:0,scale:.6,duration:.35},5.85+i*.12);});

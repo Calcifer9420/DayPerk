@@ -34,7 +34,6 @@ extension UserDataPreferences {
     }
 }
 
-/// 配置、账本与缓存共用独立目录；各应用标识隔离，旧偏好只复制一次且保留原件。
 final class UserDataStore: UserDataPreferences, @unchecked Sendable {
     static let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         .appendingPathComponent("DayPerk/UserData", isDirectory: true)

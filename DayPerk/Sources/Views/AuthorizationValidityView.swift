@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// 验证有效期是全局偏好，保存设置不会延长已经打开的授权。
 struct AuthorizationValidityView: View {
     @ObservedObject var access: SalaryAccessController
     @State private var untilManualLock: Bool
@@ -17,7 +16,7 @@ struct AuthorizationValidityView: View {
             Text(L10n.text("authorization.validity"))
             InfoHelp(text: L10n.text("authorization.help")).frame(width: 18, height: 18)
             Spacer()
-            Picker(L10n.text("authorization.validity"), selection: $untilManualLock) {
+            BrewMenuPicker(L10n.text("authorization.validity"), selection: $untilManualLock) {
                 Text(L10n.text("authorization.timed")).tag(false)
                 Text(L10n.text("authorization.manual")).tag(true)
             }.labelsHidden().fixedSize()
@@ -29,7 +28,7 @@ struct AuthorizationValidityView: View {
             } else {
                 Text(L10n.text("authorization.duration"))
                 Spacer()
-                TextField("00:10:00", text: $duration).labelsHidden().textFieldStyle(.roundedBorder)
+                TextField("00:10:00", text: $duration).labelsHidden().textFieldStyle(BrewTextFieldStyle())
                     .monospacedDigit().multilineTextAlignment(.trailing).frame(width: 150)
                     .accessibilityLabel(L10n.text("authorization.duration"))
             }

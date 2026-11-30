@@ -1,0 +1,28 @@
+Examples of Chinese Ornament, Plate XXVIII (1867)
+Owen Jones (1809–1874)
+S. & T. Gilbert, London. Digitized book illustration via Internet Archive and Wikimedia Commons.
+
+Source and original plate description:
+https://commons.wikimedia.org/wiki/File:Owen_Jones_-_Examples_of_Chinese_Ornament_-_1867_-_plate_028.png
+Original PNG:
+https://upload.wikimedia.org/wikipedia/commons/7/76/Owen_Jones_-_Examples_of_Chinese_Ornament_-_1867_-_plate_028.png
+Digitized book:
+https://archive.org/details/examplesofchines00jone
+
+Copyright status: Public Domain / PD-Art.
+The source is marked PD-old-100-expired, PD-Art (PD-old-100-expired), and CC-PD-Mark.
+https://commons.wikimedia.org/wiki/File:Owen_Jones_-_Examples_of_Chinese_Ornament_-_1867_-_plate_028.png#Licensing
+https://creativecommons.org/publicdomain/mark/1.0/
+
+This asset is Jones's 1867 printed illustration of a blue-and-white china bottle's
+decoration, not a photograph of a three-dimensional object and not an original
+Chinese painting assigned to a particular dynasty. The plate description does not
+date the bottle to the Song dynasty.
+
+The original PNG bytes are preserved. Native presentation removes the book margins
+and paper tint at runtime and extracts two flying-bird motifs along their contours.
+The surrounding decorative ribbons and flowers are not used as a repeating background.
+
+Bundled image: ChinesePorcelainBirds.png
+Dimensions: 2460 x 3706 pixels
+SHA-256: 206b68299524d3b293c8a3cbacbf648e3a10ef97f6bd74c79702d33f4f165f00

@@ -1,5 +1,5 @@
-// 与 App 的 ClockOutConfetti 共用参数、随机种子、运动方程和纸片绘制方式。
-// 浏览器只负责预览；不引入第三方粒子库，也不修改原生 App。
+
+
 (function (scope) {
   const colors = [[1, .76, .23], [1, .34, .49], [.25, .82, .94], [.58, .44, .96], [.35, .86, .63], [1, .91, .61]];
   function random(index, salt) {
@@ -61,7 +61,7 @@
     const context = canvas.getContext('2d');
     context.clearRect(0, 0, canvas.width, canvas.height);
     if (elapsed < 0) return;
-    // 原生浮窗宽 430 pt，按预览像素比例绘制，速度与纸片大小一起保持一致。
+
     const scale = canvas.width / 430;
     const width = 430, height = canvas.height / scale;
     context.save();

@@ -25,7 +25,6 @@ struct PayrollCalculatorTests {
     }
 
     @Test func cumulativeWithholdingChangesWhenTheAnnualTaxableIncomeCrossesABracket() {
-        // 税务总局 2018 年第 61 号公告：累计应纳税额减去累计已预扣税额。
         let values: [(Int, Double)] = [(1, 150), (7, 150), (8, 430), (9, 500), (12, 500)]
         for (month, expected) in values {
             let result = PayrollCalculator.calculate(grossMonthlyIncome: 10_000, configuration: withoutContributions(month: month))
@@ -46,7 +45,6 @@ struct PayrollCalculatorTests {
     }
 
     @Test func separateBonusTaxUsesMonthlyQuickDeductionsAndRetainsBracketCliffs() {
-        // 财税公告 2023 年第 30 号：奖金除以 12 选档，总额乘税率减月度速算扣除数。
         let boundaries: [(Double, Double, Double)] = [
             (36_000, 1_080, 3_390.1), (144_000, 14_190, 27_390.2),
             (300_000, 58_590, 72_340.25), (420_000, 102_340, 121_590.3),
@@ -86,7 +84,7 @@ struct PayrollCalculatorTests {
         var config = PayrollDeductionConfiguration(taxMonth: 10, taxYear: 2026,
             employmentStartMonth: 9, records: [salary])
         let result = PayrollCalculator.calculate(grossMonthlyIncome: 12_000, configuration: config)
-        // 两个月累计应纳税额 219.00，减去已申报 75，不重新推算历史已缴税。
+
         #expect(result.individualIncomeTax == 144)
         config.records.append(labor)
         #expect(PayrollCalculator.calculate(grossMonthlyIncome: 12_000, configuration: config) == result)

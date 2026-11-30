@@ -44,7 +44,6 @@ struct ClockOutPresentationTests {
 
     @MainActor @Test(.enabled(if: Bundle.main.bundleIdentifier?.hasPrefix("app.dayperk.documentation.") == true))
     func actualClockOutRetentionExpiresAndPrivacyCanCancelIt() async throws {
-        // 仅在隔离演示域运行计时集成测试，不生成文档或读取个人安装。
         try #require(LocalPreviewMode.permitsSampleData(bundleIdentifier: Bundle.main.bundleIdentifier))
         var seed = try LocalPreviewMode.loadSeed(); seed.language = "zh-Hans"; seed.monthlySalary = 11_454
         try LocalPreviewMode.prepare(seed)

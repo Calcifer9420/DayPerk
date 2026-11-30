@@ -1,6 +1,5 @@
 import Foundation
 
-/// 中国大陆保留累计预扣、申报历史和单独计税年终奖，公共接口只转换结果格式。
 struct MainlandChinaPayrollModule: PayrollModule {
     var configuration: PayrollDeductionConfiguration
     func monthly(gross: Double) -> PayrollBreakdown {

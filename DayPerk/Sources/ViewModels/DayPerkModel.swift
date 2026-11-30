@@ -72,7 +72,6 @@ struct DayPerkInputError: LocalizedError {
     }
 }
 
-/// 本地服务接口：配置与补录先校验再保存，不开放网络端口。
 final class DayPerkModel: ObservableObject {
     let workStatus = WorkStatusController()
     let regional = RegionalPayrollSettings()
@@ -168,7 +167,9 @@ final class DayPerkModel: ObservableObject {
                 if state.isWorking { self.beginPaydayCelebration(at: now) }
                 else { self.endPaydayCelebration() }
             }
-            self.workStatus.updateWorking(state.isWorking, onDuty: state.activeWorkday == self.tracking.plan.businessDayKey(now, calendar: self.workCalendar), at: now)
+            self.workStatus.updateWorking(state.isWorking,
+                onDuty: state.activeWorkday == state.workdayKey(at: now, plan: self.tracking.plan, calendar: self.workCalendar)
+                    && !state.isSettled(at: now, plan: self.tracking.plan, calendar: self.workCalendar), at: now)
         }.store(in: &cancellables)
         workStatus.objectWillChange.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &cancellables)
         payroll.objectWillChange.debounce(for: .milliseconds(40), scheduler: DispatchQueue.main).sink { [weak self] _ in self?.refreshPayroll() }.store(in: &cancellables)
@@ -242,12 +243,14 @@ final class DayPerkModel: ObservableObject {
         return plan
     }
 
-    private var businessTodayKey: String {
-        businessPlan.businessDayKey(Date(), calendar: workCalendar)
+    var businessTodayKey: String {
+        tracking.state.workdayKey(at: Date(), plan: businessPlan, calendar: workCalendar)
     }
 
-    private var businessDate: Date {
-        businessPlan.businessDayStart(for: Date(), calendar: workCalendar)
+    var businessDate: Date {
+        let parts = businessTodayKey.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return Date() }
+        return workCalendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12)) ?? Date()
     }
 
     func workdays(year: Int, month: Int) -> Int {
@@ -278,8 +281,7 @@ final class DayPerkModel: ObservableObject {
     }
 
     var paydayLabel: String {
-        let c = workCalendar
-        guard let date = payday.date(year: c.component(.year, from: businessDate), month: c.component(.month, from: businessDate), plan: businessPlan, calendar: c) else { return "—" }
+        guard let date = payday.displayDate(on: Date(), plan: businessPlan, calendar: workCalendar) else { return "—" }
         return L10n.payday(date, calendar: workCalendar)
     }
 
@@ -331,7 +333,7 @@ final class DayPerkModel: ObservableObject {
         endPaydayCelebration()
         let celebration = PaydayCelebrationState()
         paydayCelebration = celebration
-        // 加载失败或浮窗未显示时也自动释放，不让待播放状态跨日残留。
+
         schedulePaydayEnd(id: celebration.id, after: 15)
     }
 
@@ -373,7 +375,6 @@ final class DayPerkModel: ObservableObject {
         refreshPayroll()
     }
 
-    /// 时间预算按参考工时计算；历史和已结算记录保留快照，加班报酬由工资预估单独处理。
     func expectedWorkSeconds(for day: WorkDayTotal) -> Double {
         tracking.plan.expectedWorkSeconds(for: day, calendar: workCalendar,
             preservingExisting: day.id < businessTodayKey || day.settledAt != nil)
@@ -401,14 +402,23 @@ final class DayPerkModel: ObservableObject {
         let baseline = chinaTrackingBasis(gross: profile.monthlySalary, configuration: c)
         let boundary = calendar.date(byAdding: .minute, value: dayStartMinute, to: date) ?? date
         let days = workdays(year: parts[0], month: parts[1])
-        // 时间差额只使用基础工时预算；登记加班费另计入工资预估，避免超时仍显示白赚。
+
         let hasReferenceBudget = businessPlan.isRegularWorkday(boundary, calendar: calendar) || overtimeDates[day.id] != nil
         let income = hasReferenceBudget && days > 0 ? baseline / Double(days) * (activeLeave(for: day.id)?.payableFraction ?? 1) : 0
         return PayrollCalculator.money(income)
     }
 
     var isWorkday: Bool {
-        tracking.plan.isWorkday(Date(), calendar: workCalendar)
+        overtimeDates[businessTodayKey] != nil || tracking.plan.isScheduledWorkday(businessDate, calendar: workCalendar)
+    }
+
+    var canClockOut: Bool {
+        isWorkday && tracking.plan.referenceSeconds(for: businessTodayKey) > 0
+    }
+
+    var hasReachedShiftEnd: Bool {
+        guard let end = tracking.plan.scheduledInterval(for: businessTodayKey, calendar: workCalendar)?.end else { return false }
+        return Date() >= end
     }
 
     var isOvertime: Bool {
@@ -624,7 +634,8 @@ final class DayPerkModel: ObservableObject {
         guard (ruleID == nil && schedule != nil) || (ruleID != nil && rule != nil && schedule == nil) else {
             throw DayPerkInputError(message: L10n.text("correction.select_rule"))
         }
-        let selected = try WorkDataCorrection.dates(from: from, through: through, asOf: businessDate,
+        let selected = try WorkDataCorrection.dates(from: from, through: through,
+            asOf: businessPlan.businessDayStart(for: Date(), calendar: workCalendar),
             plan: businessPlan, calendar: workCalendar, rule: rule)
         guard !selected.isEmpty, let shift = schedule ?? rule?.schedule else {
             throw DayPerkInputError(message: L10n.text("correction.no_matches"))
@@ -676,6 +687,37 @@ final class DayPerkModel: ObservableObject {
     func correctWorkTime(_ key: String, seconds: Double) throws {
         try tracking.correctDay(key, seconds: seconds, using: correctionPricingPlan(for: key))
         refreshPayroll()
+    }
+
+    func saveWorkConfiguration(_ settings: DayPerkConfiguration) throws {
+        var c = configuration
+        c.payday = settings.payday
+        c.startTime = settings.startTime; c.endTime = settings.endTime
+        c.weekdays = settings.weekdays; c.rhythm = settings.rhythm
+        c.dayStartMinute = settings.dayStartMinute
+        c.breakMode = settings.breakMode; c.breakPeriods = settings.breakPeriods
+        c.dailyBreakMinutes = settings.dailyBreakMinutes
+        c.overtimeMultiplier = settings.overtimeMultiplier
+        try Self.validate(c, requiresChinaPayroll: false)
+        var nextRhythm = c.rhythm
+        nextRhythm.startNewRules(comparedTo: rhythm, on: WorkPlan.dayKey(Date(), calendar: workCalendar))
+        let nextSchedule = ReferenceSchedule(startTime: c.startTime, endTime: c.endTime, workdays: c.weekdays)
+
+        try UserDataStore.shared.persist([
+            "workSchedule_current": JSONEncoder().encode(nextSchedule),
+            "dayperkWorkRhythm": JSONEncoder().encode(nextRhythm),
+            "dayperkPaydayRule": JSONEncoder().encode(c.payday),
+            "dayperkBreakMode": c.breakMode.rawValue,
+            "dayperkBreakPeriods": JSONEncoder().encode(c.breakPeriods),
+            "dayperkDailyBreakMinutes": c.dailyBreakMinutes,
+            "dayperkDayStartMinute": c.dayStartMinute,
+            "dayperkOvertimeMultiplier": c.overtimeMultiplier,
+        ])
+        schedule = nextSchedule; rhythm = nextRhythm; payday = c.payday
+        breakMode = c.breakMode; breakPeriods = c.breakPeriods
+        dailyBreakMinutes = c.dailyBreakMinutes; dayStartMinute = c.dayStartMinute
+        overtimeMultiplier = c.overtimeMultiplier
+        refreshPayroll(updateCurrentDay: true)
     }
 
     func saveConfiguration(_ c: DayPerkConfiguration) throws {
@@ -770,7 +812,7 @@ final class DayPerkModel: ObservableObject {
     private var taxRefreshSignature: String {
         let key = businessTodayKey
         let minutes = Int(tracking.state.days.reduce(0) { $0 + (overtimeDates[$1.id] != nil ? $1.seconds : $1.overtimeSeconds) } / 60)
-        return "\(key)|\(minutes)|\(tracking.state.isWorking)"
+        return "\(key)|\(WorkPlan.dayKey(Date(), calendar: workCalendar))|\(minutes)|\(tracking.state.isWorking)"
     }
 
     private func overtimeIncomeByMonth(year: Int, refreshHistory: Bool = false) -> [Int: Double] {
@@ -805,16 +847,15 @@ final class DayPerkModel: ObservableObject {
     }
 
     func refreshPayroll(refreshHistory: Bool = false, leaveChangedDays: Set<String> = [], updateCurrentDay: Bool = false) {
-        // 同一次结算会多次读取同月作息，日历只遍历一次；配置刷新时统一失效。
         referenceSecondsByMonth.removeAll(keepingCapacity: true)
         workdaysByMonth.removeAll(keepingCapacity: true)
-        // 历史每天共用同一年的加班汇总，避免在每条记录里重复扫描整个账本。
+
         overtimeTotalsDuringRefresh = [:]
         defer { overtimeTotalsDuringRefresh = nil }
         lastTaxMonth = taxRefreshSignature
         if !usesChinaPayroll { refreshRegionalPayroll(refreshHistory: refreshHistory, leaveChangedDays: leaveChangedDays, updateCurrentDay: updateCurrentDay); return }
         var estimateConfig = payroll.configuration
-        let businessDate = businessPlan.businessDayStart(for: Date(), calendar: workCalendar)
+        let businessDate = self.businessDate
         if payroll.followsCurrentMonth {
             estimateConfig.taxYear = workCalendar.component(.year, from: businessDate)
             estimateConfig.taxMonth = workCalendar.component(.month, from: businessDate)
@@ -860,10 +901,12 @@ final class DayPerkModel: ObservableObject {
         if refreshHistory {
             tracking.refreshHistory()
         }
+        payroll.recordDueSalaries(gross: profile.monthlySalary, payday: payday, plan: tracking.plan, calendar: calendar,
+            extraIncome: { overtimeIncomeByMonth(year: $0) },
+            unpaidLeave: { unpaidLeaveDeductions(year: $0, monthlyGross: profile.monthlySalary) })
     }
 }
 
-// 日期安排与休假一起落盘，避免只保存一半而让旧状态重新出现。
 extension DayPerkModel {
     func saveCalendar(overrides: [String: Bool], overtime: [String: Double], days: [String: LeaveDay], requests: [LeaveRequest], changed: Set<String>) throws {
         try LeaveLedger.validate(days); try LeaveRequests.validate(requests, calendar: workCalendar)

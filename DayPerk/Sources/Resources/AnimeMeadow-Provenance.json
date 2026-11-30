@@ -1,0 +1,36 @@
+{
+  "title": "Flower Meadow — Day",
+  "creator": "heartpunch!",
+  "assetPack": "Hand Painted Nature Backgrounds",
+  "source": "https://heartpunchstudio.itch.io/hand-painted-nature-backgrounds-pack",
+  "download": "https://heartpunchstudio.itch.io/hand-painted-nature-backgrounds-pack/purchase",
+  "downloadEndpoint": "https://heartpunchstudio.itch.io/hand-painted-nature-backgrounds-pack/file/12787012",
+  "downloadNote": "Official anonymous download flow; temporary signed CDN URLs and anonymous session values are not stored in provenance.",
+  "sourceArchive": {
+    "name": "Hand Painted Nature Backgrounds.zip",
+    "bytes": 130598931,
+    "sha256": "c2c14ec93252304b0f070150e7912e19c91fa282b1d2df4f5038eb1844f0d887",
+    "member": "Hand Painted Nature Backgrounds/flowermeadow_day.png",
+    "uploadID": "12787012"
+  },
+  "license": "CC0 1.0 Universal",
+  "licenseEvidence": "https://heartpunchstudio.itch.io/hand-painted-nature-backgrounds-pack",
+  "additionalLicenseEvidence": "https://itch.io/jam/make-visual-novels-assets-jam/rate/3209159",
+  "legalCode": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "creatorStatement": "The author states that the backgrounds were hand painted from scratch using digital art software; the asset page declares that no generative AI was used.",
+  "publicRepositoryRedistribution": true,
+  "commercialRedistribution": true,
+  "attributionRequired": false,
+  "sourcePixels": [
+    1920,
+    1080
+  ],
+  "bundledPixels": [
+    1920,
+    1080
+  ],
+  "bytes": 3076047,
+  "sha256": "6c3e336cabe195c8bbc634d5cd1d8489d1bf8f11c3280519a78ec16dd3243168",
+  "presentation": "Exact original PNG bytes extracted from the official archive member; not recolored, resized, generated or cropped. Display-time crop is a separate UI decision.",
+  "excludedMaterials": "Character sprites and UI in the author demonstration are not included and are not licensed by this asset pack."
+}

@@ -22,7 +22,6 @@ enum LeaveKind: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-/// 扣薪份额与请假覆盖的工时分别计算，不把半天工资误当成一半工时。
 struct LeaveDay: Codable, Equatable {
     var morning: LeavePay?
     var afternoon: LeavePay?
@@ -129,12 +128,11 @@ struct LeaveRequestDraft {
     }
 }
 
-/// 卡片保存原始整段和分段，逐日账本仅用于结算；删掉分段会恢复整段默认值。
 struct LeaveRequest: Codable, Equatable, Identifiable {
     var id = UUID()
     var base: LeaveRange
     var segments: [LeaveRange] = []
-    // 被后来日期安排覆盖的部分永久移除，删除新安排时也不会恢复。
+
     var excludedPortions: [String: LeavePortion]?
 }
 
@@ -285,7 +283,6 @@ enum LeaveLedger {
             }
             let changes = try adding([range], to: [:], plan: plan, calendar: calendar, skipsRestOnlyRanges: true)
             for (key, day) in changes {
-                // 首次分段调整替换全天默认值；同日的后续半天调整可以分别设置薪资类型。
                 if !adjusted.contains(key) || range.portion == .full { result[key] = day }
                 else {
                     var current = result[key] ?? LeaveDay()

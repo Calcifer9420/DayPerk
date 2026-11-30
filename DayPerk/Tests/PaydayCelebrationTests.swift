@@ -4,6 +4,7 @@ import Testing
 import WebKit
 @testable import DayPerk
 
+@Suite(.serialized)
 struct PaydayCelebrationTests {
     private func calendar(_ zone: String = "UTC") -> Calendar {
         var value = Calendar(identifier: .gregorian)
@@ -26,10 +27,12 @@ struct PaydayCelebrationTests {
         #expect(!PaydayRule().includes(date(2026, 11, 29, calendar: c), plan: plan, calendar: c))
     }
 
-    @Test func anAdvancedPaydayCanBelongToTheFollowingMonth() {
+    @Test func anAdvancedPaydayCanBelongToTheFollowingMonth() throws {
         let c = calendar(), plan = WorkPlan(weekdays: Set(2 ... 6))
         let rule = PaydayRule(usesLastDay: false, day: 1, advanceOnRestDay: true)
-        #expect(rule.includes(date(2026, 1, 30, calendar: c), plan: plan, calendar: c))
+        let advanced = date(2026, 1, 30, calendar: c)
+        #expect(rule.includes(advanced, plan: plan, calendar: c))
+        #expect(try #require(rule.displayDate(on: advanced, plan: plan, calendar: c)) == advanced)
         #expect(!rule.includes(date(2026, 2, 1, calendar: c), plan: plan, calendar: c))
         var makeup = plan
         makeup.dateOverrides["2026-01-31"] = true
@@ -37,11 +40,85 @@ struct PaydayCelebrationTests {
         #expect(!rule.includes(date(2026, 1, 30, calendar: c), plan: makeup, calendar: c))
     }
 
+    @Test func paydayDisplayUsesTheCivilMonthBeforeTheAccountingDayStarts() throws {
+        let c = calendar("America/Los_Angeles")
+        let instant = try #require(ISO8601DateFormatter().date(from: "2026-03-01T08:30:00Z"))
+        let plan = WorkPlan(dayStartMinute: 240)
+        #expect(WorkPlan.dayKey(plan.businessDayStart(for: instant, calendar: c), calendar: c) == "2026-02-28")
+        let rule = PaydayRule(usesLastDay: false, day: 15)
+        let shown = try #require(rule.displayDate(on: instant, plan: plan, calendar: c))
+        #expect(WorkPlan.dayKey(shown, calendar: c) == "2026-03-15")
+        #expect(!rule.includes(instant, plan: plan, calendar: c))
+    }
+
+    @Test func aLongRestPeriodRetainsTheSameAdvancedPaydayAcrossYearEnd() throws {
+        let c = calendar(), lastWorkday = date(2025, 12, 31, calendar: calendar())
+        let plan = WorkPlan(weekdays: [], dateOverrides: ["2025-12-31": true])
+        let rule = PaydayRule(usesLastDay: false, day: 31, advanceOnRestDay: true)
+        let march = try #require(rule.date(year: 2026, month: 3, plan: plan, calendar: c))
+        #expect(march == lastWorkday)
+        #expect(rule.includes(lastWorkday, plan: plan, calendar: c))
+        #expect(rule.displayDate(on: lastWorkday, plan: plan, calendar: c) == lastWorkday)
+        #expect(!rule.includes(date(2026, 1, 1, calendar: c), plan: plan, calendar: c))
+    }
+
     @Test func paydayUsesTheConfiguredWorkTimeZone() throws {
         let instant = try #require(ISO8601DateFormatter().date(from: "2026-11-30T07:30:00Z"))
         let rule = PaydayRule(usesLastDay: false, day: 30)
         #expect(!rule.includes(instant, plan: WorkPlan(), calendar: calendar("America/Los_Angeles")))
         #expect(rule.includes(instant, plan: WorkPlan(), calendar: calendar("Asia/Tokyo")))
+    }
+
+    @MainActor @Test(.enabled(if: Bundle.main.bundleIdentifier?.hasPrefix("app.dayperk.tests.") == true))
+    func workSettingsSavePaydayBeforeSalarySetupWithoutChangingPayData() throws {
+        let store = UserDataStore.shared, previous = store.dictionaryRepresentation()
+        defer {
+            do { try store.replace(with: previous) }
+            catch { Issue.record("无法恢复隔离测试配置：\(error)") }
+            PayrollDeductionSettings.shared.reloadFromStorage()
+        }
+        for region in [PayrollRegion.china, .unitedStates] {
+            let policy = region == .china ? RegionalPayrollPolicy.custom
+                : try #require(PayrollCatalog.bundled.policies.first { $0.id == "us-san-jose" })
+            let input = RegionalPayInput()
+            try store.replace(with: [
+                "dayperkPayrollRegion": region.rawValue,
+                "dayperkRegionalPolicy": JSONEncoder().encode(policy),
+                "dayperkRegionalPayInput": JSONEncoder().encode(input),
+                "dayperkWorkTimeZone": region == .china ? "Asia/Shanghai" : "America/Los_Angeles",
+            ])
+            PayrollDeductionSettings.shared.reloadFromStorage()
+            let model = DayPerkModel(authenticate: { _, done in done(true) })
+            defer { model.tracking.shutdown() }
+            let before = model.configuration
+            #expect(before.baseSalary == 0 && before.housingAllowance == 0)
+            var settings = before
+            settings.payday = PaydayRule(usesLastDay: false, day: 15, advanceOnRestDay: true)
+
+            settings.baseSalary = 114_514; settings.housingAllowance = 1000
+            settings.workdaysPerMonth = 31; settings.currency = .eur
+            settings.payroll.contributionBase = 1234
+            settings.includeHousingFundInEstimate = !before.includeHousingFundInEstimate
+            try model.saveWorkConfiguration(settings)
+            let after = model.configuration
+            #expect(after.payday == settings.payday)
+            #expect(after.baseSalary == before.baseSalary && after.housingAllowance == before.housingAllowance)
+            #expect(after.workdaysPerMonth == before.workdaysPerMonth && after.currency == before.currency)
+            #expect(after.payroll == before.payroll && after.includeHousingFundInEstimate == before.includeHousingFundInEstimate)
+            #expect(model.regional.input == input && model.regional.selectedPolicy == policy)
+            let persisted = try #require(store.data(forKey: "dayperkPaydayRule"))
+            #expect(try JSONDecoder().decode(PaydayRule.self, from: persisted) == settings.payday)
+            let reopened = DayPerkModel(authenticate: { _, done in done(true) })
+            defer { reopened.tracking.shutdown() }
+            #expect(reopened.payday == settings.payday && reopened.regional.region == region)
+            #expect(reopened.baseSalary == 0 && reopened.housingAllowance == 0)
+            settings.payday.day = 32
+            #expect(throws: DayPerkInputError.self) { try model.saveWorkConfiguration(settings) }
+            #expect(store.data(forKey: "dayperkPaydayRule") == persisted)
+            if region == .china {
+                #expect(throws: DayPerkInputError.self) { try model.saveConfiguration(before) }
+            }
+        }
     }
 
     @Test func allOfflineResourcesAndTheirAttributionsAreBundled() throws {

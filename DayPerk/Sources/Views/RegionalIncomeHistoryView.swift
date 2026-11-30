@@ -65,7 +65,7 @@ struct RegionalIncomeHistoryView: View {
     private func field(_ title: String, value: Binding<Double>) -> some View {
         LabeledContent {
             if model.privacy.isPrivacyModeEnabled { Text("•••") }
-            else { TextField("0", value: value, format: .number.grouping(.never).precision(.fractionLength(0 ... 2))).labelsHidden().accessibilityLabel(title).multilineTextAlignment(.trailing).textFieldStyle(.roundedBorder).frame(width: 150) }
+            else { TextField("0", value: value, format: .number.grouping(.never).precision(.fractionLength(0 ... 2))).labelsHidden().accessibilityLabel(title).multilineTextAlignment(.trailing).textFieldStyle(BrewTextFieldStyle()).frame(width: 150) }
         } label: { Text(L10n.text(title)) }
     }
     private func money(_ value: Double) -> String { model.privacy.isPrivacyModeEnabled ? "•••" : model.currency.formatAmount(value) }

@@ -1,0 +1,37 @@
+{
+  "title": "Mountain Path — Day",
+  "creator": "heartpunch!",
+  "assetPack": "Hand Painted Nature Backgrounds",
+  "source": "https://heartpunchstudio.itch.io/hand-painted-nature-backgrounds-pack",
+  "download": "https://heartpunchstudio.itch.io/hand-painted-nature-backgrounds-pack/purchase",
+  "downloadEndpoint": "https://heartpunchstudio.itch.io/hand-painted-nature-backgrounds-pack/file/12787012",
+  "downloadNote": "The author provides the PNG in a ZIP archive. The official anonymous download flow issues a CDN URL valid for 60 seconds; no temporary signed URL is recorded as a permanent source.",
+  "sourceArchive": {
+    "name": "Hand Painted Nature Backgrounds.zip",
+    "bytes": 130598931,
+    "member": "Hand Painted Nature Backgrounds/mountainpath_day.png",
+    "uploadID": "12787012"
+  },
+  "license": "CC0 1.0 Universal",
+  "fileLicenseEvidence": "https://heartpunchstudio.itch.io/hand-painted-nature-backgrounds-pack",
+  "additionalLicenseEvidence": "https://itch.io/jam/make-visual-novels-assets-jam/rate/3209159",
+  "licenseEvidence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "legalCode": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "creatorStatement": "The author states that these background assets were hand painted from scratch in digital art software. The asset page declares that no generative AI was used.",
+  "publicRepositoryRedistribution": true,
+  "commercialRedistribution": true,
+  "attributionRequired": false,
+  "sourcePixels": [1920, 1080],
+  "bundledPixels": [1920, 1080],
+  "bytes": 3194291,
+  "sha256": "38088e5176e159d64614782b8a809a4c270b3bdd66fb6b3af09623581b0a7f20",
+  "presentation": "The bundled PNG retains the exact original bytes of the specified official ZIP member. It was not recolored, sharpened, resized or cropped.",
+  "portraitReviewCrop": {
+    "purpose": "Suggested display crop only; not applied to the bundled PNG.",
+    "targetPixels": [430, 604],
+    "sourceRect": {"x": 575, "y": 0, "width": 769, "height": 1080},
+    "alignment": "center",
+    "scaling": "aspect-fill"
+  },
+  "excludedMaterials": "The character sprites and UI shown in the author's demonstration screenshot are expressly outside the asset pack license and are not included."
+}

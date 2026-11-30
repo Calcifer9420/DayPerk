@@ -1,4 +1,4 @@
-// 界面文本与动态模板；各语言使用相同资源键。
+
 "11 novembre" = "휴전기념일";
 "14 juillet" = "국경일";
 "1er janvier" = "새해 첫날";
@@ -419,8 +419,8 @@
 "ui.1_2.d4b085ae" = "개인 주택적립금 %1$@ CNY %2$@";
 "ui.1_2_3.40e21d2f" = "%1$@년 %2$@월 · %3$@";
 "ui.1_2_3_4.6f872eb4" = "%1$@\n근무 구간: %2$@시간\n− 기준 휴식: %3$@시간\n= 일일 기준: %4$@시간\n\n잠자기 방지 및 자동 계측 설정에서 단가를 계산합니다. 실제 시간은 근무 스위치로 기록합니다";
-"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "기본 시작은 오전 04:00이며 이전 시간은 전날 근무입니다. 급여 변경은 당일만 재계산하며 마감 날짜는 수동 갱신 전까지 유지합니다. 시작 시각 변경은 저장된 이력 날짜를 옮기지 않습니다";
-"ui.a_positive_balance_is_time_value_ga.546054ae" = "차액이 양수면 되찾은 시간 가치이며 음수면 무급 초과근무입니다. 미래 날짜의 차액은 0이며 합계는 오늘까지 집계합니다. 실제 입금된 급여를 뜻하지 않습니다.";
+"ui.a_new_day_starts_at_04_00_by_defaul.ecd80cc0" = "기본 하루 시작 시각은 오전 04:00이며 이전 근무는 전날에 기록됩니다. 계속 측정하면 이 시각이 지나도 원래 근무일에 기록됩니다. 정지 후 설정한 오조작 방지 시간 안에 재개하면 같은 근무일을 이어가고, 그 시간이 지난 후 재개하면 새 근무일을 시작합니다. 급여 변경은 현재 근무일을 다시 계산하며 종료한 날짜는 이력을 수동으로 갱신할 때만 다시 계산합니다. 시작 시각을 바꿔도 저장한 이력의 날짜는 이동하지 않습니다.";
+"ui.a_positive_balance_is_time_value_ga.546054ae" = "차액이 플러스: 쉬엄쉬엄 벌었어요\n차액이 마이너스: 무급 야근";
 "ui.a_total_break_duration_affects_the.d22ff989" = "총 휴식 시간은 단가 계산용이며 시각을 지정하지 않습니다. 점심시간을 연동에서 제외하려면 휴식 시간대 지정을 선택하세요";
 "ui.about_employer_rates.8b284cdc" = "고용주 비율 안내";
 "ui.accidental_tap_protection.2367f5df" = "기록 오조작 방지";
@@ -621,7 +621,7 @@
 "ui.enrolled_in_kiwisaver.fa6e5125" = "KiwiSaver 가입";
 "ui.enter_a_benefit_name_and_a_valid_no.cef26c0d" = "소득 이름과 0 이상의 유효한 월 금액을 입력하세요.";
 "ui.enter_a_complete_number_without_cur.9f19b108" = "숫자를 완전히 입력하고 통화 기호나 %는 넣지 마세요";
-"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "하루 이내의 올바른 시간을 입력하세요";
+"ui.enter_a_valid_duration_of_no_more_t.6e00b440" = "0부터 9999:59:59 사이의 유효한 근무 시간을 입력하세요.";
 "ui.enter_a_valid_hire_date_for_bonus_p.a008c8cd" = "상여금 일할 계산에 사용할 입사일을 올바르게 입력하세요";
 "ui.enter_and_confirm_your_assessed_con.96b4e38d" = "독립 사업 소득을 계산하려면 실제 보험료 고지액을 입력하고 확인해 주세요";
 "ui.enter_eligible_rent_mortgage_educat.f08b9f10" = "임차료·주택대출·자녀 교육·부양 등 해당 특별 공제를 입력하세요. 모르면 0으로 두고 지난달은 별도 기록하세요. 세무 기록이 기준입니다";
@@ -784,7 +784,7 @@
 "ui.pay_church_tax.533dbad1" = "교회세 납부";
 "ui.pay_data_protection.2684cbc1" = "급여 개인정보 보호";
 "ui.pay_frequency.69918bf2" = "급여 주기";
-"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "휴무일이면 직전 근무일로 앞당김";
+"ui.pay_on_previous_workday_if_due_on_a.7024516c" = "공휴일이나 휴무일이면 급여일 앞당김";
 "ui.pay_package_includes_employer_super.b4e4d83b" = "총급여에 고용주 연금 납부 포함";
 "ui.pay_schedule.40744a36" = "급여 지급 일정";
 "ui.payday.3ea9afa9" = "이번 달 급여일";
@@ -949,7 +949,7 @@
 "ui.use_fixed_monthly_employer_amount.ea656a87" = "고용주 부담액을 월 고정액으로 지정";
 "ui.use_generic_calculation.c4c4898b" = "일반 계산 방식 사용";
 "ui.use_image_background.bf07114a" = "이미지 배경 사용";
-"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "공휴일·대체근무·사용자 지정 근무일을 반영합니다. 개인 초과근무 등록은 급여일을 바꾸지 않습니다. 월말보다 큰 날짜는 말일로 처리합니다. 예상 지급일만 기록하며 귀속 월과 실제 납부 세액은 바꾸지 않습니다";
+"ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "공휴일·대체근무·사용자 지정 근무일을 반영합니다. 개인 초과근무 등록은 급여일을 바꾸지 않습니다. 예상 지급일만 기록하며 귀속 월과 실제 납부 세액은 바꾸지 않습니다";
 "ui.utc_offset.3784056b" = "시간대 직접 설정";
 "ui.verified.efbe0e16" = "(대조 완료)";
 "ui.vertical_position.63e59c9a" = "상하 위치";
@@ -1032,7 +1032,7 @@
 "靛蓝" = "인디고";
 "鸢尾紫" = "아이리스 보라";
 
-// 请假
+
 "leave.title" = "휴가";
 "leave.paid" = "유급";
 "leave.unpaid" = "무급";
@@ -1062,7 +1062,7 @@
 "leave.unpaid_time" = "무급 휴가";
 "leave.report_help" = "• 휴가는 일수로 표시하며 반일은 0.5일입니다\n• 유급은 수입을 유지하고 무급은 해당 비율의 급여를 차감합니다\n• 실제 근무시간은 타이머 기록이며 휴가 시간을 더하지 않습니다";
 
-"schedule.title" = "근무 일정 및 휴가";
+"schedule.title" = "근무 및 급여일";
 
 "linking.title" = "잠자기 방지 및 자동 계측";
 
@@ -1340,7 +1340,7 @@
 
 "benefits.demo_item" = "인재 지원금";
 
-"correction.title" = "데이터 수정";
+"correction.title" = "데이터 수정 및 추가";
 
 "correction.choose_date" = "날짜 선택";
 
@@ -1370,7 +1370,7 @@
 
 "correction.invalid_dates" = "오늘 또는 이전 날짜의 올바른 기간을 선택하세요.";
 
-"correction.invalid_record" = "오늘 또는 이전 날짜와 24시간 이하의 근무 시간을 입력하세요.";
+"correction.invalid_record" = "오늘 또는 이전 날짜와 0부터 9999:59:59 사이의 근무 시간을 입력하세요.";
 
 "correction.currency_mismatch" = "다른 통화로 기록된 날짜입니다. 해당 급여 지역으로 먼저 전환하세요.";
 
@@ -1438,3 +1438,43 @@
 "schedule.day_arrangement_help" = "대체 근무는 휴일이나 휴가일에만 설정할 수 있습니다. 새 일정이 이전 일정을 대체하며, 기본값으로 되돌려도 대체된 휴가는 복원되지 않습니다.";
 
 "dashboard.showcase_help" = "플로팅 패널에서 오늘의 차액만 표시합니다. 급여와 근무 시간은 가리며, 시간 가치가 예상 수입의 10% 이하이면 차액도 가립니다.";
+
+
+"style.title" = "비주얼 스타일";
+"style.active" = "스타일 프리셋";
+"style.scope" = "색상, 배경, 컨트롤 모양을 한 번에 바꿉니다.";
+"style.custom_only" = "이미지를 가져오기 전에 사용자 지정 모양으로 전환하세요.";
+"style.selected" = "선택됨";
+"style.custom.title" = "사용자 설정";
+"style.custom.detail" = "원하는 색상과 배경";
+"style.cyberpunk.title" = "사이버펑크";
+"style.cyberpunk.detail" = "네온 테두리 · 잘린 모서리";
+"style.monet.title" = "후기 인상주의";
+"style.monet.detail" = "별이 빛나는 밤 · 밤길 · 빛이 비치는 액자";
+"style.ink.title" = "수묵화";
+"style.ink.detail" = "먹빛 산기슭 · 안개 낀 수면 · 종이빛 컨트롤";
+"style.gothic.title" = "고딕 스테인드글라스";
+"style.gothic.detail" = "첨두 아치 · 색유리 빛 · 보석 스위치";
+"style.ukiyoe.title" = "우키요에 파도";
+"style.ukiyoe.detail" = "호쿠사이 원화 · 프러시안 블루 · 목판 여백";
+"style.anime.title" = "애니메이션 스케치";
+"style.anime.detail" = "손그림 산길 · 맑은 하늘 · 둥근 컨트롤";
+"style.artDeco.title" = "아르 데코";
+"style.artDeco.detail" = "마름모 상감 · 황동 선 · 계단형 컨트롤";
+"style.bauhaus.title" = "바우하우스";
+"style.bauhaus.detail" = "빨강·노랑·파랑 · 원·사각형·삼각형";
+"style.porcelain.title" = "청화백자";
+"style.porcelain.detail" = "차가운 흰 유약 · 섬세한 빙렬 · 옅은 청화 덩굴";
+"style.diner.title" = "서부 카우보이";
+"style.diner.detail" = "서부 영화 · 가죽 명판 · 황동 테두리";
+
+"style.artNouveau.title" = "입체주의";
+"style.artNouveau.detail" = "다시점 정물 · 콜라주 면 · 황토빛 테두리";
+"style.persian.title" = "페르시아 문양";
+"style.persian.detail" = "카펫 테두리 · 보테 문양 · 에나멜";
+
+"correction.work_time_tab" = "근무 시간 및 일정";
+
+"correction.income_tab" = "과거 소득";
+
+"correction.records_help" = "기록된 근무 시간과 과거 일정을 수정하거나 급여 명세서의 실제 소득과 공제액을 추가합니다. 과거 소득을 보려면 본인 인증이 필요합니다.";

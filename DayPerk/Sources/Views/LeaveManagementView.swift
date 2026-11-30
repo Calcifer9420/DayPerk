@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// 共用日历下的休假编辑区，普通休假和调休复用整段与分段配置。
 struct LeaveEditorSections: View {
     @ObservedObject var model: DayPerkModel
     @Binding var draft: LeaveRequestDraft
@@ -20,7 +19,7 @@ struct LeaveEditorSections: View {
                                 Text(L10n.text("leave.continuous")).font(.headline)
                                 if draft.selectedSegmentID != nil {
                                     Label(L10n.text("leave.saved_period"), systemImage: "checkmark.circle.fill")
-                                        .font(.subheadline).foregroundStyle(.green)
+                                        .font(.subheadline).foregroundStyle(model.appearance.palette.success)
                                 }
                                 Spacer()
                                 Button(role: .destructive) { removeRequest(draft.id) } label: { Image(systemName: "trash") }
@@ -201,34 +200,23 @@ struct LeaveEditorSections: View {
     }
 
     private func portionPicker(_ range: Binding<LeaveRange>) -> some View {
-        Picker(L10n.text("leave.portion"), selection: range.portion) {
-            ForEach(LeavePortion.allCases) { Text($0.title).tag($0) }
-        }.labelsHidden().pickerStyle(.segmented).fixedSize()
+        BrewSegmentedControl(title: L10n.text("leave.portion"), selection: range.portion,
+            options: LeavePortion.allCases.map { .init(value: $0, title: $0.title) }, showsLabel: false).fixedSize()
     }
     private func payPicker(_ range: Binding<LeaveRange>) -> some View {
-        Picker(L10n.text("leave.pay"), selection: range.pay) {
-            ForEach(LeavePay.allCases) { Text($0.title).tag($0) }
-        }.labelsHidden().pickerStyle(.segmented).fixedSize()
+        BrewSegmentedControl(title: L10n.text("leave.pay"), selection: range.pay,
+            options: LeavePay.allCases.map { .init(value: $0, title: $0.title) }, showsLabel: false).fixedSize()
     }
     private func kindPicker(_ range: Binding<LeaveRange>) -> some View {
-        HStack(spacing: 4) {
-            ForEach(LeaveKind.allCases) { kind in
-                let selected = (range.wrappedValue.kind ?? .general) == kind
-                Button {
-                    // 一次写回整份值，避免第二次属性写入覆盖同一事务里刚选择的类型。
-                    var value = range.wrappedValue
-                    value.kind = kind == .general ? nil : kind
-                    if kind == .compensatory { value.pay = .paid }
-                    range.wrappedValue = value
-                } label: {
-                    Text(kind.title).font(.body.weight(selected ? .semibold : .medium))
-                        .padding(.horizontal, 12).padding(.vertical, 4)
-                        .foregroundStyle(selected ? Color.black : kind.color)
-                        .background(kind.color.opacity(selected ? 1 : 0.12), in: RoundedRectangle(cornerRadius: 6))
-                        .overlay(RoundedRectangle(cornerRadius: 6).stroke(kind.color.opacity(selected ? 1 : 0.55)))
-                }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
-            }
-        }.fixedSize().accessibilityElement(children: .contain).accessibilityLabel(L10n.text("leave.kind.title"))
+        let palette = model.appearance.palette
+        return BrewSegmentedControl(title: L10n.text("leave.kind.title"), selection: Binding(get: { range.wrappedValue.kind ?? .general }, set: { kind in
+
+            var value = range.wrappedValue
+            value.kind = kind == .general ? nil : kind
+            if kind == .compensatory { value.pay = .paid }
+            range.wrappedValue = value
+        }), options: LeaveKind.allCases.map { .init(value: $0, title: $0.title,
+            accent: $0 == .general ? palette.leave : palette.compensatory) }, showsLabel: false).fixedSize()
     }
 
     private func boundary(_ minute: Binding<Int>) -> Binding<Date> {
@@ -245,7 +233,6 @@ struct LeaveEditorSections: View {
 
 }
 
-/// 隔离测试复用同一编辑区；正式设置页直接嵌入上面的区块。
 struct LeaveManagementView: View {
     @ObservedObject var model: DayPerkModel
     @State private var draft = LeaveRequestDraft()
@@ -279,7 +266,6 @@ struct LeaveManagementView: View {
     }
 }
 
-/// 整段为底轨，分段叠在底轨内，日期文字单独显示。
 struct LeaveRequestTimeline: View {
     var request: LeaveRequest
     var selectedSegmentID: UUID? = nil
@@ -297,7 +283,7 @@ struct LeaveRequestTimeline: View {
                 ForEach(request.segments) { segment in
                     let offset = calendar.dateComponents([.day], from: start, to: calendar.startOfDay(for: segment.start)).day ?? 0
                     let length = max(1, (calendar.dateComponents([.day], from: calendar.startOfDay(for: segment.start), to: calendar.startOfDay(for: segment.end)).day ?? 0) + 1)
-                    Capsule().fill(segment.pay == .paid ? Color.green : Color.orange)
+                    Capsule().fill(segment.pay == .paid ? AppearanceSettings.shared.palette.success : AppearanceSettings.shared.palette.makeup)
                         .frame(width: max(4, geometry.size.width * CGFloat(length) / CGFloat(count)), height: selectedSegmentID == segment.id ? 12 : 8)
                         .offset(x: geometry.size.width * CGFloat(offset) / CGFloat(count))
                 }

@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// 各地区共用额外收入编辑器，可登记补贴等收入；缴费仍由薪酬模块独立计算。
 struct WithdrawableBenefitsSection: View {
     @ObservedObject var model: DayPerkModel
     var region: PayrollRegion
@@ -70,9 +69,9 @@ struct WithdrawableBenefitsSection: View {
                 HStack(spacing: 12) {
                     TextField(L10n.text("ui.benefit_name.e09d68c7"),
                         text: Binding(get: { editing?.name ?? "" }, set: { editing?.name = $0 }))
-                        .labelsHidden().textFieldStyle(.roundedBorder).accessibilityLabel(L10n.text("ui.benefit_name.e09d68c7"))
+                        .labelsHidden().textFieldStyle(BrewTextFieldStyle()).accessibilityLabel(L10n.text("ui.benefit_name.e09d68c7"))
                     TextField("0", text: $amount).labelsHidden()
-                        .multilineTextAlignment(.trailing).frame(width: 135).textFieldStyle(.roundedBorder)
+                        .multilineTextAlignment(.trailing).frame(width: 135).textFieldStyle(BrewTextFieldStyle())
                         .accessibilityLabel(L10n.text("ui.monthly_withdrawable_amount_after_t.b4e7ed3b"))
                     Text(currency + "/" + L10n.text("month")).foregroundStyle(.secondary)
                 }
@@ -86,7 +85,7 @@ struct WithdrawableBenefitsSection: View {
                     Button(L10n.text("benefits.save"), systemImage: "checkmark") { save(editing, finishEditing: true) }
                         .labelStyle(.iconOnly).buttonStyle(BrewButtonStyle(prominent: true)).help(L10n.text("benefits.save"))
                 }.toggleStyle(BrewToggleStyle(checkbox: true)).font(.callout)
-            }.padding(12).background(model.appearance.theme.color.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
+            }.padding(12).background(model.appearance.palette.color.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
                 .disabled(!canEdit)
         }
     }

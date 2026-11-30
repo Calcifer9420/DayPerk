@@ -1,6 +1,5 @@
 import Foundation
 
-/// 海外模块以年度居民雇员估算为口径；预扣、个人申报和特殊豁免由可编辑模板明确区分。
 struct InternationalPayrollCalculator: PayrollModule {
     static func tax(_ income: Double, bands: [TaxBand]) -> Double {
         bands.enumerated().reduce(0) { result, item in
@@ -33,7 +32,6 @@ struct InternationalPayrollCalculator: PayrollModule {
         var lines = policy.contributions.map { rule -> PayrollAmountLine in
             var contributionBase = max(0, min(gross, rule.ceiling ?? gross) - rule.floor)
             if policy.country == .hongKong && rule.id == "mpf" {
-                // 年终奖按一次发放；逐月判断最低收入，不把门槛当成免缴税基。
                 let monthly = base / 12
                 let minimum = policy.parameters["mpfMonthlyMinimum"] ?? 7100
                 let cap = (rule.ceiling ?? 360_000) / 12
@@ -111,7 +109,7 @@ struct InternationalPayrollCalculator: PayrollModule {
         case .macau:
             if input.age >= 65 { allowance = max(allowance, policy.parameters["seniorAllowance"] ?? 198_000) }
             let income = max(0, gross * (1 - (policy.parameters["standardDeductionRate"] ?? 0.25)) - deductible - allowance)
-            // 职业税先扣减税款，再按法定规则将不足一元的税额进位。
+
             national = ceil(Self.tax(income, bands: policy.taxBands) * (1 - (policy.parameters["taxReductionRate"] ?? 0.30)) - 1e-9)
         case .unitedKingdom:
             allowance = max(0, allowance - max(0, taxable - 100_000) / 2)
@@ -217,7 +215,6 @@ struct InternationalPayrollCalculator: PayrollModule {
                                    annualRegionalTax: PayrollCalculator.money(regional), contributions: lines)
     }
 
-    /// 2026 年 EStG §32a 单独评税公式，按法定顺序对税基和税额取整。
     static func germanIncomeTax(_ taxable: Double) -> Double {
         let x = floor(max(0, taxable))
         let result: Double

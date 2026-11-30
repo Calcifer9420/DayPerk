@@ -1,0 +1,17 @@
+{
+  "title": "Seated Harlequin",
+  "creator": "Juan Gris",
+  "date": "circa 1920",
+  "source": "https://collections.artsmia.org/art/1353/seated-harlequin-juan-gris",
+  "digitization": "Minneapolis Institute of Art, 58.33, Gift of Mr. and Mrs. John Cowles",
+  "license": "Public Domain Mark 1.0 / PD-Art",
+  "licenseEvidence": "https://commons.wikimedia.org/wiki/File:Juan_Gris_-_Seated_Harlequin_-_58.33_-_Minneapolis_Institute_of_Arts.jpg",
+  "policy": "https://github.com/artsmia/collection-info/blob/gh-pages/open-access.md",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Juan_Gris_-_Seated_Harlequin_-_58.33_-_Minneapolis_Institute_of_Arts.jpg",
+  "sha256": "9fbfb829078ca1f6d6fab6c525bb331149d7951626c2b893341d6812aa11a57e",
+  "bundledPixels": [
+    6635,
+    8340
+  ],
+  "presentation": "Unmodified original reproduction. Native aspect-preserving crop, with local interface reading surfaces."
+}

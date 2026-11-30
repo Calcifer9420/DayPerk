@@ -3,7 +3,6 @@ import Foundation
 
 enum PanelLayoutMode: Hashable { case locked, details }
 
-/// 按用户填写的税后额外收入计入收益，公积金提取额同样由用户自行填写。
 struct WithdrawableBenefit: Codable, Equatable, Identifiable {
     var id = UUID().uuidString
     var name = ""

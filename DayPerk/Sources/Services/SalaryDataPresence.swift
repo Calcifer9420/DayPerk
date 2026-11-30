@@ -1,6 +1,5 @@
 import Foundation
 
-/// 默认外观、公共政策和零工时占位不属于待保护的个人记录。
 enum SalaryDataPresence {
     static func requiresProtection(defaults: any UserDataPreferences = UserDataStore.shared) -> Bool {
         let amountKeys = ["dayperkBaseSalary", "payrollAnnualBonusBase", "payrollContributionBase", "payrollHousingFundBase", "payrollMonthlySpecialAdditionalDeduction"]
@@ -32,7 +31,7 @@ enum SalaryDataPresence {
 
     private static func contains<T: Decodable>(_ key: String, _ type: T.Type, _ defaults: any UserDataPreferences, matching predicate: (T) -> Bool) -> Bool {
         guard let stored = defaults.object(forKey: key) else { return false }
-        // 有存档但不能读取时保留保护，不能把损坏的个人存档当作首次安装。
+
         guard let data = stored as? Data, let value = try? JSONDecoder().decode(type, from: data) else { return true }
         return predicate(value)
     }
