@@ -1,0 +1,496 @@
+import AppKit
+import SwiftUI
+import UniformTypeIdentifiers
+
+private struct PayrollLocationBranch: Identifiable {
+    var location: PayrollLocation
+    var children: [Self]?
+    var id: String { location.id }
+    static func tree(_ locations: [PayrollLocation], parent: String? = nil) -> [Self] {
+        let grouped = Dictionary(grouping: locations, by: \.parentID)
+        func build(_ parent: String?) -> [Self] {
+            (grouped[parent] ?? []).map { node in
+                let children = build(node.id)
+                return Self(location: node, children: children.isEmpty ? nil : children)
+            }
+        }
+        return build(parent)
+    }
+}
+
+struct PayrollTemplateView: View {
+    @ObservedObject private var language = LocalizationManager.shared
+    @ObservedObject private var appearance: AppearanceSettings
+    @ObservedObject var model: DayPerkModel
+    @ObservedObject private var store: PayrollTemplateStore
+    @ObservedObject private var access: SalaryAccessController
+    @ObservedObject private var privacy: PrivacySettings
+    @Environment(\.dismiss) private var dismiss
+    @State private var location: String?
+    @State private var templateID: String?
+    @State private var editing: PayrollTemplate?
+    @State private var query = ""
+    @State private var message = ""
+    @State private var isError = false
+    @State private var creatingLocation = false
+    @State private var locationName = ""
+    @State private var locationKind = "city"
+    @State private var importing: PayrollTemplatePackage?
+    @State private var confirmImport = false
+    @State private var confirmApply = false
+    @State private var tab = 0
+    @State private var ledgerDraft: [PayrollLedgerEntry]
+
+    init(model: DayPerkModel) {
+        self.model = model; store = model.payrollTemplates; access = model.access; privacy = model.privacy; appearance = model.appearance
+        _ledgerDraft = State(initialValue: model.payrollTemplates.library.ledger)
+        _location = State(initialValue: model.activePayrollTemplate?.locationID ?? "country." + model.regional.region.rawValue)
+        _templateID = State(initialValue: model.activePayrollTemplate?.id)
+    }
+    private var selected: PayrollTemplate? { store.library.allTemplates.first { $0.id == templateID } }
+    private var visibleTemplates: [PayrollTemplate] {
+        let nodes = Dictionary(uniqueKeysWithValues: store.library.allLocations.map { ($0.id, $0) })
+        func belongs(_ id: String) -> Bool {
+            guard let location else { return true }
+            var ancestor: String? = location
+            while let current = ancestor {
+                if current == id { return true }
+                ancestor = nodes[current]?.parentID
+            }
+            var next: String? = id
+            while let id = next {
+                if id == location { return true }
+                next = nodes[id]?.parentID
+            }
+            return false
+        }
+        return store.library.allTemplates.filter { template in
+            (query.isEmpty ? belongs(template.locationID) : (template.displayName + store.library.path(template.locationID)).localizedCaseInsensitiveContains(query))
+        }
+    }
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Text(L10n.text("templates.title")).font(.title2.bold())
+                Spacer()
+                Button { dismiss() } label: { Image(systemName: "xmark") }.accessibilityLabel(L10n.text("ui.cancel.2cd0f3be"))
+            }.padding(20)
+            Picker("", selection: $tab) {
+                Text(L10n.text("templates.title")).tag(0)
+                Text(L10n.text("rules.ledger")).tag(1)
+            }.pickerStyle(.segmented).labelsHidden().padding(.horizontal, 20).padding(.bottom, 16)
+            if tab == 0 { browser } else { PayrollLedgerView(model: model, store: store, entries: $ledgerDraft) }
+            if let error = store.error { Text(error).foregroundStyle(.red).padding() }
+        }
+        .frame(minWidth: 780, idealWidth: 1000, minHeight: 620, idealHeight: 760)
+        .background { BrewBackground(appearance: appearance) }
+        .environment(\.colorScheme, appearance.palette.scheme)
+
+
+        .foregroundStyle(.primary)
+        .buttonStyle(BrewButtonStyle()).textFieldStyle(BrewTextFieldStyle()).toggleStyle(BrewToggleStyle())
+        .background(InputFocusDismissal()).background(GoalSheetOutsideDismissal())
+        .actionFeedback($message, isError: isError)
+        .onChange(of: access.isDataLocked) { _, locked in if locked { dismiss() } }
+        .onChange(of: access.settingsUnlocked) { _, unlocked in if !unlocked { dismiss() } }
+        .onChange(of: privacy.isPrivacyModeEnabled) { _, hidden in if hidden { dismiss() } }
+        .onChange(of: location) { _, _ in
+            if let templateID, !visibleTemplates.contains(where: { $0.id == templateID }) { self.templateID = nil }
+        }
+        .sheet(item: $editing) { template in
+            PayrollTemplateEditor(model: model, store: store, original: template) { value in
+                var next = store.library
+                if let index = next.templates.firstIndex(where: { $0.id == value.id }) { next.templates[index] = value }
+                else { next.templates.append(value) }
+                try store.save(next)
+                if next.activeTemplateID == value.id { model.refreshPayroll() }
+                location = value.locationID; templateID = value.id
+            }
+        }
+        .alert(L10n.text("templates.add_location"), isPresented: $creatingLocation) {
+            TextField(L10n.text("templates.name"), text: $locationName)
+            Button(L10n.text("ui.cancel.2cd0f3be"), role: .cancel) {}
+            Button(L10n.text("templates.save"), action: addLocation)
+        }
+        .alert(L10n.text("templates.import_preview"), isPresented: $confirmImport) {
+            Button(L10n.text("ui.cancel.2cd0f3be"), role: .cancel) { importing = nil }
+            Button(L10n.text("templates.import_copy")) { finishImport(replace: false) }
+            if let incoming = importing, store.library.templates.contains(where: { $0.id == incoming.template.id }) {
+                Button(L10n.text("templates.replace"), role: .destructive) { finishImport(replace: true) }
+            }
+        } message: {
+            if let package = importing {
+                Text(package.template.name + "\n" + package.template.policy.currency + " · v" + package.schemaVersion + "\n" + L10n.format("templates.rule_count", String(package.template.program.rules.count)))
+            }
+        }
+        .alert(L10n.text("templates.apply"), isPresented: $confirmApply) {
+            Button(L10n.text("ui.cancel.2cd0f3be"), role: .cancel) {}
+            Button(L10n.text("templates.apply"), action: apply)
+        } message: { Text(L10n.text("templates.apply_detail")) }
+    }
+    private var browser: some View {
+        HSplitView {
+            VStack(spacing: 12) {
+                TextField(L10n.text("templates.search"), text: $query).padding(.horizontal, 12)
+                List(selection: $location) {
+                    OutlineGroup(PayrollLocationBranch.tree(store.library.allLocations), children: \.children) { branch in
+                        Text(verbatim: branch.location.displayName).tag(branch.id)
+                    }
+                }.listStyle(.sidebar).scrollContentBackground(.hidden)
+                Menu(L10n.text("templates.add_location")) {
+                    Button(L10n.text("templates.add_country")) { locationKind = "country"; locationName = ""; creatingLocation = true }
+                    ForEach(["subdivision", "city", "district"], id: \.self) { kind in
+                        Button(L10n.text("templates.location." + kind)) { locationKind = kind; locationName = ""; creatingLocation = true }.disabled(location == nil)
+                    }
+                }.padding(12)
+            }.frame(minWidth: 190, idealWidth: 240, maxWidth: 300)
+            VStack(alignment: .leading, spacing: 16) {
+                HStack {
+                    Text(location.map { store.library.path($0) } ?? L10n.text("templates.all")).font(.headline)
+                    Spacer()
+                    Button(L10n.text("templates.import"), systemImage: "square.and.arrow.down", action: selectImport)
+                    Button(L10n.text("templates.save_current"), systemImage: "plus", action: saveCurrent)
+                }
+                List(selection: $templateID) {
+                    ForEach(visibleTemplates) { template in
+                        VStack(alignment: .leading, spacing: 5) {
+                            HStack {
+                                Text(verbatim: template.displayName).font(.headline)
+                                if model.activePayrollTemplate?.id == template.id { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
+                            }
+                            Text(store.library.path(template.locationID)).font(.caption).foregroundStyle(.secondary)
+                        }.padding(.vertical, 5).tag(template.id)
+                    }
+                }.scrollContentBackground(.hidden).frame(minHeight: 140)
+                if let template = selected {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(verbatim: template.displayName).font(.title3.bold())
+                        Text(template.policy.currency + " · " + template.policy.timeZone + " · " + String(template.policy.taxYear)).foregroundStyle(.secondary)
+                        Text(L10n.format("templates.rule_count", String(template.program.rules.count))).font(.callout)
+                        Text(L10n.text("templates.structure_detail")).font(.caption).foregroundStyle(.secondary)
+                        DisclosureGroup(L10n.text("templates.policy_details")) {
+                            VStack(alignment: .leading, spacing: 6) {
+                                if let policy = template.chinaPolicy {
+                                    Text(L10n.text("ui.employee_housing_fund.a018d750") + " · " + (template.employeeHousingFundRate ?? policy.employerHousingFundRate).formatted(.percent))
+                                }
+                                ForEach(template.policy.taxBands) { band in
+                                    HStack {
+                                        Text(model.currency.formatAmount(band.lower))
+                                        Spacer()
+                                        Text(band.rate.formatted(.percent))
+                                    }
+                                }
+                                ForEach(template.policy.sources) { source in
+                                    if let url = URL(string: source.url) { Link(source.title, destination: url) }
+                                }
+                            }.font(.caption).padding(.top, 8)
+                        }
+                        HStack {
+                            Button(L10n.text("templates.edit")) { edit(template) }
+                            Button(L10n.text("templates.export"), systemImage: "square.and.arrow.up") { export(template) }
+                            if !template.id.hasPrefix("builtin.") {
+                                ConfirmDeleteButton(message: template.name) {
+                                    perform {
+                                        var next = store.library
+                                        next.templates.removeAll { $0.id == template.id }
+                                        if next.activeTemplateID == template.id { next.activeTemplateID = nil }
+                                        try store.save(next); model.refreshPayroll(); templateID = nil
+                                    }
+                                } label: { Image(systemName: "trash") }
+                            }
+                            Spacer()
+                            Button(L10n.text("templates.apply")) { requestApply(template) }.buttonStyle(BrewButtonStyle(prominent: true))
+                        }
+                    }.padding(16).background(appearance.palette.surface)
+                }
+            }.padding(18).frame(minWidth: 500, maxWidth: .infinity)
+        }
+    }
+    private func perform(_ action: () throws -> Void) {
+        do { try action(); isError = false; message = L10n.text("templates.saved") }
+        catch { message = error.localizedDescription; isError = true }
+    }
+    private func saveCurrent() {
+        let root = "country." + model.regional.region.rawValue
+        let node = store.library.allLocations.first { $0.id == location && $0.country == model.regional.region }?.id ?? root
+        editing = model.currentPayrollTemplate(name: L10n.text("templates.new"), locationID: node)
+    }
+    private func edit(_ value: PayrollTemplate) {
+        var copy = value
+        if copy.id.hasPrefix("builtin.") { copy.name = copy.displayName; copy.basedOn = copy.id; copy.id = UUID().uuidString }
+        editing = copy
+    }
+    private func addLocation() {
+        perform {
+            let parent = locationKind == "country" ? nil : store.library.allLocations.first { $0.id == location }
+            guard locationKind == "country" || parent != nil else { throw PayrollRuleProgram.failure("parent") }
+            let node = PayrollLocation(id: UUID().uuidString, parentID: parent?.id, name: locationName.trimmingCharacters(in: .whitespacesAndNewlines), country: parent?.country ?? .custom, kind: locationKind)
+            var next = store.library; next.locations.append(node); try store.save(next); location = node.id
+        }
+    }
+    private func requestApply(_ template: PayrollTemplate) {
+        let values = store.library.personalInputValues[template.id] ?? [:]
+        if template.program.parameters.contains(where: { $0.requiresInput && values[$0.id] == nil })
+            || template.requiresOvertimeInput && values[PayrollTemplate.overtimeInputID] == nil {
+            edit(template)
+        } else { confirmApply = true }
+    }
+    private func apply() {
+        guard let template = selected else { return }
+        perform {
+            var next = store.library; next.activeTemplateID = template.id
+            try model.applyPayrollTemplate(template, library: next)
+        }
+    }
+    private func export(_ template: PayrollTemplate) {
+        model.access.authorizeDataTransfer {
+            let panel = NSSavePanel(); panel.allowedContentTypes = [.json]; panel.nameFieldStringValue = "DayPerk-template-v1.0.json"
+            guard let window = NSApp.keyWindow else { return }
+            panel.beginSheetModal(for: window) { response in
+                guard response == .OK, let url = panel.url, access.settingsUnlocked && !access.isDataLocked && !privacy.isPrivacyModeEnabled else { return }
+                perform { try store.export(template).write(to: url, options: .atomic) }
+            }
+        }
+    }
+    private func selectImport() {
+        model.access.authorizeDataTransfer {
+            let panel = NSOpenPanel(); panel.allowedContentTypes = [.json]; panel.canChooseDirectories = false; panel.allowsMultipleSelection = false
+            guard let window = NSApp.keyWindow else { return }
+            panel.beginSheetModal(for: window) { response in
+                guard response == .OK, let url = panel.url, access.settingsUnlocked && !access.isDataLocked && !privacy.isPrivacyModeEnabled else { return }
+                let access = url.startAccessingSecurityScopedResource(); defer { if access { url.stopAccessingSecurityScopedResource() } }
+                perform {
+                    guard (try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? Int.max) <= 5 * 1024 * 1024 else { throw PayrollRuleProgram.failure("file size") }
+                    importing = try store.read(Data(contentsOf: url)); confirmImport = true
+                }
+            }
+        }
+    }
+    private func finishImport(replace: Bool) {
+        guard var package = importing else { return }
+        perform {
+            if !replace && store.library.allTemplates.contains(where: { $0.id == package.template.id }) { package.template.id = UUID().uuidString }
+            try store.importing(package, replace: replace)
+            templateID = package.template.id; location = package.template.locationID
+        }
+        importing = nil
+    }
+}
+
+struct PayrollTemplateEditor: View {
+    @ObservedObject private var language = LocalizationManager.shared
+    @ObservedObject private var appearance: AppearanceSettings
+    @ObservedObject var model: DayPerkModel
+    @ObservedObject var store: PayrollTemplateStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var draft: PayrollTemplate
+    @State private var result: [(PayrollAtomicRule, Decimal)] = []
+    @State private var message = ""
+    @State private var help = false
+    var save: (PayrollTemplate) throws -> Void
+    init(model: DayPerkModel, store: PayrollTemplateStore, original: PayrollTemplate, save: @escaping (PayrollTemplate) throws -> Void) {
+        self.model = model; self.store = store; appearance = model.appearance; self.save = save
+        var draft = original
+        let values = store.library.personalInputValues[original.id] ?? original.basedOn.flatMap { store.library.personalInputValues[$0] } ?? [:]
+        for index in draft.program.parameters.indices where !draft.program.parameters[index].isRuleConstant {
+            if let value = values[draft.program.parameters[index].id] {
+                draft.program.parameters[index].value = value; draft.program.parameters[index].requiresInput = false
+            }
+        }
+        if let amount = values[PayrollTemplate.overtimeInputID] {
+            draft.overtime.dailyAmount = NSDecimalNumber(decimal: amount).doubleValue; draft.requiresOvertimeInput = false
+        }
+        _draft = State(initialValue: draft)
+    }
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Text(L10n.text("templates.edit")).font(.title2.bold())
+                Spacer()
+                Button { help = true } label: { Image(systemName: "questionmark.circle") }
+                    .popover(isPresented: $help) { ScrollView { Text(L10n.text("rules.help")).textSelection(.enabled).padding(20) }.frame(width: 570, height: 460) }
+            }.padding(20)
+            Form {
+                BrewSection("") {
+                    TextField(L10n.text("templates.name"), text: $draft.name)
+                    BrewMenuPicker(L10n.text("templates.location"), selection: $draft.locationID) {
+                        ForEach(store.library.allLocations.filter { $0.country == draft.region }) { node in Text(store.library.path(node.id)).tag(node.id) }
+                    }
+                    Text(draft.policy.currency + " · " + draft.region.name).foregroundStyle(.secondary)
+                    if draft.region == .custom {
+                        BrewMenuPicker(L10n.text("rules.currency"), selection: $draft.policy.currency) {
+                            ForEach(SupportedCurrency.allCases, id: \.rawValue) { currency in Text(currency.rawValue).tag(currency.rawValue) }
+                        }
+                        TextField(L10n.text("ui.work_time_zone.150fd218"), text: $draft.policy.timeZone)
+                    }
+                }
+                BrewSection("") {
+                    HStack {
+                        Text(L10n.text("rules.mode"))
+                        InfoHelp(text: L10n.text("rules.mode_help")).frame(width: 18, height: 18)
+                        Spacer()
+                        BrewMenuPicker("", selection: $draft.calculationMode) {
+                            Text(L10n.text("rules.mode.regional")).tag("regional")
+                            Text(L10n.text("rules.mode.rules")).tag("rules")
+                        }.labelsHidden().accessibilityLabel(L10n.text("rules.mode"))
+                    }
+                }
+                if draft.region == .china {
+                    BrewSection(L10n.text("templates.policy_details")) {
+                        TextField(L10n.text("templates.housing_rate"), value: Binding(get: { draft.employeeHousingFundRate ?? draft.chinaPolicy?.employerHousingFundRate ?? 0.12 }, set: { draft.employeeHousingFundRate = $0 }), format: .percent)
+                        BrewMenuPicker(L10n.text("templates.social_basis"), selection: Binding(get: { draft.socialBaseFollowsSalary ?? true }, set: { draft.socialBaseFollowsSalary = $0 })) {
+                            Text(L10n.text("templates.basis.salary")).tag(true)
+                            Text(L10n.text("templates.basis.declared")).tag(false)
+                        }
+                        BrewMenuPicker(L10n.text("templates.housing_basis"), selection: Binding(get: { draft.housingBaseFollowsSalary ?? true }, set: { draft.housingBaseFollowsSalary = $0 })) {
+                            Text(L10n.text("templates.basis.salary")).tag(true)
+                            Text(L10n.text("templates.basis.declared")).tag(false)
+                        }
+                    }
+                }
+                BrewSection(L10n.text("rules.parameters")) {
+                    Text(L10n.text("templates.input_help")).font(.caption).foregroundStyle(.secondary)
+                    ForEach($draft.program.parameters, id: \.editorID) { $parameter in
+                        HStack {
+                            TextField(L10n.text("templates.name"), text: $parameter.name).labelsHidden()
+                            TextField(L10n.text("rules.id"), text: $parameter.id).labelsHidden().fontDesign(.monospaced)
+                            BrewMenuPicker("", selection: $parameter.isRuleConstant) {
+                                Text(L10n.text("templates.input")).tag(false)
+                                Text(L10n.text("templates.constant")).tag(true)
+                            }.labelsHidden().onChange(of: parameter.isRuleConstant) { _, constant in if constant { parameter.requiresInput = false } }
+                            TextField(L10n.text("rules.value"), value: Binding<Decimal?>(get: { parameter.requiresInput ? nil : parameter.value }, set: {
+                                parameter.value = $0 ?? 0; parameter.requiresInput = $0 == nil
+                            }), format: .number).labelsHidden().frame(width: 110)
+                            ConfirmDeleteButton(message: parameter.name) { draft.program.parameters.removeAll { $0.id == parameter.id } } label: { Image(systemName: "trash") }
+                        }
+                    }
+                    Button(L10n.text("rules.add_parameter"), systemImage: "plus") {
+                        draft.program.parameters.append(PayrollRuleParameter(id: draft.program.nextID("p"), name: L10n.text("rules.new_parameter")))
+                    }
+                }
+                BrewSection(L10n.text("rules.title"), help: L10n.text("templates.tax_help")) {
+                    ForEach($draft.program.rules, id: \.editorID) { $rule in
+                        VStack(alignment: .leading, spacing: 10) {
+                            HStack {
+                                TextField(L10n.text("templates.name"), text: $rule.name).labelsHidden()
+                                BrewMenuPicker("", selection: $rule.role) { ForEach(PayrollRuleRole.allCases) { Text($0.title).tag($0) } }.labelsHidden()
+                                ConfirmDeleteButton(message: rule.name) { draft.program.rules.removeAll { $0.id == rule.id } } label: { Image(systemName: "trash") }
+                            }
+                            TextField(L10n.text("rules.id"), text: $rule.id).fontDesign(.monospaced)
+                            TextField(L10n.text("rules.expression"), text: $rule.expression, axis: .vertical).fontDesign(.monospaced).lineLimit(1...5)
+                            if let value = result.first(where: { $0.0.id == rule.id }) { Text("= " + NSDecimalNumber(decimal: value.1).stringValue).monospacedDigit().foregroundStyle(.secondary) }
+                        }.padding(.vertical, 8)
+                    }
+                    HStack {
+                        Button(L10n.text("rules.add_rule"), systemImage: "plus") { draft.program.rules.append(PayrollAtomicRule(id: draft.program.nextID("r"), name: L10n.text("rules.new_rule"))) }
+                        Spacer()
+                        Menu(L10n.text("rules.examples")) {
+                            Button(L10n.text("rules.example.supplement")) { draft.program.rules += [PayrollAtomicRule(id: draft.program.nextID("supplement"), name: L10n.text("rules.example.supplement"), expression: "basicSalary * 0.05", role: .income)] }
+                            Button(L10n.text("rules.example.tax")) { draft.program.rules += [PayrollAtomicRule(id: draft.program.nextID("localTax"), name: L10n.text("rules.example.tax"), expression: "tax(max(0, baseGross - 1000), 0, 0.05, 10000, 0.1)", role: .tax)] }
+                            Button(L10n.text("rules.example.leave")) { draft.program.rules += [PayrollAtomicRule(id: draft.program.nextID("leaveBalance"), name: L10n.text("rules.example.leave"), expression: "min(15, month * 1.25) + ledger_leaveCredit_year - ledger_leaveUsed_year", role: .value)] }
+                        }
+                    }
+                }
+                BrewSection(L10n.text("rules.overtime")) {
+                    BrewMenuPicker(L10n.text("rules.overtime_basis"), selection: $draft.overtime.basis) {
+                        Text(L10n.text("rules.overtime.fixed")).tag(OvertimePayBasis.fixedDays)
+                        Text(L10n.text("rules.overtime.workdays")).tag(OvertimePayBasis.monthlyWorkdays)
+                        Text(L10n.text("rules.overtime.daily")).tag(OvertimePayBasis.daily)
+                    }
+                    if draft.overtime.basis == .fixedDays { TextField(L10n.text("rules.overtime.days"), value: $draft.overtime.fixedDays, format: .number) }
+                    if draft.overtime.basis == .daily {
+                        TextField(L10n.text("rules.overtime.amount"), value: Binding<Double?>(get: { draft.requiresOvertimeInput ? nil : draft.overtime.dailyAmount }, set: {
+                            draft.overtime.dailyAmount = $0 ?? 0; draft.requiresOvertimeInput = $0 == nil
+                        }), format: .number)
+                    }
+                    TextField(L10n.text("rules.overtime.hours"), value: $draft.overtime.standardDailyHours, format: .number)
+                    TextField(L10n.text("rules.overtime.multiplier"), value: $draft.overtimeMultiplier, format: .number)
+                }
+            }.formStyle(.grouped).modifier(BrewFormSurface()).scrollContentBackground(.hidden)
+            if !message.isEmpty { Text(message).foregroundStyle(.red).textSelection(.enabled).padding(10) }
+            HStack {
+                Button(L10n.text("rules.preview")) { validate(saveChanges: false) }
+                Spacer()
+                Button(L10n.text("ui.cancel.2cd0f3be")) { dismiss() }
+                Button(L10n.text("templates.save")) { validate(saveChanges: true) }.buttonStyle(BrewButtonStyle(prominent: true))
+            }.padding(18)
+        }.frame(width: 800, height: 760)
+            .background { BrewBackground(appearance: appearance) }
+            .environment(\.colorScheme, appearance.palette.scheme)
+
+
+            .foregroundStyle(.primary)
+            .buttonStyle(BrewButtonStyle()).textFieldStyle(BrewTextFieldStyle()).toggleStyle(BrewToggleStyle())
+            .background(InputFocusDismissal()).background(GoalSheetOutsideDismissal())
+            .onChange(of: draft.program) { _, _ in result = []; message = "" }
+    }
+    private func validate(saveChanges: Bool) {
+        do {
+            guard model.access.settingsUnlocked && !model.access.isDataLocked && !model.privacy.isPrivacyModeEnabled else { throw PayrollRuleProgram.failure("locked") }
+            draft.name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
+            try draft.validate()
+            if !saveChanges || !draft.program.parameters.contains(where: \.requiresInput) {
+                result = try model.previewPayrollTemplate(draft).rows
+            }
+            if saveChanges {
+                draft.revision += 1
+                if store.library.activeTemplateID == draft.id {
+                    var next = store.library
+                    if let index = next.templates.firstIndex(where: { $0.id == draft.id }) { next.templates[index] = draft }
+                    try model.applyPayrollTemplate(draft, library: next)
+                } else { try save(draft) }
+                dismiss()
+            }
+            message = ""
+        } catch { message = error.localizedDescription }
+    }
+}
+
+private struct PayrollLedgerView: View {
+    @ObservedObject private var language = LocalizationManager.shared
+    @ObservedObject var model: DayPerkModel
+    @ObservedObject var store: PayrollTemplateStore
+    @Binding var entries: [PayrollLedgerEntry]
+    @State private var message = ""
+    var body: some View {
+        VStack {
+            Form {
+                ForEach($entries) { $entry in
+                    BrewSection("") {
+                        HStack {
+                            DatePicker(L10n.text("rules.date"), selection: Binding(get: { ChinaHolidayCalendar.date(entry.date) ?? Date() }, set: { entry.date = WorkPlan.dayKey($0, calendar: model.workCalendar) }), displayedComponents: .date)
+                            Spacer()
+                            ConfirmDeleteButton(message: entry.tag) { entries.removeAll { $0.id == entry.id } } label: { Image(systemName: "trash") }
+                        }
+                        TextField(L10n.text("rules.tag"), text: $entry.tag)
+                        TextField(L10n.text("rules.value"), value: $entry.amount, format: .number)
+                        HStack {
+                            Text(entry.currency).foregroundStyle(.secondary)
+                            Spacer()
+                            BrewMenuPicker(L10n.text("rules.unit"), selection: $entry.unit) {
+                                ForEach(["money", "days", "hours", "quantity"], id: \.self) { unit in Text(L10n.text("rules.unit." + unit)).tag(unit) }
+                            }
+                        }
+                    }
+                }
+            }.formStyle(.grouped).modifier(BrewFormSurface()).scrollContentBackground(.hidden)
+            if !message.isEmpty { Text(message).foregroundStyle(.red) }
+            HStack {
+                Button(L10n.text("rules.add_event"), systemImage: "plus") { entries.append(PayrollLedgerEntry(date: model.businessTodayKey, tag: "event", amount: 0, currency: model.activeCurrencyCode)) }
+                Spacer()
+                Button(L10n.text("templates.save")) {
+                    do {
+                        guard model.access.settingsUnlocked && !model.access.isDataLocked && !model.privacy.isPrivacyModeEnabled else { throw PayrollRuleProgram.failure("locked") }
+                        var next = store.library; next.ledger = entries
+                        try next.validate()
+                        try UserDataStore.shared.performAtomicUpdate({
+                            try store.save(next); model.refreshPayroll()
+                            if let error = model.actionError { throw PayrollRuleProgram.failure(error) }
+                        }, rollback: { store.reload(); model.refreshPayroll() })
+                        entries = store.library.ledger; message = ""
+                    } catch { message = error.localizedDescription }
+                }.buttonStyle(BrewButtonStyle(prominent: true))
+            }.padding(18)
+        }
+    }
+}
