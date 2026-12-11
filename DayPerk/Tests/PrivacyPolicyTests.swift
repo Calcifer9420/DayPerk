@@ -34,4 +34,50 @@ struct PrivacyPolicyTests {
         #expect(!PreferencePage.display.blocksContent(dataLocked: true, salaryUnlocked: false))
     }
 
+    @MainActor @Test(.enabled(if: Bundle.main.bundleIdentifier?.hasPrefix("app.dayperk.tests.") == true))
+    func nativePolicyRemainsScrollableInAllSevenLanguages() throws {
+        let manager = LocalizationManager.shared
+        let previous = manager.currentLanguage
+        let stored = UserDataStore.shared.object(forKey: "appLanguage")
+        defer {
+            manager.setLanguage(previous)
+            if let stored { UserDataStore.shared.set(stored, forKey: "appLanguage") }
+            else { UserDataStore.shared.removeObject(forKey: "appLanguage") }
+        }
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("DayPerkPrivacyPolicyReview")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        print("隐私政策原生截图：" + directory.path)
+        for language in AppLanguage.allCases where language != .system {
+            manager.setLanguage(language)
+            let style: BrewVisualStyle = language == .english ? .cyberpunk : .ink
+            let host = NSHostingView(rootView: PrivacyPolicyView().environment(\.locale, manager.currentLocale)
+                .environment(\.brewVisualStyleOverride, style).environment(\.brewPaletteOverride, style.palette()))
+            let window = NSWindow(contentRect: NSRect(x: -10000, y: -10000, width: 620, height: 640),
+                                  styleMask: .borderless, backing: .buffered, defer: false)
+            window.isReleasedWhenClosed = false; window.contentView = host
+            defer { window.contentView = nil; window.close() }
+            host.frame = NSRect(x: 0, y: 0, width: 620, height: 640)
+            host.layoutSubtreeIfNeeded(); host.displayIfNeeded()
+            let scroll = try #require(scrollViews(in: host).first)
+            let document = try #require(scroll.documentView)
+            #expect(document.frame.height > scroll.contentView.bounds.height)
+            try save(host, to: directory.appendingPathComponent(language.rawValue + ".png"))
+            scroll.contentView.scroll(to: NSPoint(x: 0, y: document.frame.height - scroll.contentView.bounds.height))
+            scroll.reflectScrolledClipView(scroll.contentView)
+            host.layoutSubtreeIfNeeded(); host.displayIfNeeded()
+            #expect(scroll.contentView.bounds.maxY >= document.frame.height - 1)
+            try save(host, to: directory.appendingPathComponent(language.rawValue + "-end.png"))
+            #expect(!window.isVisible)
+        }
+    }
+
+    @MainActor private func scrollViews(in view: NSView) -> [NSScrollView] {
+        (view as? NSScrollView).map { [$0] } ?? view.subviews.flatMap(scrollViews)
+    }
+
+    @MainActor private func save(_ view: NSView, to url: URL) throws {
+        let bitmap = try #require(view.bitmapImageRepForCachingDisplay(in: view.bounds))
+        view.cacheDisplay(in: view.bounds, to: bitmap)
+        try #require(bitmap.representation(using: .png, properties: [:])).write(to: url)
+    }
 }

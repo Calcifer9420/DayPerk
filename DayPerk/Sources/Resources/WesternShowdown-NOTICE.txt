@@ -1,0 +1,3 @@
+Original fictional American Western scene created for DayPerk with the built-in image_gen tool.
+Text-prompt generation without third-party image inputs. This is original generated photographic artwork, not a historical photograph, actual film frame or known performer likeness.
+Use is governed by https://openai.com/policies/terms-of-use/ . No third-party attribution or public-domain claim is asserted.

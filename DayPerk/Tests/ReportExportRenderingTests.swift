@@ -3,7 +3,7 @@ import SwiftUI
 import Testing
 @testable import DayPerk
 
-@MainActor @Suite(.serialized, .enabled(if: Bundle.main.bundleIdentifier == "app.dayperk.documentation.functional-export"))
+@MainActor @Suite(.serialized, .enabled(if: Bundle.main.bundleIdentifier == "app.dayperk.documentation.export-options"))
 struct ReportExportRenderingTests {
     @Test func exportOptionsStructureAndStatusDistributionRenderOffscreenInBothLanguages() async throws {
         let saved = UserDataStore.shared.dictionaryRepresentation()
@@ -22,28 +22,30 @@ struct ReportExportRenderingTests {
             try? UserDataStore.shared.replace(with: saved)
             MoneyDisplaySettings.shared.reloadFromStorage(); AppearanceSettings.shared.reloadFromStorage(); language.setLanguage(previous)
         }
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("DayPerkFunctionalReportExportReview")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("DayPerkReportExportReview")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let definitions = WorkStatusDefinition.presets
         let totals = Array(definitions.prefix(5)).enumerated().map { WorkStatusTotal(definition: $0.element, seconds: Double(5 - $0.offset) * 1800) }
         for locale in [AppLanguage.chinese, .english] {
             language.setLanguage(locale)
-            model.appearance.select(locale == .chinese ? .cyan : .amber)
+            let style: BrewVisualStyle = locale == .chinese ? .ink : .artDeco
+            model.appearance.selectStyle(style)
+            let artwork = BrewPreparedArtwork(paintings: BrewStyleArtworkPreparation.preparedPaintings(style))
             let interval = WorkReport.make(days: [], containing: model.businessDate, period: .month, calendar: model.workCalendar).interval
-            try await capture(WorkReportExportView(model: model, interval: interval), size: CGSize(width: 1000, height: 720), to: directory.appendingPathComponent("export-" + locale.rawValue + ".png"), exerciseFields: true)
+            try await capture(WorkReportExportView(model: model, interval: interval).environment(\.brewPreparedArtwork, artwork), size: CGSize(width: 1000, height: 720), to: directory.appendingPathComponent("export-" + locale.rawValue + ".png"), exerciseFields: true)
             var template = model.currentPayrollTemplate(name: L10n.text("templates.title"), locationID: "country.CN")
             template.program.parameters = [PayrollRuleParameter(id: "allowance", name: L10n.text("templates.input"), requiresInput: true), PayrollRuleParameter(id: "rate", name: L10n.text("templates.constant"), value: Decimal(string: "0.08")!, isRuleConstant: true)]
             template.program.rules = [PayrollAtomicRule(id: "extra", name: L10n.text("templates.input"), expression: "allowance * rate", role: .income)]
             var library = model.payrollTemplates.library
             library.templates = [template]; library.activeTemplateID = template.id
             try model.payrollTemplates.save(library)
-            try await capture(PayrollTemplateView(model: model),
+            try await capture(PayrollTemplateView(model: model).environment(\.brewPreparedArtwork, artwork),
                 size: CGSize(width: 1000, height: 760), to: directory.appendingPathComponent("templates-" + locale.rawValue + ".png"))
             try await capture(PayrollTemplateEditor(model: model, store: model.payrollTemplates, original: template, save: { _ in })
-                , size: CGSize(width: 800, height: 760), to: directory.appendingPathComponent("structure-" + locale.rawValue + ".png"))
+                .environment(\.brewPreparedArtwork, artwork), size: CGSize(width: 800, height: 760), to: directory.appendingPathComponent("structure-" + locale.rawValue + ".png"))
             try await capture(WorkStatusDistributionView(totals: totals, definitions: definitions, calendar: model.workCalendar)
-                .padding(24).frame(maxWidth: .infinity, maxHeight: .infinity).background(BrewBackground(appearance: model.appearance))
-                .preferredColorScheme(model.appearance.palette.scheme),
+                .padding(24).frame(maxWidth: .infinity, maxHeight: .infinity).background(BrewBackground(appearance: model.appearance)).environment(\.brewPreparedArtwork, artwork)
+                .environment(\.brewVisualStyleOverride, style).environment(\.brewPaletteOverride, style.palette()).preferredColorScheme(style.palette().scheme),
                 size: CGSize(width: 760, height: 390), to: directory.appendingPathComponent("distribution-" + locale.rawValue + ".png"))
         }
     }

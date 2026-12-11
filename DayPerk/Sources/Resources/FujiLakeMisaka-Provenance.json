@@ -1,0 +1,28 @@
+{
+  "title": "Thirty-Six Views of Mt. Fuji: The Surface of Lake Misaka in Kai Province",
+  "creator": "Katsushika Hokusai (1760–1849)",
+  "date": "early 1830s",
+  "collection": "The Cleveland Museum of Art",
+  "accessionNumber": "1985.325",
+  "source": "https://www.clevelandart.org/art/1985.325",
+  "originalImage": "https://openaccess-cdn.clevelandart.org/1985.325/1985.325_print.jpg",
+  "license": "CC0 1.0 Universal",
+  "licenseEvidence": "https://www.clevelandart.org/art/1985.325",
+  "openAccessPolicy": "https://www.clevelandart.org/open-access",
+  "legalCode": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+  "rightsEvidence": "The artwork page explicitly permits copying, modifying and distributing the work without permission. The museum Open Access policy identifies its high-resolution public-domain artwork images as CC0.",
+  "publicRepositoryRedistribution": true,
+  "commercialRedistribution": true,
+  "attributionRequired": false,
+  "sourcePixels": [
+    3400,
+    2481
+  ],
+  "bundledPixels": [
+    3400,
+    2481
+  ],
+  "bytes": 1564162,
+  "sha256": "ab005c8703546a331f8eedbeae64607a741f42533ccf06578530ff8afcff6d8f",
+  "presentation": "Exact original museum _print.jpg bytes preserved, including original paper margins; no recoloring, generated variants, resizing or cropping. Display-time crop is separate."
+}

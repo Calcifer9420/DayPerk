@@ -1,8 +1,96 @@
 import AppKit
+import Combine
+import SwiftUI
 @testable import DayPerk
 import Testing
 
 struct AppearanceSettingsTests {
+    @Test func stalePreparedSelectionsCannotOverwriteANewerSelectionOrStorageReload() throws {
+        let defaults = try #require(UserDefaults(suiteName: "appearance-requests-\(UUID().uuidString)"))
+        let settings = AppearanceSettings(defaults: defaults,
+            imageURL: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".png"))
+        let first = settings.beginStyleSelection()
+        let last = settings.beginStyleSelection()
+        settings.selectStyle(.cyberpunk, request: last)
+        settings.selectStyle(.anime, request: first)
+        #expect(settings.style == .cyberpunk)
+        let beforeReload = settings.beginStyleSelection()
+        defaults.set(BrewVisualStyle.custom.rawValue, forKey: "brewVisualStyle")
+        settings.reloadFromStorage()
+        settings.selectStyle(.anime, request: beforeReload)
+        #expect(settings.style == .custom)
+        let beforeDirectSelection = settings.beginStyleSelection()
+        settings.selectStyle(.custom)
+        settings.selectStyle(.anime, request: beforeDirectSelection)
+        #expect(settings.style == .custom)
+    }
+
+    @Test func selectingTheSameAppearanceDoesNotPublishOrRewriteIt() throws {
+        let defaults = try #require(UserDefaults(suiteName: "appearance-publications-\(UUID().uuidString)"))
+        let settings = AppearanceSettings(defaults: defaults,
+            imageURL: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".png"))
+        var publications = 0
+        let token = settings.objectWillChange.sink { publications += 1 }
+        settings.selectStyle(.custom); settings.select(.cyan); settings.updateBackground(settings.background)
+        #expect(publications == 0)
+        settings.selectStyle(.cyberpunk)
+        #expect(publications == 1 && settings.style == .cyberpunk)
+        settings.selectStyle(.cyberpunk); settings.select(.purple)
+        #expect(publications == 1)
+        settings.selectStyle(.custom); settings.select(.purple); settings.select(.purple)
+        #expect(publications == 3 && settings.theme == .purple)
+        #expect(defaults.string(forKey: "brewVisualStyle") == BrewVisualStyle.custom.rawValue)
+        #expect(defaults.string(forKey: "brewTheme") == BrewTheme.purple.rawValue)
+        withExtendedLifetime(token) {}
+    }
+
+    @Test func newUsersStartWithCustomAndSavedStylesAreNeverReset() throws {
+        let defaults = try #require(UserDefaults(suiteName: "appearance-mode-\(UUID().uuidString)"))
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".png")
+        #expect(AppearanceSettings(defaults: defaults, imageURL: url).style == .custom)
+        #expect(defaults.string(forKey: "brewVisualStyle") == nil)
+        for style in BrewVisualStyle.allCases {
+            defaults.set(style.rawValue, forKey: "brewVisualStyle")
+            #expect(AppearanceSettings(defaults: defaults, imageURL: url).style == style)
+            #expect(defaults.string(forKey: "brewVisualStyle") == style.rawValue)
+        }
+    }
+
+    @MainActor @Test func modeOptionsInterpolateOnlyTheirOwnHeight() throws {
+        for phase in [0.0, 0.25, 0.5, 0.75, 1.0, 0.5, 0.0] {
+            let content = BrewStyleOptionsLayout(progress: phase) {
+                Color.red.frame(height: 100).opacity(1 - phase)
+                Color.blue.frame(height: 300).opacity(phase)
+            }.clipped().frame(width: 320)
+            let renderer = ImageRenderer(content: content)
+            let image = try #require(renderer.cgImage)
+            #expect(image.width == 320)
+            #expect(image.height == 100 + Int(200 * phase))
+        }
+    }
+
+    @MainActor @Test func modeChangesPreserveCustomValuesAndUseTheSelectedContentHeight() throws {
+        let defaults = try #require(UserDefaults(suiteName: "appearance-mode-layout-\(UUID().uuidString)"))
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".png")
+        let settings = AppearanceSettings(defaults: defaults, imageURL: url)
+        settings.select(.rose)
+        let background = BackgroundPreferences(enabled: true, dimming: 0.6,
+            windowCrop: BackgroundCrop(x: 0.2, zoom: 1.5), panelCrop: BackgroundCrop(x: 0.8))
+        settings.updateBackground(background)
+        func imageHeight() throws -> Int {
+            let content = BrewStylePicker(appearance: settings, artworkPrepared: false) {
+                Text("Custom controls").frame(height: 160)
+            }.frame(width: 760).transaction { $0.disablesAnimations = true }
+            return try #require(ImageRenderer(content: content).cgImage).height
+        }
+        let customHeight = try imageHeight()
+        settings.selectStyle(.ink)
+        #expect(try imageHeight() > customHeight + 200)
+        settings.selectStyle(.custom)
+        #expect(try imageHeight() == customHeight)
+        #expect(settings.theme == .rose && settings.background == background)
+    }
+
     @Test func cropFillsBothWindowsAndHonorsSelection() {
         let image = CGSize(width: 1600, height: 900)
         for size in [CGSize(width: 980, height: 740), CGSize(width: 430, height: 560)] {

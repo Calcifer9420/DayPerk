@@ -50,7 +50,7 @@ struct WorkStatusMenu: View {
                 Circle().fill(controller.currentStatusActive ? controller.data.selected.color : .secondary).frame(width: 7, height: 7)
                 Text(verbatim: controller.currentStatusActive ? controller.data.selected.title : L10n.text("ui.clocked_out.c437314b")).lineLimit(1).truncationMode(.tail)
             }.frame(maxWidth: 94)
-        }.fixedSize(horizontal: false, vertical: true)
+        }.fixedSize(horizontal: false, vertical: true).brewMenuTheme()
             .accessibilityLabel(L10n.text("workstatus.current"))
             .accessibilityValue(Text(verbatim: controller.currentStatusActive ? controller.data.selected.title : L10n.text("ui.clocked_out.c437314b")))
             .help(L10n.text("workstatus.help"))
@@ -85,7 +85,7 @@ struct WorkStatusSettingsView: View {
     }
     var body: some View {
         Form {
-            Section {
+            BrewSection {
                 HStack {
                     Text(L10n.text("workstatus.enable"))
                     InfoHelp(text: L10n.text("workstatus.help"), preferredEdge: .maxX).frame(width: 18, height: 18)
@@ -113,7 +113,7 @@ struct WorkStatusSettingsView: View {
                         .accessibilityLabel(L10n.text("workstatus.direct_work_toggle"))
                 }
             }
-            Section(L10n.text("workstatus.options")) {
+            BrewSection(L10n.text("workstatus.options")) {
                 VStack(spacing: 0) {
                     ForEach(Array(statuses.enumerated()), id: \.element.id) { index, status in
                         statusRow(status, index: index)
@@ -124,7 +124,7 @@ struct WorkStatusSettingsView: View {
                     }
                 }
             }
-            Section {
+            BrewSection {
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
                     Text(L10n.text("workstatus.name")).frame(minWidth: 72, alignment: .leading)
                     TextField("", text: $name).labelsHidden().textFieldStyle(BrewTextFieldStyle())
@@ -170,7 +170,7 @@ struct WorkStatusSettingsView: View {
                     if editingID == nil { saveButton }
                 }
             }
-        }.formStyle(.grouped).actionFeedback($error, isError: true)
+        }.formStyle(.grouped).modifier(BrewFormSurface()).actionFeedback($error, isError: true)
             .onAppear(perform: refreshHandoff)
             .onChange(of: handoffFocused) { _, focused in if !focused { commitHandoff() } }
             .onChange(of: controller.data.effectiveHandoffSeconds) { _, _ in if !handoffFocused { refreshHandoff() } }
@@ -307,6 +307,8 @@ struct WorkStatusStatisticsView: View {
     var selectionBounds: ClosedRange<Date>? = nil
     var snapshotDate: Date? = nil
     @Environment(\.locale) private var locale
+    @Environment(\.brewPaletteOverride) private var paletteOverride
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
     var body: some View {
         Group {
             if let snapshotDate { content(at: snapshotDate) }
@@ -340,8 +342,14 @@ struct WorkStatusStatisticsView: View {
                     definitions: controller.data.definitions, calendar: calendar)
                     .id(interval)
             }.padding(18)
-                .background(RoundedRectangle(cornerRadius: 12)
-                    .fill(appearance.palette.surface.opacity(appearance.usesBackgroundImage ? 0.58 : 1)))
+                .background {
+                    if (styleOverride ?? appearance.style) == .custom && !appearance.usesBackgroundImage {
+                        RoundedRectangle(cornerRadius: 12).fill((paletteOverride ?? appearance.palette).surface)
+                    } else {
+                        BrewSurface(appearance: appearance)
+                            .opacity((paletteOverride ?? appearance.palette).isDark ? 0.54 : 0.62)
+                    }
+                }
         }
 
     private var title: String {

@@ -10,7 +10,7 @@ enum ReportChartExport {
             WorkStatusStatisticsView(controller: controller, interval: interval, plan: plan, days: days, calendar: calendar, day: day, snapshotDate: now)
         }.padding(28).frame(width: 800)
             .background {
-                BrewBackground(appearance: AppearanceSettings.shared)
+                BrewBackground(appearance: AppearanceSettings.shared, artwork: .countryRoadNight)
             }
             .environment(\.locale, locale).environment(\.colorScheme, AppearanceSettings.shared.palette.scheme).foregroundStyle(.primary)
         let renderer = ImageRenderer(content: content); renderer.scale = 2

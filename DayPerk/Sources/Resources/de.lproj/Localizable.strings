@@ -1439,7 +1439,39 @@
 "dashboard.showcase_help" = "Im schwebenden Fenster nur den heutigen Geldsaldo zeigen. Gehalt und Arbeitszeit bleiben verdeckt; bei einem Zeitwert von höchstens 10 % des erwarteten Einkommens wird auch der Saldo verdeckt.";
 
 
+"style.title" = "Gestaltung";
+"style.preset.title" = "App-Themes";
+"style.active" = "Stilvorlage";
+"style.scope" = "Ein Stil gestaltet Farben, Hintergrund und Bedienelemente gemeinsam.";
+"style.custom_only" = "Wechseln Sie vor dem Bildimport zur eigenen Gestaltung.";
+"style.selected" = "Ausgewählt";
+"style.custom.title" = "Eigene Gestaltung";
+"style.custom.detail" = "Eigene Farben und Hintergrund";
+"style.cyberpunk.title" = "Cyberpunk";
+"style.cyberpunk.detail" = "Neonkanten · abgeschrägte Ecken";
+"style.monet.title" = "Postimpressionismus";
+"style.monet.detail" = "Sternennacht · Nachtweg · Lichtdurchlässige Rahmen";
+"style.ink.title" = "Tuschemalerei";
+"style.ink.detail" = "Tuscheberge · Nebliges Wasser · Papierflächen";
+"style.gothic.title" = "Gotische Glasfenster";
+"style.gothic.detail" = "Spitzbögen · Farbiges Licht · Juwelenschalter";
+"style.ukiyoe.title" = "Ukiyo-e-Wellen";
+"style.ukiyoe.detail" = "Hokusais Original · Preußischblau · Holzschnittpapier";
+"style.anime.title" = "Anime-Skizze";
+"style.anime.detail" = "Sonniges Flussufer · Kanal im Abendlicht · Leichte Elemente";
+"style.artDeco.title" = "Art déco";
+"style.artDeco.detail" = "Rautenintarsien · Messinglinien · Gestufte Elemente";
+"style.bauhaus.title" = "Bauhaus";
+"style.bauhaus.detail" = "Rot, Gelb, Blau · Kreis, Quadrat, Dreieck";
+"style.porcelain.title" = "Blau-weißes Porzellan";
+"style.porcelain.detail" = "Kühle weiße Glasur · Feines Krakelee · Blasse Kobaltranken";
+"style.diner.title" = "Wilder Westen";
+"style.diner.detail" = "Westernfilm · Lederschilder · Messingkanten";
 
+"style.artNouveau.title" = "Kubismus";
+"style.artNouveau.detail" = "Stillleben · Collageflächen · Ockerrahmen";
+"style.persian.title" = "Persische Ornamente";
+"style.persian.detail" = "Teppichbordüre · Boteh-Motive · Emaille";
 
 "correction.work_time_tab" = "Zeit & Dienstplan";
 
@@ -1447,6 +1479,15 @@
 
 "correction.records_help" = "Erfasste Arbeitszeiten und frühere Dienstpläne korrigieren oder tatsächliche Einkünfte und Abzüge nachtragen. Frühere Einkünfte sind erst nach der Authentifizierung sichtbar.";
 
+"style.preview" = "Designvorschau";
+"style.preview.title" = "Vorschau: %@";
+"style.preview.description" = "Sehen Sie sich das Design mit Beispieldaten an. Ihr aktuelles Erscheinungsbild und Ihre persönlichen Daten bleiben unverändert.";
+"style.preview.sample" = "Beispieldaten";
+"style.preview.window" = "App-Fenster";
+"style.preview.panel" = "Menüleistenfenster";
+"style.preview.previous" = "Vorheriges Design";
+"style.preview.next" = "Nächstes Design";
+"style.preview.close" = "Vorschau schließen";
 "settings.categories" = "Einstellungskategorien";
 "settings.category.appearance" = "Sprache und Darstellung";
 "settings.category.menu_bar" = "Menüleiste";
@@ -1546,6 +1587,45 @@
 "shortcut.drag_reorder" = "Kurzbefehle durch Ziehen sortieren";
 "shortcut.reordered" = "Reihenfolge geändert. Zum Anwenden speichern.";
 
+"style.preview.highlight.custom.material" = "Eigener Hintergrund";
+"style.preview.highlight.custom.controls" = "Eigene Farben";
+"style.preview.highlight.custom.charts" = "Klare Diagramme";
+"style.preview.highlight.cyberpunk.material" = "Dunkle Flächen";
+"style.preview.highlight.cyberpunk.controls" = "Neon-Schnittkanten";
+"style.preview.highlight.cyberpunk.charts" = "Leuchtende Konturen";
+"style.preview.highlight.monet.material" = "Sternennacht-Pinselzüge";
+"style.preview.highlight.monet.controls" = "Tag- und Nachtwolken";
+"style.preview.highlight.monet.charts" = "Gemalte Ringe";
+"style.preview.highlight.ink.material" = "Reispapierfasern";
+"style.preview.highlight.ink.controls" = "Tuschewellen";
+"style.preview.highlight.ink.charts" = "Pinselverläufe";
+"style.preview.highlight.gothic.material" = "Strukturiertes Buntglas";
+"style.preview.highlight.gothic.controls" = "Tages- und Mondlicht";
+"style.preview.highlight.gothic.charts" = "Bleiglas-Segmente";
+"style.preview.highlight.ukiyoe.material" = "Pergamentstruktur";
+"style.preview.highlight.ukiyoe.controls" = "Faltfächer";
+"style.preview.highlight.ukiyoe.charts" = "Holzschnittwellen";
+"style.preview.highlight.anime.material" = "Himmel und Abendlicht";
+"style.preview.highlight.anime.controls" = "Drehendes Windrad";
+"style.preview.highlight.anime.charts" = "Umrandete Farbflächen";
+"style.preview.highlight.artDeco.material" = "Lack und Gold";
+"style.preview.highlight.artDeco.controls" = "Metallwippe · Glanz beim Zeigen";
+"style.preview.highlight.artDeco.charts" = "Gestufte Ringe";
+"style.preview.highlight.bauhaus.material" = "Mattes Papier";
+"style.preview.highlight.bauhaus.controls" = "Schieber in Grundfarben";
+"style.preview.highlight.bauhaus.charts" = "Geometrische Segmente";
+"style.preview.highlight.porcelain.material" = "Sanfte Glasur";
+"style.preview.highlight.porcelain.controls" = "Schwarze und weiße Go-Steine";
+"style.preview.highlight.porcelain.charts" = "Blaue Glasurrisse";
+"style.preview.highlight.diner.material" = "Feine Ledernarbung";
+"style.preview.highlight.diner.controls" = "Messingschnalle";
+"style.preview.highlight.diner.charts" = "Genähte Rillen";
+"style.preview.highlight.artNouveau.material" = "Collagepapier";
+"style.preview.highlight.artNouveau.controls" = "Versetzte Flächen";
+"style.preview.highlight.artNouveau.charts" = "Versetzte Facetten";
+"style.preview.highlight.persian.material" = "Seidengewebe";
+"style.preview.highlight.persian.controls" = "Leuchtende Öllampe";
+"style.preview.highlight.persian.charts" = "Rautenornamente";
 
 "shortcut.expand" = "Kurzbefehl ausklappen";
 "shortcut.collapse" = "Kurzbefehl einklappen";
@@ -1595,347 +1675,179 @@
 "The fourth day of Lunar New Year" = "Vierter Tag des Mondneujahrs";
 
 "goals.title" = "Belohnungsziele";
-
 "goals.help" = "Ziele sammeln ab dem Startdatum die nach dem Ausstempeln abgerechneten Zeitwertsalden. Tägliche, wöchentliche und monatliche Prüfungen setzen den Fortschritt nie zurück. Erfolg und erreichter Betrag bleiben gesperrt. Name und Belohnung sind bearbeitbar; neu rechnen lässt sich nur mit einem ausdrücklichen Neustart.";
-
 "goals.introduction" = "Spare Zeitwert für eine Belohnung. Gewinne und Verluste zählen.";
-
 "goals.add" = "Neues Ziel";
-
 "goals.empty.title" = "Plane eine kleine Belohnung";
-
 "goals.empty.body" = "Wähle Belohnung und Zielbetrag, um loszulegen.";
-
 "goals.edit" = "Ziel bearbeiten";
-
 "goals.name" = "Zielname";
-
 "goals.reward" = "Deine Belohnung";
-
 "goals.target" = "Zielbetrag";
-
 "goals.start" = "Startdatum";
-
 "goals.save" = "Speichern";
-
 "goals.cancel" = "Abbrechen";
-
 "goals.delete" = "Ziel endgültig löschen";
-
 "goals.delete.title" = "Dieses Ziel und seine Einträge endgültig löschen?";
-
 "goals.priority" = "Priorität %@";
-
 "goals.move.up" = "Nach oben";
-
 "goals.move.down" = "Nach unten";
-
 "goals.allocation.title" = "Verteilung";
-
 "goals.allocation.edit" = "Verteilung ändern";
-
 "goals.allocation.weighted" = "Nach Prozent";
-
 "goals.allocation.priority" = "Nach Priorität";
-
 "goals.allocation.weighted.help" = "Aktive Ziele derselben Währung teilen Gewinne und Verluste in Schritten von 1 %, insgesamt 100 %. Änderungen gelten ab dem gewählten Tag; frühere Tage bleiben unverändert.";
-
-"goals.allocation.priority.help" = "Fülle zuerst das oberste Ziel, dann die darunterliegenden. Halte den Ziehgriff gedrückt, um die Priorität zu ändern. Die neue Reihenfolge gilt nur für künftige Verteilungen.";
-
-"goals.check.title" = "Intervall";
-
-"goals.check.continuous" = "Täglich";
-
-"goals.check.daily" = "Täglich";
-
-"goals.check.clockOut" = "Täglich";
-
-"goals.check.weekly" = "Wöchentlich";
-
-"goals.check.monthly" = "Monatlich";
-
-"goals.check.deadline" = "Täglich";
-
-"goals.check.help" = "Es zählen nur nach dem Ausstempeln abgerechnete Gewinne und Verluste. Geprüft wird danach täglich, wöchentlich oder monatlich. Offene Ziele sammeln über die Zeiträume hinweg weiter. Nach Erfolg bleiben Status und Betrag gesperrt.";
-
-"goals.deadline.use" = "Enddatum festlegen";
-
-"goals.deadline" = "Enddatum";
-
-"goals.deadline.label" = "Bis %@";
-
-"goals.deadline.waiting" = "Die Frist ist abgelaufen. Verlängern oder neu starten.";
-
-"goals.deadline.decide" = "Nächsten Schritt wählen";
-
-"goals.deadline.explanation" = "Die Verlängerung erstellt ein aktives Ziel mit dem ursprünglichen Startdatum und überträgt den aktuell verfügbaren Betrag dorthin. Der ursprüngliche Fristeintrag und sein Betrag bleiben erhalten.";
-
-"goals.deadline.new" = "Neues Enddatum";
-
-"goals.extend" = "Verlängern";
-
-"goals.restart" = "Erneut versuchen";
-
-"goals.negative" = "Unter 0 % zulassen";
-
-"goals.notifications" = "Erfolg melden";
-
-"goals.panel.show" = "Ziel im Fenster zeigen";
-
-"goals.panel.help" = "Das Panel zeigt das erste aktive Ziel. Weitere Ziele und frühere Einträge findest du auf dieser Seite.";
-
-"goals.progress.loss" = "Abgerechnete Verluste verringern den Fortschritt vor Erfolg. Neue Daten setzen ein erreichtes Ziel nicht zurück.";
-
-"goals.progress.gain" = "Vor Erfolg erhöhen abgerechnete Gewinne den Fortschritt, spätere Verluste können ihn verringern. Erreichter Fortschritt bleibt gesperrt.";
-
-"goals.state.active" = "Aktiv";
-
-"goals.state.awaitingDecision" = "Nicht erreicht";
-
-"goals.state.completed" = "Erreicht";
-
-"goals.error.invalid" = "Gültigen Namen, Betrag und Daten eingeben.";
-
-"goals.error.percent" = "Gib ganze Prozente von 1 % bis 100 % ein, mit einer Summe von 100 %.";
-
-"goals.error.missing" = "Dieses Ziel ist nicht mehr vorhanden.";
-
-"goals.error.completed_edit" = "Bei historischen Zielen lassen sich nur Name und Belohnung ändern. Beträge und Erfassungseinstellungen sind gesperrt. Wähle Erneut versuchen für ein neues Ziel.";
-
-"goals.error.notification_denied" = "Mitteilungen sind nicht erlaubt. Aktiviere sie in den macOS-Systemeinstellungen unter Mitteilungen.";
-
-"goals.error.save" = "Das Ziel konnte nicht gespeichert werden. Erneut versuchen.";
-
-"goals.notification.title" = "Belohnungsziel erreicht";
-
-"goals.notification.body" = "%@ ist erreicht. Deine Belohnung: %@";
-
-
-
-
-
-"goals.error.notification_failed" = "Dein Ziel ist erreicht, aber die Systemmitteilung konnte nicht gesendet werden. Deine Belohnung findest du weiterhin in der App.";
-
-"goals.panel.toggle" = "Im Fenster zeigen";
-
-"goals.card.more" = "Zielaktionen";
-
-"goals.period.title" = "Zeitraum";
-
-"goals.period.ongoing" = "Offen";
-
-"goals.period.fixed" = "Befristet";
-
-"goals.period.range" = "%@ — %@";
-
-"goals.period.from" = "Ab %@";
-
-"goals.allocation.share" = "Gewinnverteilung";
-
-"goals.negative.help" = "Wenn ausgeschaltet, liegt die Anzeige nie unter 0 %. Verluste bleiben erfasst und werden zuerst mit künftigen Gewinnen ausgeglichen. Einschalten zeigt auch negativen Fortschritt.";
-
-"goals.notifications.help" = "Beim Einschalten wird die macOS-Mitteilungserlaubnis angefragt. Bei Erfolg wird eine Systemmitteilung gesendet. Die Systemeinstellungen bestimmen, ob ein Banner erscheint.";
-
-"goals.allocation.active_count" = "%@ aktive Ziele";
-
-"goals.allocation.unavailable" = "Keine aktiven Ziele";
-
-"goals.allocation.priority.rank" = "Reihenfolge";
-
-"goals.allocation.total" = "Gesamtanteil";
-
-"goals.deadline.actions" = "Nach Fristende";
-
-"goals.period.start_label" = "Startdatum";
-
-"goals.period.range_label" = "Zeitraum";
-
-"goals.restart.confirm_title" = "Dieses Ziel erneut versuchen?";
-
-"goals.restart.confirm_help" = "Ein neues Ziel sammelt ab dem aktuellen Arbeitstag. Der ursprüngliche Eintrag und sein Betrag bleiben erhalten und werden nicht in das neue Ziel übernommen.";
-
-"goals.delete.help" = "Dieses Ziel und seine Einträge werden endgültig gelöscht. Sie werden weder anderswo archiviert noch in künftige Exporte aufgenommen. Du kannst den aktuellen Betrag vorher übertragen. Nicht übertragene Beträge werden aufgegeben. Dies lässt sich nicht rückgängig machen.";
-
-"goals.delete.balance" = "Angesammelter Betrag";
-
-"goals.delete.transfer" = "Angesammelten Betrag einschließlich Verlusten übertragen";
-
-"goals.delete.transfer_help" = "Positive und negative Beträge werden wie angezeigt übertragen. Ein negativer Betrag wird zum angesammelten Verlust des Zieles. Der Erfolg wird sofort ohne Warten auf den nächsten Prüftermin geprüft.";
-
-"goals.delete.target" = "Empfangendes Ziel";
-
-"goals.delete.choose_target" = "Empfangendes Ziel wählen";
-
-"goals.delete.target_required" = "Wähle ein aktives Ziel derselben Währung.";
-
 "goals.allocation.effective.frozen" = "Bestehende Beträge aus älteren Versionen und manuelle Anpassungen bleiben erhalten. Nur heute neu abgerechnete Beträge werden neu verteilt.";
-
-"goals.import.title" = "Beträge aus anderen Zielen übernehmen";
-
-"goals.import.help" = "Wähle unerreichte Ziele derselben Währung mit einem Betrag ungleich null. Beim Speichern werden ihre Beträge einschließlich Verlusten hierher übertragen und dort auf null gesetzt. Die Quellziele bleiben erhalten; das Erreichen wird sofort geprüft. Bestätigen merkt nur die Auswahl vor. Beim Abbrechen wird nichts übertragen.";
-
-"goals.import.selected" = "%@ ausgewählt";
-
-"goals.import.save" = "Speichern und übernehmen";
-
-"goals.import.empty" = "Keine passenden Ziele dieser Währung";
-
-"goals.import.total" = "Übernahme insgesamt";
-
-"goals.import.after" = "Betrag nach dem Speichern";
-
-"goals.import.confirm" = "Auswahl bestätigen";
-
-"goals.allocation.effective.title" = "Gültig ab";
-
-"goals.allocation.effective.help" = "Vor der Abrechnung gelten Änderungen für heute. Ist heute bereits abgerechnet, wähle zwischen heutiger Neuverteilung und Anwendung ab morgen. Frühere Tage bleiben unverändert. Erreichte Ziele und manuell übernommene Beträge werden nicht neu verteilt.";
-
-"goals.allocation.effective.settled" = "Heute abgerechnet · %@";
-
-"goals.allocation.effective.today" = "Gilt heute · %@";
-
-"goals.allocation.effective.reallocate" = "Heute neu verteilen";
-
-"goals.allocation.effective.tomorrow" = "Heute behalten, ab morgen";
-
-"goals.allocation.effective.required" = "Wähle die heutige Neuverteilung oder die Anwendung ab morgen.";
-
-"goals.import.target_changed" = "Der Zielstatus hat sich geändert. Die vorgemerkte Übernahme wurde verworfen. Prüfe das Ziel vor dem Speichern.";
-
-"goals.state.failed" = "Nicht erreicht";
-
-"goals.history.empty.completed" = "Noch keine erreichten Ziele";
-
-"goals.history.empty.failed" = "Keine unerreichten Ziele";
-
-"goals.history.failed_amount" = "Betrag bei Fristablauf";
-
-"goals.history.transferable" = "Übertragbarer Betrag";
-
-"goals.history.target_amount" = "Zielbetrag %@";
-
-"goals.history.extended" = "Verlängert";
-
-"goals.transfer.action" = "Betrag übertragen";
-
-"goals.transfer.title" = "Verbleibenden Betrag übertragen";
-
-"goals.transfer.help" = "Ziel und Endbetrag bleiben erhalten; der aktuelle Saldo wird null. Das empfangende Ziel muss aktiv sein, dieselbe Währung nutzen und darf seinen Zielbetrag nicht überschreiten. Bei abgebrochenen Zielen muss die Aufbewahrungsfrist laufen und der Erfassungszeitraum überlappen. Nicht erreichte Ziele können zeitraumübergreifend übertragen. Negative Salden bleiben negativ. Der Erfolg wird sofort geprüft.";
-
-"goals.transfer.empty" = "Kein aktives Ziel dieser Währung kann den Betrag empfangen";
-
-"goals.transfer.after" = "Betrag nach dem Empfang";
-
-"goals.transfer.confirm" = "Übertragung bestätigen";
-
-"goals.history.completed" = "Erreicht";
-
-"goals.state.cancelled" = "Abgebrochen";
-
-"goals.history.empty.cancelled" = "Keine abgebrochenen Ziele";
-
-"goals.history.ended_amount" = "Betrag beim Ende";
-
-"goals.history.reason" = "Beendigungsgrund";
-
-"goals.history.reason.deadline" = "Fristablauf";
-
-"goals.cancel_goal.action" = "Ziel abbrechen";
-
-"goals.cancel_goal.title" = "Dieses Ziel abbrechen?";
-
-"goals.cancel_goal.help" = "Der Abbruch beendet die Erfassung. Eintrag und Endbetrag bleiben erhalten. Lass den Saldo sofort verfallen, übertrage ihn an ein zeitlich überlappendes Ziel oder behalte ihn 7 Tage bzw. 1 Monat. Schließen verwirft diesen Vorgang.";
-
-"goals.cancel_goal.confirm" = "Zielabbruch bestätigen";
-
+"goals.allocation.priority.help" = "Fülle zuerst das oberste Ziel, dann die darunterliegenden. Halte den Ziehgriff gedrückt, um die Priorität zu ändern. Die neue Reihenfolge gilt nur für künftige Verteilungen.";
+"goals.check.title" = "Intervall";
+"goals.check.continuous" = "Täglich";
+"goals.check.daily" = "Täglich";
+"goals.check.clockOut" = "Täglich";
+"goals.check.weekly" = "Wöchentlich";
+"goals.check.monthly" = "Monatlich";
+"goals.check.deadline" = "Täglich";
+"goals.check.help" = "Es zählen nur nach dem Ausstempeln abgerechnete Gewinne und Verluste. Geprüft wird danach täglich, wöchentlich oder monatlich. Offene Ziele sammeln über die Zeiträume hinweg weiter. Nach Erfolg bleiben Status und Betrag gesperrt.";
+"goals.deadline.use" = "Enddatum festlegen";
+"goals.deadline" = "Enddatum";
+"goals.deadline.label" = "Bis %@";
+"goals.deadline.waiting" = "Die Frist ist abgelaufen. Verlängern oder neu starten.";
+"goals.deadline.decide" = "Nächsten Schritt wählen";
+"goals.deadline.explanation" = "Die Verlängerung erstellt ein aktives Ziel mit dem ursprünglichen Startdatum und überträgt den aktuell verfügbaren Betrag dorthin. Der ursprüngliche Fristeintrag und sein Betrag bleiben erhalten.";
+"goals.deadline.new" = "Neues Enddatum";
+"goals.extend" = "Verlängern";
+"goals.restart" = "Erneut versuchen";
+"goals.negative" = "Unter 0 % zulassen";
+"goals.notifications" = "Erfolg melden";
+"goals.panel.show" = "Ziel im Fenster zeigen";
+"goals.panel.help" = "Das Panel zeigt das erste aktive Ziel. Weitere Ziele und frühere Einträge findest du auf dieser Seite.";
+"goals.progress.loss" = "Abgerechnete Verluste verringern den Fortschritt vor Erfolg. Neue Daten setzen ein erreichtes Ziel nicht zurück.";
+"goals.progress.gain" = "Vor Erfolg erhöhen abgerechnete Gewinne den Fortschritt, spätere Verluste können ihn verringern. Erreichter Fortschritt bleibt gesperrt.";
+"goals.state.active" = "Aktiv";
+"goals.state.awaitingDecision" = "Nicht erreicht";
+"goals.state.completed" = "Erreicht";
+"goals.error.invalid" = "Gültigen Namen, Betrag und Daten eingeben.";
+"goals.error.percent" = "Gib ganze Prozente von 1 % bis 100 % ein, mit einer Summe von 100 %.";
+"goals.error.missing" = "Dieses Ziel ist nicht mehr vorhanden.";
+"goals.error.completed_edit" = "Bei historischen Zielen lassen sich nur Name und Belohnung ändern. Beträge und Erfassungseinstellungen sind gesperrt. Wähle Erneut versuchen für ein neues Ziel.";
+"goals.error.notification_denied" = "Mitteilungen sind nicht erlaubt. Aktiviere sie in den macOS-Systemeinstellungen unter Mitteilungen.";
+"goals.error.save" = "Das Ziel konnte nicht gespeichert werden. Erneut versuchen.";
+"goals.notification.title" = "Belohnungsziel erreicht";
+"goals.notification.body" = "%@ ist erreicht. Deine Belohnung: %@";
+"goals.preview.coffee" = "Das Kleidungsstück, das mir gefällt";
+"goals.preview.reward" = "Mir etwas Neues zum Anziehen gönnen";
+"goals.preview.weekend" = "Das Spiel auf meiner Wunschliste";
+"goals.preview.trip" = "Das Wunschspiel kaufen";
+"goals.error.notification_failed" = "Dein Ziel ist erreicht, aber die Systemmitteilung konnte nicht gesendet werden. Deine Belohnung findest du weiterhin in der App.";
+"goals.panel.toggle" = "Im Fenster zeigen";
+"goals.card.more" = "Zielaktionen";
+"goals.period.title" = "Zeitraum";
+"goals.period.ongoing" = "Offen";
+"goals.period.fixed" = "Befristet";
+"goals.period.range" = "%@ — %@";
+"goals.period.from" = "Ab %@";
+"goals.allocation.share" = "Gewinnverteilung";
+"goals.negative.help" = "Wenn ausgeschaltet, liegt die Anzeige nie unter 0 %. Verluste bleiben erfasst und werden zuerst mit künftigen Gewinnen ausgeglichen. Einschalten zeigt auch negativen Fortschritt.";
+"goals.notifications.help" = "Beim Einschalten wird die macOS-Mitteilungserlaubnis angefragt. Bei Erfolg wird eine Systemmitteilung gesendet. Die Systemeinstellungen bestimmen, ob ein Banner erscheint.";
+"goals.allocation.active_count" = "%@ aktive Ziele";
+"goals.allocation.unavailable" = "Keine aktiven Ziele";
+"goals.allocation.priority.rank" = "Reihenfolge";
+"goals.allocation.total" = "Gesamtanteil";
+"goals.deadline.actions" = "Nach Fristende";
+"goals.period.start_label" = "Startdatum";
+"goals.period.range_label" = "Zeitraum";
+"goals.preview.book" = "Essen mit Freunden";
+"goals.preview.reading" = "Mit Freunden etwas Leckeres essen";
+"goals.restart.confirm_title" = "Dieses Ziel erneut versuchen?";
+"goals.restart.confirm_help" = "Ein neues Ziel sammelt ab dem aktuellen Arbeitstag. Der ursprüngliche Eintrag und sein Betrag bleiben erhalten und werden nicht in das neue Ziel übernommen.";
+"goals.delete.help" = "Dieses Ziel und seine Einträge werden endgültig gelöscht. Sie werden weder anderswo archiviert noch in künftige Exporte aufgenommen. Du kannst den aktuellen Betrag vorher übertragen. Nicht übertragene Beträge werden aufgegeben. Dies lässt sich nicht rückgängig machen.";
+"goals.delete.balance" = "Angesammelter Betrag";
+"goals.delete.transfer" = "Angesammelten Betrag einschließlich Verlusten übertragen";
+"goals.delete.transfer_help" = "Positive und negative Beträge werden wie angezeigt übertragen. Ein negativer Betrag wird zum angesammelten Verlust des Zieles. Der Erfolg wird sofort ohne Warten auf den nächsten Prüftermin geprüft.";
+"goals.delete.target" = "Empfangendes Ziel";
+"goals.delete.choose_target" = "Empfangendes Ziel wählen";
+"goals.delete.target_required" = "Wähle ein aktives Ziel derselben Währung.";
 "goals.preview.clothes" = "Das Kleidungsstück, das mir gefällt";
-
 "goals.preview.clothing_reward" = "Mir etwas Neues zum Anziehen gönnen";
-
 "goals.preview.game" = "Das Spiel auf meiner Wunschliste";
-
 "goals.preview.gaming_reward" = "Das Wunschspiel kaufen";
-
 "goals.preview.dinner" = "Essen mit Freunden";
-
 "goals.preview.dining_reward" = "Mit Freunden etwas Leckeres essen";
-
 "goals.preview.headphones" = "Die ersehnten Kopfhörer";
-
 "goals.preview.headphone_reward" = "Mir meine Wunschkopfhörer gönnen";
-
 "goals.preview.deadline_dinner" = "Das Restaurant auf meiner Liste";
-
 "goals.preview.deadline_dining_reward" = "Mit Freunden dort essen gehen";
-
+"goals.import.title" = "Beträge aus anderen Zielen übernehmen";
+"goals.import.help" = "Wähle unerreichte Ziele derselben Währung mit einem Betrag ungleich null. Beim Speichern werden ihre Beträge einschließlich Verlusten hierher übertragen und dort auf null gesetzt. Die Quellziele bleiben erhalten; das Erreichen wird sofort geprüft. Bestätigen merkt nur die Auswahl vor. Beim Abbrechen wird nichts übertragen.";
+"goals.import.selected" = "%@ ausgewählt";
+"goals.import.save" = "Speichern und übernehmen";
+"goals.import.empty" = "Keine passenden Ziele dieser Währung";
+"goals.import.total" = "Übernahme insgesamt";
+"goals.import.after" = "Betrag nach dem Speichern";
+"goals.import.confirm" = "Auswahl bestätigen";
+"goals.allocation.effective.title" = "Gültig ab";
+"goals.allocation.effective.help" = "Vor der Abrechnung gelten Änderungen für heute. Ist heute bereits abgerechnet, wähle zwischen heutiger Neuverteilung und Anwendung ab morgen. Frühere Tage bleiben unverändert. Erreichte Ziele und manuell übernommene Beträge werden nicht neu verteilt.";
+"goals.allocation.effective.settled" = "Heute abgerechnet · %@";
+"goals.allocation.effective.today" = "Gilt heute · %@";
+"goals.allocation.effective.reallocate" = "Heute neu verteilen";
+"goals.allocation.effective.tomorrow" = "Heute behalten, ab morgen";
+"goals.allocation.effective.required" = "Wähle die heutige Neuverteilung oder die Anwendung ab morgen.";
+"goals.import.target_changed" = "Der Zielstatus hat sich geändert. Die vorgemerkte Übernahme wurde verworfen. Prüfe das Ziel vor dem Speichern.";
+"goals.state.failed" = "Nicht erreicht";
+"goals.history.empty.completed" = "Noch keine erreichten Ziele";
+"goals.history.empty.failed" = "Keine unerreichten Ziele";
+"goals.history.failed_amount" = "Betrag bei Fristablauf";
+"goals.history.transferable" = "Übertragbarer Betrag";
+"goals.history.target_amount" = "Zielbetrag %@";
+"goals.history.extended" = "Verlängert";
+"goals.transfer.action" = "Betrag übertragen";
+"goals.transfer.title" = "Verbleibenden Betrag übertragen";
+"goals.transfer.help" = "Ziel und Endbetrag bleiben erhalten; der aktuelle Saldo wird null. Das empfangende Ziel muss aktiv sein, dieselbe Währung nutzen und darf seinen Zielbetrag nicht überschreiten. Bei abgebrochenen Zielen muss die Aufbewahrungsfrist laufen und der Erfassungszeitraum überlappen. Nicht erreichte Ziele können zeitraumübergreifend übertragen. Negative Salden bleiben negativ. Der Erfolg wird sofort geprüft.";
+"goals.transfer.empty" = "Kein aktives Ziel dieser Währung kann den Betrag empfangen";
+"goals.transfer.after" = "Betrag nach dem Empfang";
+"goals.transfer.confirm" = "Übertragung bestätigen";
+"goals.history.completed" = "Erreicht";
+"goals.state.cancelled" = "Abgebrochen";
+"goals.history.empty.cancelled" = "Keine abgebrochenen Ziele";
+"goals.history.ended_amount" = "Betrag beim Ende";
+"goals.history.reason" = "Beendigungsgrund";
+"goals.history.reason.deadline" = "Fristablauf";
+"goals.cancel_goal.action" = "Ziel abbrechen";
+"goals.cancel_goal.title" = "Dieses Ziel abbrechen?";
+"goals.cancel_goal.help" = "Der Abbruch beendet die Erfassung. Eintrag und Endbetrag bleiben erhalten. Lass den Saldo sofort verfallen, übertrage ihn an ein zeitlich überlappendes Ziel oder behalte ihn 7 Tage bzw. 1 Monat. Schließen verwirft diesen Vorgang.";
+"goals.cancel_goal.confirm" = "Zielabbruch bestätigen";
 "time_value.overtime_help" = "Das Grundgehalt wird anhand fester bezahlter Tage und täglicher Standardstunden oder der regulären Arbeitstage des Monats und der Referenzstunden des Tages umgerechnet. Alternativ sind ein eigener Brutto-Tagessatz für Überstunden und die zugehörigen Standardstunden möglich. Für Festlandchina gelten standardmäßig 21,75 bezahlte Tage und 8 Stunden. Diese Tage entsprechen weder tatsächlichen Arbeitstagen noch einer aus den Wochenenden des Jahres abgeleiteten Anzahl.\n\nBeim Tagessatz gilt: Grundstundensatz = Brutto-Tageslohnbasis ÷ Standardstunden pro Tag. Bruttoüberstundenvergütung = Grundstundensatz × Referenzstunden × gewählter Faktor. Ein voller Standardtag ergibt Tagessatz × Faktor; kürzere Zeiten werden anteilig berechnet. Die Lohnabrechnung verwendet tatsächliche Stunden. Die monatliche Basis ist das Bruttogrundgehalt; vertragliche feste Bestandteile können in den eigenen Tagessatz einbezogen werden.\n\nBei Steuerabzügen wird die Differenz der kumulierten Monatssteuer vor und nach Hinzurechnung der gesamten Überstundenvergütung geschätzt. Ohne Abzüge wird der Bruttobetrag angezeigt; daraus folgt keine gesetzliche Steuerbefreiung. Änderungen berechnen heute neu; frühere abgerechnete Tage bleiben unverändert.";
-
 "time_value.overtime_equivalent" = "Heutige Überstundenvergütung";
-
 "time_value.overtime_gross_equivalent" = "Brutto-Überstundenanpassung";
-
 "time_value.incremental_tax" = "Steuerdifferenz";
-
 "overtime.rule.title" = "Berechnungsbasis für Überstunden";
-
 "overtime.rule.basis.fixedDays" = "Feste bezahlte Tage";
-
 "overtime.rule.basis.monthlyWorkdays" = "Reguläre Arbeitstage dieses Monats";
-
-"overtime.rule.basis.hourly" = "Eigener Bruttostundensatz";
-
-"overtime.rule.paid_days" = "Bezahlte Tage";
-
-"overtime.rule.standard_hours" = "Standardstunden pro Tag";
-
-"overtime.rule.hourly_amount" = "Bruttostundensatz";
-
-"overtime.rule.hourly_unit" = "%@/Stunde";
-
 "overtime.rule.basis.daily" = "Eigener Überstunden-Tagessatz";
-
+"overtime.rule.paid_days" = "Bezahlte Tage";
+"overtime.rule.standard_hours" = "Standardstunden pro Tag";
 "overtime.rule.daily_amount" = "Brutto-Tageslohnbasis";
-
 "overtime.rule.daily_unit" = "%@/d";
 
 "goals.challenge_again" = "Noch einmal schaffen";
-
 "goals.challenge_again.confirm_title" = "Dieses Ziel noch einmal angehen?";
-
 "goals.error.capacity" = "Der angesammelte Betrag darf den Zielbetrag nicht überschreiten.";
-
 "goals.import.capacity_help" = "Der Saldo nach dem Import darf den Zielbetrag nicht überschreiten. Wähle zuerst negative Salden aus, um Platz für weitere Beträge zu schaffen.";
-
 "goals.preview.cancelled_book" = "Das Buch auf meiner Leseliste";
-
 "goals.preview.cancelled_book_reward" = "Das Buch auf meiner Leseliste kaufen";
 
 "goals.cancel_balance.title" = "Guthaben verwalten";
-
 "goals.cancel_balance.forfeit" = "Sofort verfallen lassen";
-
 "goals.cancel_balance.transfer" = "An ein zeitlich überlappendes Ziel übertragen";
-
 "goals.cancel_balance.sevenDays" = "Nach 7 d verfallen lassen";
-
 "goals.cancel_balance.oneMonth" = "Nach 1 Monat verfallen lassen";
-
 "goals.cancel_balance.required" = "Wähle, wie der Saldo behandelt werden soll.";
-
 "goals.cancel_balance.help" = "Die Erfassungszeiträume der Ziele müssen sich überschneiden. Positive und negative Salden können während der Aufbewahrungsfrist übertragen werden. Danach verfällt der Saldo endgültig; der abgebrochene Eintrag und sein Endbetrag bleiben erhalten. Auch negative Salden können sofort verfallen.";
-
 "goals.cancel_balance.retained_until" = "Saldo verfügbar bis %@";
-
 "goals.cancel_balance.forfeited" = "Saldo verfallen";
-
 "goals.cancel_balance.expired_at" = "Saldo am %@ verfallen";
-
 "goals.cancel_balance.transfer_empty" = "Kein Ziel in derselben Währung mit überlappendem Zeitraum und ausreichend freiem Betrag.";
-
 "goals.error.cancel_expired" = "Der Saldo dieses abgebrochenen Ziels ist verfallen und kann nicht übertragen werden.";
-
 "goals.error.cancel_overlap" = "Abgebrochene Ziele können nur an Ziele mit überlappendem Erfassungszeitraum übertragen.";
-
 "goals.error.cancel_disposition" = "Wähle eine gültige Behandlung des Saldos.";
 
 "settings.menu_amount_when_idle" = "Betrag außerhalb der Arbeit in der Menüleiste anzeigen";
@@ -2043,120 +1955,113 @@
 "settings.menu_amount_colors" = "Farbe nach Betrag";
 "settings.menu_amount_colors_help" = "Negativ: Rot. Positiv: Grün. Null: Schwarz.";
 
-"report.next.month" = "Nächster Monat";
-
-"templates.basis.salary" = "Auf Gehaltsbasis";
-
+"report.previous.day" = "Vorheriger Tag";
 "report.previous.week" = "Vorherige Woche";
-
-"export.start_date" = "Startdatum";
-
-"export.action" = "Exportieren";
-
-"export.style.font" = "Schriftgröße";
-
-"export.style.roomy" = "Großzügig";
-
-"export.style.spacing" = "Zeilenabstand";
-
-"export.style.compact" = "Kompakt";
-
-"export.zoom_out" = "Verkleinern";
-
-"export.preview_size" = "%@ Zeilen · %@ Spalten";
-
+"report.previous.month" = "Vorheriger Monat";
+"report.next.day" = "Nächster Tag";
+"report.next.week" = "Nächste Woche";
+"report.next.month" = "Nächster Monat";
 "report.current.day" = "Zurück zu heute";
-
-"export.tab.fields" = "Felder";
+"report.current.week" = "Zurück zu dieser Woche";
+"report.current.month" = "Zurück zu diesem Monat";
 
 "export.options" = "Bericht exportieren";
 
-"templates.housing_basis" = "Wohnungsfonds-Beitragsbasis";
-
-"templates.input_help" = "Persönliche Beträge werden nicht exportiert; Sätze und Freibeträge bleiben erhalten. Die steuerliche Behandlung wird in den Regeln unten definiert.";
-
-"export.preview_gestures" = "Scrollen · Zum Zoomen aufziehen";
-
-"export.group.month" = "Monatlich";
+"export.range" = "Zeitraum";
 
 "export.grouping" = "Gruppierung";
 
-"templates.housing_rate" = "Persönlicher Wohnungsfonds-Beitragssatz";
-
-"report.previous.month" = "Vorheriger Monat";
-
-"report.current.month" = "Zurück zu diesem Monat";
-
-"report.previous.day" = "Vorheriger Tag";
 
 "export.fields" = "Felder";
 
-"templates.structure_detail" = "Strukturvorlagen enthalten Regeln, Sätze und Formeln, ohne persönliche Beträge.";
+"export.include_status" = "Aktivitätsverteilung einschließen";
 
-"export.range" = "Zeitraum";
+"export.action" = "Exportieren";
 
-"export.unpaid_overtime" = "Unbezahlte Überstunden";
-
-"export.end_date" = "Enddatum";
-
-"templates.input" = "Persönliche Eingabe";
-
-"export.zoom_reset" = "Auf 100% zurücksetzen";
-
-"templates.tax_help" = "Steuerpflichtiges Einkommen wird vor der Steuerberechnung zur jeweiligen Bemessungsgrundlage addiert. Steuerfreies Einkommen erhöht nur das Einkommen. Abzüge senken die Bemessungsgrundlage, Steuergutschriften die berechnete Steuer. Eine Einkommensregel berechnet regionale Steuern nicht neu; verwenden Sie passende Steuerregeln oder die Abzugseinstellungen.";
+"export.invalid_options" = "Gültigen Zeitraum und mindestens ein Feld wählen.";
 
 "export.group.day" = "Täglich";
 
-"templates.base_required" = "Zuerst die persönliche Beitragsbasis in den Gehaltseinstellungen eingeben.";
+"export.group.week" = "Wöchentlich";
 
-"templates.basis.declared" = "Persönliche Beitragsbasis";
+"export.group.month" = "Monatlich";
+
+"export.group.year" = "Jährlich";
 
 "export.overtime" = "Überstunden";
 
-"report.next.day" = "Nächster Tag";
+"export.unpaid_overtime" = "Unbezahlte Überstunden";
 
-"export.preview" = "Excel-Vorschau";
-
-"export.tab.range" = "Zeitraum";
-
-"export.group.week" = "Wöchentlich";
-
-"export.group.year" = "Jährlich";
+"templates.input" = "Persönliche Eingabe";
 
 "templates.constant" = "Regelkonstante";
 
 "templates.required_input" = "Vor dem Anwenden „%@“ eingeben.";
 
+"templates.base_required" = "Zuerst die persönliche Beitragsbasis in den Gehaltseinstellungen eingeben.";
+
+"templates.structure_detail" = "Strukturvorlagen enthalten Regeln, Sätze und Formeln, ohne persönliche Beträge.";
+
+"templates.basis.salary" = "Auf Gehaltsbasis";
+
+"templates.basis.declared" = "Persönliche Beitragsbasis";
+
 "templates.policy_details" = "Steuer- und Beitragsregeln";
 
-"export.zoom_in" = "Vergrößern";
-
-"export.include_status" = "Aktivitätsverteilung einschließen";
-
-"export.style.colors" = "Differenzen farbig anzeigen";
-
-"export.style.standard" = "Standard";
-
-"export.invalid_options" = "Gültigen Zeitraum und mindestens ein Feld wählen.";
-
-"export.tab.style" = "Stil";
+"templates.housing_rate" = "Persönlicher Wohnungsfonds-Beitragssatz";
 
 "templates.social_basis" = "Sozialversicherungsbasis";
 
-"report.next.week" = "Nächste Woche";
+"templates.housing_basis" = "Wohnungsfonds-Beitragsbasis";
+
+"export.start_date" = "Startdatum";
+
+"export.end_date" = "Enddatum";
+
+"templates.input_help" = "Persönliche Beträge werden nicht exportiert; Sätze und Freibeträge bleiben erhalten. Die steuerliche Behandlung wird in den Regeln unten definiert.";
+
+"export.preview" = "Excel-Vorschau";
+
+"export.preview_size" = "%@ Zeilen · %@ Spalten";
 
 "export.preview_limit" = "Vorschau der ersten 100 Zeilen und der Gesamtsummen. Alle Zeilen werden exportiert.";
 
-"report.current.week" = "Zurück zu dieser Woche";
+"templates.tax_help" = "Steuerpflichtiges Einkommen wird vor der Steuerberechnung zur jeweiligen Bemessungsgrundlage addiert. Steuerfreies Einkommen erhöht nur das Einkommen. Abzüge senken die Bemessungsgrundlage, Steuergutschriften die berechnete Steuer. Eine Einkommensregel berechnet regionale Steuern nicht neu; verwenden Sie passende Steuerregeln oder die Abzugseinstellungen.";
+
+"export.tab.range" = "Zeitraum";
+
+"export.tab.fields" = "Felder";
+
+"export.tab.style" = "Stil";
+
+"export.style.colors" = "Differenzen farbig anzeigen";
+
+"export.style.font" = "Schriftgröße";
+
+"export.style.spacing" = "Zeilenabstand";
+
+"export.style.compact" = "Kompakt";
+
+"export.style.standard" = "Standard";
+
+"export.style.roomy" = "Großzügig";
+
+"export.preview_gestures" = "Scrollen · Zum Zoomen aufziehen";
+
+"export.zoom_in" = "Vergrößern";
+
+"export.zoom_out" = "Verkleinern";
+
+"export.zoom_reset" = "Auf 100% zurücksetzen";
 
 "payroll.section.region" = "Region und Regeln";
 
 "payroll.section.income" = "Einkommen und Abzüge";
 
-"export.save_image" = "Bild speichern";
-
-"export.zoom_fit" = "Einpassen";
-
 "payroll.section.estimate" = "Geschätztes Nettoeinkommen";
 
 "export.image_preview" = "Bildvorschau";
+
+"export.zoom_fit" = "Einpassen";
+
+"export.save_image" = "Bild speichern";

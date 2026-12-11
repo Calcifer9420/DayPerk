@@ -5,7 +5,9 @@ enum DashboardContentPresentation {
     static let outerInset: CGFloat = 22
     static let contentInset: CGFloat = 16
 
-    static let labelColor: Color = .secondary
+    static func labelColor(style: BrewVisualStyle) -> Color {
+        [.custom, .cyberpunk, .gothic].contains(style) ? .secondary : .primary.opacity(0.86)
+    }
 }
 
 struct DashboardHeaderSection: View {
@@ -13,9 +15,11 @@ struct DashboardHeaderSection: View {
     var earned: String
     var status: DashboardWorkStatus
     @Environment(\.brewPaletteOverride) private var paletteOverride
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
 
     var body: some View {
         let palette = paletteOverride ?? appearance.palette
+        let style = styleOverride ?? appearance.style
         HStack(alignment: .center) {
             OverflowAmount(text: earned, size: 38, weight: .medium)
                 .foregroundStyle(palette.color)
@@ -28,7 +32,8 @@ struct DashboardHeaderSection: View {
                 .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { $0["dashboard-earned"] = $1 }
             Spacer()
             Text(L10n.text(status.titleKey)).font(.system(size: 21, weight: .medium))
-                .foregroundStyle(status == .unpaidOvertime ? palette.danger : status == .clockedOut ? palette.success : status == .paused ? .gray : palette.color)
+                .foregroundStyle(status == .unpaidOvertime ? palette.danger : status == .clockedOut ? palette.success : status == .paused ? (style == .anime ? Color(red: 0.25, green: 0.29, blue: 0.35) : .gray) : palette.color)
+                .shadow(color: style == .anime ? .white.opacity(0.95) : .clear, radius: 0.7)
                 .lineLimit(1).fixedSize(horizontal: true, vertical: false)
                 .background(BrewDashboardSurface(appearance: appearance, placement: .heading))
                 .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { $0["dashboard-status"] = $1 }
@@ -39,14 +44,27 @@ struct DashboardHeaderSection: View {
 struct DashboardTrackingSection: View {
     @ObservedObject var appearance: AppearanceSettings
     var summary: String
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
     @Environment(\.brewPaletteOverride) private var paletteOverride
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     var body: some View {
+        let style = styleOverride ?? appearance.style, palette = paletteOverride ?? appearance.palette
         HStack {
             Text(summary).font(.system(size: 14, weight: .medium))
-                .foregroundStyle(Color.secondary).monospacedDigit()
-
+                .foregroundStyle(style == .custom ? Color.secondary : Color.primary).monospacedDigit()
+                .shadow(color: style == .cubism ? palette.canvas.opacity(0.95) : .clear, radius: 0.8)
+                .background {
+                    if style == .cubism {
+                        RoundedRectangle(cornerRadius: 2)
+                            .fill(LinearGradient(colors: [palette.canvas.opacity(reduceTransparency ? 1 : 0.68),
+                                palette.canvas.opacity(reduceTransparency ? 1 : 0.50)], startPoint: .leading, endPoint: .trailing))
+                            .blur(radius: reduceTransparency ? 0 : 3)
+                            .padding(.horizontal, -6).padding(.vertical, -3)
+                    } else if style == .western {
+                        BrewDashboardSurface(appearance: appearance, placement: .heading)
+                    }
+                }
                 .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { $0["dashboard-tracking-label"] = $1 }
             Spacer()
         }.padding(.horizontal, DashboardContentPresentation.contentInset)
@@ -137,9 +155,10 @@ struct DashboardPaySummarySection: View {
     var paydayLabel: String
     var help: InfoHelp
     var openPaySchedule: () -> Void
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
 
     var body: some View {
-        let color = DashboardContentPresentation.labelColor
+        let color = DashboardContentPresentation.labelColor(style: styleOverride ?? appearance.style)
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 HStack(spacing: 8) {

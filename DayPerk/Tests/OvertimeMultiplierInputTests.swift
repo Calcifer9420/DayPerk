@@ -49,6 +49,60 @@ struct OvertimeMultiplierInputTests {
         #expect(OvertimeRateInput.editedText("1.5", replacing: original, locale: en) == "1.5")
     }
 
+    @Test func inkFeedbackOnlyTouchesThePerimeterAndPaperSidesStayStraight() throws {
+        for field in [false, true] {
+            let content = Color.clear.frame(width: 150, height: 32).overlay {
+                if field { BrewFormFieldAccent(style: .ink, palette: BrewVisualStyle.ink.palette(), active: true) }
+                else { BrewButtonInteractionAccent(style: .ink, palette: BrewVisualStyle.ink.palette(), active: true) }
+            }
+            let image = ImageRenderer(content: content); image.scale = 2
+            let bitmap = NSBitmapImageRep(cgImage: try #require(image.cgImage))
+            for y in 10 ..< 54 {
+                for x in 12 ..< 288 { #expect(try #require(bitmap.colorAt(x: x, y: y)).alphaComponent == 0) }
+            }
+        }
+        let shape = BrewFormFieldShape(style: .ink).path(in: CGRect(x: 0, y: 0, width: 150, height: 32))
+        for y in [5.0, 16, 27] {
+            #expect(shape.contains(CGPoint(x: 1, y: y)))
+            #expect(shape.contains(CGPoint(x: 149, y: y)))
+            #expect(!shape.contains(CGPoint(x: 0.1, y: y)))
+        }
+    }
+
+    @Test(.enabled(if: Bundle.main.bundleIdentifier?.hasPrefix("app.dayperk.tests.") == true))
+    func exportSharedInkControlsOverActualArtworkAndCompactMultipliersWithoutWritingSettings() throws {
+        let previous = UserDataStore.shared.dictionaryRepresentation()
+        BrewStyleArtworkPreparation.prepare(.ink, windowPixelSize: 1536, panelPixelSize: 1024)
+        let palette = BrewVisualStyle.ink.palette()
+        let artwork = VStack(alignment: .leading, spacing: 24) {
+            Text("水墨 · 正常 / 悬浮 / 按下与聚焦").font(.headline)
+            HStack(alignment: .top, spacing: 35) {
+                ForEach(0 ..< 3) { index in
+                    VStack(alignment: .leading, spacing: 18) {
+                        Button("应用排班") {}.buttonStyle(BrewButtonStyle())
+                            .environment(\.brewButtonInteractionOverride, index == 1 ? .hovered : index == 2 ? .pressed : .normal)
+                        TextField("", text: .constant("30,000.00")).textFieldStyle(.plain).foregroundStyle(.primary)
+                            .padding(.horizontal, 8).padding(.vertical, 5)
+                            .background(BrewFieldSurface(focused: index == 2, hovered: index == 1)).frame(width: 150)
+                        OvertimeMultiplierField(text: .constant(index == 0 ? "99.99" : index == 1 ? "99999" : "99,99"),
+                            locale: Locale(identifier: index == 2 ? "de_DE" : "en_US"))
+                    }
+                }
+            }
+        }.padding(32).frame(width: 650, height: 350, alignment: .topLeading)
+            .background(BrewBackground(appearance: .shared))
+            .environment(\.brewVisualStyleOverride, .ink).environment(\.brewPaletteOverride, palette).environment(\.colorScheme, .light)
+            .transaction { $0.disablesAnimations = true }
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("DayPerkInkMultiplierReview")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let bitmap = try render(artwork)
+        try #require(bitmap.representation(using: .png, properties: [:])).write(to: directory.appendingPathComponent("ink-on-artwork.png"))
+        let font = NSFont.monospacedDigitSystemFont(ofSize: 13, weight: .regular)
+        #expect(("99999" as NSString).size(withAttributes: [.font: font]).width + 16 <= 60)
+        #expect(NSDictionary(dictionary: UserDataStore.shared.dictionaryRepresentation()).isEqual(to: previous))
+        print("水墨与五字符倍率原生对照：" + directory.path)
+    }
+
     private func render<V: View>(_ content: V) throws -> NSBitmapImageRep {
         let host = NSHostingView(rootView: content)
         host.sizingOptions = [.intrinsicContentSize]; host.safeAreaRegions = []

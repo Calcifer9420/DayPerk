@@ -1,0 +1,15 @@
+ChinesePorcelainRiver — original generated digital illustration.
+
+Created for DayPerk with the built-in image_gen tool. This is a newly generated
+cobalt-blue riverbank illustration inspired by blue-and-white underglaze painting.
+It is not a historical Chinese ceramic object, a museum reproduction, a photograph,
+a Public Domain scan or a CC0 stock asset. No museum or artist endorsement is implied.
+
+The original generated PNG bytes are preserved. The full generation prompt is
+included in ChinesePorcelainRiver-Prompt.txt and the corresponding Provenance JSON.
+Use is governed by the applicable generation-service terms:
+https://openai.com/policies/terms-of-use/
+
+Bundled image: ChinesePorcelainRiver.png
+Dimensions: 1536 x 1024 pixels
+SHA-256: 6418c3aabd80cb02e129b746c37281123d038a527ce469badee0bad3d7d0cb96

@@ -6,7 +6,7 @@ struct WorkLinkingView: View {
     @ObservedObject private var launchAtLogin = LaunchAtLoginManager.shared
     var body: some View {
         Form {
-            Section(L10n.text("ui.startup_caffeine.14973437")) {
+            BrewSection(L10n.text("ui.startup_caffeine.14973437")) {
                 option(L10n.text("ui.launch_at_login_and_enable_caffeine.98f9ce2f"), value: Binding(get: { launchAtLogin.isEnabled }, set: { launchAtLogin.setEnabled($0) }),
                        help: L10n.text("ui.launch_dayperk_with_caffeine_when_y.98809a7a"))
                 if launchAtLogin.needsApproval {
@@ -15,7 +15,7 @@ struct WorkLinkingView: View {
             }
 
             automationSections
-        }.formStyle(.grouped)
+        }.formStyle(.grouped).modifier(BrewFormSurface())
             .onChange(of: launchAtLogin.errorMessage) { _, text in ActionToastCenter.shared.show(text, isError: true) }
             .onAppear { launchAtLogin.refreshStatus() }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in launchAtLogin.refreshStatus() }
@@ -23,7 +23,7 @@ struct WorkLinkingView: View {
 
     var automationSections: some View {
         Group {
-            Section(L10n.text("ui.caffeine_and_tracking.3a31e90a")) {
+            BrewSection(L10n.text("ui.caffeine_and_tracking.3a31e90a")) {
                 option(L10n.text("ui.enable_caffeine_linking.d442861e"), value: $config.linkCaffeine,
                        help: L10n.text("ui.control_caffeine_to_tracking_linkin.5195fb40"))
                 Group {
@@ -35,7 +35,7 @@ struct WorkLinkingView: View {
                            help: L10n.text("ui.applies_only_on_workdays_or_registe.cbbd92b0"))
                 }.disabled(!config.linkCaffeine)
             }
-            Section(L10n.text("ui.data_locking_and_system_events.f5151a11")) {
+            BrewSection(L10n.text("ui.data_locking_and_system_events.f5151a11")) {
                 option(L10n.text("ui.pause_on_data_lock_near_a_break_sta.3e7de311"), value: $config.automation.lockPausesWork,
                        help: L10n.text("ui.check_when_lock_all_is_clicked_or_t.56c99d92"))
                 option(L10n.text("ui.start_on_data_unlock_near_a_break_e.b9c804a1"), value: $config.automation.unlockStartsWork,
@@ -45,7 +45,7 @@ struct WorkLinkingView: View {
                 option(L10n.text("ui.disable_caffeine_on_screen_lock_or.52dff059"), value: $config.automation.caffeineOffOnSystemLock,
                        help: L10n.text("ui.release_the_wake_assertion_on_syste.f5111175"))
             }
-            Section(L10n.text("ui.accidental_tap_protection.2367f5df")) {
+            BrewSection(L10n.text("ui.accidental_tap_protection.2367f5df")) {
                 HStack(spacing: 6) {
                     Text(L10n.text("automation.seconds"))
                     InfoHelp(text: L10n.text("automation.seconds_help")).frame(width: 18, height: 18)

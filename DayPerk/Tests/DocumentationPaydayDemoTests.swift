@@ -2,11 +2,10 @@ import AppKit
 import CoreImage
 import SwiftUI
 import Testing
-import WebKit
 @testable import DayPerk
 
 struct DocumentationPaydayDemoTests {
-    @MainActor @Test(.enabled(if: Bundle.main.bundleIdentifier?.hasPrefix("app.dayperk.documentation.") == true))
+    @MainActor @Test(.enabled(if: Bundle.main.bundleIdentifier == "app.dayperk.documentation.styles"))
     func exportBilingualPaydayDemo() async throws {
         try DocumentationScreenshotTests().exportReadmeDetails()
         for language in ["zh-Hans", "en"] {
@@ -18,36 +17,18 @@ struct DocumentationPaydayDemoTests {
             let cgImage = try #require(bitmap.cgImage)
             let source = CIImage(cgImage: cgImage)
             let renderer = CIContext(options: [.cacheIntermediates: false])
-            var started = false
-            let overlay = NSHostingView(rootView: PaydayCelebrationView(language: language, theme: .cyan,
-                didStart: { started = true }, didFinish: {}).frame(width: size.width, height: size.height))
-            overlay.sizingOptions = []
-            let container = NSView(frame: NSRect(origin: .zero, size: size))
-            overlay.frame = container.bounds
-            container.addSubview(overlay)
-            let window = NSWindow(contentRect: container.bounds, styleMask: [.borderless], backing: .buffered, defer: false)
-            window.isReleasedWhenClosed = false; window.alphaValue = 0; window.ignoresMouseEvents = true
-            window.appearance = NSAppearance(named: .darkAqua); window.contentView = container; window.orderFront(nil)
-            defer { window.orderOut(nil); window.close() }
-            for _ in 0 ..< 400 {
-                if started { break }
-                try await Task.sleep(for: .milliseconds(25))
-            }
-            try #require(started, "发薪日文档动画未启动")
-            func findWeb(_ view: NSView) -> WKWebView? {
-                if let web = view as? WKWebView { return web }
-                return view.subviews.lazy.compactMap(findWeb).first
-            }
-            let web = try #require(findWeb(overlay))
-            _ = try await web.evaluateJavaScript("window.dayperkTimeline.pause(0); window.dayperkTimeline.eventCallback('onComplete', null); 0")
+            let style: BrewVisualStyle = language == "zh-Hans" ? .ink : .artDeco
+            let palette = style.palette(custom: .cyan)
             let frames = directory.appendingPathComponent("payday-frames")
             try FileManager.default.createDirectory(at: frames, withIntermediateDirectories: true)
             let fps = 15, count = Int(PaydayCelebrationState.duration) * fps
             for index in 0 ..< count {
                 let time = Double(index) / Double(fps)
-                _ = try await web.evaluateJavaScript("window.dayperkTimeline.pause(\(time)); 0")
-                try await Task.sleep(for: .milliseconds(18))
-                let effect = try await web.takeSnapshot(configuration: nil)
+                let effectRenderer = ImageRenderer(content: PaydayCelebrationScene(language: language, accent: palette.nsColor, elapsed: time, renderer: style.celebrationAnimations.paydayRenderer)
+                    .frame(width: size.width, height: size.height))
+                effectRenderer.isOpaque = false
+                effectRenderer.scale = Double(bitmap.pixelsWide) / size.width
+                let effect = NSImage(cgImage: try #require(effectRenderer.cgImage), size: size)
                 try writeFrame(background: source, renderer: renderer, effect: effect, size: size, pixels: bitmap.pixelsWide, blur: blur(at: time),
                     to: frames.appendingPathComponent(String(format: "%03d.png", index)))
             }
@@ -70,6 +51,7 @@ struct DocumentationPaydayDemoTests {
         defer { NSGraphicsContext.restoreGraphicsState() }
         NSGraphicsContext.current = context
         context.cgContext.scaleBy(x: scale, y: scale)
+
         let blurred = background.clampedToExtent().applyingGaussianBlur(sigma: blur * scale).cropped(to: background.extent)
         let image = try #require(renderer.createCGImage(blurred, from: background.extent))
         NSImage(cgImage: image, size: size).draw(in: NSRect(origin: .zero, size: size))

@@ -1,0 +1,20 @@
+{
+  "title": "The Starry Night",
+  "creator": "Vincent van Gogh",
+  "date": "1889",
+  "source": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+  "digitization": "Google Art Project",
+  "license": "Public Domain Mark 1.0; PD-Art; PD-old-100",
+  "licenseEvidence": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "bundledPixels": [
+    3840,
+    3041
+  ],
+  "sourcePixels": [
+    44567,
+    35291
+  ],
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/3840px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+  "sha256": "bbd4df2538ef9e7e34ea9f415ec4f60c4007a841cb757f7d1f94da42910e0103",
+  "presentation": "Unchanged 3840px digital reproduction. Native aspect-fill cropping and blue scrims support legible interface controls."
+}

@@ -2,7 +2,8 @@ import AppKit
 import SwiftUI
 
 struct BrewMenuTheme {
-    var palette: AppearancePalette
+    var style: BrewVisualStyle
+    var palette: BrewPalette
 }
 
 struct BrewMenuPointerExit {
@@ -28,8 +29,8 @@ struct BrewMenuPointerExit {
 }
 
 enum BrewNativeMenuTheme {
-    static func apply(_ menu: NSMenu, palette: AppearancePalette) {
-        let theme = BrewMenuTheme(palette: palette)
+    static func apply(_ menu: NSMenu, style: BrewVisualStyle, palette: BrewPalette) {
+        let theme = BrewMenuTheme(style: style, palette: palette)
         BrewMenuThemeCoordinator.shared.remember(theme, for: menu)
         render(menu, theme: theme)
     }
@@ -70,12 +71,18 @@ enum BrewNativeMenuTheme {
 
     static func font(for theme: BrewMenuTheme) -> NSFont {
         let base = NSFont.menuFont(ofSize: 0)
-        return base
+        return switch theme.style.fontDesign {
+        case .monospaced: NSFont.monospacedSystemFont(ofSize: base.pointSize, weight: .regular)
+        case .serif: base.fontDescriptor.withDesign(.serif).flatMap { NSFont(descriptor: $0, size: base.pointSize) } ?? base
+        case .rounded: base.fontDescriptor.withDesign(.rounded).flatMap { NSFont(descriptor: $0, size: base.pointSize) } ?? base
+        default: base
+        }
     }
 }
 
 final class BrewMenuThemeAnchor: NSView {
     var theme: BrewMenuTheme?
+    var isPreviewScope = false
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
@@ -85,12 +92,13 @@ final class BrewMenuThemeAnchor: NSView {
 
 private struct BrewMenuThemeRegistration: NSViewRepresentable {
     var theme: BrewMenuTheme
+    var isPreviewScope = false
     func makeNSView(context: Context) -> BrewMenuThemeAnchor {
-        let view = BrewMenuThemeAnchor(); view.theme = theme
+        let view = BrewMenuThemeAnchor(); view.theme = theme; view.isPreviewScope = isPreviewScope
         return view
     }
     func updateNSView(_ view: BrewMenuThemeAnchor, context: Context) {
-        view.theme = theme
+        view.theme = theme; view.isPreviewScope = isPreviewScope
         BrewMenuThemeCoordinator.shared.register(view)
     }
     static func dismantleNSView(_ view: BrewMenuThemeAnchor, coordinator: ()) {
@@ -100,15 +108,20 @@ private struct BrewMenuThemeRegistration: NSViewRepresentable {
 
 private struct BrewMenuThemeModifier: ViewModifier {
     @ObservedObject private var appearance = AppearanceSettings.shared
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
     @Environment(\.brewPaletteOverride) private var paletteOverride
     func body(content: Content) -> some View {
-        content.background(BrewMenuThemeRegistration(theme: BrewMenuTheme(palette: paletteOverride ?? appearance.palette)).allowsHitTesting(false).accessibilityHidden(true))
+        content.background(BrewMenuThemeRegistration(theme: BrewMenuTheme(style: styleOverride ?? appearance.style,
+            palette: paletteOverride ?? appearance.palette)).allowsHitTesting(false).accessibilityHidden(true))
     }
 }
 
 extension View {
     func brewMenuTheme() -> some View { modifier(BrewMenuThemeModifier()) }
-
+    func brewPreviewMenuTheme(style: BrewVisualStyle, palette: BrewPalette) -> some View {
+        background(BrewMenuThemeRegistration(theme: BrewMenuTheme(style: style, palette: palette), isPreviewScope: true)
+            .allowsHitTesting(false).accessibilityHidden(true))
+    }
 }
 
 final class BrewMenuThemeCoordinator {
@@ -144,7 +157,7 @@ final class BrewMenuThemeCoordinator {
     private init() {
         beginObserver = NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: .main) { [weak self] note in
             guard let self, let menu = note.object as? NSMenu else { return }
-            let theme = self.rememberedTheme(for: menu)
+            let theme = self.activePreviewTheme() ?? self.rememberedTheme(for: menu)
                 ?? menu.supermenu.flatMap { self.rememberedTheme(for: $0) }
                 ?? self.currentTheme()
             self.remember(theme, for: menu)
@@ -316,6 +329,7 @@ final class BrewMenuThemeCoordinator {
     }
 
     func currentTheme() -> BrewMenuTheme {
+        if let theme = activePreviewTheme() { return theme }
         let window = activeThemeWindow(for: NSApp.keyWindow ?? NSApp.mainWindow)
         if Date().timeIntervalSince(pendingAt) < 2, pendingWindow === window, let pendingTheme { return pendingTheme }
         return theme(for: window)
@@ -324,7 +338,7 @@ final class BrewMenuThemeCoordinator {
     func theme(for window: NSWindow?) -> BrewMenuTheme {
         let window = activeThemeWindow(for: window)
         if let theme = anchors.compactMap(\.value).last(where: { $0.window === window && !$0.isHiddenOrHasHiddenAncestor })?.theme { return theme }
-        return BrewMenuTheme(palette: AppearanceSettings.shared.palette)
+        return BrewMenuTheme(style: AppearanceSettings.shared.style, palette: AppearanceSettings.shared.palette)
     }
 
     private func activeThemeWindow(for window: NSWindow?) -> NSWindow? {
@@ -333,4 +347,9 @@ final class BrewMenuThemeCoordinator {
         return current
     }
 
+    private func activePreviewTheme() -> BrewMenuTheme? {
+        anchors.compactMap(\.value).last(where: {
+            $0.isPreviewScope && $0.window?.isVisible == true && !$0.isHiddenOrHasHiddenAncestor
+        })?.theme
+    }
 }

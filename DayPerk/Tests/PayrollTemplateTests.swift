@@ -279,6 +279,30 @@ private final class RulePreferences: UserDataPreferences {
             #expect(inputs["ledger_cash_all"] == 7 && inputs["ledger_cash_last12"] == 3)
         }
     }
+    @Test func nativeTemplateBrowserAndRuleEditorRenderWithoutOpeningWindows() throws {
+        try withModel { model in
+            let directory = FileManager.default.temporaryDirectory.appendingPathComponent("DayPerkPayrollTemplateReview")
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            let manager = LocalizationManager.shared, previous = LocalizationManager.shared.currentLanguage
+            let previousStyle = model.appearance.style
+            defer { manager.setLanguage(previous); model.appearance.selectStyle(previousStyle) }
+            for language in [AppLanguage.chinese, .english] {
+                manager.setLanguage(language)
+                let style: BrewVisualStyle = language == .chinese ? .ink : .artDeco
+                model.appearance.selectStyle(style)
+                let artwork = BrewPreparedArtwork(paintings: BrewStyleArtworkPreparation.preparedPaintings(style))
+                let browser = NSHostingView(rootView: PayrollTemplateView(model: model).environment(\.brewPreparedArtwork, artwork).environment(\.locale, manager.currentLocale))
+                try render(browser, size: CGSize(width: 1100, height: 780), to: directory.appendingPathComponent("templates-" + language.rawValue + ".png"))
+            }
+            manager.setLanguage(.chinese)
+            model.appearance.selectStyle(.ink)
+            var template = model.currentPayrollTemplate(name: "我的薪酬模板", locationID: "country.CN")
+            template.program.parameters = [PayrollRuleParameter(id: "allowance", name: "每月补贴", value: 1000)]
+            template.program.rules = [PayrollAtomicRule(id: "extra", name: "补贴", expression: "allowance", role: .income)]
+            let editor = NSHostingView(rootView: PayrollTemplateEditor(model: model, store: model.payrollTemplates, original: template, save: { _ in }).environment(\.locale, manager.currentLocale))
+            try render(editor, size: CGSize(width: 800, height: 760), to: directory.appendingPathComponent("rules.png"))
+        }
+    }
     private func render<V: View>(_ host: NSHostingView<V>, size: CGSize, to url: URL) throws {
         host.sizingOptions = []
         let window = NSWindow(contentRect: CGRect(origin: CGPoint(x: -10000, y: -10000), size: size), styleMask: .borderless, backing: .buffered, defer: false)

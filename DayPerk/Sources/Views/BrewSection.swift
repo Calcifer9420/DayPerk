@@ -1,21 +1,90 @@
 import SwiftUI
 
+struct BrewTextLegibility: ViewModifier {
+    @ObservedObject private var appearance = AppearanceSettings.shared
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
+    @Environment(\.brewPaletteOverride) private var paletteOverride
+
+    func body(content: Content) -> some View {
+        let style = styleOverride ?? appearance.style
+        let palette = paletteOverride ?? appearance.palette
+        if style == .cubism {
+            content.foregroundStyle(Color.primary)
+                .padding(.horizontal, 9).padding(.vertical, 4)
+                .background(palette.surface.opacity(0.97), in: BrewContour(style: .cubism, radius: 5))
+        } else {
+            content.shadow(color: [.ukiyoe, .western].contains(style) ? palette.surface.opacity(0.98) : .clear, radius: 0.8)
+        }
+    }
+}
+
 struct BrewSection<Content: View>: View {
-    let title: String
-    let help: String?
+    private let header: AnyView
     let content: Content
+    @State private var surfaceID = UUID()
 
     init(_ title: String, help: String? = nil, @ViewBuilder content: () -> Content) {
-        self.title = title
-        self.help = help
+        self.header = AnyView(BrewSectionHeading(title: title, help: help))
+        self.content = content()
+    }
+
+    init(@ViewBuilder content: () -> Content) {
+        self.header = AnyView(EmptyView())
+        self.content = content()
+    }
+
+    init<Header: View>(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Header) {
+        self.header = AnyView(header())
         self.content = content()
     }
 
     var body: some View {
         Section {
-            content
+            content.modifier(BrewSectionContentSurface(id: surfaceID))
         } header: {
-            BrewSectionHeading(title: title, help: help)
+            header.modifier(BrewTextLegibility())
+        }
+    }
+}
+
+struct BrewSectionContentSurface: ViewModifier {
+    let id: UUID?
+    @State private var fallbackID = UUID()
+
+    init(id: UUID? = nil) { self.id = id }
+
+    func body(content: Content) -> some View {
+        content.anchorPreference(key: BrewSectionBounds.self, value: .bounds) { [id ?? fallbackID: [$0]] }
+    }
+}
+
+private struct BrewSectionBounds: PreferenceKey {
+    static var defaultValue: [UUID: [Anchor<CGRect>]] { [:] }
+
+    static func reduce(value: inout [UUID: [Anchor<CGRect>]], nextValue: () -> [UUID: [Anchor<CGRect>]]) {
+        value.merge(nextValue(), uniquingKeysWith: +)
+    }
+}
+
+struct BrewFormSurface: ViewModifier {
+    @ObservedObject private var appearance = AppearanceSettings.shared
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
+
+    func body(content: Content) -> some View {
+        content.backgroundPreferenceValue(BrewSectionBounds.self) { sections in
+            GeometryReader { geometry in
+                if [.ink, .cubism].contains(styleOverride ?? appearance.style) {
+                    ForEach(Array(sections.keys), id: \.self) { id in
+                        let contentBounds = (sections[id] ?? []).reduce(CGRect.null) { $0.union(geometry[$1]) }
+                        if !contentBounds.isNull, contentBounds.width > 0, contentBounds.height > 0, contentBounds.width.isFinite, contentBounds.height.isFinite {
+                            let bounds = contentBounds.insetBy(dx: -10, dy: -10)
+                            BrewSurface(appearance: appearance)
+                                .frame(width: bounds.width, height: bounds.height)
+                                .position(x: bounds.midX, y: bounds.midY)
+                        }
+                    }
+                }
+            }.clipped().allowsHitTesting(false).accessibilityHidden(true)
         }
     }
 }
@@ -32,13 +101,4 @@ struct BrewSectionHeading: View {
             }
         }
     }
-}
-
-struct BrewSectionContentSurface: ViewModifier {
-    var id: UUID? = nil
-    func body(content: Content) -> some View { content }
-}
-
-struct BrewFormSurface: ViewModifier {
-    func body(content: Content) -> some View { content }
 }

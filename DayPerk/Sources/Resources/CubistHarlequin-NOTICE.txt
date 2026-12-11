@@ -1,0 +1,11 @@
+Seated Harlequin, circa 1920 — Juan Gris (1887–1927)
+Minneapolis Institute of Art, 58.33. Gift of Mr. and Mrs. John Cowles.
+
+Public Domain Mark 1.0 / PD-Art. The Commons record identifies both the artwork and its faithful digital reproduction as public domain. Mia’s Open Access policy permits copying, modification, distribution and commercial use of public-domain works without permission.
+
+Source: https://collections.artsmia.org/art/1353/seated-harlequin-juan-gris
+Rights evidence: https://commons.wikimedia.org/wiki/File:Juan_Gris_-_Seated_Harlequin_-_58.33_-_Minneapolis_Institute_of_Arts.jpg
+Museum policy: https://github.com/artsmia/collection-info/blob/gh-pages/open-access.md
+Original file: https://upload.wikimedia.org/wikipedia/commons/c/cb/Juan_Gris_-_Seated_Harlequin_-_58.33_-_Minneapolis_Institute_of_Arts.jpg
+SHA-256: 9fbfb829078ca1f6d6fab6c525bb331149d7951626c2b893341d6812aa11a57e
+The original bytes are bundled unchanged. Cropping and reading surfaces are applied by the interface at runtime.

@@ -47,7 +47,7 @@ struct LeaveEditorSections: View {
                                     .accessibilityLabel(L10n.text("leave.remove_range")).help(L10n.text("leave.remove_range"))
                             }.padding(14)
                                 .background(model.appearance.palette.surface.opacity(draft.selectedSegmentID == range.id ? 0.90 : 0.76),
-                                    in: RoundedRectangle(cornerRadius: 10))
+                                    in: BrewContour(style: model.appearance.style, radius: 10))
                                 .padding(.leading, 16)
                         }
                         HStack {
@@ -93,7 +93,7 @@ struct LeaveEditorSections: View {
                                     ConfirmDeleteButton(L10n.text("leave.remove_range"), message: LeaveRequestTimeline.label(segment, calendar: model.workCalendar, showsYear: false)) { removeSavedSegment(segment.id, from: request) } label: { Image(systemName: "trash") }
                                         .accessibilityLabel(L10n.text("leave.remove_range")).help(L10n.text("leave.remove_range"))
                                 }.padding(14)
-                                    .background(model.appearance.palette.surface.opacity(0.76), in: RoundedRectangle(cornerRadius: 10))
+                                    .background(model.appearance.palette.surface.opacity(0.76), in: BrewContour(style: model.appearance.style, radius: 10))
                                     .padding(.leading, 16)
                             }
                         }.padding(.vertical, 8)

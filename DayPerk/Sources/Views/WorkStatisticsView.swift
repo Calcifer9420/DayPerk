@@ -147,18 +147,18 @@ struct WorkReport {
 }
 
 enum WorkBalancePresentation {
-    static func dashboardColor(for balance: Double, visible: Bool, hasStartedWork: Bool, decimalPlaces: Int = 2, palette: AppearancePalette) -> Color {
+    static func dashboardColor(for balance: Double, visible: Bool, hasStartedWork: Bool, decimalPlaces: Int = 2, palette: BrewPalette) -> Color {
         guard visible && hasStartedWork else { return .primary }
         let value = MoneyDisplaySettings.normalizedForDisplay(balance, decimalPlaces: decimalPlaces)
         return value > 0 ? palette.success : value < 0 ? palette.danger : .primary
     }
 
-    static func timeColor(for seconds: Int, palette: AppearancePalette? = nil) -> Color {
+    static func timeColor(for seconds: Int, palette: BrewPalette? = nil) -> Color {
         let palette = palette ?? AppearanceSettings.shared.palette
         return seconds > 0 ? palette.danger : seconds < 0 ? palette.success : .secondary
     }
 
-    static func color(for balance: Double, visible: Bool, decimalPlaces: Int = 2, palette: AppearancePalette? = nil) -> Color {
+    static func color(for balance: Double, visible: Bool, decimalPlaces: Int = 2, palette: BrewPalette? = nil) -> Color {
         guard visible else { return .secondary }
         let value = MoneyDisplaySettings.normalizedForDisplay(balance, decimalPlaces: decimalPlaces)
         let palette = palette ?? AppearanceSettings.shared.palette
@@ -276,8 +276,8 @@ struct WorkStatisticsView: View {
                     .font(.headline).foregroundStyle(.secondary)
                     .padding(.horizontal, 12).padding(.vertical, 6)
                     .background {
-                        if appearance.usesBackgroundImage {
-                            RoundedRectangle(cornerRadius: 6).fill(appearance.palette.surface.opacity(0.96))
+                        if appearance.style != .custom || appearance.usesBackgroundImage {
+                            BrewContour(style: appearance.style, radius: 6).fill(appearance.palette.surface.opacity(0.96))
                         }
                     }.frame(maxWidth: .infinity).accessibilityIdentifier("report-date-range")
                     .anchorPreference(key: PanelAreaAnchors.self, value: .bounds) { ["report-date-range": $0] }

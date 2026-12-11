@@ -4,10 +4,12 @@ struct PrivacyPolicyView: View {
     static let sections = ["local", "auth", "network", "transfer", "retention", "changes"]
     @Environment(\.dismiss) private var dismiss
     @Environment(\.brewPaletteOverride) private var paletteOverride
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
     @ObservedObject private var appearance = AppearanceSettings.shared
 
     var body: some View {
-        let palette = paletteOverride ?? appearance.palette
+        let style = styleOverride ?? appearance.style
+        let palette = paletteOverride ?? style.palette(custom: appearance.theme)
         VStack(spacing: 0) {
             HStack {
                 Text(L10n.text("privacy.policy.title")).font(.title2.weight(.semibold))
@@ -37,5 +39,6 @@ struct PrivacyPolicyView: View {
             }.padding(16)
         }.frame(width: 620, height: 640)
             .background(palette.canvas).preferredColorScheme(palette.scheme).tint(palette.color)
+            .fontDesign(style.fontDesign)
     }
 }

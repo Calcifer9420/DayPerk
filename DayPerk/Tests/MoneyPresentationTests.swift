@@ -4,6 +4,39 @@ import Testing
 @testable import DayPerk
 
 struct MoneyPresentationTests {
+    @Test func dashboardBalanceColorsFollowTodayWorkAndDisplayedSignForEverySkin() {
+        for style in BrewVisualStyle.allCases {
+            let palette = style.palette()
+            for balance in [-100.0, 0, 100] {
+                #expect(WorkBalancePresentation.dashboardColor(for: balance, visible: true, hasStartedWork: false, palette: palette) == .primary)
+                #expect(WorkBalancePresentation.dashboardColor(for: balance, visible: false, hasStartedWork: true, palette: palette) == .primary)
+                let expected: Color = balance > 0 ? palette.success : balance < 0 ? palette.danger : .primary
+                #expect(WorkBalancePresentation.dashboardColor(for: balance, visible: true, hasStartedWork: true, palette: palette) == expected)
+            }
+            for places in 0...2 {
+                let halfUnit = 0.5 / pow(10, Double(places))
+                for balance in [-halfUnit, halfUnit] {
+                    #expect(WorkBalancePresentation.dashboardColor(for: balance, visible: true, hasStartedWork: true, decimalPlaces: places, palette: palette) == .primary)
+                }
+            }
+        }
+    }
+
+    @Test func previewPalettesPreserveBalanceSemanticsRoundingAndPrivacy() {
+        for style in BrewVisualStyle.allCases {
+            let palette = style.palette()
+            #expect(WorkBalancePresentation.timeColor(for: 3600, palette: palette) == palette.danger)
+            #expect(WorkBalancePresentation.timeColor(for: -3600, palette: palette) == palette.success)
+            #expect(WorkBalancePresentation.timeColor(for: 0, palette: palette) == .secondary)
+            #expect(WorkBalancePresentation.color(for: 100, visible: true, palette: palette) == palette.success)
+            #expect(WorkBalancePresentation.color(for: -100, visible: true, palette: palette) == palette.danger)
+            #expect(WorkBalancePresentation.color(for: 0.004, visible: true, palette: palette) == .secondary)
+            #expect(WorkBalancePresentation.color(for: 0.4, visible: true, decimalPlaces: 0, palette: palette) == .secondary)
+            #expect(WorkBalancePresentation.color(for: 100, visible: false, palette: palette) == .secondary)
+            #expect(WorkBalancePresentation.color(for: -100, visible: false, palette: palette) == .secondary)
+        }
+    }
+
     @Test func subCentBalancesAreNeutralAndDoNotCarryASign() {
         for value in [-0.0017017543864312756, -0.00000000001, -0.0, 0.0, 0.00001, 0.0049] {
             let shown = MoneyDisplaySettings.normalizedForDisplay(value, decimalPlaces: 2)

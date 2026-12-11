@@ -98,7 +98,7 @@ struct RegionalPayrollView: View {
     }
     var body: some View {
         Form {
-            Section {
+            BrewSection {
                 Group {
                 HStack {
                     text(L10n.text("ui.payroll_region.6e425cd7"))
@@ -144,7 +144,7 @@ struct RegionalPayrollView: View {
             }
             if region != .china {
                 if canShowAmounts {
-                    Section {
+                    BrewSection {
                         Group {
                         BrewMenuPicker(selection: $input.frequency) { ForEach(PayFrequency.allCases) { text($0.rawValue).tag($0) } } label: { text(L10n.text("ui.pay_frequency.69918bf2")) }
                         number(policy.effectiveEmploymentKind == .selfEmployed ? L10n.text("ui.business_profit_per_period_before_p.3a8b8f24") : L10n.text("ui.gross_pay_per_period.8050bbe1"), value: $input.amount, unit: policy.currency)
@@ -194,7 +194,7 @@ struct RegionalPayrollView: View {
                         }.modifier(BrewSectionContentSurface(id: incomeSurfaceID))
                     } header: { text("payroll.section.income") }
                     withdrawableBenefitSection
-                    Section {
+                    BrewSection {
                         if let result = estimate {
                             VStack(spacing: 14) {
                                 LabeledContent { Text(money(result.annualGross)).foregroundStyle(.primary).monospacedDigit() } label: { text(L10n.text("ui.annual_gross_pay.c8ba8c11")) }
@@ -213,9 +213,9 @@ struct RegionalPayrollView: View {
                             help: L10n.text("ui.all_figures_are_annualized_estimate.8c5bf1b8"))
                     }
                 } else {
-                    Section { SalaryUnlockView(access: model.access, settings: true).frame(height: 200).modifier(BrewSectionContentSurface()) }
+                    BrewSection { SalaryUnlockView(access: model.access, settings: true).frame(height: 200).modifier(BrewSectionContentSurface()) }
                 }
-                Section {
+                BrewSection {
                     DisclosureGroup {
                         policyEditor
                     } label: {
@@ -225,7 +225,7 @@ struct RegionalPayrollView: View {
                         .modifier(BrewSectionContentSurface())
                 }
                 if !policy.sources.isEmpty {
-                    Section {
+                    BrewSection {
                         ForEach(policy.sources) { source in
                             if let url = URL(string: source.url), url.scheme == "https" { Link(L10n.text(source.title), destination: url) }
                         }.modifier(BrewSectionContentSurface(id: sourceSurfaceID))

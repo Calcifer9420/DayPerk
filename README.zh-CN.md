@@ -227,11 +227,34 @@
 
 ## V. 外观与语言
 
-### 1. 自定义外观
+### 1. 十二套风格
 
-为菜单栏浮窗和设置窗口分别选择主题色与图片背景，按自己的习惯调整外观。设置页面和页签会保留编辑内容与滚动位置。
+水墨、青花雅韵、浮世绘、动漫手绘、后印象、哥特彩窗、包豪斯、摩登装饰、西部牛仔、赛博都市、立体主义和波斯纹饰。每套风格统一配色、背景、控件造型与浮窗边饰。可交互预览控件和目标的不同状态，再选择应用；进度条、勾选反馈和庆祝动画随风格适配。
 
-### 2. 语言、币种与时区
+<p align="center"><img src="docs/images/zh-CN/style-gallery.png" width="900" alt="语言与外观中的十二套皮肤选择页，原生界面截图"></p>
+
+<table>
+<tr><th>水墨</th><th>青花雅韵</th><th>浮世绘</th></tr>
+<tr><td><img src="docs/images/zh-CN/style-ink-panel.png" width="320" alt="水墨一级浮窗"></td><td><img src="docs/images/zh-CN/style-porcelain-panel.png" width="320" alt="青花雅韵一级浮窗"></td><td><img src="docs/images/zh-CN/style-ukiyoe-panel.png" width="320" alt="浮世绘一级浮窗"></td></tr>
+<tr><th>动漫手绘</th><th>后印象</th><th>哥特彩窗</th></tr>
+<tr><td><img src="docs/images/zh-CN/style-anime-panel.png" width="320" alt="动漫手绘一级浮窗"></td><td><img src="docs/images/zh-CN/style-vanGogh-panel.png" width="320" alt="后印象一级浮窗"></td><td><img src="docs/images/zh-CN/style-gothic-panel.png" width="320" alt="哥特彩窗一级浮窗"></td></tr>
+<tr><th width="33%">包豪斯</th><th width="33%">摩登装饰</th><th width="33%">西部牛仔</th></tr>
+<tr><td><img src="docs/images/zh-CN/style-bauhaus-panel.png" width="320" alt="包豪斯一级浮窗"></td><td><img src="docs/images/zh-CN/style-artDeco-panel.png" width="320" alt="摩登装饰一级浮窗"></td><td><img src="docs/images/zh-CN/style-diner-panel.png" width="320" alt="西部牛仔一级浮窗"></td></tr>
+<tr><th>赛博都市</th><th>立体主义</th><th>波斯纹饰</th></tr>
+<tr><td><img src="docs/images/zh-CN/style-cyberpunk-panel.png" width="320" alt="赛博都市一级浮窗"></td><td><img src="docs/images/zh-CN/style-artNouveau-panel.png" width="320" alt="立体主义一级浮窗"></td><td><img src="docs/images/zh-CN/style-persian-panel.png" width="320" alt="波斯纹饰一级浮窗"></td></tr>
+</table>
+
+### 2. 自定义外观
+
+风格预设统一管理颜色和背景；切回「自定义」后，恢复此前选择的颜色和图片。也可为菜单栏浮窗和设置窗口配置图片背景。
+
+设置页面和页签会保留编辑内容与滚动位置，切换后可继续操作。
+
+<p align="center"><img src="docs/images/zh-CN/appearance.png" width="900" alt="外观设置中的风格选择与自定义选项"></p>
+
+画作、纹样和素材的来源、授权依据及原件校验值详见 [NOTICE](NOTICE)。原创生成图片保留提示词与来源记录，遵循生成服务的适用条款，不冒充历史原作、电影画面或 CC0 素材。
+
+### 3. 语言、币种与时区
 
 默认英文，也支持简体中文、繁体中文、日文、韩文、德文和法文；显示币种、工作时区可独立设置。
 

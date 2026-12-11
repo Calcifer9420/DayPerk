@@ -1397,7 +1397,39 @@
 "dashboard.showcase_help" = "浮窗只顯示今日價值差額，薪資和工時均遮蓋；時間價值不超過期望收入的 10% 時，差額也會遮蓋。";
 
 
+"style.title" = "風格";
+"style.preset.title" = "應用程式主題";
+"style.active" = "使用主題風格";
+"style.scope" = "選擇一套風格，同時更換配色、背景與控制項造型。";
+"style.custom_only" = "請先切換至自訂外觀，再匯入圖片。";
+"style.selected" = "已選取";
+"style.custom.title" = "自訂";
+"style.custom.detail" = "自行選擇主題色與背景";
+"style.cyberpunk.title" = "賽博都市";
+"style.cyberpunk.detail" = "霓虹描邊 · 切角控制項";
+"style.monet.title" = "後印象";
+"style.monet.detail" = "星月夜 · 夜行路 · 透光畫框";
+"style.ink.title" = "水墨";
+"style.ink.detail" = "墨色山岸 · 煙波水面 · 紙白控制項";
+"style.gothic.title" = "哥德彩窗";
+"style.gothic.detail" = "尖拱金框 · 彩窗透光 · 寶石開關";
+"style.ukiyoe.title" = "浮世繪";
+"style.ukiyoe.detail" = "北齋原畫 · 普魯士藍 · 木版留白";
+"style.anime.title" = "動漫手繪";
+"style.anime.detail" = "晴光河畔 · 暮色水岸 · 輕透控制項";
+"style.artDeco.title" = "摩登裝飾";
+"style.artDeco.detail" = "菱形鑲嵌 · 黃銅金線 · 階梯控制項";
+"style.bauhaus.title" = "包浩斯";
+"style.bauhaus.detail" = "紅黃藍 · 圓方三角 · 無襯線字";
+"style.porcelain.title" = "青花雅韻";
+"style.porcelain.detail" = "冷白瓷釉 · 細膩開片 · 淡青纏枝";
+"style.diner.title" = "西部牛仔";
+"style.diner.detail" = "西部膠片 · 皮革牌面 · 黃銅細邊";
 
+"style.artNouveau.title" = "立體主義";
+"style.artNouveau.detail" = "多視角靜物 · 拼紙切面 · 赭色畫框";
+"style.persian.title" = "波斯紋飾";
+"style.persian.detail" = "地毯花框 · 彎頭水滴紋 · 金邊釉色";
 
 "correction.work_time_tab" = "工時與排班";
 
@@ -1405,6 +1437,15 @@
 
 "correction.records_help" = "在這裡修正已記錄的工時、調整過去的排班，或補登薪資單上的實際收入與扣款。歷史收入須驗證身分後查看。";
 
+"style.preview" = "預覽佈景主題";
+"style.preview.title" = "%@ 預覽";
+"style.preview.description" = "使用示範資料查看效果，不會變更目前外觀和個人資料。";
+"style.preview.sample" = "示範資料";
+"style.preview.window" = "App 視窗";
+"style.preview.panel" = "頂部浮動面板";
+"style.preview.previous" = "上一個佈景主題";
+"style.preview.next" = "下一個佈景主題";
+"style.preview.close" = "關閉預覽";
 "settings.categories" = "設定分類";
 "settings.category.appearance" = "語言與外觀";
 "settings.category.menu_bar" = "選單列";
@@ -1504,6 +1545,45 @@
 "shortcut.drag_reorder" = "拖動調整快捷鍵順序";
 "shortcut.reordered" = "快捷鍵順序已調整，儲存後生效。";
 
+"style.preview.highlight.custom.material" = "自選背景";
+"style.preview.highlight.custom.controls" = "自訂配色";
+"style.preview.highlight.custom.charts" = "簡潔圖表";
+"style.preview.highlight.cyberpunk.material" = "暗色底板";
+"style.preview.highlight.cyberpunk.controls" = "霓虹切角";
+"style.preview.highlight.cyberpunk.charts" = "電光線條";
+"style.preview.highlight.monet.material" = "星夜筆觸";
+"style.preview.highlight.monet.controls" = "晝夜雲光";
+"style.preview.highlight.monet.charts" = "油彩環紋";
+"style.preview.highlight.ink.material" = "宣紙纖維";
+"style.preview.highlight.ink.controls" = "墨池漣漪";
+"style.preview.highlight.ink.charts" = "筆鋒暈染";
+"style.preview.highlight.gothic.material" = "彩玻質感";
+"style.preview.highlight.gothic.controls" = "晝夜窗光";
+"style.preview.highlight.gothic.charts" = "鉛線分格";
+"style.preview.highlight.ukiyoe.material" = "羊皮紙紋";
+"style.preview.highlight.ukiyoe.controls" = "摺扇開合";
+"style.preview.highlight.ukiyoe.charts" = "木版波紋";
+"style.preview.highlight.anime.material" = "晴空與暮光";
+"style.preview.highlight.anime.controls" = "風車旋轉";
+"style.preview.highlight.anime.charts" = "描邊色塊";
+"style.preview.highlight.artDeco.material" = "漆面金線";
+"style.preview.highlight.artDeco.controls" = "金屬撥片 · 懸浮掠光";
+"style.preview.highlight.artDeco.charts" = "階梯環紋";
+"style.preview.highlight.bauhaus.material" = "霧面紙紋";
+"style.preview.highlight.bauhaus.controls" = "原色滑塊";
+"style.preview.highlight.bauhaus.charts" = "幾何分塊";
+"style.preview.highlight.porcelain.material" = "溫潤釉面";
+"style.preview.highlight.porcelain.controls" = "黑白棋子";
+"style.preview.highlight.porcelain.charts" = "青花開片";
+"style.preview.highlight.diner.material" = "細紋皮革";
+"style.preview.highlight.diner.controls" = "黃銅皮帶扣";
+"style.preview.highlight.diner.charts" = "縫線刻紋";
+"style.preview.highlight.artNouveau.material" = "拼貼紙紋";
+"style.preview.highlight.artNouveau.controls" = "錯位拼接";
+"style.preview.highlight.artNouveau.charts" = "錯位切面";
+"style.preview.highlight.persian.material" = "絲織紋理";
+"style.preview.highlight.persian.controls" = "油燈明滅";
+"style.preview.highlight.persian.charts" = "菱格紋飾";
 
 "shortcut.expand" = "展開快捷鍵";
 "shortcut.collapse" = "收起快捷鍵";
@@ -1553,347 +1633,179 @@
 "The fourth day of Lunar New Year" = "農曆年初四";
 
 "goals.title" = "獎勵目標";
-
 "goals.help" = "從所選起始日累積下班結算後的時間價值差額。日、週、月檢查不會清空累計進度。達成後完成狀態和金額鎖定；仍可編輯名稱與獎勵，重算需手動重新開始。";
-
 "goals.introduction" = "累積時間價值，獎勵自己。收益和虧損都會計入進度。";
-
 "goals.add" = "新增目標";
-
 "goals.empty.title" = "給自己一個小獎勵";
-
 "goals.empty.body" = "輸入想要的獎勵和目標金額，開始記錄進度。";
-
 "goals.edit" = "編輯目標";
-
 "goals.name" = "目標名稱";
-
 "goals.reward" = "獎勵內容";
-
 "goals.target" = "目標金額";
-
 "goals.start" = "統計起始日";
-
 "goals.save" = "儲存";
-
 "goals.cancel" = "取消";
-
 "goals.delete" = "永久刪除目標";
-
 "goals.delete.title" = "永久刪除該目標及紀錄？";
-
 "goals.priority" = "優先順序 %@";
-
 "goals.move.up" = "提高優先順序";
-
 "goals.move.down" = "降低優先順序";
-
 "goals.allocation.title" = "分配方式";
-
 "goals.allocation.edit" = "調整分配";
-
 "goals.allocation.weighted" = "按比例分配";
-
 "goals.allocation.priority" = "按優先順序分配";
-
 "goals.allocation.weighted.help" = "同幣別的進行中目標按比例分配盈虧，比例以 1% 為單位、合計為 100%。修改依所選生效時間套用，不改變更早日期。";
-
-"goals.allocation.priority.help" = "先填滿上方目標，再分給下方目標。長按拖曳柄可調整優先順序；新順序只影響後續分配。";
-
-"goals.check.title" = "檢查頻率";
-
-"goals.check.continuous" = "每天";
-
-"goals.check.daily" = "每天";
-
-"goals.check.clockOut" = "每天";
-
-"goals.check.weekly" = "每週";
-
-"goals.check.monthly" = "每月";
-
-"goals.check.deadline" = "每天";
-
-"goals.check.help" = "只計入下班後已結算的盈虧。檢查僅在下班結算後進行，可選每天、每週或每月；未達成會跨週期繼續累積，不歸零。達成後狀態和累計金額鎖定。";
-
-"goals.deadline.use" = "設定截止日期";
-
-"goals.deadline" = "截止日期";
-
-"goals.deadline.label" = "截止 %@";
-
-"goals.deadline.waiting" = "已到期，選擇延期或重新開始。";
-
-"goals.deadline.decide" = "選擇處理方式";
-
-"goals.deadline.explanation" = "延期會建立進行中的目標，保留原起始日期並帶入目前可轉餘額。原期限紀錄和到期金額會保留。";
-
-"goals.deadline.new" = "新的截止日期";
-
-"goals.extend" = "延期繼續";
-
-"goals.restart" = "重新挑戰";
-
-"goals.negative" = "允許低於 0%";
-
-"goals.notifications" = "達成時通知";
-
-"goals.panel.show" = "浮窗顯示目標";
-
-"goals.panel.help" = "浮窗只顯示第一個進行中的目標，其餘目標和歷史紀錄可在本頁查看。";
-
-"goals.progress.loss" = "未達成時，結算虧損會使進度回退；目標達成後不再隨新紀錄回退。";
-
-"goals.progress.gain" = "未達成前，結算收益會增加進度，後續虧損會使進度回退；達成後進度鎖定。";
-
-"goals.state.active" = "進行中";
-
-"goals.state.awaitingDecision" = "未達成";
-
-"goals.state.completed" = "已達成";
-
-"goals.error.invalid" = "請填寫有效的名稱、金額和日期。";
-
-"goals.error.percent" = "每個比例須為 1%–100% 的整數，合計須為 100%。";
-
-"goals.error.missing" = "這個目標已不存在。";
-
-"goals.error.completed_edit" = "歷史目標只能修改名稱和獎勵，金額與統計設定已鎖定。需要新一輪累計時，請選擇重新挑戰。";
-
-"goals.error.notification_denied" = "通知未獲允許。可在 macOS 系統設定的「通知」中開啟。";
-
-"goals.error.save" = "目標儲存失敗，請重試。";
-
-"goals.notification.title" = "獎勵目標達成";
-
-"goals.notification.body" = "%@ 已達成，可以獎勵自己：%@";
-
-
-
-
-
-"goals.error.notification_failed" = "目標已達成，但系統通知傳送失敗。仍可在應用程式內查看獎勵。";
-
-"goals.panel.toggle" = "浮窗顯示";
-
-"goals.card.more" = "目標操作";
-
-"goals.period.title" = "統計時段";
-
-"goals.period.ongoing" = "長期累積";
-
-"goals.period.fixed" = "設定期限";
-
-"goals.period.range" = "%@ — %@";
-
-"goals.period.from" = "起始 %@";
-
-"goals.allocation.share" = "收益分配";
-
-"goals.negative.help" = "關閉時，顯示進度最低為 0%；累計虧損仍會保留，後續收益需先抵消虧損。開啟後可顯示負進度。";
-
-"goals.notifications.help" = "開啟後會要求 macOS 通知權限，並在目標達成時傳送系統通知。是否顯示橫幅由系統通知設定決定。";
-
-"goals.allocation.active_count" = "%@ 個進行中目標";
-
-"goals.allocation.unavailable" = "暫無進行中的目標";
-
-"goals.allocation.priority.rank" = "順序";
-
-"goals.allocation.total" = "比例合計";
-
-"goals.deadline.actions" = "到期處理";
-
-"goals.period.start_label" = "統計起始日期";
-
-"goals.period.range_label" = "統計時間";
-
-"goals.restart.confirm_title" = "重新挑戰這個目標？";
-
-"goals.restart.confirm_help" = "會建立新一輪目標，從目前工作日開始累計。原紀錄和餘額保留，不會帶入新目標。";
-
-"goals.delete.help" = "永久刪除該目標及紀錄，不會封存到其他分類，也不會包含在之後匯出的資料中。刪除前可選擇轉出目前餘額；未轉出的餘額將放棄。此操作無法復原。";
-
-"goals.delete.balance" = "累計金額";
-
-"goals.delete.transfer" = "轉移累計金額（含虧損）";
-
-"goals.delete.transfer_help" = "正數和負數都會原樣轉入。負數作為接收目標的累計虧損；轉入後立即檢查達成，不必等待下一個檢查週期。";
-
-"goals.delete.target" = "接收目標";
-
-"goals.delete.choose_target" = "選擇接收目標";
-
-"goals.delete.target_required" = "請選擇一個同幣別的進行中目標。";
-
 "goals.allocation.effective.frozen" = "舊版累計與手動調整保留，僅重新分配今天新增的結算部分。";
-
-"goals.import.title" = "從其他目標匯入累計金額";
-
-"goals.import.help" = "可選擇同幣別、未達成且有累計金額的目標。儲存後，來源目標保留，所選金額（含虧損）匯入這裡，來源餘額歸零，並立即檢查達成。確定選擇後仍需儲存；取消編輯不會匯入。";
-
-"goals.import.selected" = "已選 %@ 個";
-
-"goals.import.save" = "儲存並匯入";
-
-"goals.import.empty" = "暫無可匯入的同幣別目標";
-
-"goals.import.total" = "淨匯入金額";
-
-"goals.import.after" = "儲存後累計金額";
-
-"goals.import.confirm" = "確定選擇";
-
-"goals.allocation.effective.title" = "生效時間";
-
-"goals.allocation.effective.help" = "未結算時，修改用於今天的結算。今天已結算時，須選擇重新分配今天，或保留今天並從次日生效；更早日期不變。已完成目標和手動匯入的金額不參與重新分配。";
-
-"goals.allocation.effective.settled" = "今天已結算 · %@";
-
-"goals.allocation.effective.today" = "今天生效 · %@";
-
-"goals.allocation.effective.reallocate" = "重新分配今天";
-
-"goals.allocation.effective.tomorrow" = "保留今天，次日生效";
-
-"goals.allocation.effective.required" = "請選擇重新分配今天，或從次日生效。";
-
-"goals.import.target_changed" = "目標狀態已改變，本次匯入選擇已取消。請確認後儲存。";
-
-"goals.state.failed" = "未達成";
-
-"goals.history.empty.completed" = "暫無已達成目標";
-
-"goals.history.empty.failed" = "暫無未達成目標";
-
-"goals.history.failed_amount" = "到期累計金額";
-
-"goals.history.transferable" = "目前可轉餘額";
-
-"goals.history.target_amount" = "目標金額 %@";
-
-"goals.history.extended" = "已續期";
-
-"goals.transfer.action" = "轉出餘額";
-
-"goals.transfer.title" = "轉出累計餘額";
-
-"goals.transfer.help" = "轉出後原目標和結束時金額保留，目前餘額歸零。接收目標須為同幣別進行中目標，且接收後不能超過目標金額。已取消目標須在保留期內，且雙方統計日期區間有重疊；未達成目標可跨期轉出。負餘額原樣轉入，並立即檢查是否達成。";
-
-"goals.transfer.empty" = "暫無可接收的同幣別進行中目標";
-
-"goals.transfer.after" = "接收後累計金額";
-
-"goals.transfer.confirm" = "確認轉出";
-
-"goals.history.completed" = "已達成";
-
-"goals.state.cancelled" = "已取消";
-
-"goals.history.empty.cancelled" = "暫無已取消目標";
-
-"goals.history.ended_amount" = "結束時累計金額";
-
-"goals.history.reason" = "結束原因";
-
-"goals.history.reason.deadline" = "到期";
-
-"goals.cancel_goal.action" = "取消目標";
-
-"goals.cancel_goal.title" = "取消這個目標？";
-
-"goals.cancel_goal.help" = "取消後停止累計，保留已取消紀錄和結束時金額。請選擇立即作廢、轉給同期目標，或保留7天、1個月。關閉彈窗會放棄本次操作。";
-
-"goals.cancel_goal.confirm" = "確認取消目標";
-
+"goals.allocation.priority.help" = "先填滿上方目標，再分給下方目標。長按拖曳柄可調整優先順序；新順序只影響後續分配。";
+"goals.check.title" = "檢查頻率";
+"goals.check.continuous" = "每天";
+"goals.check.daily" = "每天";
+"goals.check.clockOut" = "每天";
+"goals.check.weekly" = "每週";
+"goals.check.monthly" = "每月";
+"goals.check.deadline" = "每天";
+"goals.check.help" = "只計入下班後已結算的盈虧。檢查僅在下班結算後進行，可選每天、每週或每月；未達成會跨週期繼續累積，不歸零。達成後狀態和累計金額鎖定。";
+"goals.deadline.use" = "設定截止日期";
+"goals.deadline" = "截止日期";
+"goals.deadline.label" = "截止 %@";
+"goals.deadline.waiting" = "已到期，選擇延期或重新開始。";
+"goals.deadline.decide" = "選擇處理方式";
+"goals.deadline.explanation" = "延期會建立進行中的目標，保留原起始日期並帶入目前可轉餘額。原期限紀錄和到期金額會保留。";
+"goals.deadline.new" = "新的截止日期";
+"goals.extend" = "延期繼續";
+"goals.restart" = "重新挑戰";
+"goals.negative" = "允許低於 0%";
+"goals.notifications" = "達成時通知";
+"goals.panel.show" = "浮窗顯示目標";
+"goals.panel.help" = "浮窗只顯示第一個進行中的目標，其餘目標和歷史紀錄可在本頁查看。";
+"goals.progress.loss" = "未達成時，結算虧損會使進度回退；目標達成後不再隨新紀錄回退。";
+"goals.progress.gain" = "未達成前，結算收益會增加進度，後續虧損會使進度回退；達成後進度鎖定。";
+"goals.state.active" = "進行中";
+"goals.state.awaitingDecision" = "未達成";
+"goals.state.completed" = "已達成";
+"goals.error.invalid" = "請填寫有效的名稱、金額和日期。";
+"goals.error.percent" = "每個比例須為 1%–100% 的整數，合計須為 100%。";
+"goals.error.missing" = "這個目標已不存在。";
+"goals.error.completed_edit" = "歷史目標只能修改名稱和獎勵，金額與統計設定已鎖定。需要新一輪累計時，請選擇重新挑戰。";
+"goals.error.notification_denied" = "通知未獲允許。可在 macOS 系統設定的「通知」中開啟。";
+"goals.error.save" = "目標儲存失敗，請重試。";
+"goals.notification.title" = "獎勵目標達成";
+"goals.notification.body" = "%@ 已達成，可以獎勵自己：%@";
+"goals.preview.coffee" = "喜歡的那件衣服";
+"goals.preview.reward" = "給自己添一件新衣";
+"goals.preview.weekend" = "想玩的新遊戲";
+"goals.preview.trip" = "買下願望清單裡的遊戲";
+"goals.error.notification_failed" = "目標已達成，但系統通知傳送失敗。仍可在應用程式內查看獎勵。";
+"goals.panel.toggle" = "浮窗顯示";
+"goals.card.more" = "目標操作";
+"goals.period.title" = "統計時段";
+"goals.period.ongoing" = "長期累積";
+"goals.period.fixed" = "設定期限";
+"goals.period.range" = "%@ — %@";
+"goals.period.from" = "起始 %@";
+"goals.allocation.share" = "收益分配";
+"goals.negative.help" = "關閉時，顯示進度最低為 0%；累計虧損仍會保留，後續收益需先抵消虧損。開啟後可顯示負進度。";
+"goals.notifications.help" = "開啟後會要求 macOS 通知權限，並在目標達成時傳送系統通知。是否顯示橫幅由系統通知設定決定。";
+"goals.allocation.active_count" = "%@ 個進行中目標";
+"goals.allocation.unavailable" = "暫無進行中的目標";
+"goals.allocation.priority.rank" = "順序";
+"goals.allocation.total" = "比例合計";
+"goals.deadline.actions" = "到期處理";
+"goals.period.start_label" = "統計起始日期";
+"goals.period.range_label" = "統計時間";
+"goals.preview.book" = "和朋友聚餐";
+"goals.preview.reading" = "約朋友吃頓喜歡的";
+"goals.restart.confirm_title" = "重新挑戰這個目標？";
+"goals.restart.confirm_help" = "會建立新一輪目標，從目前工作日開始累計。原紀錄和餘額保留，不會帶入新目標。";
+"goals.delete.help" = "永久刪除該目標及紀錄，不會封存到其他分類，也不會包含在之後匯出的資料中。刪除前可選擇轉出目前餘額；未轉出的餘額將放棄。此操作無法復原。";
+"goals.delete.balance" = "累計金額";
+"goals.delete.transfer" = "轉移累計金額（含虧損）";
+"goals.delete.transfer_help" = "正數和負數都會原樣轉入。負數作為接收目標的累計虧損；轉入後立即檢查達成，不必等待下一個檢查週期。";
+"goals.delete.target" = "接收目標";
+"goals.delete.choose_target" = "選擇接收目標";
+"goals.delete.target_required" = "請選擇一個同幣別的進行中目標。";
 "goals.preview.clothes" = "喜歡的那件衣服";
-
 "goals.preview.clothing_reward" = "給自己添一件新衣";
-
 "goals.preview.game" = "想玩的新遊戲";
-
 "goals.preview.gaming_reward" = "買下願望清單裡的遊戲";
-
 "goals.preview.dinner" = "和朋友聚餐";
-
 "goals.preview.dining_reward" = "約朋友吃頓喜歡的";
-
 "goals.preview.headphones" = "心儀的耳機";
-
 "goals.preview.headphone_reward" = "買下那副想了很久的耳機";
-
 "goals.preview.deadline_dinner" = "想吃的那家餐廳";
-
 "goals.preview.deadline_dining_reward" = "約朋友去吃一頓";
-
+"goals.import.title" = "從其他目標匯入累計金額";
+"goals.import.help" = "可選擇同幣別、未達成且有累計金額的目標。儲存後，來源目標保留，所選金額（含虧損）匯入這裡，來源餘額歸零，並立即檢查達成。確定選擇後仍需儲存；取消編輯不會匯入。";
+"goals.import.selected" = "已選 %@ 個";
+"goals.import.save" = "儲存並匯入";
+"goals.import.empty" = "暫無可匯入的同幣別目標";
+"goals.import.total" = "淨匯入金額";
+"goals.import.after" = "儲存後累計金額";
+"goals.import.confirm" = "確定選擇";
+"goals.allocation.effective.title" = "生效時間";
+"goals.allocation.effective.help" = "未結算時，修改用於今天的結算。今天已結算時，須選擇重新分配今天，或保留今天並從次日生效；更早日期不變。已完成目標和手動匯入的金額不參與重新分配。";
+"goals.allocation.effective.settled" = "今天已結算 · %@";
+"goals.allocation.effective.today" = "今天生效 · %@";
+"goals.allocation.effective.reallocate" = "重新分配今天";
+"goals.allocation.effective.tomorrow" = "保留今天，次日生效";
+"goals.allocation.effective.required" = "請選擇重新分配今天，或從次日生效。";
+"goals.import.target_changed" = "目標狀態已改變，本次匯入選擇已取消。請確認後儲存。";
+"goals.state.failed" = "未達成";
+"goals.history.empty.completed" = "暫無已達成目標";
+"goals.history.empty.failed" = "暫無未達成目標";
+"goals.history.failed_amount" = "到期累計金額";
+"goals.history.transferable" = "目前可轉餘額";
+"goals.history.target_amount" = "目標金額 %@";
+"goals.history.extended" = "已續期";
+"goals.transfer.action" = "轉出餘額";
+"goals.transfer.title" = "轉出累計餘額";
+"goals.transfer.help" = "轉出後原目標和結束時金額保留，目前餘額歸零。接收目標須為同幣別進行中目標，且接收後不能超過目標金額。已取消目標須在保留期內，且雙方統計日期區間有重疊；未達成目標可跨期轉出。負餘額原樣轉入，並立即檢查是否達成。";
+"goals.transfer.empty" = "暫無可接收的同幣別進行中目標";
+"goals.transfer.after" = "接收後累計金額";
+"goals.transfer.confirm" = "確認轉出";
+"goals.history.completed" = "已達成";
+"goals.state.cancelled" = "已取消";
+"goals.history.empty.cancelled" = "暫無已取消目標";
+"goals.history.ended_amount" = "結束時累計金額";
+"goals.history.reason" = "結束原因";
+"goals.history.reason.deadline" = "到期";
+"goals.cancel_goal.action" = "取消目標";
+"goals.cancel_goal.title" = "取消這個目標？";
+"goals.cancel_goal.help" = "取消後停止累計，保留已取消紀錄和結束時金額。請選擇立即作廢、轉給同期目標，或保留7天、1個月。關閉彈窗會放棄本次操作。";
+"goals.cancel_goal.confirm" = "確認取消目標";
 "time_value.overtime_help" = "可依固定計薪天數與標準日工時、當月一般工作日與當日參考工時換算基本時薪，也可填寫稅前加班日薪並設定標準日工時。中國大陸預設21.75個計薪日、每日8小時；計薪天數不等於當月上班天數，不隨當年週末數直接變更。\n\n日薪模式的基本時薪＝稅前日薪基數÷標準日工時。今日稅前加班費＝基本時薪×當日參考工時×所選倍率；完整標準日依日薪×倍率計算，部分時數依比例換算。薪資單依實際時數計算。預設月薪基數為稅前基本工資；契約約定的其他固定項目可計入自訂日薪基數。\n\n啟用扣稅時，稅款依整筆加班費計入當月工資前後的累計稅額差估算。關閉扣稅僅表示顯示稅前金額，不代表依法免稅。修改會重新計算今天，過去已結算日期不變。";
-
 "time_value.overtime_equivalent" = "今日加班費";
-
 "time_value.overtime_gross_equivalent" = "稅前加班折算";
-
 "time_value.incremental_tax" = "增量稅額";
-
 "overtime.rule.title" = "加班計費基準";
-
 "overtime.rule.basis.fixedDays" = "固定計薪天數";
-
 "overtime.rule.basis.monthlyWorkdays" = "依當月一般工作日";
-
-"overtime.rule.basis.hourly" = "自訂稅前時薪";
-
-"overtime.rule.paid_days" = "計薪天數";
-
-"overtime.rule.standard_hours" = "標準日工時";
-
-"overtime.rule.hourly_amount" = "稅前時薪";
-
-"overtime.rule.hourly_unit" = "%@/小時";
-
 "overtime.rule.basis.daily" = "自訂加班日薪";
-
+"overtime.rule.paid_days" = "計薪天數";
+"overtime.rule.standard_hours" = "標準日工時";
 "overtime.rule.daily_amount" = "稅前日薪基數";
-
 "overtime.rule.daily_unit" = "%@/d";
 
 "goals.challenge_again" = "再挑戰一次";
-
 "goals.challenge_again.confirm_title" = "再挑戰一次這個目標？";
-
 "goals.error.capacity" = "累計金額不能超過目標金額。";
-
 "goals.import.capacity_help" = "匯入後的累計金額不能超過目標金額。可先選入負餘額，再選擇其他金額。";
-
 "goals.preview.cancelled_book" = "想讀的那本書";
-
 "goals.preview.cancelled_book_reward" = "買下書單裡的那本書";
 
 "goals.cancel_balance.title" = "餘額處理";
-
 "goals.cancel_balance.forfeit" = "立即作廢";
-
 "goals.cancel_balance.transfer" = "轉移至同期目標";
-
 "goals.cancel_balance.sevenDays" = "7 d後作廢";
-
 "goals.cancel_balance.oneMonth" = "1個月後作廢";
-
 "goals.cancel_balance.required" = "請選擇餘額處理方式。";
-
 "goals.cancel_balance.help" = "同期目標的統計日期區間須有重疊。保留期間可轉移正餘額或負餘額；到期後餘額自動作廢，無法復原，但已取消紀錄及結束時金額仍保留。立即作廢也適用於負餘額。";
-
 "goals.cancel_balance.retained_until" = "餘額保留至 %@";
-
 "goals.cancel_balance.forfeited" = "餘額已作廢";
-
 "goals.cancel_balance.expired_at" = "餘額已於 %@ 作廢";
-
 "goals.cancel_balance.transfer_empty" = "暫無統計日期重疊且能接收餘額的同幣別目標。";
-
 "goals.error.cancel_expired" = "此取消目標的餘額已到期作廢，無法轉移。";
-
 "goals.error.cancel_overlap" = "取消目標只能轉給統計日期區間有重疊的目標。";
-
 "goals.error.cancel_disposition" = "請選擇有效的餘額處理方式。";
 
 "settings.menu_amount_when_idle" = "非工作時顯示狀態列金額";
@@ -2001,120 +1913,113 @@
 "settings.menu_amount_colors" = "依金額正負變色";
 "settings.menu_amount_colors_help" = "負數紅色，正數綠色，0 為黑色。";
 
-"report.next.month" = "下一月";
-
-"templates.basis.salary" = "按薪資計算";
-
+"report.previous.day" = "上一日";
 "report.previous.week" = "上一週";
-
-"export.start_date" = "開始日期";
-
-"export.action" = "匯出";
-
-"export.style.font" = "字級";
-
-"export.style.roomy" = "寬鬆";
-
-"export.style.spacing" = "行距";
-
-"export.style.compact" = "緊湊";
-
-"export.zoom_out" = "縮小";
-
-"export.preview_size" = "%@ 列資料 · %@ 欄";
-
+"report.previous.month" = "上一月";
+"report.next.day" = "下一日";
+"report.next.week" = "下一週";
+"report.next.month" = "下一月";
 "report.current.day" = "回到今天";
-
-"export.tab.fields" = "欄位";
+"report.current.week" = "回到本週";
+"report.current.month" = "回到本月";
 
 "export.options" = "匯出報表";
 
-"templates.housing_basis" = "公積金繳費基數";
-
-"templates.input_help" = "個人金額不隨結構匯出；稅率、免稅額等政策參數會匯出。金額如何計稅，在下方計算規則中定義。";
-
-"export.preview_gestures" = "雙指捲動 · 捏合縮放";
-
-"export.group.month" = "按月";
+"export.range" = "日期範圍";
 
 "export.grouping" = "彙總單位";
 
-"templates.housing_rate" = "公積金個人比例";
-
-"report.previous.month" = "上一月";
-
-"report.current.month" = "回到本月";
-
-"report.previous.day" = "上一日";
 
 "export.fields" = "匯出欄位";
 
-"templates.structure_detail" = "結構範本保留規則、比例和公式，不包含個人金額。";
+"export.include_status" = "包含工作狀態分布";
 
-"export.range" = "日期範圍";
+"export.action" = "匯出";
+
+"export.invalid_options" = "請選擇有效的起訖日期和匯出欄位。";
+
+"export.group.day" = "按日";
+
+"export.group.week" = "按週";
+
+"export.group.month" = "按月";
+
+"export.group.year" = "按年";
+
+"export.overtime" = "加班時長";
 
 "export.unpaid_overtime" = "無償加班時長";
 
 "templates.input" = "個人輸入";
 
-"export.end_date" = "結束日期";
-
-"export.zoom_reset" = "恢復 100%";
-
-"templates.tax_help" = "應稅收入要加入對應稅基，再計算稅額；免稅收入只加入收入。稅前扣除減少稅基，稅額抵免減少已算出的稅額，兩者不能混用。一般「收入」規則只增加金額，不會自動重算地區所得稅；需搭配稅費公式，或使用薪酬設定中的扣除項。";
-
-"export.group.day" = "按日";
-
-"templates.base_required" = "請先在薪酬設定中填寫個人申報的繳費基數。";
-
-"templates.basis.declared" = "使用個人申報基數";
-
-"export.overtime" = "加班時長";
-
-"report.next.day" = "下一日";
-
-"export.preview" = "Excel 預覽";
-
-"export.tab.range" = "範圍";
-
-"export.group.week" = "按週";
-
-"export.group.year" = "按年";
-
 "templates.constant" = "規則常數";
 
 "templates.required_input" = "請填寫「%@」後再套用範本。";
 
+"templates.base_required" = "請先在薪酬設定中填寫個人申報的繳費基數。";
+
+"templates.structure_detail" = "結構範本保留規則、比例和公式，不包含個人金額。";
+
+"templates.basis.salary" = "按薪資計算";
+
+"templates.basis.declared" = "使用個人申報基數";
+
 "templates.policy_details" = "稅費與繳費規則";
 
-"export.zoom_in" = "放大";
-
-"export.include_status" = "包含工作狀態分布";
-
-"export.style.colors" = "差額使用紅綠色";
-
-"export.style.standard" = "標準";
-
-"export.invalid_options" = "請選擇有效的起訖日期和匯出欄位。";
-
-"export.tab.style" = "樣式";
+"templates.housing_rate" = "公積金個人比例";
 
 "templates.social_basis" = "社保繳費基數";
 
-"report.next.week" = "下一週";
+"templates.housing_basis" = "公積金繳費基數";
+
+"export.start_date" = "開始日期";
+
+"export.end_date" = "結束日期";
+
+"templates.input_help" = "個人金額不隨結構匯出；稅率、免稅額等政策參數會匯出。金額如何計稅，在下方計算規則中定義。";
+
+"export.preview" = "Excel 預覽";
+
+"export.preview_size" = "%@ 列資料 · %@ 欄";
 
 "export.preview_limit" = "預覽前 100 列與完整合計，匯出包含全部資料。";
 
-"report.current.week" = "回到本週";
+"templates.tax_help" = "應稅收入要加入對應稅基，再計算稅額；免稅收入只加入收入。稅前扣除減少稅基，稅額抵免減少已算出的稅額，兩者不能混用。一般「收入」規則只增加金額，不會自動重算地區所得稅；需搭配稅費公式，或使用薪酬設定中的扣除項。";
+
+"export.tab.range" = "範圍";
+
+"export.tab.fields" = "欄位";
+
+"export.tab.style" = "樣式";
+
+"export.style.colors" = "差額使用紅綠色";
+
+"export.style.font" = "字級";
+
+"export.style.spacing" = "行距";
+
+"export.style.compact" = "緊湊";
+
+"export.style.standard" = "標準";
+
+"export.style.roomy" = "寬鬆";
+
+"export.preview_gestures" = "雙指捲動 · 捏合縮放";
+
+"export.zoom_in" = "放大";
+
+"export.zoom_out" = "縮小";
+
+"export.zoom_reset" = "恢復 100%";
 
 "payroll.section.region" = "地區與規則";
 
 "payroll.section.income" = "收入與扣除";
 
-"export.save_image" = "儲存圖片";
-
-"export.zoom_fit" = "符合視窗";
-
 "payroll.section.estimate" = "實領估算";
 
 "export.image_preview" = "圖片預覽";
+
+"export.zoom_fit" = "符合視窗";
+
+"export.save_image" = "儲存圖片";

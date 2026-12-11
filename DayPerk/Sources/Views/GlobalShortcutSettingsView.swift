@@ -37,7 +37,7 @@ struct GlobalShortcutSettingsView: View {
     var body: some View {
         VStack(spacing: 0) {
             Form {
-                Section {
+                BrewSection {
                     if draft.isEmpty {
                         Text(L10n.text("shortcut.empty")).foregroundStyle(.secondary).padding(.vertical, 12)
                     }
@@ -69,12 +69,12 @@ struct GlobalShortcutSettingsView: View {
                     }
                 }
                 if let loadError = controller.loadError {
-                    Section { Text(loadError).foregroundStyle(.red) }
+                    BrewSection { Text(loadError).foregroundStyle(.red) }
                 }
                 if !errorMessage.isEmpty {
-                    Section { Text(errorMessage).foregroundStyle(.red).textSelection(.enabled) }
+                    BrewSection { Text(errorMessage).foregroundStyle(.red).textSelection(.enabled) }
                 }
-            }.formStyle(.grouped)
+            }.formStyle(.grouped).modifier(BrewFormSurface())
             Divider()
             HStack {
                 Spacer()
@@ -150,7 +150,7 @@ struct GlobalShortcutSettingsView: View {
                     }.buttonStyle(.plain).help(L10n.text("shortcut.rename"))
                         .accessibilityIdentifier("shortcut-title-" + value.id.uuidString)
                 }
-                Button { beginNameEditing(value.id) } label: { Image(systemName: "pencil").font(.system(size: 18)).frame(width: 28, height: 36).contentShape(Rectangle()) }
+                Button { beginNameEditing(value.id) } label: { BrewManagementIcon(action: .edit).frame(width: 28, height: 36).contentShape(Rectangle()) }
                     .buttonStyle(.plain).help(L10n.text("shortcut.rename"))
                     .accessibilityLabel(L10n.text("shortcut.rename"))
                 reorderHandle(value)
@@ -303,14 +303,14 @@ struct GlobalShortcutSettingsView: View {
             cancelDrag()
             collapsedIDs.remove(value.id)
             draft.removeAll { $0.id == value.id }; rowErrors[value.id] = nil; rowHeights[value.id] = nil
-        } label: { Image(systemName: "trash").font(.system(size: 18)).foregroundStyle(.red).frame(width: 44, height: 36).contentShape(Rectangle()) }
+        } label: { BrewManagementIcon(action: .trash).frame(width: 44, height: 36).contentShape(Rectangle()) }
             .buttonStyle(.plain)
             .help(L10n.text("shortcut.remove")).accessibilityLabel(L10n.text("shortcut.remove"))
             .accessibilityIdentifier("shortcut-remove-" + value.id.uuidString)
     }
 
     private func reorderHandle(_ value: GlobalShortcutBinding) -> some View {
-        Button {} label: { Image(systemName: "line.3.horizontal").font(.system(size: 18)).frame(width: 40, height: 36).contentShape(Rectangle()) }
+        Button {} label: { BrewManagementIcon(action: .reorder).frame(width: 40, height: 36).contentShape(Rectangle()) }
             .buttonStyle(.plain)
             .highPriorityGesture(DragGesture(minimumDistance: 3, coordinateSpace: .global)
                 .updating($draggingHandle) { _, active, _ in active = true }

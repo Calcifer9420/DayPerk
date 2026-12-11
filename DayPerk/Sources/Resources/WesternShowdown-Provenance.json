@@ -1,0 +1,14 @@
+{
+  "title": "WesternShowdown",
+  "kind": "original-generated-artwork",
+  "source": "https://openai.com/policies/terms-of-use/",
+  "license": "Original generated artwork; governed by OpenAI Terms of Use; not a third-party Public Domain or CC0 image.",
+  "generator": "Built-in image_gen",
+  "prompt": "Use case: historical-scene\nAsset type: landscape 1536x1024 photographic wallpaper used behind a small macOS help window.\nPrimary request: a completely original, authentic-feeling still from a classic 1960s American Western motion picture, not a painting, not an illustrated poster.\nScene: two adult fictional frontier cowboys face each other far apart across a sunbaked deserted town street in the American Southwest, circa 1880. One stands small at the left midground, the other farther right in the distance. Broad-brim hats, simple dust coats, worn boots, empty holsters or revolvers kept down by their sides. A quiet moment BEFORE a duel; no firing, no wounds, no blood. Authentic wooden storefronts recede along the sides, dry mesas beyond, wind raises a thin trace of road dust. The land and empty space carry the scene, not faces or giant bodies.\nComposition: one continuous wide cinematic shot with restrained natural lens perspective, both people entirely inside the frame, small enough to coexist with UI text. Natural detail around edges with an evenly lit quiet central stretch of dusty road. A low horizon and a little pale grey-blue sky, weathered timber, ochre dust, deep tobacco shadows and desaturated blue. Real photographic film texture, gently faded 35mm color, believable clothes and anatomy. Soft directional late-afternoon light, no extreme orange sky, no artificial glow.\nConstraints: a new fictional scene, do not reproduce any actual movie frame, actor, poster, text, title, watermark, border, letterbox or collage. No contemporary buildings, cars, utility wires, flags or sacred or Indigenous motifs. No oil paint, canvas, brushstrokes, illustration, CGI, oversharpening, oversaturation, repeated/tiled scenery, surreal geometry or fake aged paper.\n",
+  "notes": "Original fictional American Western scene created from a text prompt without third-party image inputs. A quiet moment before a duel; not a frame from an existing film or a known actor likeness.",
+  "sha256": "61e164bcf0f6c34a15efb47560c557494f2e7583d36b2b6d786adb99b956b198",
+  "bytes": 3017729,
+  "width": 1536,
+  "height": 1024,
+  "originalGeneratedFilename": "exec-8a542c5a-d753-4d40-b9af-f4b365e2fc6d.png"
+}

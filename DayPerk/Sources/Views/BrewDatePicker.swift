@@ -14,8 +14,10 @@ struct BrewDatePicker: View {
     var formField = false
     @ObservedObject private var appearance = AppearanceSettings.shared
     @ObservedObject private var language = LocalizationManager.shared
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
     @Environment(\.brewPaletteOverride) private var paletteOverride
-    private var palette: AppearancePalette { paletteOverride ?? appearance.palette }
+    private var style: BrewVisualStyle { styleOverride ?? appearance.style }
+    private var palette: BrewPalette { paletteOverride ?? appearance.palette }
     @State private var presented = false
     @State private var month: Date = Date()
     @State private var choosingRangeEnd = false
@@ -108,14 +110,14 @@ struct BrewDatePicker: View {
             }
         }.padding(16).frame(width: 312)
 
-            .foregroundStyle(.primary).background(BrewSecondarySurface())
+            .foregroundStyle(.primary).background(BrewSecondarySurface(level: style == .cubism ? 2 : 1))
             .preferredColorScheme(palette.scheme).tint(palette.color).buttonStyle(BrewButtonStyle())
     }
     private var dayGrid: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 4) {
             ForEach(0 ..< 7) { index in
                 Text(localizedCalendar.veryShortStandaloneWeekdaySymbols[(index + 1) % 7])
-                    .font(.caption).foregroundStyle(Color.secondary).frame(height: 22)
+                    .font(.caption).foregroundStyle(style == .cubism ? Color.primary : Color.secondary).frame(height: 22)
             }
             ForEach(Array(Self.days(in: month, calendar: localizedCalendar).enumerated()), id: \.offset) { _, date in
                 if let date {
@@ -126,8 +128,8 @@ struct BrewDatePicker: View {
                         Text(String(localizedCalendar.component(.day, from: date))).monospacedDigit()
                             .frame(maxWidth: .infinity).frame(height: 32)
                             .foregroundStyle(selected ? palette.onAccent : .primary)
-                            .background(selected ? palette.color : inRange ? palette.color.opacity(0.16) : .clear, in: RoundedRectangle(cornerRadius: 7))
-                            .overlay(RoundedRectangle(cornerRadius: 7).stroke(localizedCalendar.isDateInToday(date) ? palette.color : .clear))
+                            .background(selected ? palette.color : inRange ? palette.color.opacity(0.16) : .clear, in: BrewContour(style: style))
+                            .overlay(BrewContour(style: style).stroke(localizedCalendar.isDateInToday(date) ? palette.color : .clear))
                     }.buttonStyle(.plain).disabled(!isAllowed(date)).opacity(isAllowed(date) ? 1 : 0.25)
                         .accessibilityLabel(label(date, template: "yMMMMdEEEE"))
                         .accessibilityIdentifier("date-picker-day-" + WorkPlan.dayKey(date, calendar: localizedCalendar))
@@ -145,7 +147,7 @@ struct BrewDatePicker: View {
                     Text(localizedCalendar.shortStandaloneMonthSymbols[number - 1]).lineLimit(1)
                         .frame(maxWidth: .infinity).frame(height: 32)
                         .foregroundStyle(selected ? palette.onAccent : palette.color)
-                        .background(palette.color.opacity(selected ? 1 : 0.1), in: RoundedRectangle(cornerRadius: 7))
+                        .background(palette.color.opacity(selected ? 1 : 0.1), in: BrewContour(style: style))
                 }.buttonStyle(.plain).disabled(!isAllowed(date))
                     .accessibilityAddTraits(selected ? .isSelected : [])
             }

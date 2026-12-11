@@ -1,0 +1,3 @@
+Original fictional American frontier scene created for DayPerk with the built-in image_gen tool.
+Text-prompt generation without third-party reference images. This is generated photographic artwork, not a historical photograph, museum image, film frame, or known performer's likeness.
+Use is governed by https://openai.com/policies/terms-of-use/ . No third-party attribution or public-domain claim is asserted.

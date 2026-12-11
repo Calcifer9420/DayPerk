@@ -1,0 +1,20 @@
+{
+  "title": "Landscape in the Style of Juran and Yan Wengui",
+  "artist": "Wang Hui (Chinese, 1632–1717)",
+  "date": "1713",
+  "period": "Qing dynasty (1644–1911)",
+  "collection": "The Metropolitan Museum of Art",
+  "accessionNumber": "1979.458.2",
+  "creditLine": "Ex coll.: C. C. Wang Family, Gift of Douglas Dillon, 1979",
+  "source": "https://www.metmuseum.org/art/collection/search/49157",
+  "metadata": "https://collectionapi.metmuseum.org/public/collection/v1/objects/49157",
+  "image": "https://images.metmuseum.org/CRDImages/as/original/DP204417_CRD.jpg",
+  "license": "CC0-1.0",
+  "isPublicDomain": true,
+  "licenseEvidence": "https://www.metmuseum.org/policies/image-resources",
+  "sourcePixels": [3891, 1800],
+  "sourceBytes": 2073573,
+  "sha256": "c3ac853f224a9565177012db6a1373b73423e06381c48a1a10e870349d5a5138",
+  "sourceUnmodified": true,
+  "presentation": "Museum-selected contiguous river view retained without montage or newly drawn boats; native decoding limits the longest edge to 3840 pixels and converts paper color to neutral ink transparency on a white canvas."
+}

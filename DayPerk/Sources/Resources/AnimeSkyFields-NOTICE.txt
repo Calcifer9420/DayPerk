@@ -1,0 +1,5 @@
+AnimeSkyFields — original AI-generated background illustration.
+Created for DayPerk with the built-in image_gen tool from a text prompt, without external reference images.
+The original PNG bytes are preserved unchanged. Complete prompt, generation identifiers and SHA-256 records are in AnimeSkyFields-Prompt.txt and AnimeSkyFields-Provenance.json.
+Use is governed by the applicable OpenAI service terms: https://openai.com/policies/terms-of-use/ .
+No Public Domain, CC0, exclusive copyright or third-party clearance claim is made.

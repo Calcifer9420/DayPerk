@@ -1,0 +1,43 @@
+{
+  "title": "The Pleasures of Fishes",
+  "creator": "Zhou Dongqing",
+  "date": "dated 1291",
+  "collection": "The Metropolitan Museum of Art, New York",
+  "accessionNumber": "47.18.10",
+  "objectID": 40393,
+  "creditLine": "From the Collection of A. W. Bahr, Purchase, Fletcher Fund, 1947",
+  "medium": "Handscroll; ink and color on paper",
+  "source": "https://www.metmuseum.org/art/collection/search/40393",
+  "apiSource": "https://collectionapi.metmuseum.org/public/collection/v1/objects/40393",
+  "apiIsPublicDomain": true,
+  "download": "https://images.metmuseum.org/CRDImages/as/original/DP-18551-005.jpg",
+  "sourceImageRole": "Official continuous handscroll detail DP-18551-005, listed in object API additionalImages",
+  "license": "CC0 1.0; Public Domain",
+  "licenseEvidence": "https://www.metmuseum.org/policies/image-resources",
+  "cc0License": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "bundledPixels": [
+    4000,
+    1945
+  ],
+  "sourcePixels": [
+    4000,
+    1945
+  ],
+  "bytes": 1050707,
+  "sha256": "c2437d82867c5fb4bb427a85d0dd78ed900a5f09b7308a5eaf68fefbce91a76d",
+  "sourceUnmodified": true,
+  "presentation": "Exact downloaded official JPEG bytes. A display-time continuous crop can show two intact shrimp and a fish in the same original detail. No animal cut-outs, compositing, rotation, redrawing or recoloring was applied to the stored source.",
+  "recommendedCropTopLeftPixels": {
+    "x": 1550,
+    "y": 290,
+    "width": 1050,
+    "height": 1360
+  },
+  "recommendedCropTopLeftNormalized": {
+    "x": 0.3875,
+    "y": 0.14910025706940874,
+    "width": 0.2625,
+    "height": 0.699228791773779
+  },
+  "visualVerification": "At the selected crop, both shrimp have visible jointed abdomens, multiple legs, long antennae and claws; the fish below remains in the same contiguous painted water-weed scene. Crop preview is a review derivative only; InkFishShrimp.jpg is the original unmodified JPEG."
+}

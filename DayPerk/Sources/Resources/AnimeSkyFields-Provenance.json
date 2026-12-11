@@ -1,0 +1,55 @@
+{
+  "title": "AnimeSkyFields",
+  "kind": "original-generated-artwork",
+  "generator": "Built-in image_gen",
+  "generationTool": "image_gen__imagegen",
+  "generationDate": "2026-12-04",
+  "generationTaskID": "980d2283-40a3-4bdf-aa8f-407958f02f62",
+  "generationSessionID": "01a24070-249b-72e0-b64a-1ebc20e36cae",
+  "generationRecord": "LocalPreview/AnimeArtworkCandidateV2.noindex/generation-record.json",
+  "generationRecordSha256": "083ee74e9eb22b1ef79bec18b1bee6587ef187f23bac0b26d47a4df9da4ee5b7",
+  "originalGeneratedFilename": "exec-980d2283-40a3-4bdf-aa8f-407958f02f62.png",
+  "originalSha256": "a11ff8e5aa906bb9910f54b507a901cbf5bbe4ade3f8c31759a5e6107c750a3f",
+  "externalReferenceImages": [],
+  "derivedFromHistoricalArtifact": false,
+  "prompt": "Use case: stylized-concept.\nCreate ONE original wide 16:10 background painting for a hand-drawn 2D animated production. Environmental art only, not a desktop screenshot or UI.\nThe picture should visibly demonstrate the craft of ANIMATION BACKGROUND DRAWING: carefully drafted linear perspective, fine selective architectural contour lines, clear silhouette design, broad separated local-color masses, thin layered digital paint, controlled warm/cool shadow planes, restrained atmospheric softness. Make it look drawn and painted by an animation background artist, with authored simplification and a hierarchy of edges and detail. Do not make it photographic, oil-painted, 3D-rendered, plastic-smooth or overloaded with uniformly sharp AI micro-detail.\nScene: an invented ordinary low-rise riverside neighborhood just after a brief summer rain. Look along a quiet blue-gray canal from a small paved quay. Put modest anonymous buildings on the far bank and toward the outer edges, with sensitively observed roof profiles, simple plaster walls, a few precise utility wires and delicate vertical posts. Include a small amount of wet pavement along one foreground edge and a believable concrete embankment; suggest reflected afternoon light using clean painted shapes. The middle and lower center should contain calm blue-gray water with long simplified reflections, enough quiet space for overlaid app text. Let the environment recede with excellent, natural perspective into a gently hazy distant neighborhood.\nThe sky is lucid clear blue with a few asymmetrical, FLAT-DESIGNED cloud shapes: broad cool shadow planes, limited warm rim highlights, not towers of fluffy repetitive cloud lobes. Restrained luminous afternoon light, very little bloom, natural color separation and breathable composition. Local details should be more specific at a few outer edges and simplified elsewhere; avoid drawing every leaf or ripple with equal precision. Reflections are hand-painted color strokes, not photographic glitter. Keep the overall tonal range airy but never bleached.\nThis is a completely new invented place. No people, characters, readable text, signs, logos, signatures, watermarks, recognizable landmarks, railway crossings, iconic stairs, shrines, gates, celestial events or decorative symbols. No references to an existing artwork or film composition. No UI or border, no white overlay, no giant lens flare, no pixel-art blocks or heavy grain. Highest available native image detail; no post-generation enlargement or sharpening.",
+  "promptFile": "AnimeSkyFields-Prompt.txt",
+  "promptSha256": "cce4140c627c231d431501ebda51dcf7e73678757768436a60220cc695637f78",
+  "terms": "https://openai.com/policies/terms-of-use/",
+  "termsCheckedDate": "2026-12-04",
+  "rightsNote": "Original generated artwork governed by the applicable generation-service terms. No Public Domain, CC0, exclusive copyright or global third-party clearance claim is made; the account ownership record is not exposed by the generation tool.",
+  "bundledFile": "AnimeSkyFields.png",
+  "bundledPixels": [
+    1586,
+    992
+  ],
+  "bundledBytes": 2241430,
+  "sha256": "a11ff8e5aa906bb9910f54b507a901cbf5bbe4ade3f8c31759a5e6107c750a3f",
+  "transparentBackground": false,
+  "presentation": "Original generated PNG bytes copied unchanged. No resizing, sharpening, recoloring, retouching or compositing. UI crop and translucent surfaces are applied only at runtime.",
+  "role": "App window background",
+  "contentConstraints": "Original imagined landscape, no people, movie characters, recognizable film locations, logos, lettering or religious/cultural symbols.",
+  "inspection": "Viewed original file; no visible prohibited elements were identified. This is a visual review, not a global similarity search.",
+  "resolutionNote": "Native generated PNG: 1586x992. No post-generation enlargement or sharpening.",
+  "identifierSource": "Generation task and session identifiers are taken from the Codex original output filename and parent directory, not an independent remote-task lookup.",
+  "termsReferences": [
+    {
+      "url": "https://openai.com/policies/row-terms-of-use/",
+      "effectiveDate": "2026-01-01",
+      "scope": "Individual users outside the EEA, Switzerland and UK"
+    },
+    {
+      "url": "https://openai.com/policies/eu-terms-of-use/",
+      "updatedDate": "2026-01-16",
+      "scope": "Individual users in the EEA, Switzerland or UK"
+    },
+    {
+      "url": "https://openai.com/policies/services-agreement/",
+      "effectiveDate": "2026-01-01",
+      "scope": "Applicable organizational or business service agreement"
+    }
+  ],
+  "applicableAccountContractConfirmed": false,
+  "scene": "Original sunlit riverside neighborhood after rain",
+  "styleDescription": "Original 2D animation environment artwork with architectural linework, regional colors and thin layered paint; not a claim of reproducing a named artist or film style."
+}

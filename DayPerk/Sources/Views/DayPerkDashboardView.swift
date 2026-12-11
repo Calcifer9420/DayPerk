@@ -26,6 +26,7 @@ enum RuleHelpText {
 struct InfoHelp: NSViewRepresentable {
     @ObservedObject private var language = LocalizationManager.shared
     @ObservedObject private var appearance = AppearanceSettings.shared
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
     @Environment(\.brewPaletteOverride) private var paletteOverride
     let text: String
     var formula: [HelpFormulaRow]? = nil
@@ -41,7 +42,7 @@ struct InfoHelp: NSViewRepresentable {
     }
 
     func updateNSView(_ button: HoverHelpButton, context _: Context) {
-        button.theme = BrewMenuTheme(palette: paletteOverride ?? appearance.palette)
+        button.theme = BrewMenuTheme(style: styleOverride ?? appearance.style, palette: paletteOverride ?? appearance.palette)
         button.access = access
         button.explanation = protectedText(text)
         button.highlightedText = highlightedText.map(protectedText)
@@ -82,7 +83,7 @@ private final class HelpContainer: NSView {
     private func refreshBackdrop() {
         var surface = BrewSecondarySurface()
         surface.pointer = pointer; surface.level = level
-        surface.providedPalette = theme?.palette
+        surface.visualStyle = theme?.style; surface.providedPalette = theme?.palette
         backdrop.rootView = surface
     }
     override var isOpaque: Bool { false }
@@ -150,6 +151,7 @@ final class HoverHelpButton: NSButton {
     private var pointerWasInside = false
     private var rendered = ""
     private var renderedGeometry: Geometry?
+    private weak var previewSource: BrewStylePreviewDismissalView?
     private var geometryObservers: [NSObjectProtocol] = []
 
     private struct Geometry: Equatable {
@@ -238,12 +240,12 @@ final class HoverHelpButton: NSButton {
     }
 
     private var resolvedTheme: BrewMenuTheme {
-        theme ?? parentHelp?.resolvedTheme ?? BrewMenuTheme(palette: AppearanceSettings.shared.palette)
+        theme ?? parentHelp?.resolvedTheme ?? BrewMenuTheme(style: AppearanceSettings.shared.style, palette: AppearanceSettings.shared.palette)
     }
 
     private var fingerprint: String {
         let palette = resolvedTheme.palette
-        return [palette.nsColor, palette.canvasNSColor, palette.surfaceNSColor, palette.sidebarNSColor, palette.secondaryNSColor].map(\.description).joined()
+        return resolvedTheme.style.rawValue + [palette.nsColor, palette.canvasNSColor, palette.surfaceNSColor, palette.sidebarNSColor, palette.secondaryNSColor].map(\.description).joined()
             + String(access?.canViewIncomeDetails ?? true) + String(access?.settingsUnlocked ?? false) + String(access?.isAuthenticating ?? false) + explanation + (highlightedText ?? "") + (hours?.title ?? "") + (hours?.detail ?? "") + (formula ?? []).map { $0.amount + $0.label }.joined() + options.map { $0.title + String($0.isOn) }.joined()
     }
 
@@ -263,6 +265,7 @@ final class HoverHelpButton: NSButton {
         panel.hasShadow = true; panel.hidesOnDeactivate = false; panel.level = .popUpMenu
         panel.acceptsMouseMovedEvents = true
         panel.identifier = NSUserInterfaceItemIdentifier("DayPerk-help")
+        if parentHelp == nil { previewSource = BrewStylePreviewDismissalView.containing(self) }
         guard position(panel) else { closeExplanation(); return }
         helpPanel = panel; rendered = fingerprint
         contentTintColor = resolvedTheme.palette.nsColor
@@ -284,7 +287,7 @@ final class HoverHelpButton: NSButton {
         let screens = NSScreen.screens
         guard question.width > 0, question.height > 0,
               let index = HelpBubbleLayout.screenIndex(question: question, frames: screens.map(\.frame)) else { return nil }
-        let preview: NSRect? = nil
+        let preview = rootHelp.previewSource?.screenFrame
         if parentHelp == nil, let preview, !preview.intersects(question) { return nil }
         return Geometry(source: source.frame, question: question, screen: screens[index].visibleFrame, preview: preview)
     }
@@ -361,6 +364,7 @@ final class HoverHelpButton: NSButton {
         var views: [NSView] = []
         var view: NSView? = self
         while let current = view { views.append(current); view = current.superview }
+        if let preview = rootHelp.previewSource { views.append(preview) }
         var visited: Set<ObjectIdentifier> = []
         for view in views where visited.insert(ObjectIdentifier(view)).inserted {
             view.postsFrameChangedNotifications = true
@@ -383,6 +387,7 @@ final class HoverHelpButton: NSButton {
     func makeContent(width requestedWidth: CGFloat? = nil) -> NSView {
         if let access, !access.canViewIncomeDetails {
             let view = NSHostingView(rootView: SalaryUnlockView(access: access).frame(width: 342, height: 230)
+                .environment(\.brewVisualStyleOverride, resolvedTheme.style)
                 .environment(\.brewPaletteOverride, resolvedTheme.palette)
                 .preferredColorScheme(resolvedTheme.palette.scheme))
             view.sizingOptions = []
@@ -575,6 +580,7 @@ final class HoverHelpButton: NSButton {
         if let helpPanel { helpPanel.parent?.removeChildWindow(helpPanel); helpPanel.orderOut(nil) }
         helpPanel = nil
         renderedGeometry = nil
+        previewSource = nil
         geometryObservers.forEach { NotificationCenter.default.removeObserver($0) }
         geometryObservers.removeAll()
         contentTintColor = .secondaryLabelColor
@@ -708,9 +714,9 @@ struct DayPerkDashboardView: View {
     @ObservedObject var model: DayPerkModel
     @ObservedObject private var language = LocalizationManager.shared
     var openSettings: (PreferencePage) -> Void
-    private var panelPalette: AppearancePalette { appearance.palette }
+    private var panelPalette: BrewPalette { appearance.style.palette(custom: appearance.theme) }
     private var dashboardLabelColor: Color {
-        .secondary
+        [.custom, .cyberpunk, .gothic].contains(appearance.style) ? .secondary : .primary.opacity(0.86)
     }
     private var showcaseMode: Bool { model.privacy.isStatisticsShowcaseEnabled }
     private var workStatus: DashboardWorkStatus {
@@ -725,7 +731,7 @@ struct DayPerkDashboardView: View {
             } else {
                 dashboardContent
             }
-        }.fixedSize(horizontal: false, vertical: true)
+        }.padding(.top, appearance.style == .gothic ? 34 : 0).fixedSize(horizontal: false, vertical: true)
             .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["panel-content"] = anchor }
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
 
@@ -734,17 +740,20 @@ struct DayPerkDashboardView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .preferredColorScheme(panelPalette.scheme).tint(panelPalette.color).environment(\.locale, language.currentLocale)
             .environment(\.rewardGoalProgressAccent, panelPalette.color)
-            .buttonStyle(BrewButtonStyle()).toggleStyle(BrewToggleStyle()).modifier(RewardGoalsCelebrationOverlay(controller: model.goals, enabled: !model.access.isDataLocked && !model.privacy.isPrivacyModeEnabled))
+            .buttonStyle(BrewButtonStyle()).toggleStyle(BrewToggleStyle()).modifier(RewardGoalsCelebrationOverlay(controller: model.goals, enabled: !model.access.isDataLocked && !model.privacy.isPrivacyModeEnabled)).modifier(BrewRewardGoalsTheme())
             .background(BrewBackground(appearance: appearance, panel: true))
+            .fontDesign(appearance.style.fontDesign)
+            .overlay(BrewPanelTrim(appearance: appearance, panel: true))
+            .onChange(of: appearance.style) { _, _ in HoverHelpButton.closeActive() }
             .modifier(PaydayBackdrop(started: model.paydayCelebration?.started))
             .overlay {
                 if let celebration = model.clockOutCelebration, !model.access.isDataLocked, !model.privacy.isPrivacyModeEnabled {
-                    ClockOutCelebration(started: celebration.started)
+                    ClockOutCelebration(started: celebration.started, animationStyleID: appearance.style.celebrationAnimations.styleID(for: .clockOut))
                         .allowsHitTesting(false).accessibilityHidden(true)
                 }
                 if let celebration = model.paydayCelebration, !model.access.isDataLocked, !model.privacy.isPrivacyModeEnabled {
                     PaydayCelebrationView(language: language.effectiveLanguageCode, theme: appearance.theme, accent: panelPalette.nsColor,
-                        animationStyleID: PaydayAnimationRenderer.bean.rawValue,
+                        animationStyleID: appearance.style.celebrationAnimations.styleID(for: .payday),
                         didStart: { model.paydayAnimationDidStart(id: celebration.id) },
                         didFinish: { model.endPaydayCelebration(id: celebration.id) })
                         .id(celebration.id).allowsHitTesting(false).accessibilityHidden(true)
@@ -761,7 +770,7 @@ struct DayPerkDashboardView: View {
             }
             .onChange(of: model.access.isDataLocked) { _, locked in if locked { model.endClockOutCelebration() } }
             .onChange(of: showcaseMode) { _, _ in HoverHelpButton.closeActive() }
-            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .clipShape(BrewPanelOutline(style: appearance.style))
             .environment(\.brewPaletteOverride, panelPalette)
     }
 

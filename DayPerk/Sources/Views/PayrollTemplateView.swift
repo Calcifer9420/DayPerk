@@ -83,10 +83,10 @@ struct PayrollTemplateView: View {
             if let error = store.error { Text(error).foregroundStyle(.red).padding() }
         }
         .frame(minWidth: 780, idealWidth: 1000, minHeight: 620, idealHeight: 760)
-        .background { BrewBackground(appearance: appearance) }
+        .background { BrewBackground(appearance: appearance, artwork: .countryRoadNight) }
         .environment(\.colorScheme, appearance.palette.scheme)
-
-
+        .environment(\.brewVisualStyleOverride, appearance.style)
+        .environment(\.brewPaletteOverride, appearance.palette)
         .foregroundStyle(.primary)
         .buttonStyle(BrewButtonStyle()).textFieldStyle(BrewTextFieldStyle()).toggleStyle(BrewToggleStyle())
         .background(InputFocusDismissal()).background(GoalSheetOutsideDismissal())
@@ -311,7 +311,7 @@ struct PayrollTemplateEditor: View {
                     .popover(isPresented: $help) { ScrollView { Text(L10n.text("rules.help")).textSelection(.enabled).padding(20) }.frame(width: 570, height: 460) }
             }.padding(20)
             Form {
-                BrewSection("") {
+                BrewSection {
                     TextField(L10n.text("templates.name"), text: $draft.name)
                     BrewMenuPicker(L10n.text("templates.location"), selection: $draft.locationID) {
                         ForEach(store.library.allLocations.filter { $0.country == draft.region }) { node in Text(store.library.path(node.id)).tag(node.id) }
@@ -324,7 +324,7 @@ struct PayrollTemplateEditor: View {
                         TextField(L10n.text("ui.work_time_zone.150fd218"), text: $draft.policy.timeZone)
                     }
                 }
-                BrewSection("") {
+                BrewSection {
                     HStack {
                         Text(L10n.text("rules.mode"))
                         InfoHelp(text: L10n.text("rules.mode_help")).frame(width: 18, height: 18)
@@ -415,10 +415,10 @@ struct PayrollTemplateEditor: View {
                 Button(L10n.text("templates.save")) { validate(saveChanges: true) }.buttonStyle(BrewButtonStyle(prominent: true))
             }.padding(18)
         }.frame(width: 800, height: 760)
-            .background { BrewBackground(appearance: appearance) }
+            .background { BrewBackground(appearance: appearance, artwork: .countryRoadNight) }
             .environment(\.colorScheme, appearance.palette.scheme)
-
-
+            .environment(\.brewVisualStyleOverride, appearance.style)
+            .environment(\.brewPaletteOverride, appearance.palette)
             .foregroundStyle(.primary)
             .buttonStyle(BrewButtonStyle()).textFieldStyle(BrewTextFieldStyle()).toggleStyle(BrewToggleStyle())
             .background(InputFocusDismissal()).background(GoalSheetOutsideDismissal())
@@ -456,7 +456,7 @@ private struct PayrollLedgerView: View {
         VStack {
             Form {
                 ForEach($entries) { $entry in
-                    BrewSection("") {
+                    BrewSection {
                         HStack {
                             DatePicker(L10n.text("rules.date"), selection: Binding(get: { ChinaHolidayCalendar.date(entry.date) ?? Date() }, set: { entry.date = WorkPlan.dayKey($0, calendar: model.workCalendar) }), displayedComponents: .date)
                             Spacer()

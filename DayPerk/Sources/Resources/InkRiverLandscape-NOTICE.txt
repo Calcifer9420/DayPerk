@@ -1,0 +1,24 @@
+Landscape in the Style of Juran and Yan Wengui
+Artist: Wang Hui (Chinese, 1632–1717)
+Date: 1713
+Medium: Handscroll; ink and color on paper
+Collection: The Metropolitan Museum of Art, 1979.458.2
+Credit: Ex coll.: C. C. Wang Family, Gift of Douglas Dillon, 1979
+
+Object record: https://www.metmuseum.org/art/collection/search/49157
+Original image: https://images.metmuseum.org/CRDImages/as/original/DP204417_CRD.jpg
+Public-domain metadata: https://collectionapi.metmuseum.org/public/collection/v1/objects/49157
+License: Creative Commons CC0 1.0 Universal
+License text: https://creativecommons.org/publicdomain/zero/1.0/
+Museum Open Access policy: https://www.metmuseum.org/policies/image-resources
+
+The Museum marks this work Public Domain and its API reports
+isPublicDomain=true. The Museum's Open Access policy makes eligible images
+available under CC0, including commercial use and redistribution.
+
+The bundled 3891 x 1800 JPEG preserves the source bytes of the Museum's
+selected contiguous river view. DayPerk converts paper color to neutral ink
+transparency at runtime. The trees, rocky bank, distant landscape and small
+boat are elements of the original painting; no separate landscape fragments
+or code-drawn boats are added. The Museum and artist do not endorse DayPerk.
+This reproduction is not original DayPerk artwork.

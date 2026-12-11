@@ -1,0 +1,10 @@
+GothicLeadlightPanel
+Original nonfigurative digital artwork generated for DayPerk with built-in image_gen.imagegen.
+This is a generated illustration, not a historical Gothic stained-glass artifact or museum photograph.
+No third-party reference images were supplied to the generation call.
+The image is not presented as a CC0 or public-domain stock asset; use of generated output follows the applicable generation-service terms.
+No museum or artist endorsement is claimed.
+The full production prompt is retained in GothicLeadlightPanel-Prompt.txt.
+Original generated PNG bytes preserved without retouching or re-encoding.
+Bundled pixels: 1024 x 1536
+SHA256: 8d80222a3708842d68be1fc5aa67640cae7452675a0c90d60433710e17ed044d

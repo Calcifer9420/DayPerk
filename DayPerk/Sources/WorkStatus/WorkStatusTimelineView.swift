@@ -10,12 +10,15 @@ struct WorkStatusTimelineView: View {
     var selectedSegment: UUID? = nil
     var select: ((WorkStatusSegment?) -> Void)? = nil
     @Environment(\.locale) private var locale
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ObservedObject private var appearance = AppearanceSettings.shared
 
     private var focusedStatus: String? { hoveredStatus ?? selectedStatus }
     private var focusedSegment: UUID? { hoveredStatus == nil ? selectedSegment : hoveredSegment }
     private var selected: WorkStatusDefinition? { definitions.first { $0.id == focusedStatus } }
     private var currentSegment: WorkStatusSegment? { timeline.segments.first { $0.id == focusedSegment } }
+    private var treatment: WorkStatusChartTreatment { (styleOverride ?? appearance.style).chartTreatment }
     private func time(_ date: Date) -> String {
         let formatter = DateFormatter(); formatter.locale = locale; formatter.timeZone = calendar.timeZone
         formatter.dateFormat = "HH:mm:ss"
@@ -34,7 +37,7 @@ struct WorkStatusTimelineView: View {
         let offset = CGFloat(Double(width) * segment.start.timeIntervalSince(timeline.interval.start) / timeline.interval.duration)
         let title = definition(segment)?.title ?? ""
         let value = time(segment.start) + " – " + time(segment.end) + ", " + duration(segment.seconds)
-        return WorkStatusChartMaterial(shape: WorkStatusTimelinePiece(), color: color,
+        return WorkStatusChartMaterial(shape: WorkStatusTimelinePiece(treatment: treatment), color: color, treatment: treatment,
             highlighted: focusedStatus == segment.statusID)
             .opacity(highlighted ? 1 : 0.16)
             .frame(width: length, height: focusedStatus == segment.statusID ? 28 : 22).offset(x: offset)
@@ -65,7 +68,7 @@ struct WorkStatusTimelineView: View {
             }.font(.caption).lineLimit(1).frame(height: 22)
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
-                    WorkStatusTimelinePiece().fill(.primary.opacity(0.07))
+                    WorkStatusTimelinePiece(treatment: treatment).fill(.primary.opacity(0.07))
                     ForEach(timeline.segments) { segment in
                         piece(segment, width: geometry.size.width)
                     }

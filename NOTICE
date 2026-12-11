@@ -4,13 +4,109 @@ Original DayPerk code is source-available under PolyForm Strict License 1.0.0.
 This does not replace or restrict the licenses of third-party components.
 
 Third-party acknowledgements:
+- Under the Wave off Kanagawa (ca. 1830–32), Katsushika Hokusai — CC0 1.0 / Public Domain.
+  The Metropolitan Museum of Art, JP1847. Original high-resolution digital reproduction.
+  Source and open-access policy are recorded in Resources/GreatWave-NOTICE.txt and GreatWave-Provenance.json.
+- Fantômas (1915), Juan Gris — CC0 1.0 / Public Domain.
+  Courtesy National Gallery of Art, Washington, 1976.59.1. Original high-resolution digital reproduction.
+  Source and open-access policy are recorded in Resources/CubistStillLife-NOTICE.txt and CubistStillLife-Provenance.json.
+- Country Road in Provence by Night (1890), Vincent van Gogh — Public Domain Mark 1.0 / PD-Art.
+  Google Art Project digital reproduction via Wikimedia Commons; source and
+  exact rendition are recorded in Resources/CountryRoadNight-NOTICE.txt and CountryRoadNight-Provenance.json.
+- Starry Night Over the Rhône (1888), Vincent van Gogh — Public Domain Mark 1.0 / PD-Art.
+  Google Art Project digital reproduction via Wikimedia Commons; source and
+  exact rendition are recorded in Resources/RhoneNight-NOTICE.txt and RhoneNight-Provenance.json.
+- The Starry Night (1889), Vincent van Gogh — Public Domain Mark 1.0 / PD-Art.
+  Digital reproduction by Google Art Project, via Wikimedia Commons.
+  Source, status evidence and the bundled rendition are recorded in
+  Resources/StarryNight-NOTICE.txt and StarryNight-Provenance.json.
+- PostImpressionCloud, PostImpressionSun and PostImpressionMoon — original AI-generated impasto UI illustrations.
+  Independently created for DayPerk with built-in image_gen.imagegen from text prompts,
+  without external reference images. Original generated PNG bytes are preserved.
+  Use is governed by the applicable OpenAI service terms, https://openai.com/policies/terms-of-use/.
+  No Public Domain, CC0, exclusive copyright or third-party copyright/trademark-clearance claim is made.
+  Generation identifiers, checksums and complete prompts are recorded in the corresponding
+  Resources/PostImpressionCloud, PostImpressionSun and PostImpressionMoon NOTICE, Prompt and Provenance files.
+- Autumn Mountains, Dong Qichang — Public Domain / CC0 1.0.
+  The Metropolitan Museum of Art, 1989.363.101. Source, original dimensions and
+  checksum: Resources/InkAutumnMountains-NOTICE.txt and InkAutumnMountains-Provenance.json.
+- Landscape in the Style of Juran and Yan Wengui (1713), Wang Hui — Public Domain / CC0 1.0.
+  The Metropolitan Museum of Art, 1979.458.2. Source, original dimensions and
+  checksum: Resources/InkRiverLandscape-NOTICE.txt and InkRiverLandscape-Provenance.json.
+  Original JPEG bytes are preserved; native rendering removes paper color and
+  adapts each contiguous composition without adding painted objects.
+- Seated Harlequin (circa 1920), Juan Gris — Public Domain Mark 1.0 / PD-Art.
+  Minneapolis Institute of Art, 58.33. Source and status: Resources/CubistHarlequin-NOTICE.txt and CubistHarlequin-Provenance.json.
+- Fish and water weeds, Ming dynasty — Smithsonian CC0 1.0 / Public Domain.
+  National Museum of Asian Art, F1911.226. Source and exact rendition:
+  Resources/InkFishWater-NOTICE.txt and InkFishWater-Provenance.json.
+- GothicLeadlightPanel, GothicLeadlightSecondary and GothicLeadlightTertiary — original generated digital illustrations.
+  Generated for DayPerk with the built-in image generator, without external reference images.
+  These are not historical artifacts, museum photographs, public-domain scans or CC0 stock assets.
+  Use is governed by the applicable generation-service terms. Source records and prompts:
+  Resources/GothicLeadlightPanel-Provenance.json, GothicLeadlightSecondary-Provenance.json
+  and GothicLeadlightTertiary-Provenance.json, with their corresponding NOTICE and Prompt files.
+- ArtDecoFans, ArtDecoPalmettes and ArtDecoInlays — original generated digital illustrations.
+  Created for DayPerk from text prompts without third-party image input.
+  Use is governed by OpenAI Terms of Use, https://openai.com/policies/terms-of-use/;
+  these are not third-party Public Domain or CC0 images. See the corresponding
+  Resources/ArtDecoFans, ArtDecoPalmettes and ArtDecoInlays NOTICE and Provenance files.
+- The Pleasures of Fishes (1291), Zhou Dongqing — CC0 / Public Domain.
+  The Metropolitan Museum of Art, 47.18.10. From the Collection of A. W. Bahr,
+  Purchase, Fletcher Fund, 1947. The original official fish-and-shrimp detail is preserved.
+  Source, exact image URL and checksums: Resources/InkFishShrimp-NOTICE.txt
+  and InkFishShrimp-Provenance.json.
+- South Wind, Clear Sky and Lake Misaka, Hokusai — CC0 1.0.
+  Cleveland Museum of Art. Source, dimensions and checksums:
+  Resources/FujiClearMorning-NOTICE.txt and FujiLakeMisaka-NOTICE.txt.
+- Hand-painted flower meadow and lavender field, heartpunch! — CC0 1.0 Universal.
+  Original PNG members from Hand Painted Nature Backgrounds. Demo UI and characters excluded.
+  Resources/AnimeMeadow-NOTICE.txt and AnimeLavender-NOTICE.txt.
+- AnimeSkyFields and AnimeLakeDusk — original AI-generated background illustrations.
+  Created for DayPerk with the built-in image_gen tool from text prompts,
+  without external reference images. Original generated PNG bytes are preserved.
+  Use is governed by the applicable OpenAI service terms, https://openai.com/policies/terms-of-use/.
+  No Public Domain, CC0, exclusive copyright or third-party clearance claim is made.
+  Complete prompts, generation identifiers and checksums are recorded in the
+  corresponding Resources/AnimeSkyFields and AnimeLakeDusk NOTICE, Prompt and Provenance files.
+- Glass and Checkerboard (c. 1917), Juan Gris — CC0 1.0 / Public Domain.
+  Courtesy National Gallery of Art, Washington, 2017.122.1.
+  Source and status: Resources/CubistCheckerboard-NOTICE.txt and CubistCheckerboard-Provenance.json.
+- WesternFrontierTown, WesternDesertTrail and WesternShowdown — original generated digital scenes.
+  Generated for DayPerk using the built-in image generator to evoke classic American Western cinema.
+  These are not actual movie frames, historical photographs, Public Domain scans or CC0 stock assets.
+  Use is governed by the applicable generation-service terms,
+  https://openai.com/policies/terms-of-use/.
+  Original generated images, prompts and source records are retained in the corresponding
+  Resources/WesternFrontierTown, WesternDesertTrail and WesternShowdown NOTICE,
+  Prompt and Provenance files. No film studio, artist or museum endorsement is implied.
+- Examples of Chinese Ornament, Plates XXVI and XXVIII (1867), Owen Jones — Public Domain / PD-Art.
+  Printed blue-and-white bottle decoration illustrations; not assigned to a Chinese dynasty.
+  Source and status: Resources/ChinesePorcelainPattern and ChinesePorcelainBirds NOTICE
+  and Provenance files. Original PNG bytes are preserved; floral and bird motifs are extracted at runtime.
+- ChinesePorcelainRiver — original generated digital illustration.
+  Created for DayPerk with the built-in image generator; not a historical ceramic object,
+  a Public Domain scan or a CC0 museum reproduction. Use is governed by the applicable
+  generation-service terms, https://openai.com/policies/terms-of-use/.
+  Original PNG bytes, full prompt and source record are included in the corresponding
+  Resources/ChinesePorcelainRiver NOTICE, Prompt and Provenance files.
+- Porcelain crackle geometry and glaze lighting are implemented natively in DayPerk.
+  Algorithm reference: darkfrei/brittle-craquelure-lua, MIT License,
+  https://github.com/darkfrei/brittle-craquelure-lua/tree/d50782a7d6e8da02109acb84cfd20b68f1a56238.
+  Material reference: the blue-white glaze renderer in zhgarylu/claude-video, MIT License,
+  https://github.com/zhgarylu/claude-video/blob/6e522da231d066d066ff44aee955b2dc1de1ad5a/styles/blue-white/demo/engine/glaze.js.
+  DayPerk independently implements its geometry and drawing; it does not bundle either renderer or solver.
+- Vintage Persian Floral Frame, GDJ — CC0 1.0.
+  Source and status: Resources/PersianFloral-NOTICE.txt and PersianFloral-Provenance.json.
+- Simple paisley, Aliraeisdanaei (2024) — CC0 1.0.
+  Original and clipping derivative: Resources/PersianBoteh-Original.svg and PersianBoteh-Mask.svg.
+  Source and status: Resources/PersianBoteh-NOTICE.txt and PersianBoteh-Provenance.json.
 - domzilla/Caffeine — MIT License.
   The full copyright and license text is included in
   DayPerk/Sources/Resources/Caffeine-LICENSE.txt.
 - NateScarlet/holiday-cn — MIT License, Copyright (c) 2019 NateScarlet.
   License: DayPerk/Sources/Resources/HolidayPlans-LICENSE.txt.
   Government source links remain in each calendar JSON papers field.
-
 
 - Public-holiday reference calendars — official open data and independently
   compiled statutory date facts for the app's supported regions and years.

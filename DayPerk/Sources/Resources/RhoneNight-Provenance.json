@@ -1,0 +1,24 @@
+{
+  "title": "Starry Night Over the Rhône (La Nuit étoilée)",
+  "creator": "Vincent van Gogh",
+  "date": "1888",
+  "collection": "Musée d'Orsay, RF 1975 19",
+  "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project_2.jpg",
+  "artworkRecord": "https://www.musee-orsay.fr/en/artworks/la-nuit-etoilee-78696",
+  "digitization": "Google Art Project / Google Cultural Institute",
+  "license": "Public Domain Mark 1.0; PD-Art; PD-old-100-expired",
+  "fileLicenseEvidence": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project_2.jpg#Licensing",
+  "licenseEvidence": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "bundledPixels": [
+    3840,
+    2967
+  ],
+  "sourcePixels": [
+    4331,
+    3346
+  ],
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project_2.jpg/3840px-Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project_2.jpg",
+  "bytes": 4854634,
+  "sha256": "4a3e7dc41c82f04e8f46eb8b0fefb6da0c91683551e29cb54b2ab973e17f9e03",
+  "presentation": "Unchanged 3840px digital reproduction from the specified Commons file. The bundled JPEG was not recolored, sharpened, or cropped."
+}

@@ -227,11 +227,34 @@ When cancelling, choose immediate forfeiture, transfer to a concurrent goal, or 
 
 ## V. Appearance and language
 
-### 1. Custom appearance
+### 1. Twelve complete styles
 
-Choose theme colors and separate image backgrounds for the menu panel and settings window. Settings pages and tabs keep your edits and scroll position.
+Ink Painting, Blue-and-white Porcelain, Ukiyo-e, Anime, Post-Impressionism, Gothic Stained Glass, Bauhaus, Art Deco, Western, Cyberpunk, Cubism, and Persian Ornament. Each style brings coordinated colors, backgrounds, controls, and panel details. Try interactive controls and goal states in the preview before applying a style. Progress bars, checkbox feedback, and celebrations adapt to the selected style.
 
-### 2. Language, currency, and time zone
+<p align="center"><img src="docs/images/en/style-gallery.png" width="900" alt="The native appearance settings page with all twelve built-in styles"></p>
+
+<table>
+<tr><th>Ink Painting</th><th>Blue-and-white Porcelain</th><th>Ukiyo-e</th></tr>
+<tr><td><img src="docs/images/en/style-ink-panel.png" width="320" alt="Ink Painting main panel"></td><td><img src="docs/images/en/style-porcelain-panel.png" width="320" alt="Blue-and-white Porcelain main panel"></td><td><img src="docs/images/en/style-ukiyoe-panel.png" width="320" alt="Ukiyo-e main panel"></td></tr>
+<tr><th>Anime</th><th>Post-Impressionism</th><th>Gothic Stained Glass</th></tr>
+<tr><td><img src="docs/images/en/style-anime-panel.png" width="320" alt="Anime main panel"></td><td><img src="docs/images/en/style-vanGogh-panel.png" width="320" alt="Post-Impressionism main panel"></td><td><img src="docs/images/en/style-gothic-panel.png" width="320" alt="Gothic Stained Glass main panel"></td></tr>
+<tr><th width="33%">Bauhaus</th><th width="33%">Art Deco</th><th width="33%">Western</th></tr>
+<tr><td><img src="docs/images/en/style-bauhaus-panel.png" width="320" alt="Bauhaus main panel"></td><td><img src="docs/images/en/style-artDeco-panel.png" width="320" alt="Art Deco main panel"></td><td><img src="docs/images/en/style-diner-panel.png" width="320" alt="Western main panel"></td></tr>
+<tr><th>Cyberpunk</th><th>Cubism</th><th>Persian Ornament</th></tr>
+<tr><td><img src="docs/images/en/style-cyberpunk-panel.png" width="320" alt="Cyberpunk main panel"></td><td><img src="docs/images/en/style-artNouveau-panel.png" width="320" alt="Cubism main panel"></td><td><img src="docs/images/en/style-persian-panel.png" width="320" alt="Persian Ornament main panel"></td></tr>
+</table>
+
+### 2. Custom appearance
+
+Style presets manage colors and backgrounds together. Switching back to Custom restores your previous colors and images. You can also choose image backgrounds for the menu panel and settings window.
+
+Settings pages and tabs keep your edits and scroll position when you switch between them.
+
+<p align="center"><img src="docs/images/en/appearance.png" width="900" alt="Appearance settings with style presets and custom options"></p>
+
+Artwork and asset sources, permissions, and original-file checksums are listed in [NOTICE](NOTICE). Original generated images retain their prompts and provenance records and follow the applicable generation-service terms; they are not presented as historical artwork, film frames, or CC0 stock assets.
+
+### 3. Language, currency, and time zone
 
 English is the default, with Simplified Chinese, Traditional Chinese, Japanese, Korean, German, and French also available. Display currency and work time zone can be selected independently.
 

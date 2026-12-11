@@ -1,0 +1,10 @@
+Flower Meadow — Day
+Creator: heartpunch!
+Pack: Hand Painted Nature Backgrounds
+Source: https://heartpunchstudio.itch.io/hand-painted-nature-backgrounds-pack
+Official archive: Hand Painted Nature Backgrounds.zip
+Member: Hand Painted Nature Backgrounds/flowermeadow_day.png
+License: CC0 1.0 Universal
+Legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+The creator declares that the backgrounds are hand-painted and no generative AI was used. Noncommercial and commercial reuse and redistribution are permitted. Credit is not required; creator identification is retained here. The demonstration character sprites and UI are not included.
+The bundled PNG preserves the original archive-member bytes without recoloring, resizing or cropping.

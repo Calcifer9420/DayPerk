@@ -1439,7 +1439,39 @@
 "dashboard.showcase_help" = "Partager uniquement l’écart du jour dans le panneau flottant. La paie et les heures restent masquées ; l’écart l’est aussi si la valeur du temps ne dépasse pas 10 % du revenu attendu.";
 
 
+"style.title" = "Style visuel";
+"style.preset.title" = "Thèmes de l’app";
+"style.active" = "Style prédéfini";
+"style.scope" = "Choisissez un style pour les couleurs, le fond et la forme des commandes.";
+"style.custom_only" = "Passez en apparence personnalisée avant d’importer une image.";
+"style.selected" = "Sélectionné";
+"style.custom.title" = "Personnalisé";
+"style.custom.detail" = "Vos couleurs et votre fond";
+"style.cyberpunk.title" = "Ville cyberpunk";
+"style.cyberpunk.detail" = "Néons · angles biseautés";
+"style.monet.title" = "Postimpressionnisme";
+"style.monet.detail" = "Nuit étoilée · Chemin nocturne · Cadres translucides";
+"style.ink.title" = "Peinture à l’encre";
+"style.ink.detail" = "Montagnes à l’encre · Eaux brumeuses · Commandes papier";
+"style.gothic.title" = "Vitraux gothiques";
+"style.gothic.detail" = "Arcs brisés · Lumière colorée · Interrupteurs précieux";
+"style.ukiyoe.title" = "Vagues ukiyo-e";
+"style.ukiyoe.detail" = "Œuvre de Hokusai · Bleu de Prusse · Papier gravé";
+"style.anime.title" = "Croquis manga";
+"style.anime.detail" = "Rive ensoleillée · Canal au crépuscule · Commandes aérées";
+"style.artDeco.title" = "Art déco";
+"style.artDeco.detail" = "Marqueterie en losanges · Laiton · Commandes à gradins";
+"style.bauhaus.title" = "Bauhaus";
+"style.bauhaus.detail" = "Rouge, jaune, bleu · Cercle, carré, triangle";
+"style.porcelain.title" = "Porcelaine bleu et blanc";
+"style.porcelain.detail" = "Émail blanc · Fines craquelures · Rinceaux bleu pâle";
+"style.diner.title" = "Western";
+"style.diner.detail" = "Cinéma western · Plaques de cuir · Fins liserés de laiton";
 
+"style.artNouveau.title" = "Cubisme";
+"style.artNouveau.detail" = "Nature morte · Plans collés · Cadres ocre";
+"style.persian.title" = "Motifs persans";
+"style.persian.detail" = "Bordure de tapis · Motifs boteh · Émail";
 
 "correction.work_time_tab" = "Heures et horaires";
 
@@ -1447,6 +1479,15 @@
 
 "correction.records_help" = "Corrigez les heures enregistrées et les anciens horaires, ou ajoutez les revenus et retenues de vos fiches de paie. Les revenus passés nécessitent une authentification.";
 
+"style.preview" = "Aperçu du thème";
+"style.preview.title" = "Aperçu de %@";
+"style.preview.description" = "Découvrez le rendu avec des données de démonstration. Votre apparence actuelle et vos données personnelles restent inchangées.";
+"style.preview.sample" = "Données de démonstration";
+"style.preview.window" = "Fenêtre de l’app";
+"style.preview.panel" = "Panneau de la barre des menus";
+"style.preview.previous" = "Thème précédent";
+"style.preview.next" = "Thème suivant";
+"style.preview.close" = "Fermer l’aperçu";
 "settings.categories" = "Catégories de réglages";
 "settings.category.appearance" = "Langue et apparence";
 "settings.category.menu_bar" = "Barre des menus";
@@ -1546,6 +1587,45 @@
 "shortcut.drag_reorder" = "Glisser pour réordonner les raccourcis";
 "shortcut.reordered" = "Ordre modifié. Enregistrez pour appliquer.";
 
+"style.preview.highlight.custom.material" = "Votre fond";
+"style.preview.highlight.custom.controls" = "Couleurs au choix";
+"style.preview.highlight.custom.charts" = "Graphiques épurés";
+"style.preview.highlight.cyberpunk.material" = "Panneaux sombres";
+"style.preview.highlight.cyberpunk.controls" = "Angles néon";
+"style.preview.highlight.cyberpunk.charts" = "Contours lumineux";
+"style.preview.highlight.monet.material" = "Touches étoilées";
+"style.preview.highlight.monet.controls" = "Nuages de jour et de nuit";
+"style.preview.highlight.monet.charts" = "Anneaux peints";
+"style.preview.highlight.ink.material" = "Fibres de papier de riz";
+"style.preview.highlight.ink.controls" = "Ondes d’encre";
+"style.preview.highlight.ink.charts" = "Lavis au pinceau";
+"style.preview.highlight.gothic.material" = "Texture de vitrail";
+"style.preview.highlight.gothic.controls" = "Soleil et clair de lune";
+"style.preview.highlight.gothic.charts" = "Cloisons de plomb";
+"style.preview.highlight.ukiyoe.material" = "Grain de parchemin";
+"style.preview.highlight.ukiyoe.controls" = "Éventail pliant";
+"style.preview.highlight.ukiyoe.charts" = "Vagues gravées";
+"style.preview.highlight.anime.material" = "Ciel et crépuscule";
+"style.preview.highlight.anime.controls" = "Moulin tournant";
+"style.preview.highlight.anime.charts" = "Aplats cernés";
+"style.preview.highlight.artDeco.material" = "Laque et or";
+"style.preview.highlight.artDeco.controls" = "Bascule métal · Reflet au survol";
+"style.preview.highlight.artDeco.charts" = "Anneaux à degrés";
+"style.preview.highlight.bauhaus.material" = "Papier mat";
+"style.preview.highlight.bauhaus.controls" = "Curseur aux couleurs primaires";
+"style.preview.highlight.bauhaus.charts" = "Segments géométriques";
+"style.preview.highlight.porcelain.material" = "Émail doux";
+"style.preview.highlight.porcelain.controls" = "Pierres de go noires et blanches";
+"style.preview.highlight.porcelain.charts" = "Craquelures bleues";
+"style.preview.highlight.diner.material" = "Grain de cuir fin";
+"style.preview.highlight.diner.controls" = "Boucle en laiton";
+"style.preview.highlight.diner.charts" = "Rainures cousues";
+"style.preview.highlight.artNouveau.material" = "Papier collé";
+"style.preview.highlight.artNouveau.controls" = "Plans décalés";
+"style.preview.highlight.artNouveau.charts" = "Facettes décalées";
+"style.preview.highlight.persian.material" = "Tissage de soie";
+"style.preview.highlight.persian.controls" = "Lampe à huile lumineuse";
+"style.preview.highlight.persian.charts" = "Motifs en losange";
 
 "shortcut.expand" = "Développer le raccourci";
 "shortcut.collapse" = "Réduire le raccourci";
@@ -1595,347 +1675,179 @@
 "The fourth day of Lunar New Year" = "Quatrième jour du Nouvel An lunaire";
 
 "goals.title" = "Objectifs de récompense";
-
 "goals.help" = "Les objectifs cumulent les soldes de valeur du temps clôturés après la fin du travail, depuis la date choisie. Les contrôles quotidiens, hebdomadaires et mensuels ne remettent jamais la progression à zéro. La réussite et le montant atteint restent figés. Le nom et la récompense sont modifiables ; un redémarrage explicite lance un nouveau calcul.";
-
 "goals.introduction" = "Épargnez de la valeur du temps pour une récompense. Gains et pertes sont pris en compte.";
-
 "goals.add" = "Nouvel objectif";
-
 "goals.empty.title" = "Prévoyez une petite récompense";
-
 "goals.empty.body" = "Choisissez une récompense et un montant cible pour commencer.";
-
 "goals.edit" = "Modifier l’objectif";
-
 "goals.name" = "Nom de l’objectif";
-
 "goals.reward" = "Votre récompense";
-
 "goals.target" = "Montant cible";
-
 "goals.start" = "Date de début";
-
 "goals.save" = "Enregistrer";
-
 "goals.cancel" = "Annuler";
-
 "goals.delete" = "Supprimer définitivement";
-
 "goals.delete.title" = "Supprimer définitivement cet objectif et ses données ?";
-
 "goals.priority" = "Priorité %@";
-
 "goals.move.up" = "Monter";
-
 "goals.move.down" = "Descendre";
-
 "goals.allocation.title" = "Répartition";
-
 "goals.allocation.edit" = "Ajuster la répartition";
-
 "goals.allocation.weighted" = "Par pourcentage";
-
 "goals.allocation.priority" = "Par priorité";
-
 "goals.allocation.weighted.help" = "Les objectifs actifs d’une même devise se partagent les gains et pertes par pas de 1 %, pour un total de 100 %. Les changements prennent effet au jour choisi sans modifier les dates antérieures.";
-
-"goals.allocation.priority.help" = "Financez l’objectif du haut avant ceux du dessous. Maintenez la poignée pour changer la priorité. Le nouvel ordre ne concerne que les répartitions futures.";
-
-"goals.check.title" = "Fréquence";
-
-"goals.check.continuous" = "Chaque jour";
-
-"goals.check.daily" = "Chaque jour";
-
-"goals.check.clockOut" = "Chaque jour";
-
-"goals.check.weekly" = "Chaque semaine";
-
-"goals.check.monthly" = "Chaque mois";
-
-"goals.check.deadline" = "Chaque jour";
-
-"goals.check.help" = "Seuls les gains et pertes clôturés après la fin du travail comptent. La réussite est vérifiée après clôture, chaque jour, semaine ou mois. Les objectifs non atteints continuent de cumuler entre les périodes. Après réussite, l’état et le montant restent figés.";
-
-"goals.deadline.use" = "Définir une échéance";
-
-"goals.deadline" = "Échéance";
-
-"goals.deadline.label" = "Jusqu’au %@";
-
-"goals.deadline.waiting" = "L’échéance est passée. Prolongez ou recommencez.";
-
-"goals.deadline.decide" = "Choisir la suite";
-
-"goals.deadline.explanation" = "La prolongation crée un objectif actif avec la date de début d’origine et lui transfère le solde actuellement disponible. L’enregistrement de l’échéance d’origine et son montant sont conservés.";
-
-"goals.deadline.new" = "Nouvelle échéance";
-
-"goals.extend" = "Prolonger";
-
-"goals.restart" = "Réessayer";
-
-"goals.negative" = "Autoriser < 0 %";
-
-"goals.notifications" = "Notifier si atteint";
-
-"goals.panel.show" = "Afficher l’objectif dans le panneau";
-
-"goals.panel.help" = "Le panneau affiche le premier objectif actif. Les autres objectifs et l’historique sont accessibles sur cette page.";
-
-"goals.progress.loss" = "Les pertes clôturées réduisent la progression avant réussite. De nouveaux enregistrements ne font pas reculer un objectif atteint.";
-
-"goals.progress.gain" = "Avant réussite, les gains clôturés augmentent la progression et les pertes ultérieures peuvent la réduire. La progression atteinte reste figée.";
-
-"goals.state.active" = "En cours";
-
-"goals.state.awaitingDecision" = "Non atteint";
-
-"goals.state.completed" = "Atteint";
-
-"goals.error.invalid" = "Saisissez un nom, un montant et des dates valides.";
-
-"goals.error.percent" = "Saisissez des pourcentages entiers de 1 % à 100 %, pour un total de 100 %.";
-
-"goals.error.missing" = "Cet objectif n’existe plus.";
-
-"goals.error.completed_edit" = "Seuls le nom et la récompense d’un objectif historique peuvent être modifiés. Le montant et les paramètres de suivi sont verrouillés. Choisissez Réessayer pour un nouvel objectif.";
-
-"goals.error.notification_denied" = "Les notifications ne sont pas autorisées. Activez-les dans Réglages Système macOS > Notifications.";
-
-"goals.error.save" = "Impossible d’enregistrer l’objectif. Réessayez.";
-
-"goals.notification.title" = "Objectif de récompense atteint";
-
-"goals.notification.body" = "%@ est atteint. Votre récompense : %@";
-
-
-
-
-
-"goals.error.notification_failed" = "Votre objectif est atteint, mais la notification système n’a pas pu être envoyée. Vous pouvez toujours consulter votre récompense dans l’app.";
-
-"goals.panel.toggle" = "Afficher dans le panneau";
-
-"goals.card.more" = "Actions de l’objectif";
-
-"goals.period.title" = "Période";
-
-"goals.period.ongoing" = "Sans fin";
-
-"goals.period.fixed" = "Échéance";
-
-"goals.period.range" = "%@ — %@";
-
-"goals.period.from" = "Depuis %@";
-
-"goals.allocation.share" = "Répartition";
-
-"goals.negative.help" = "Si cette option est désactivée, l’affichage ne descend pas sous 0 %. Les pertes restent enregistrées et les gains futurs les compensent d’abord. Activez-la pour afficher une progression négative.";
-
-"goals.notifications.help" = "L’activation demande l’autorisation macOS et envoie une notification système à la réussite. L’affichage des bannières dépend des Réglages Système.";
-
-"goals.allocation.active_count" = "%@ objectifs actifs";
-
-"goals.allocation.unavailable" = "Aucun objectif actif";
-
-"goals.allocation.priority.rank" = "Ordre";
-
-"goals.allocation.total" = "Répartition totale";
-
-"goals.deadline.actions" = "Options à l’échéance";
-
-"goals.period.start_label" = "Date de début";
-
-"goals.period.range_label" = "Période";
-
-"goals.restart.confirm_title" = "Réessayer cet objectif ?";
-
-"goals.restart.confirm_help" = "Un nouvel objectif commence son cumul à la journée de travail actuelle. L’ancien enregistrement et son solde sont conservés sans être repris dans le nouvel objectif.";
-
-"goals.delete.help" = "Cet objectif et ses données seront supprimés définitivement, sans archive dans une autre catégorie ni présence dans les prochains exports. Vous pouvez d’abord transférer le solde courant ; tout solde non transféré sera abandonné. Cette opération est irréversible.";
-
-"goals.delete.balance" = "Montant cumulé";
-
-"goals.delete.transfer" = "Transférer le montant cumulé, pertes comprises";
-
-"goals.delete.transfer_help" = "Les montants positifs et négatifs sont transférés tels qu’affichés. Un montant négatif devient une perte cumulée de l’objectif destinataire. La réussite est vérifiée immédiatement, sans attendre le prochain contrôle.";
-
-"goals.delete.target" = "Objectif destinataire";
-
-"goals.delete.choose_target" = "Choisir un objectif destinataire";
-
-"goals.delete.target_required" = "Choisissez un objectif actif de la même devise.";
-
 "goals.allocation.effective.frozen" = "Les cumuls des anciennes versions et les ajustements manuels sont conservés. Seuls les montants nouvellement clôturés aujourd’hui sont redistribués.";
-
-"goals.import.title" = "Importer le cumul d’autres objectifs";
-
-"goals.import.help" = "Choisissez des objectifs non atteints de la même devise dont le cumul est non nul. À l’enregistrement, leurs montants, pertes comprises, sont importés ici et remis à zéro à la source. Les objectifs sources sont conservés, et l’atteinte est vérifiée immédiatement. Confirmer prépare seulement la sélection ; annuler l’édition ne transfère rien.";
-
-"goals.import.selected" = "%@ sélectionnés";
-
-"goals.import.save" = "Enregistrer et importer";
-
-"goals.import.empty" = "Aucun objectif compatible dans cette devise";
-
-"goals.import.total" = "Montant net à importer";
-
-"goals.import.after" = "Cumul après enregistrement";
-
-"goals.import.confirm" = "Confirmer la sélection";
-
-"goals.allocation.effective.title" = "Prise d’effet";
-
-"goals.allocation.effective.help" = "Avant le bilan, les changements s’appliquent à aujourd’hui. Si la journée est déjà clôturée, choisissez de refaire sa répartition ou de la conserver et de commencer demain. Les dates antérieures restent inchangées. Les objectifs atteints et les montants importés manuellement sont exclus.";
-
-"goals.allocation.effective.settled" = "Aujourd’hui clôturé · %@";
-
-"goals.allocation.effective.today" = "Dès aujourd’hui · %@";
-
-"goals.allocation.effective.reallocate" = "Redistribuer aujourd’hui";
-
-"goals.allocation.effective.tomorrow" = "Conserver aujourd’hui, dès demain";
-
-"goals.allocation.effective.required" = "Choisissez de redistribuer aujourd’hui ou de commencer demain.";
-
-"goals.import.target_changed" = "Le statut de l’objectif a changé. L’importation prévue a été annulée. Vérifiez l’objectif avant d’enregistrer.";
-
-"goals.state.failed" = "Non atteint";
-
-"goals.history.empty.completed" = "Aucun objectif atteint";
-
-"goals.history.empty.failed" = "Aucun objectif non atteint";
-
-"goals.history.failed_amount" = "Cumul à l’échéance";
-
-"goals.history.transferable" = "Solde transférable";
-
-"goals.history.target_amount" = "Montant cible %@";
-
-"goals.history.extended" = "Prolongé";
-
-"goals.transfer.action" = "Transférer le solde";
-
-"goals.transfer.title" = "Transférer le solde restant";
-
-"goals.transfer.help" = "L’objectif et son montant de fin restent conservés ; le solde courant devient nul. Le destinataire doit être actif, utiliser la même devise et rester sous son montant cible. Un objectif annulé doit être dans son délai de conservation et partager une période de suivi avec le destinataire. Les objectifs non atteints peuvent transférer entre périodes. Les soldes négatifs gardent leur signe et la réussite est vérifiée immédiatement.";
-
-"goals.transfer.empty" = "Aucun objectif actif de cette devise ne peut recevoir le solde";
-
-"goals.transfer.after" = "Cumul après réception";
-
-"goals.transfer.confirm" = "Confirmer le transfert";
-
-"goals.history.completed" = "Atteint";
-
-"goals.state.cancelled" = "Annulé";
-
-"goals.history.empty.cancelled" = "Aucun objectif annulé";
-
-"goals.history.ended_amount" = "Cumul à la clôture";
-
-"goals.history.reason" = "Motif de fin";
-
-"goals.history.reason.deadline" = "Échéance";
-
-"goals.cancel_goal.action" = "Annuler l’objectif";
-
-"goals.cancel_goal.title" = "Annuler cet objectif ?";
-
-"goals.cancel_goal.help" = "L’annulation arrête le cumul et conserve l’historique ainsi que le montant de fin. Annulez le solde maintenant, transférez-le vers une période commune ou conservez-le 7 jours ou 1 mois. Fermer abandonne cette opération.";
-
-"goals.cancel_goal.confirm" = "Confirmer l’annulation";
-
+"goals.allocation.priority.help" = "Financez l’objectif du haut avant ceux du dessous. Maintenez la poignée pour changer la priorité. Le nouvel ordre ne concerne que les répartitions futures.";
+"goals.check.title" = "Fréquence";
+"goals.check.continuous" = "Chaque jour";
+"goals.check.daily" = "Chaque jour";
+"goals.check.clockOut" = "Chaque jour";
+"goals.check.weekly" = "Chaque semaine";
+"goals.check.monthly" = "Chaque mois";
+"goals.check.deadline" = "Chaque jour";
+"goals.check.help" = "Seuls les gains et pertes clôturés après la fin du travail comptent. La réussite est vérifiée après clôture, chaque jour, semaine ou mois. Les objectifs non atteints continuent de cumuler entre les périodes. Après réussite, l’état et le montant restent figés.";
+"goals.deadline.use" = "Définir une échéance";
+"goals.deadline" = "Échéance";
+"goals.deadline.label" = "Jusqu’au %@";
+"goals.deadline.waiting" = "L’échéance est passée. Prolongez ou recommencez.";
+"goals.deadline.decide" = "Choisir la suite";
+"goals.deadline.explanation" = "La prolongation crée un objectif actif avec la date de début d’origine et lui transfère le solde actuellement disponible. L’enregistrement de l’échéance d’origine et son montant sont conservés.";
+"goals.deadline.new" = "Nouvelle échéance";
+"goals.extend" = "Prolonger";
+"goals.restart" = "Réessayer";
+"goals.negative" = "Autoriser < 0 %";
+"goals.notifications" = "Notifier si atteint";
+"goals.panel.show" = "Afficher l’objectif dans le panneau";
+"goals.panel.help" = "Le panneau affiche le premier objectif actif. Les autres objectifs et l’historique sont accessibles sur cette page.";
+"goals.progress.loss" = "Les pertes clôturées réduisent la progression avant réussite. De nouveaux enregistrements ne font pas reculer un objectif atteint.";
+"goals.progress.gain" = "Avant réussite, les gains clôturés augmentent la progression et les pertes ultérieures peuvent la réduire. La progression atteinte reste figée.";
+"goals.state.active" = "En cours";
+"goals.state.awaitingDecision" = "Non atteint";
+"goals.state.completed" = "Atteint";
+"goals.error.invalid" = "Saisissez un nom, un montant et des dates valides.";
+"goals.error.percent" = "Saisissez des pourcentages entiers de 1 % à 100 %, pour un total de 100 %.";
+"goals.error.missing" = "Cet objectif n’existe plus.";
+"goals.error.completed_edit" = "Seuls le nom et la récompense d’un objectif historique peuvent être modifiés. Le montant et les paramètres de suivi sont verrouillés. Choisissez Réessayer pour un nouvel objectif.";
+"goals.error.notification_denied" = "Les notifications ne sont pas autorisées. Activez-les dans Réglages Système macOS > Notifications.";
+"goals.error.save" = "Impossible d’enregistrer l’objectif. Réessayez.";
+"goals.notification.title" = "Objectif de récompense atteint";
+"goals.notification.body" = "%@ est atteint. Votre récompense : %@";
+"goals.preview.coffee" = "Le vêtement qui me plaît";
+"goals.preview.reward" = "M’offrir un nouveau vêtement";
+"goals.preview.weekend" = "Le jeu de ma liste d’envies";
+"goals.preview.trip" = "M’offrir le jeu qui me fait envie";
+"goals.error.notification_failed" = "Votre objectif est atteint, mais la notification système n’a pas pu être envoyée. Vous pouvez toujours consulter votre récompense dans l’app.";
+"goals.panel.toggle" = "Afficher dans le panneau";
+"goals.card.more" = "Actions de l’objectif";
+"goals.period.title" = "Période";
+"goals.period.ongoing" = "Sans fin";
+"goals.period.fixed" = "Échéance";
+"goals.period.range" = "%@ — %@";
+"goals.period.from" = "Depuis %@";
+"goals.allocation.share" = "Répartition";
+"goals.negative.help" = "Si cette option est désactivée, l’affichage ne descend pas sous 0 %. Les pertes restent enregistrées et les gains futurs les compensent d’abord. Activez-la pour afficher une progression négative.";
+"goals.notifications.help" = "L’activation demande l’autorisation macOS et envoie une notification système à la réussite. L’affichage des bannières dépend des Réglages Système.";
+"goals.allocation.active_count" = "%@ objectifs actifs";
+"goals.allocation.unavailable" = "Aucun objectif actif";
+"goals.allocation.priority.rank" = "Ordre";
+"goals.allocation.total" = "Répartition totale";
+"goals.deadline.actions" = "Options à l’échéance";
+"goals.period.start_label" = "Date de début";
+"goals.period.range_label" = "Période";
+"goals.preview.book" = "Un repas entre amis";
+"goals.preview.reading" = "Partager un bon repas avec mes amis";
+"goals.restart.confirm_title" = "Réessayer cet objectif ?";
+"goals.restart.confirm_help" = "Un nouvel objectif commence son cumul à la journée de travail actuelle. L’ancien enregistrement et son solde sont conservés sans être repris dans le nouvel objectif.";
+"goals.delete.help" = "Cet objectif et ses données seront supprimés définitivement, sans archive dans une autre catégorie ni présence dans les prochains exports. Vous pouvez d’abord transférer le solde courant ; tout solde non transféré sera abandonné. Cette opération est irréversible.";
+"goals.delete.balance" = "Montant cumulé";
+"goals.delete.transfer" = "Transférer le montant cumulé, pertes comprises";
+"goals.delete.transfer_help" = "Les montants positifs et négatifs sont transférés tels qu’affichés. Un montant négatif devient une perte cumulée de l’objectif destinataire. La réussite est vérifiée immédiatement, sans attendre le prochain contrôle.";
+"goals.delete.target" = "Objectif destinataire";
+"goals.delete.choose_target" = "Choisir un objectif destinataire";
+"goals.delete.target_required" = "Choisissez un objectif actif de la même devise.";
 "goals.preview.clothes" = "Le vêtement qui me plaît";
-
 "goals.preview.clothing_reward" = "M’offrir un nouveau vêtement";
-
 "goals.preview.game" = "Le jeu de ma liste d’envies";
-
 "goals.preview.gaming_reward" = "M’offrir le jeu qui me fait envie";
-
 "goals.preview.dinner" = "Un repas entre amis";
-
 "goals.preview.dining_reward" = "Partager un bon repas avec mes amis";
-
 "goals.preview.headphones" = "Le casque dont j’avais envie";
-
 "goals.preview.headphone_reward" = "M’offrir le casque que je voulais depuis longtemps";
-
 "goals.preview.deadline_dinner" = "Le restaurant qui me tente";
-
 "goals.preview.deadline_dining_reward" = "Y partager un repas avec mes amis";
-
+"goals.import.title" = "Importer le cumul d’autres objectifs";
+"goals.import.help" = "Choisissez des objectifs non atteints de la même devise dont le cumul est non nul. À l’enregistrement, leurs montants, pertes comprises, sont importés ici et remis à zéro à la source. Les objectifs sources sont conservés, et l’atteinte est vérifiée immédiatement. Confirmer prépare seulement la sélection ; annuler l’édition ne transfère rien.";
+"goals.import.selected" = "%@ sélectionnés";
+"goals.import.save" = "Enregistrer et importer";
+"goals.import.empty" = "Aucun objectif compatible dans cette devise";
+"goals.import.total" = "Montant net à importer";
+"goals.import.after" = "Cumul après enregistrement";
+"goals.import.confirm" = "Confirmer la sélection";
+"goals.allocation.effective.title" = "Prise d’effet";
+"goals.allocation.effective.help" = "Avant le bilan, les changements s’appliquent à aujourd’hui. Si la journée est déjà clôturée, choisissez de refaire sa répartition ou de la conserver et de commencer demain. Les dates antérieures restent inchangées. Les objectifs atteints et les montants importés manuellement sont exclus.";
+"goals.allocation.effective.settled" = "Aujourd’hui clôturé · %@";
+"goals.allocation.effective.today" = "Dès aujourd’hui · %@";
+"goals.allocation.effective.reallocate" = "Redistribuer aujourd’hui";
+"goals.allocation.effective.tomorrow" = "Conserver aujourd’hui, dès demain";
+"goals.allocation.effective.required" = "Choisissez de redistribuer aujourd’hui ou de commencer demain.";
+"goals.import.target_changed" = "Le statut de l’objectif a changé. L’importation prévue a été annulée. Vérifiez l’objectif avant d’enregistrer.";
+"goals.state.failed" = "Non atteint";
+"goals.history.empty.completed" = "Aucun objectif atteint";
+"goals.history.empty.failed" = "Aucun objectif non atteint";
+"goals.history.failed_amount" = "Cumul à l’échéance";
+"goals.history.transferable" = "Solde transférable";
+"goals.history.target_amount" = "Montant cible %@";
+"goals.history.extended" = "Prolongé";
+"goals.transfer.action" = "Transférer le solde";
+"goals.transfer.title" = "Transférer le solde restant";
+"goals.transfer.help" = "L’objectif et son montant de fin restent conservés ; le solde courant devient nul. Le destinataire doit être actif, utiliser la même devise et rester sous son montant cible. Un objectif annulé doit être dans son délai de conservation et partager une période de suivi avec le destinataire. Les objectifs non atteints peuvent transférer entre périodes. Les soldes négatifs gardent leur signe et la réussite est vérifiée immédiatement.";
+"goals.transfer.empty" = "Aucun objectif actif de cette devise ne peut recevoir le solde";
+"goals.transfer.after" = "Cumul après réception";
+"goals.transfer.confirm" = "Confirmer le transfert";
+"goals.history.completed" = "Atteint";
+"goals.state.cancelled" = "Annulé";
+"goals.history.empty.cancelled" = "Aucun objectif annulé";
+"goals.history.ended_amount" = "Cumul à la clôture";
+"goals.history.reason" = "Motif de fin";
+"goals.history.reason.deadline" = "Échéance";
+"goals.cancel_goal.action" = "Annuler l’objectif";
+"goals.cancel_goal.title" = "Annuler cet objectif ?";
+"goals.cancel_goal.help" = "L’annulation arrête le cumul et conserve l’historique ainsi que le montant de fin. Annulez le solde maintenant, transférez-le vers une période commune ou conservez-le 7 jours ou 1 mois. Fermer abandonne cette opération.";
+"goals.cancel_goal.confirm" = "Confirmer l’annulation";
 "time_value.overtime_help" = "Convertissez le salaire de base selon un nombre fixe de jours rémunérés et d’heures standard par jour, ou selon les jours ouvrés habituels du mois et les heures de référence du jour. Vous pouvez aussi saisir une rémunération journalière brute supplémentaire et ses heures standard. En Chine continentale, les valeurs par défaut sont 21,75 jours et 8 heures ; ces jours ne correspondent ni aux jours réellement travaillés ni à un décompte fondé sur les week-ends de l’année.\n\nEn mode journalier : taux horaire de base = base journalière brute ÷ heures standard par jour. Rémunération brute supplémentaire = taux horaire de base × heures de référence × coefficient choisi. Une journée standard complète vaut rémunération journalière × coefficient ; les durées plus courtes sont calculées au prorata. La fiche de paie utilise les heures réelles. La base mensuelle est le salaire brut de base ; les éléments fixes du contrat peuvent être intégrés à la base journalière personnalisée.\n\nSi les déductions fiscales sont activées, l’impôt estimé est la différence entre l’impôt mensuel cumulé avant et après ajout de la totalité des heures supplémentaires. Désactiver les déductions affiche le brut et ne signifie pas une exonération légale. Les modifications recalculent aujourd’hui ; les jours déjà clôturés restent inchangés.";
-
 "time_value.overtime_equivalent" = "Heures supplémentaires du jour";
-
 "time_value.overtime_gross_equivalent" = "Ajustement brut pour heures supplémentaires";
-
 "time_value.incremental_tax" = "Variation d’impôt";
-
 "overtime.rule.title" = "Base des heures supplémentaires";
-
 "overtime.rule.basis.fixedDays" = "Nombre fixe de jours rémunérés";
-
 "overtime.rule.basis.monthlyWorkdays" = "Jours ouvrés habituels du mois";
-
-"overtime.rule.basis.hourly" = "Taux horaire brut personnalisé";
-
-"overtime.rule.paid_days" = "Jours rémunérés";
-
-"overtime.rule.standard_hours" = "Heures standard par jour";
-
-"overtime.rule.hourly_amount" = "Taux horaire brut";
-
-"overtime.rule.hourly_unit" = "%@/heure";
-
 "overtime.rule.basis.daily" = "Rémunération journalière supplémentaire personnalisée";
-
+"overtime.rule.paid_days" = "Jours rémunérés";
+"overtime.rule.standard_hours" = "Heures standard par jour";
 "overtime.rule.daily_amount" = "Base journalière brute";
-
 "overtime.rule.daily_unit" = "%@/d";
 
 "goals.challenge_again" = "Relever à nouveau";
-
 "goals.challenge_again.confirm_title" = "Relever à nouveau cet objectif ?";
-
 "goals.error.capacity" = "Le montant cumulé ne peut pas dépasser le montant cible.";
-
 "goals.import.capacity_help" = "Le solde après import ne peut pas dépasser la cible. Sélectionnez d’abord les soldes négatifs pour pouvoir ajouter d’autres montants.";
-
 "goals.preview.cancelled_book" = "Le livre de ma liste de lecture";
-
 "goals.preview.cancelled_book_reward" = "Acheter le livre de ma liste de lecture";
 
 "goals.cancel_balance.title" = "Traitement du solde";
-
 "goals.cancel_balance.forfeit" = "Annuler le solde maintenant";
-
 "goals.cancel_balance.transfer" = "Transférer vers un objectif de période commune";
-
 "goals.cancel_balance.sevenDays" = "Annuler le solde après 7 d";
-
 "goals.cancel_balance.oneMonth" = "Annuler le solde après 1 mois";
-
 "goals.cancel_balance.required" = "Choisissez le traitement du solde.";
-
 "goals.cancel_balance.help" = "Les périodes de suivi des objectifs doivent se chevaucher. Un solde positif ou négatif peut être transféré pendant sa conservation. À l’échéance, le solde est définitivement annulé, mais l’historique et le montant de fin restent conservés. Un solde négatif peut aussi être annulé immédiatement.";
-
 "goals.cancel_balance.retained_until" = "Solde conservé jusqu’au %@";
-
 "goals.cancel_balance.forfeited" = "Solde annulé";
-
 "goals.cancel_balance.expired_at" = "Solde annulé le %@";
-
 "goals.cancel_balance.transfer_empty" = "Aucun objectif de même devise avec une période commune et une capacité suffisante.";
-
 "goals.error.cancel_expired" = "Le solde de cet objectif annulé a expiré et ne peut plus être transféré.";
-
 "goals.error.cancel_overlap" = "Un objectif annulé ne peut transférer son solde que vers une période de suivi commune.";
-
 "goals.error.cancel_disposition" = "Choisissez un traitement du solde valide.";
 
 "settings.menu_amount_when_idle" = "Afficher le montant hors travail dans la barre des menus";
@@ -2043,120 +1955,113 @@
 "settings.menu_amount_colors" = "Colorer selon le montant";
 "settings.menu_amount_colors_help" = "Négatif : rouge. Positif : vert. Zéro : noir.";
 
-"report.next.month" = "Mois suivant";
-
-"templates.basis.salary" = "Selon le salaire";
-
+"report.previous.day" = "Jour précédent";
 "report.previous.week" = "Semaine précédente";
-
-"export.start_date" = "Date de début";
-
-"export.action" = "Exporter";
-
-"export.style.font" = "Taille du texte";
-
-"export.style.roomy" = "Aéré";
-
-"export.style.spacing" = "Espacement";
-
-"export.style.compact" = "Compact";
-
-"export.zoom_out" = "Réduire";
-
-"export.preview_size" = "%@ lignes · %@ colonnes";
-
+"report.previous.month" = "Mois précédent";
+"report.next.day" = "Jour suivant";
+"report.next.week" = "Semaine suivante";
+"report.next.month" = "Mois suivant";
 "report.current.day" = "Revenir à aujourd’hui";
-
-"export.tab.fields" = "Champs";
+"report.current.week" = "Revenir à cette semaine";
+"report.current.month" = "Revenir à ce mois";
 
 "export.options" = "Exporter le rapport";
 
-"templates.housing_basis" = "Assiette du fonds logement";
-
-"templates.input_help" = "Les montants personnels sont exclus de l’export ; les taux et abattements sont conservés. Le traitement fiscal se définit dans les règles ci-dessous.";
-
-"export.preview_gestures" = "Défiler · Pincer pour zoomer";
-
-"export.group.month" = "Par mois";
+"export.range" = "Période";
 
 "export.grouping" = "Regrouper par";
 
-"templates.housing_rate" = "Taux personnel du fonds logement";
-
-"report.previous.month" = "Mois précédent";
-
-"report.current.month" = "Revenir à ce mois";
-
-"report.previous.day" = "Jour précédent";
 
 "export.fields" = "Champs";
 
-"templates.structure_detail" = "Les modèles contiennent les règles, taux et formules, sans montants personnels.";
+"export.include_status" = "Inclure la répartition des activités";
 
-"export.range" = "Période";
+"export.action" = "Exporter";
 
-"export.unpaid_overtime" = "Heures supplémentaires non payées";
-
-"export.end_date" = "Date de fin";
-
-"templates.input" = "Valeur personnelle";
-
-"export.zoom_reset" = "Rétablir 100%";
-
-"templates.tax_help" = "Le revenu imposable entre dans son assiette avant le calcul de l’impôt. Le revenu exonéré augmente seulement le revenu. Une déduction réduit l’assiette ; un crédit réduit l’impôt calculé. Une règle de revenu ne recalcule pas l’impôt régional : associez-la à une règle fiscale ou aux déductions des réglages de salaire.";
+"export.invalid_options" = "Choisissez une période valide et au moins un champ.";
 
 "export.group.day" = "Par jour";
 
-"templates.base_required" = "Renseignez d’abord votre assiette déclarée dans les réglages de rémunération.";
+"export.group.week" = "Par semaine";
 
-"templates.basis.declared" = "Assiette personnelle déclarée";
+"export.group.month" = "Par mois";
+
+"export.group.year" = "Par année";
 
 "export.overtime" = "Heures supplémentaires";
 
-"report.next.day" = "Jour suivant";
+"export.unpaid_overtime" = "Heures supplémentaires non payées";
 
-"export.preview" = "Aperçu Excel";
-
-"export.tab.range" = "Période";
-
-"export.group.week" = "Par semaine";
-
-"export.group.year" = "Par année";
+"templates.input" = "Valeur personnelle";
 
 "templates.constant" = "Constante de règle";
 
 "templates.required_input" = "Renseignez « %@ » avant d’appliquer le modèle.";
 
+"templates.base_required" = "Renseignez d’abord votre assiette déclarée dans les réglages de rémunération.";
+
+"templates.structure_detail" = "Les modèles contiennent les règles, taux et formules, sans montants personnels.";
+
+"templates.basis.salary" = "Selon le salaire";
+
+"templates.basis.declared" = "Assiette personnelle déclarée";
+
 "templates.policy_details" = "Règles fiscales et cotisations";
 
-"export.zoom_in" = "Agrandir";
-
-"export.include_status" = "Inclure la répartition des activités";
-
-"export.style.colors" = "Colorer les écarts";
-
-"export.style.standard" = "Standard";
-
-"export.invalid_options" = "Choisissez une période valide et au moins un champ.";
-
-"export.tab.style" = "Style";
+"templates.housing_rate" = "Taux personnel du fonds logement";
 
 "templates.social_basis" = "Assiette des cotisations sociales";
 
-"report.next.week" = "Semaine suivante";
+"templates.housing_basis" = "Assiette du fonds logement";
+
+"export.start_date" = "Date de début";
+
+"export.end_date" = "Date de fin";
+
+"templates.input_help" = "Les montants personnels sont exclus de l’export ; les taux et abattements sont conservés. Le traitement fiscal se définit dans les règles ci-dessous.";
+
+"export.preview" = "Aperçu Excel";
+
+"export.preview_size" = "%@ lignes · %@ colonnes";
 
 "export.preview_limit" = "Aperçu des 100 premières lignes et des totaux complets. Toutes les lignes sont exportées.";
 
-"report.current.week" = "Revenir à cette semaine";
+"templates.tax_help" = "Le revenu imposable entre dans son assiette avant le calcul de l’impôt. Le revenu exonéré augmente seulement le revenu. Une déduction réduit l’assiette ; un crédit réduit l’impôt calculé. Une règle de revenu ne recalcule pas l’impôt régional : associez-la à une règle fiscale ou aux déductions des réglages de salaire.";
+
+"export.tab.range" = "Période";
+
+"export.tab.fields" = "Champs";
+
+"export.tab.style" = "Style";
+
+"export.style.colors" = "Colorer les écarts";
+
+"export.style.font" = "Taille du texte";
+
+"export.style.spacing" = "Espacement";
+
+"export.style.compact" = "Compact";
+
+"export.style.standard" = "Standard";
+
+"export.style.roomy" = "Aéré";
+
+"export.preview_gestures" = "Défiler · Pincer pour zoomer";
+
+"export.zoom_in" = "Agrandir";
+
+"export.zoom_out" = "Réduire";
+
+"export.zoom_reset" = "Rétablir 100%";
 
 "payroll.section.region" = "Région et règles";
 
 "payroll.section.income" = "Revenus et déductions";
 
-"export.save_image" = "Enregistrer l’image";
-
-"export.zoom_fit" = "Ajuster";
-
 "payroll.section.estimate" = "Estimation du net";
 
 "export.image_preview" = "Aperçu de l’image";
+
+"export.zoom_fit" = "Ajuster";
+
+"export.save_image" = "Enregistrer l’image";

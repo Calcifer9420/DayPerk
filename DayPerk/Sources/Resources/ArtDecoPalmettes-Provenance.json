@@ -1,0 +1,14 @@
+{
+  "title": "ArtDecoPalmettes",
+  "kind": "original-generated-artwork",
+  "source": "https://openai.com/policies/terms-of-use/",
+  "license": "Original generated artwork; governed by OpenAI Terms of Use; not a third-party Public Domain or CC0 image.",
+  "generator": "Built-in image_gen",
+  "prompt": "Use case: stylized-concept. Asset: original professional flat digital Art Deco wallpaper for a small desktop help panel, landscape 1536 by 1024. A sophisticated 1920s decorative composition of layered scalloped palmette fans, fine double gold engravings, geometric marquetry wedges, restrained symmetrical rhythm. Deep petrol-green ground #102B2C, smoky teal #23464A, champagne gold #D9BD7F, small ivory accents. A large layered fan sweeps in from the upper right and finely drafted steps and arcs counterbalance it at the bottom left. Include quiet thin-line geometry across the center so it feels complete but white text remains readable. Precise flat digital illustration, clean considered forms, smooth matte solid color shapes with no physical fabric/photographic texture. Do not leave the center entirely empty. Entire artwork is one continuous composition, not a tiled texture or poster frame. No UI, words, numbers, letters, city, skyscraper, people, faces, eyes, photographs, 3D lighting, bloom, neon, gradients creating seams, little random triangles, or watermark.",
+  "notes": "Created for DayPerk from a text prompt without third-party image input. Preserve as generated digital artwork; do not attribute to a historical artist or museum.",
+  "sha256": "8d6d3433ce5e8a2a66434b9b2b10859b783b0c4a6696013dbae7a36dec4e2806",
+  "bytes": 1749434,
+  "width": 1536,
+  "height": 1024,
+  "originalGeneratedFilename": "exec-6331f67e-ade7-4325-84f5-6bb79df53df3.png"
+}

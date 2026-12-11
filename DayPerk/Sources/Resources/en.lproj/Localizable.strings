@@ -1439,7 +1439,39 @@
 "dashboard.showcase_help" = "Share only today's balance in the floating panel. Pay and hours stay masked; the balance is also masked when time value is at most 10% of expected income.";
 
 
+"style.title" = "Visual style";
+"style.preset.title" = "App themes";
+"style.active" = "Style preset";
+"style.scope" = "Choose a style for colors, backgrounds and control shapes.";
+"style.custom_only" = "Switch to Custom appearance before importing an image.";
+"style.selected" = "Selected";
+"style.custom.title" = "Custom";
+"style.custom.detail" = "Your own colors and background";
+"style.cyberpunk.title" = "Cyberpunk";
+"style.cyberpunk.detail" = "Neon edges · cut corners";
+"style.monet.title" = "Post-Impressionism";
+"style.monet.detail" = "Starry Night · Night road · Translucent frames";
+"style.ink.title" = "Ink Painting";
+"style.ink.detail" = "Ink mountains · Misty water · Paper controls";
+"style.gothic.title" = "Gothic stained glass";
+"style.gothic.detail" = "Pointed arches · Stained light · Jewel switches";
+"style.ukiyoe.title" = "Ukiyo-e waves";
+"style.ukiyoe.detail" = "Hokusai artwork · Prussian blue · Woodblock paper";
+"style.anime.title" = "Anime sketch";
+"style.anime.detail" = "Sunlit riverbank · Canal at dusk · Airy controls";
+"style.artDeco.title" = "Art Deco";
+"style.artDeco.detail" = "Diamond inlay · Brass lines · Stepped controls";
+"style.bauhaus.title" = "Bauhaus";
+"style.bauhaus.detail" = "Red, yellow, blue · Circles, squares, triangles";
+"style.porcelain.title" = "Blue-and-white porcelain";
+"style.porcelain.detail" = "Cool white glaze · Fine crackle · Pale cobalt scrolls";
+"style.diner.title" = "Western cowboy";
+"style.diner.detail" = "Western cinema · Leather signs · Brass trim";
 
+"style.artNouveau.title" = "Cubism";
+"style.artNouveau.detail" = "Still-life facets · Collage planes · Ochre frames";
+"style.persian.title" = "Persian ornament";
+"style.persian.detail" = "Carpet border · Boteh motifs · Enamel accents";
 
 "correction.work_time_tab" = "Hours & schedules";
 
@@ -1447,6 +1479,15 @@
 
 "correction.records_help" = "Correct recorded hours and past schedules, or add actual payslip income and deductions. Authenticate to view past income.";
 
+"style.preview" = "Preview style";
+"style.preview.title" = "Preview: %@";
+"style.preview.description" = "Explore with sample data. Your current appearance and personal data stay unchanged.";
+"style.preview.sample" = "Sample data";
+"style.preview.window" = "App window";
+"style.preview.panel" = "Menu bar panel";
+"style.preview.previous" = "Previous style";
+"style.preview.next" = "Next style";
+"style.preview.close" = "Close preview";
 "settings.categories" = "Settings categories";
 "settings.category.appearance" = "Language & appearance";
 "settings.category.menu_bar" = "Menu bar";
@@ -1546,6 +1587,45 @@
 "shortcut.drag_reorder" = "Drag to reorder shortcuts";
 "shortcut.reordered" = "Shortcut order changed. Save to apply.";
 
+"style.preview.highlight.custom.material" = "Your own backdrop";
+"style.preview.highlight.custom.controls" = "Custom colors";
+"style.preview.highlight.custom.charts" = "Clean charts";
+"style.preview.highlight.cyberpunk.material" = "Dark panels";
+"style.preview.highlight.cyberpunk.controls" = "Neon cut corners";
+"style.preview.highlight.cyberpunk.charts" = "Electric outlines";
+"style.preview.highlight.monet.material" = "Starry brushwork";
+"style.preview.highlight.monet.controls" = "Day and night clouds";
+"style.preview.highlight.monet.charts" = "Painted rings";
+"style.preview.highlight.ink.material" = "Rice-paper fibers";
+"style.preview.highlight.ink.controls" = "Ink-pool ripples";
+"style.preview.highlight.ink.charts" = "Brushstroke washes";
+"style.preview.highlight.gothic.material" = "Textured stained glass";
+"style.preview.highlight.gothic.controls" = "Daylight and moonlight";
+"style.preview.highlight.gothic.charts" = "Leaded divisions";
+"style.preview.highlight.ukiyoe.material" = "Parchment grain";
+"style.preview.highlight.ukiyoe.controls" = "Folding fan";
+"style.preview.highlight.ukiyoe.charts" = "Woodblock waves";
+"style.preview.highlight.anime.material" = "Daylight and dusk";
+"style.preview.highlight.anime.controls" = "Turning pinwheel";
+"style.preview.highlight.anime.charts" = "Outlined color blocks";
+"style.preview.highlight.artDeco.material" = "Lacquer and gold";
+"style.preview.highlight.artDeco.controls" = "Metal rocker · Hover sheen";
+"style.preview.highlight.artDeco.charts" = "Stepped rings";
+"style.preview.highlight.bauhaus.material" = "Matte paper";
+"style.preview.highlight.bauhaus.controls" = "Primary-color slider";
+"style.preview.highlight.bauhaus.charts" = "Geometric segments";
+"style.preview.highlight.porcelain.material" = "Soft glaze";
+"style.preview.highlight.porcelain.controls" = "Black and white Go stones";
+"style.preview.highlight.porcelain.charts" = "Blue glaze crackle";
+"style.preview.highlight.diner.material" = "Fine leather grain";
+"style.preview.highlight.diner.controls" = "Brass belt buckle";
+"style.preview.highlight.diner.charts" = "Stitched grooves";
+"style.preview.highlight.artNouveau.material" = "Collage paper";
+"style.preview.highlight.artNouveau.controls" = "Offset facets";
+"style.preview.highlight.artNouveau.charts" = "Offset facets";
+"style.preview.highlight.persian.material" = "Silk weave";
+"style.preview.highlight.persian.controls" = "Glowing oil lamp";
+"style.preview.highlight.persian.charts" = "Diamond ornament";
 
 "shortcut.expand" = "Expand shortcut";
 "shortcut.collapse" = "Collapse shortcut";
@@ -1595,347 +1675,179 @@
 "The fourth day of Lunar New Year" = "The fourth day of Lunar New Year";
 
 "goals.title" = "Reward goals";
-
 "goals.help" = "Goals accumulate time-value balances settled after clocking out, starting from the selected date. Daily, weekly and monthly checks never reset progress. Completion and the achieved amount stay locked. You can edit the name and reward; restart explicitly to begin again.";
-
 "goals.introduction" = "Save time value for a reward. Both gains and losses count.";
-
 "goals.add" = "New goal";
-
 "goals.empty.title" = "Plan a little reward";
-
 "goals.empty.body" = "Choose your reward and target amount to start tracking progress.";
-
 "goals.edit" = "Edit goal";
-
 "goals.name" = "Goal name";
-
 "goals.reward" = "Your reward";
-
 "goals.target" = "Target amount";
-
 "goals.start" = "Start date";
-
 "goals.save" = "Save";
-
 "goals.cancel" = "Cancel";
-
 "goals.delete" = "Permanently delete goal";
-
 "goals.delete.title" = "Permanently delete this goal and its records?";
-
 "goals.priority" = "Priority %@";
-
 "goals.move.up" = "Move up";
-
 "goals.move.down" = "Move down";
-
 "goals.allocation.title" = "Allocation";
-
 "goals.allocation.edit" = "Adjust allocation";
-
 "goals.allocation.weighted" = "By percentage";
-
 "goals.allocation.priority" = "In priority order";
-
 "goals.allocation.weighted.help" = "Active goals in the same currency share gains and losses in 1% increments, totaling 100%. Changes use the selected effective day and leave earlier dates unchanged.";
-
-"goals.allocation.priority.help" = "Fund the top goal before those below it. Hold the drag handle to change priority. The new order applies to future allocations only.";
-
-"goals.check.title" = "Frequency";
-
-"goals.check.continuous" = "Daily";
-
-"goals.check.daily" = "Daily";
-
-"goals.check.clockOut" = "Daily";
-
-"goals.check.weekly" = "Weekly";
-
-"goals.check.monthly" = "Monthly";
-
-"goals.check.deadline" = "Daily";
-
-"goals.check.help" = "Only settled gains and losses after clocking out count. Completion is checked after settlement, daily, weekly or monthly. Unmet goals keep accumulating across periods. Once achieved, the state and amount stay locked.";
-
-"goals.deadline.use" = "Set a deadline";
-
-"goals.deadline" = "Deadline";
-
-"goals.deadline.label" = "Until %@";
-
-"goals.deadline.waiting" = "The deadline has passed. Extend or restart.";
-
-"goals.deadline.decide" = "Choose next step";
-
-"goals.deadline.explanation" = "Extending creates an active goal with the original start date and transfers the current available balance to it. The original deadline record and amount are preserved.";
-
-"goals.deadline.new" = "New deadline";
-
-"goals.extend" = "Extend";
-
-"goals.restart" = "Try again";
-
-"goals.negative" = "Allow below 0%";
-
-"goals.notifications" = "Notify when met";
-
-"goals.panel.show" = "Show goal in panel";
-
-"goals.panel.help" = "The panel shows the first active goal. Other goals and historical records are available on this page.";
-
-"goals.progress.loss" = "Settled losses reduce progress before completion. New records do not reduce an achieved goal.";
-
-"goals.progress.gain" = "Before completion, settled gains increase progress and later losses can reduce it. Achieved progress stays locked.";
-
-"goals.state.active" = "In progress";
-
-"goals.state.awaitingDecision" = "Not achieved";
-
-"goals.state.completed" = "Achieved";
-
-"goals.error.invalid" = "Enter a valid name, amount and dates.";
-
-"goals.error.percent" = "Use whole percentages from 1% to 100%, with a total of 100%.";
-
-"goals.error.missing" = "This goal no longer exists.";
-
-"goals.error.completed_edit" = "Historical goals allow changes to their name and reward only. Amounts and tracking settings are locked. Choose Try again to start a new goal.";
-
-"goals.error.notification_denied" = "Notifications are not allowed. Enable them in macOS System Settings > Notifications.";
-
-"goals.error.save" = "The goal could not be saved. Try again.";
-
-"goals.notification.title" = "Reward goal achieved";
-
-"goals.notification.body" = "%@ is complete. Your reward: %@";
-
-
-
-
-
-"goals.error.notification_failed" = "Your goal is complete, but the system notification could not be sent. You can still view your reward in the app.";
-
-"goals.panel.toggle" = "Show in panel";
-
-"goals.card.more" = "Goal actions";
-
-"goals.period.title" = "Period";
-
-"goals.period.ongoing" = "Ongoing";
-
-"goals.period.fixed" = "Deadline";
-
-"goals.period.range" = "%@ — %@";
-
-"goals.period.from" = "From %@";
-
-"goals.allocation.share" = "Allocation";
-
-"goals.negative.help" = "When off, displayed progress stops at 0%. Losses are still recorded and future gains must offset them first. Turn this on to display negative progress.";
-
-"goals.notifications.help" = "Enabling this requests macOS notification permission and sends a system notification when the goal is achieved. Banner display is controlled by System Settings.";
-
-"goals.allocation.active_count" = "%@ active goals";
-
-"goals.allocation.unavailable" = "No active goals";
-
-"goals.allocation.priority.rank" = "Order";
-
-"goals.allocation.total" = "Total allocation";
-
-"goals.deadline.actions" = "Deadline options";
-
-"goals.period.start_label" = "Start date";
-
-"goals.period.range_label" = "Period";
-
-"goals.restart.confirm_title" = "Try this goal again?";
-
-"goals.restart.confirm_help" = "A new goal will start accumulating from the current workday. The original record and balance remain and are not carried into the new goal.";
-
-"goals.delete.help" = "Permanently deletes this goal and its records. They will not be archived in another category or included in future exports. You can transfer the current balance first; any balance not transferred is forfeited. This action cannot be undone.";
-
-"goals.delete.balance" = "Accumulated amount";
-
-"goals.delete.transfer" = "Transfer accumulated amount, including losses";
-
-"goals.delete.transfer_help" = "Positive and negative amounts transfer as shown. A negative amount becomes accumulated loss in the receiving goal. Completion is checked immediately, without waiting for the next scheduled check.";
-
-"goals.delete.target" = "Receiving goal";
-
-"goals.delete.choose_target" = "Choose a receiving goal";
-
-"goals.delete.target_required" = "Choose an active goal in the same currency.";
-
 "goals.allocation.effective.frozen" = "Existing balances from older versions and manual adjustments are preserved. Only today’s newly settled amounts are reallocated.";
-
-"goals.import.title" = "Import balances from other goals";
-
-"goals.import.help" = "Choose unfinished goals with a nonzero balance in the same currency. Saving moves their balances, including losses, here and resets their balances to zero. The source goals remain, and achievement is checked immediately. Confirming only stages your selection; cancelling the editor transfers nothing.";
-
-"goals.import.selected" = "%@ selected";
-
-"goals.import.save" = "Save and import";
-
-"goals.import.empty" = "No eligible goals in this currency";
-
-"goals.import.total" = "Net amount to import";
-
-"goals.import.after" = "Balance after saving";
-
-"goals.import.confirm" = "Confirm selection";
-
-"goals.allocation.effective.title" = "Effective from";
-
-"goals.allocation.effective.help" = "Before settlement, changes apply to today. After today is settled, choose to reallocate today or keep today and start tomorrow. Earlier dates remain unchanged. Completed goals and manually imported amounts are excluded from reallocation.";
-
-"goals.allocation.effective.settled" = "Today settled · %@";
-
-"goals.allocation.effective.today" = "Applies today · %@";
-
-"goals.allocation.effective.reallocate" = "Reallocate today";
-
-"goals.allocation.effective.tomorrow" = "Keep today, start tomorrow";
-
-"goals.allocation.effective.required" = "Choose to reallocate today or start tomorrow.";
-
-"goals.import.target_changed" = "The goal’s status changed, so the pending import was cancelled. Review the goal before saving.";
-
-"goals.state.failed" = "Not achieved";
-
-"goals.history.empty.completed" = "No achieved goals yet";
-
-"goals.history.empty.failed" = "No unachieved goals";
-
-"goals.history.failed_amount" = "Balance at the deadline";
-
-"goals.history.transferable" = "Available to transfer";
-
-"goals.history.target_amount" = "Target amount %@";
-
-"goals.history.extended" = "Extended";
-
-"goals.transfer.action" = "Transfer balance";
-
-"goals.transfer.title" = "Transfer the remaining balance";
-
-"goals.transfer.help" = "The original goal and ending amount remain after transfer; its current balance becomes zero. The recipient must be active, use the same currency, and stay within its target amount. Cancelled goals must still be within the retention period and have overlapping reporting dates with the recipient. Unmet goals can transfer across periods. Negative balances retain their sign, and achievement is checked immediately.";
-
-"goals.transfer.empty" = "No active goals in this currency can receive the balance";
-
-"goals.transfer.after" = "Balance after receiving";
-
-"goals.transfer.confirm" = "Confirm transfer";
-
-"goals.history.completed" = "Achieved";
-
-"goals.state.cancelled" = "Cancelled";
-
-"goals.history.empty.cancelled" = "No cancelled goals";
-
-"goals.history.ended_amount" = "Balance when ended";
-
-"goals.history.reason" = "End reason";
-
-"goals.history.reason.deadline" = "Deadline";
-
-"goals.cancel_goal.action" = "Cancel goal";
-
-"goals.cancel_goal.title" = "Cancel this goal?";
-
-"goals.cancel_goal.help" = "Cancellation stops accumulation and keeps the cancelled record and ending amount. Choose to forfeit now, transfer to an overlapping goal, or retain for 7 days or 1 month. Closing this dialog abandons the operation.";
-
-"goals.cancel_goal.confirm" = "Confirm cancellation";
-
+"goals.allocation.priority.help" = "Fund the top goal before those below it. Hold the drag handle to change priority. The new order applies to future allocations only.";
+"goals.check.title" = "Frequency";
+"goals.check.continuous" = "Daily";
+"goals.check.daily" = "Daily";
+"goals.check.clockOut" = "Daily";
+"goals.check.weekly" = "Weekly";
+"goals.check.monthly" = "Monthly";
+"goals.check.deadline" = "Daily";
+"goals.check.help" = "Only settled gains and losses after clocking out count. Completion is checked after settlement, daily, weekly or monthly. Unmet goals keep accumulating across periods. Once achieved, the state and amount stay locked.";
+"goals.deadline.use" = "Set a deadline";
+"goals.deadline" = "Deadline";
+"goals.deadline.label" = "Until %@";
+"goals.deadline.waiting" = "The deadline has passed. Extend or restart.";
+"goals.deadline.decide" = "Choose next step";
+"goals.deadline.explanation" = "Extending creates an active goal with the original start date and transfers the current available balance to it. The original deadline record and amount are preserved.";
+"goals.deadline.new" = "New deadline";
+"goals.extend" = "Extend";
+"goals.restart" = "Try again";
+"goals.negative" = "Allow below 0%";
+"goals.notifications" = "Notify when met";
+"goals.panel.show" = "Show goal in panel";
+"goals.panel.help" = "The panel shows the first active goal. Other goals and historical records are available on this page.";
+"goals.progress.loss" = "Settled losses reduce progress before completion. New records do not reduce an achieved goal.";
+"goals.progress.gain" = "Before completion, settled gains increase progress and later losses can reduce it. Achieved progress stays locked.";
+"goals.state.active" = "In progress";
+"goals.state.awaitingDecision" = "Not achieved";
+"goals.state.completed" = "Achieved";
+"goals.error.invalid" = "Enter a valid name, amount and dates.";
+"goals.error.percent" = "Use whole percentages from 1% to 100%, with a total of 100%.";
+"goals.error.missing" = "This goal no longer exists.";
+"goals.error.completed_edit" = "Historical goals allow changes to their name and reward only. Amounts and tracking settings are locked. Choose Try again to start a new goal.";
+"goals.error.notification_denied" = "Notifications are not allowed. Enable them in macOS System Settings > Notifications.";
+"goals.error.save" = "The goal could not be saved. Try again.";
+"goals.notification.title" = "Reward goal achieved";
+"goals.notification.body" = "%@ is complete. Your reward: %@";
+"goals.preview.coffee" = "That outfit I like";
+"goals.preview.reward" = "Treat myself to something new to wear";
+"goals.preview.weekend" = "The game on my wishlist";
+"goals.preview.trip" = "Buy the game on my wishlist";
+"goals.error.notification_failed" = "Your goal is complete, but the system notification could not be sent. You can still view your reward in the app.";
+"goals.panel.toggle" = "Show in panel";
+"goals.card.more" = "Goal actions";
+"goals.period.title" = "Period";
+"goals.period.ongoing" = "Ongoing";
+"goals.period.fixed" = "Deadline";
+"goals.period.range" = "%@ — %@";
+"goals.period.from" = "From %@";
+"goals.allocation.share" = "Allocation";
+"goals.negative.help" = "When off, displayed progress stops at 0%. Losses are still recorded and future gains must offset them first. Turn this on to display negative progress.";
+"goals.notifications.help" = "Enabling this requests macOS notification permission and sends a system notification when the goal is achieved. Banner display is controlled by System Settings.";
+"goals.allocation.active_count" = "%@ active goals";
+"goals.allocation.unavailable" = "No active goals";
+"goals.allocation.priority.rank" = "Order";
+"goals.allocation.total" = "Total allocation";
+"goals.deadline.actions" = "Deadline options";
+"goals.period.start_label" = "Start date";
+"goals.period.range_label" = "Period";
+"goals.preview.book" = "Dinner with friends";
+"goals.preview.reading" = "Share a favourite meal with friends";
+"goals.restart.confirm_title" = "Try this goal again?";
+"goals.restart.confirm_help" = "A new goal will start accumulating from the current workday. The original record and balance remain and are not carried into the new goal.";
+"goals.delete.help" = "Permanently deletes this goal and its records. They will not be archived in another category or included in future exports. You can transfer the current balance first; any balance not transferred is forfeited. This action cannot be undone.";
+"goals.delete.balance" = "Accumulated amount";
+"goals.delete.transfer" = "Transfer accumulated amount, including losses";
+"goals.delete.transfer_help" = "Positive and negative amounts transfer as shown. A negative amount becomes accumulated loss in the receiving goal. Completion is checked immediately, without waiting for the next scheduled check.";
+"goals.delete.target" = "Receiving goal";
+"goals.delete.choose_target" = "Choose a receiving goal";
+"goals.delete.target_required" = "Choose an active goal in the same currency.";
 "goals.preview.clothes" = "That outfit I like";
-
 "goals.preview.clothing_reward" = "Treat myself to something new to wear";
-
 "goals.preview.game" = "The game on my wishlist";
-
 "goals.preview.gaming_reward" = "Buy the game on my wishlist";
-
 "goals.preview.dinner" = "Dinner with friends";
-
 "goals.preview.dining_reward" = "Share a favourite meal with friends";
-
 "goals.preview.headphones" = "The headphones I wanted";
-
 "goals.preview.headphone_reward" = "Treat myself to a new pair of headphones";
-
 "goals.preview.deadline_dinner" = "Dinner at that restaurant";
-
 "goals.preview.deadline_dining_reward" = "Book a table and invite friends";
-
+"goals.import.title" = "Import balances from other goals";
+"goals.import.help" = "Choose unfinished goals with a nonzero balance in the same currency. Saving moves their balances, including losses, here and resets their balances to zero. The source goals remain, and achievement is checked immediately. Confirming only stages your selection; cancelling the editor transfers nothing.";
+"goals.import.selected" = "%@ selected";
+"goals.import.save" = "Save and import";
+"goals.import.empty" = "No eligible goals in this currency";
+"goals.import.total" = "Net amount to import";
+"goals.import.after" = "Balance after saving";
+"goals.import.confirm" = "Confirm selection";
+"goals.allocation.effective.title" = "Effective from";
+"goals.allocation.effective.help" = "Before settlement, changes apply to today. After today is settled, choose to reallocate today or keep today and start tomorrow. Earlier dates remain unchanged. Completed goals and manually imported amounts are excluded from reallocation.";
+"goals.allocation.effective.settled" = "Today settled · %@";
+"goals.allocation.effective.today" = "Applies today · %@";
+"goals.allocation.effective.reallocate" = "Reallocate today";
+"goals.allocation.effective.tomorrow" = "Keep today, start tomorrow";
+"goals.allocation.effective.required" = "Choose to reallocate today or start tomorrow.";
+"goals.import.target_changed" = "The goal’s status changed, so the pending import was cancelled. Review the goal before saving.";
+"goals.state.failed" = "Not achieved";
+"goals.history.empty.completed" = "No achieved goals yet";
+"goals.history.empty.failed" = "No unachieved goals";
+"goals.history.failed_amount" = "Balance at the deadline";
+"goals.history.transferable" = "Available to transfer";
+"goals.history.target_amount" = "Target amount %@";
+"goals.history.extended" = "Extended";
+"goals.transfer.action" = "Transfer balance";
+"goals.transfer.title" = "Transfer the remaining balance";
+"goals.transfer.help" = "The original goal and ending amount remain after transfer; its current balance becomes zero. The recipient must be active, use the same currency, and stay within its target amount. Cancelled goals must still be within the retention period and have overlapping reporting dates with the recipient. Unmet goals can transfer across periods. Negative balances retain their sign, and achievement is checked immediately.";
+"goals.transfer.empty" = "No active goals in this currency can receive the balance";
+"goals.transfer.after" = "Balance after receiving";
+"goals.transfer.confirm" = "Confirm transfer";
+"goals.history.completed" = "Achieved";
+"goals.state.cancelled" = "Cancelled";
+"goals.history.empty.cancelled" = "No cancelled goals";
+"goals.history.ended_amount" = "Balance when ended";
+"goals.history.reason" = "End reason";
+"goals.history.reason.deadline" = "Deadline";
+"goals.cancel_goal.action" = "Cancel goal";
+"goals.cancel_goal.title" = "Cancel this goal?";
+"goals.cancel_goal.help" = "Cancellation stops accumulation and keeps the cancelled record and ending amount. Choose to forfeit now, transfer to an overlapping goal, or retain for 7 days or 1 month. Closing this dialog abandons the operation.";
+"goals.cancel_goal.confirm" = "Confirm cancellation";
 "time_value.overtime_help" = "Convert basic salary using fixed paid days and standard daily hours, or this month’s regular workdays and the date’s reference hours. You can also enter gross overtime daily pay and its standard daily hours. Mainland China defaults to 21.75 paid days and 8 hours; paid days are not actual workdays or a count derived from that year’s weekends.\n\nFor daily pay, basic hourly rate = gross daily pay base ÷ standard daily hours. Gross overtime pay = basic hourly rate × reference hours × selected multiplier. A full standard day earns daily pay × multiplier; shorter periods are prorated. Payroll uses actual hours. The default monthly base is gross basic salary; contractual fixed items can be included in the custom daily pay base.\n\nWhen tax deductions are enabled, estimated tax is the difference in cumulative monthly tax before and after adding the entire overtime payment. Turning deductions off displays gross pay; it does not imply a legal tax exemption. Changes recalculate today; earlier settled dates stay unchanged.";
-
 "time_value.overtime_equivalent" = "Today’s overtime pay";
-
 "time_value.overtime_gross_equivalent" = "Gross overtime adjustment";
-
 "time_value.incremental_tax" = "Incremental tax";
-
 "overtime.rule.title" = "Overtime pay basis";
-
 "overtime.rule.basis.fixedDays" = "Fixed paid days";
-
 "overtime.rule.basis.monthlyWorkdays" = "Regular workdays this month";
-
-"overtime.rule.basis.hourly" = "Custom gross hourly rate";
-
-"overtime.rule.paid_days" = "Paid days";
-
-"overtime.rule.standard_hours" = "Standard hours per day";
-
-"overtime.rule.hourly_amount" = "Gross hourly rate";
-
-"overtime.rule.hourly_unit" = "%@/hour";
-
 "overtime.rule.basis.daily" = "Custom overtime daily pay";
-
+"overtime.rule.paid_days" = "Paid days";
+"overtime.rule.standard_hours" = "Standard hours per day";
 "overtime.rule.daily_amount" = "Gross daily pay base";
-
 "overtime.rule.daily_unit" = "%@/d";
 
 "goals.challenge_again" = "Take on again";
-
 "goals.challenge_again.confirm_title" = "Take on this goal again?";
-
 "goals.error.capacity" = "The accumulated amount cannot exceed the target amount.";
-
 "goals.import.capacity_help" = "The balance after importing cannot exceed the target. Select negative balances first to make room for other amounts.";
-
 "goals.preview.cancelled_book" = "The book on my reading list";
-
 "goals.preview.cancelled_book_reward" = "Buy the book on my reading list";
 
 "goals.cancel_balance.title" = "Balance handling";
-
 "goals.cancel_balance.forfeit" = "Forfeit now";
-
 "goals.cancel_balance.transfer" = "Transfer to an overlapping goal";
-
 "goals.cancel_balance.sevenDays" = "Forfeit after 7 d";
-
 "goals.cancel_balance.oneMonth" = "Forfeit after 1 month";
-
 "goals.cancel_balance.required" = "Choose how to handle the balance.";
-
 "goals.cancel_balance.help" = "Overlapping goals have reporting date ranges that overlap. Positive or negative balances can be transferred during the retention period. At expiry, the balance is forfeited permanently; the cancelled record and ending amount remain. Negative balances can also be forfeited immediately.";
-
 "goals.cancel_balance.retained_until" = "Balance retained until %@";
-
 "goals.cancel_balance.forfeited" = "Balance forfeited";
-
 "goals.cancel_balance.expired_at" = "Balance forfeited on %@";
-
 "goals.cancel_balance.transfer_empty" = "No goal in this currency has an overlapping date range and enough capacity.";
-
 "goals.error.cancel_expired" = "This cancelled goal’s balance has expired and cannot be transferred.";
-
 "goals.error.cancel_overlap" = "A cancelled goal can only transfer to a goal with an overlapping reporting date range.";
-
 "goals.error.cancel_disposition" = "Choose a valid balance handling option.";
 
 "settings.menu_amount_when_idle" = "Show menu-bar amount while not working";
@@ -2043,120 +1955,113 @@
 "settings.menu_amount_colors" = "Color by amount";
 "settings.menu_amount_colors_help" = "Negative: red. Positive: green. Zero: black.";
 
-"report.next.month" = "Next month";
-
-"templates.basis.salary" = "Based on salary";
-
+"report.previous.day" = "Previous day";
 "report.previous.week" = "Previous week";
-
-"export.start_date" = "Start date";
-
-"export.action" = "Export";
-
-"export.style.font" = "Font size";
-
-"export.style.roomy" = "Roomy";
-
-"export.style.spacing" = "Row spacing";
-
-"export.style.compact" = "Compact";
-
-"export.zoom_out" = "Zoom out";
-
-"export.preview_size" = "%@ rows · %@ columns";
-
+"report.previous.month" = "Previous month";
+"report.next.day" = "Next day";
+"report.next.week" = "Next week";
+"report.next.month" = "Next month";
 "report.current.day" = "Back to today";
-
-"export.tab.fields" = "Fields";
+"report.current.week" = "Back to this week";
+"report.current.month" = "Back to this month";
 
 "export.options" = "Export report";
 
-"templates.housing_basis" = "Housing-fund base";
-
-"templates.input_help" = "Personal amounts are excluded from structure exports; policy values such as rates and allowances are kept. Define their tax treatment in the rules below.";
-
-"export.preview_gestures" = "Scroll to pan · Pinch to zoom";
-
-"export.group.month" = "Monthly";
+"export.range" = "Date range";
 
 "export.grouping" = "Group by";
 
-"templates.housing_rate" = "Employee housing-fund rate";
-
-"report.previous.month" = "Previous month";
-
-"report.current.month" = "Back to this month";
-
-"report.previous.day" = "Previous day";
 
 "export.fields" = "Fields";
 
-"templates.structure_detail" = "Structure templates include rules, rates and formulas, without personal amounts.";
+"export.include_status" = "Include activity breakdown";
 
-"export.range" = "Date range";
+"export.action" = "Export";
 
-"export.unpaid_overtime" = "Unpaid overtime";
-
-"export.end_date" = "End date";
-
-"templates.input" = "Personal input";
-
-"export.zoom_reset" = "Reset to 100%";
-
-"templates.tax_help" = "Taxable income belongs in its tax base before tax is calculated. Exempt income adds to income only. Deductions reduce the tax base; credits reduce the calculated tax. An Income rule adds an amount without recalculating regional tax. Pair it with tax rules, or use the deduction settings already provided in Pay settings.";
+"export.invalid_options" = "Choose a valid date range and at least one field.";
 
 "export.group.day" = "Daily";
 
-"templates.base_required" = "Enter your declared contribution base in Pay settings first.";
+"export.group.week" = "Weekly";
 
-"templates.basis.declared" = "Personal declared base";
+"export.group.month" = "Monthly";
+
+"export.group.year" = "Yearly";
 
 "export.overtime" = "Overtime";
 
-"report.next.day" = "Next day";
+"export.unpaid_overtime" = "Unpaid overtime";
 
-"export.preview" = "Excel preview";
-
-"export.tab.range" = "Range";
-
-"export.group.week" = "Weekly";
-
-"export.group.year" = "Yearly";
+"templates.input" = "Personal input";
 
 "templates.constant" = "Rule constant";
 
 "templates.required_input" = "Enter “%@” before applying this template.";
 
+"templates.base_required" = "Enter your declared contribution base in Pay settings first.";
+
+"templates.structure_detail" = "Structure templates include rules, rates and formulas, without personal amounts.";
+
+"templates.basis.salary" = "Based on salary";
+
+"templates.basis.declared" = "Personal declared base";
+
 "templates.policy_details" = "Tax and contribution rules";
 
-"export.zoom_in" = "Zoom in";
-
-"export.include_status" = "Include activity breakdown";
-
-"export.style.colors" = "Color the differences";
-
-"export.style.standard" = "Standard";
-
-"export.invalid_options" = "Choose a valid date range and at least one field.";
-
-"export.tab.style" = "Style";
+"templates.housing_rate" = "Employee housing-fund rate";
 
 "templates.social_basis" = "Social-insurance base";
 
-"report.next.week" = "Next week";
+"templates.housing_basis" = "Housing-fund base";
+
+"export.start_date" = "Start date";
+
+"export.end_date" = "End date";
+
+"templates.input_help" = "Personal amounts are excluded from structure exports; policy values such as rates and allowances are kept. Define their tax treatment in the rules below.";
+
+"export.preview" = "Excel preview";
+
+"export.preview_size" = "%@ rows · %@ columns";
 
 "export.preview_limit" = "Previewing the first 100 rows and full totals. All rows are exported.";
 
-"report.current.week" = "Back to this week";
+"templates.tax_help" = "Taxable income belongs in its tax base before tax is calculated. Exempt income adds to income only. Deductions reduce the tax base; credits reduce the calculated tax. An Income rule adds an amount without recalculating regional tax. Pair it with tax rules, or use the deduction settings already provided in Pay settings.";
+
+"export.tab.range" = "Range";
+
+"export.tab.fields" = "Fields";
+
+"export.tab.style" = "Style";
+
+"export.style.colors" = "Color the differences";
+
+"export.style.font" = "Font size";
+
+"export.style.spacing" = "Row spacing";
+
+"export.style.compact" = "Compact";
+
+"export.style.standard" = "Standard";
+
+"export.style.roomy" = "Roomy";
+
+"export.preview_gestures" = "Scroll to pan · Pinch to zoom";
+
+"export.zoom_in" = "Zoom in";
+
+"export.zoom_out" = "Zoom out";
+
+"export.zoom_reset" = "Reset to 100%";
 
 "payroll.section.region" = "Region & rules";
 
 "payroll.section.income" = "Income & deductions";
 
-"export.save_image" = "Save image";
-
-"export.zoom_fit" = "Fit";
-
 "payroll.section.estimate" = "Take-home estimate";
 
 "export.image_preview" = "Image preview";
+
+"export.zoom_fit" = "Fit";
+
+"export.save_image" = "Save image";

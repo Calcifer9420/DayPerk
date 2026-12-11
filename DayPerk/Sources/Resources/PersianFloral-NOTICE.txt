@@ -1,0 +1,29 @@
+Persian-style floral frame
+Title: Vintage Persian Floral Frame
+Creator: GDJ
+Published: March 29, 2019
+Original creator page:
+https://openclipart.org/detail/317579/vintage-persian-floral-frame
+Original SVG:
+https://openclipart.org/download/317579/1553890005.svg
+
+License: Creative Commons CC0 1.0 Universal Public Domain Dedication.
+License text:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Openclipart's licensing policy:
+https://openclipart.org/share
+The policy releases uploaded artwork under CC0, allowing modification,
+sharing, redistribution, and commercial use without required attribution.
+The same work is also listed as CC0 by FreeSVG:
+https://freesvg.org/vintage-persian-floral-frame
+
+PersianFloral-Original.svg preserves the original downloaded SVG bytes.
+PersianFloral.png is a lossless 2005 x 2600 sRGB PNG rendered directly from
+that SVG using the macOS native NSImage vector representation and a
+transparent Core Graphics canvas. It retains the full frame and the original
+transparent center, with no extra square preview canvas or low-resolution
+image enlargement. The original design has not been redrawn or recolored.
+
+The creator identifies the work as a vintage Persian-style floral frame;
+the source page does not establish a particular historical artifact or era.
+Neither GDJ, Openclipart, nor FreeSVG endorses DayPerk.

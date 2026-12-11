@@ -14,6 +14,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
     private var popoverPreparationWindow: NSWindow?
     private var windowPreparation: Task<Void, Never>?
     private var presentationCancellable: AnyCancellable?
+    private var preferencesPaperMaskApplied = false
     private var dashboardWindow: NSWindow?
     private var cancellable: AnyCancellable?
     private var outsideMonitor: Any?
@@ -127,7 +128,8 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
     @discardableResult func preparePanelWhenIdle() -> Task<Void, Never> {
         windowPreparation?.cancel()
         let preparation = Task { @MainActor [weak self] in
-            await Task.yield()
+            guard let style = self?.model.appearance.style else { return }
+            await Task.detached(priority: .utility) { BrewStyleArtworkPreparation.prepare(style) }.value
             guard !Task.isCancelled else { return }
             self?.preparePopoverContent()
         }
@@ -242,7 +244,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
             let settings = NSMenuItem(title: L10n.text("ui.settings.148d195e"), action: #selector(openSettings), keyEquivalent: ",")
             settings.target = self; menu.addItem(settings)
             menu.addItem(NSMenuItem(title: L10n.text("ui.quit.498e1d59"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
-            BrewNativeMenuTheme.apply(menu, palette: model.appearance.palette)
+            BrewNativeMenuTheme.apply(menu, style: model.appearance.style, palette: model.appearance.palette)
             menu.popUp(positioning: nil, at: NSPoint(x: 0, y: sender.bounds.height), in: sender)
         case .togglePanel:
             showPopover.toggle()
@@ -264,7 +266,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
             hosting.sizingOptions = []; hosting.safeAreaRegions = []
             (hosting.view as? NSHostingView<DayPerkDashboardView>)?.sizingOptions = []
             let window = NSWindow(contentViewController: hosting)
-            window.appearance = model.appearance.palette.appKitAppearance
+            window.appearance = model.appearance.style.palette(custom: model.appearance.theme).appKitAppearance
             window.backgroundColor = .clear
             window.isOpaque = false
             window.setContentSize(NSSize(width: 430, height: model.preferredPanelHeight))
@@ -365,7 +367,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
     }
 
     private func updatePanelWindowAppearance() {
-        let palette = model.appearance.palette
+        let palette = model.appearance.style.palette(custom: model.appearance.theme)
         if let dashboardWindow {
             if dashboardWindow.backgroundColor != .clear { dashboardWindow.backgroundColor = .clear }
             if dashboardWindow.isOpaque { dashboardWindow.isOpaque = false }
@@ -379,15 +381,27 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
 
         if let host = popover.contentViewController?.view,
            let frame = host.window?.contentView?.superview {
-            if PanelWindowOutline.apply(to: frame, content: host) { host.window?.invalidateShadow() }
+            if PanelWindowOutline.apply(to: frame, content: host, style: model.appearance.style) { host.window?.invalidateShadow() }
         }
     }
 
     private func updatePreferencesWindowAppearance() {
         guard let window = preferencesWindow else { return }
-        let background = model.appearance.palette.canvasNSColor
+        let paper = model.appearance.style == .ukiyoe
+        let background: NSColor = paper ? .clear : model.appearance.palette.canvasNSColor
         if window.backgroundColor != background { window.backgroundColor = background }
-        if !window.isOpaque { window.isOpaque = true }
+        if window.isOpaque == paper { window.isOpaque = !paper }
+        guard let content = window.contentView, let frame = content.superview else { return }
+        if paper {
+            if PanelWindowOutline.apply(to: frame, content: content, style: .ukiyoe) { window.invalidateShadow() }
+            preferencesPaperMaskApplied = true
+        } else if preferencesPaperMaskApplied {
+            CATransaction.begin(); CATransaction.setDisableActions(true)
+            frame.layer?.mask = nil
+            CATransaction.commit()
+            preferencesPaperMaskApplied = false
+            window.invalidateShadow()
+        }
     }
 }
 
