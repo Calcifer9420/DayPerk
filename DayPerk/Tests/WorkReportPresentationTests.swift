@@ -1,9 +1,26 @@
 import AppKit
 import Foundation
 import Testing
+import SwiftUI
 @testable import DayPerk
 
 struct WorkReportPresentationTests {
+    @Test func futureRowsMuteEveryNumericColumnAndPreserveDateAndHistoricalColors() {
+        for style in BrewVisualStyle.allCases {
+            let palette = style.palette()
+            let colors: [Color] = [.primary, palette.success, palette.danger, .secondary]
+            for color in colors {
+                #expect(WorkReportPresentation.columnColor(color, index: 0, isFuture: true) == color)
+                for column in 1 ... 6 {
+                    #expect(WorkReportPresentation.columnColor(color, index: column, isFuture: true) == .secondary)
+                    #expect(WorkReportPresentation.columnColor(color, index: column, isFuture: false) == color)
+                }
+            }
+        }
+        #expect(WorkReportPresentation.duration(8 * 3600, showcase: true, expected: true) == "08:00:00")
+        #expect(WorkReportPresentation.duration(0, showcase: true) == "XX:XX:XX")
+    }
+
     @Test func masksOnlyDigitsAndKeepsLocalizedUnitsAndSeparators() {
         let examples = [
             ("¥1,739.39", "¥X,XXX.XX"), ("−999,50 €", "−XXX,XX €"),
@@ -47,6 +64,85 @@ struct WorkReportPresentationTests {
         #expect(WorkReportPresentation.duration(-3600, showcase: true, signed: true) == "-XX:XX:XX")
         #expect(WorkReportPresentation.duration(576_000, showcase: true, expected: true) == "160:00:00")
         #expect(WorkReportPresentation.duration(27_000, showcase: false) == "07:30:00")
+    }
+
+    @Test func ordinaryRestRowsKeepTheirExactZeroFormatsAndUnits() {
+        let row = restRow()
+        for formatted in ["$0.00", "0,00 €", "USD 0.000", "¥0"] {
+            for expected in [false, true] {
+                #expect(WorkReportPresentation.money(formatted, showcase: true, unlocked: true, privacyEnabled: false,
+                    row: row, expected: expected) == formatted)
+                #expect(WorkReportPresentation.money(formatted, showcase: true, unlocked: false, privacyEnabled: true,
+                    row: row, expected: expected) == formatted)
+            }
+        }
+        #expect(WorkReportPresentation.duration(0, showcase: true, row: row) == "00:00:00")
+        #expect(WorkReportPresentation.duration(0, showcase: true, signed: true, row: row) == "00:00:00")
+        #expect(WorkReportPresentation.money("$0.00", showcase: false, unlocked: false, privacyEnabled: true, row: row) == "•••")
+        #expect(WorkReportPresentation.maskNumbers("$0.00") == "$X.XX")
+    }
+
+    @Test func irregularMidweekRestUsesTheScheduleRatherThanWeekendDetection() {
+        let row = restRow(id: "2026-11-25")
+        var calendar = Calendar(identifier: .gregorian); calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        #expect(calendar.component(.weekday, from: row.interval.start) == 4)
+        #expect(WorkReportPresentation.duration(0, showcase: true, row: row) == "00:00:00")
+        #expect(WorkReportPresentation.money("$0.00", showcase: true, unlocked: true, privacyEnabled: false, row: row) == "$0.00")
+    }
+
+    @Test func restDayOvertimeAndNonzeroIncomeStayMasked() {
+        let row = restRow(seconds: 7200, overtimeSeconds: 3600, earned: 125.5)
+        #expect(WorkReportPresentation.duration(row.workSeconds, showcase: true, row: row) == "XX:XX:XX")
+        #expect(WorkReportPresentation.duration(row.timeDifferenceSeconds, showcase: true, signed: true, row: row) == "+XX:XX:XX")
+        #expect(WorkReportPresentation.money("$125.50", showcase: true, unlocked: true, privacyEnabled: false, row: row) == "$XXX.XX")
+        #expect(WorkReportPresentation.money("$0.00", showcase: true, unlocked: true, privacyEnabled: false, row: row, expected: true) == "$0.00")
+        let overtimeOnly = restRow(overtimeSeconds: 3600)
+        #expect(WorkReportPresentation.duration(0, showcase: true, row: overtimeOnly) == "XX:XX:XX")
+    }
+
+    @Test func paidLeaveAndUnworkedWorkdaysDoNotAcquireTheRestZeroException() {
+        var paidLeave = restRow(expectedIncome: 200)
+        paidLeave.days[0].paidLeaveDays = 1
+        let workday = restRow(expectedIncome: 200, expectedSeconds: 28800)
+        for row in [paidLeave, workday] {
+            #expect(WorkReportPresentation.duration(0, showcase: true, row: row) == "XX:XX:XX")
+            #expect(WorkReportPresentation.money("$0.00", showcase: true, unlocked: true, privacyEnabled: false, row: row) == "$X.XX")
+            #expect(WorkReportPresentation.money("$200.00", showcase: true, unlocked: true, privacyEnabled: false, row: row, expected: true) == "$XXX.XX")
+        }
+        #expect(WorkReportPresentation.duration(workday.timeDifferenceSeconds, showcase: true, signed: true, row: workday) == "-XX:XX:XX")
+    }
+
+    @Test func fractionalNonzeroValuesDoNotBecomePublicAfterRoundingOrTruncation() {
+        let activeRest = restRow(seconds: 0.4, earned: 0.001)
+        #expect(activeRest.workSeconds == 0)
+        #expect(WorkReportPresentation.duration(0, showcase: true, row: activeRest) == "XX:XX:XX")
+        #expect(WorkReportPresentation.money("$0.00", showcase: true, unlocked: true, privacyEnabled: false, row: activeRest) == "$X.XX")
+        for nonRest in [restRow(expectedSeconds: 0.4), restRow(expectedIncome: 0.001)] {
+            #expect(nonRest.expectedWorkSeconds == 0)
+            #expect(WorkReportPresentation.duration(0, showcase: true, row: nonRest) == "XX:XX:XX")
+            #expect(WorkReportPresentation.money("$0.00", showcase: true, unlocked: true, privacyEnabled: false, row: nonRest) == "$X.XX")
+        }
+    }
+
+    @Test func summaryAndBalancePrivacyKeepTheirExistingRules() {
+        let row = restRow()
+        let summary = WorkReport(interval: DateInterval(start: row.interval.start, duration: 172800),
+            days: row.days + restRow(id: "2026-11-30").days)
+        for context in [WorkReport?.none, summary] {
+            #expect(WorkReportPresentation.duration(0, showcase: true, row: context) == "XX:XX:XX")
+            #expect(WorkReportPresentation.money("$0.00", showcase: true, unlocked: true, privacyEnabled: false, row: context) == "$X.XX")
+        }
+        #expect(WorkReportPresentation.money("$0.00", showcase: true, unlocked: false, privacyEnabled: false, isBalance: true, row: row) == "$X.XX")
+        #expect(WorkReportPresentation.money("$0.00", showcase: true, unlocked: true, privacyEnabled: false,
+            isBalance: true, balanceIsIncome: true, row: row) == "$X.XX")
+    }
+
+    private func restRow(id: String = "2026-11-29", seconds: Double = 0, overtimeSeconds: Double = 0, earned: Double = 0,
+                         expectedIncome: Double = 0, expectedSeconds: Double = 0) -> WorkReport {
+        let date = ISO8601DateFormatter().date(from: id + "T12:00:00Z")!
+        let day = WorkReportDay(date: date, total: WorkDayTotal(id: id, seconds: seconds, overtimeSeconds: overtimeSeconds, earned: earned),
+            expectedIncome: expectedIncome, expectedWorkSeconds: expectedSeconds)
+        return WorkReport(interval: DateInterval(start: date, duration: 86400), days: [day])
     }
 
     @Test func masksHaveTheSameWidthAtTheOriginalFontSizeAndWeight() {

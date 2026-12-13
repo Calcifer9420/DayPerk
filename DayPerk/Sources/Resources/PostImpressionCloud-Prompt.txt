@@ -1,0 +1,7 @@
+Use case: stylized-concept
+Asset type: a single original painted cloud cutout for a macOS UI toggle thumb, recognizable when rendered at 25 by 14 points.
+Primary request: an independent post-Impressionist impasto oil-paint cloud. Make it read immediately as one cloud: a broad relatively flat lower base and an asymmetric group of billowing rounded lobes above. Low, horizontally wide silhouette, width approximately twice its height.
+Style and pigment: vivid cobalt blue, ultramarine and lavender, with warm cream and yellow highlights. Short, thick, broken directional brush strokes and layered tactile oil pigment. Cohesive cloud silhouette with soft irregular painted edges; the blue pigment is clearly visible rather than mostly a pale white cloud.
+Composition: one cloud centered, largely filling the canvas with only a small transparent margin; entire cloud in frame.
+Background: genuinely transparent alpha, no opaque backdrop and no checkerboard painted into the image.
+Constraints: original standalone illustration, not a crop of an existing painting. No frame, track, button, sky, stars, landscape, ground, cast shadow, text, border outline, vector-art finish, concentric lines or decorative spirals. Do not draw a UI mockup.

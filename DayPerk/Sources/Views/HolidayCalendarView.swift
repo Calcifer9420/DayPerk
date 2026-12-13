@@ -7,7 +7,7 @@ extension LeaveKind {
 enum CalendarDayKind {
     case work, rest, holiday, makeup, overtime, leave, compensatoryLeave
     var color: Color { color(in: AppearanceSettings.shared.palette) }
-    func color(in palette: AppearancePalette) -> Color {
+    func color(in palette: BrewPalette) -> Color {
         switch self {
         case .leave: return palette.leave
         case .compensatoryLeave: return palette.compensatory
@@ -33,6 +33,8 @@ enum CalendarDayKind {
 
 struct HolidayCalendarView: View {
     @ObservedObject private var appearance = AppearanceSettings.shared
+    @Environment(\.brewPaletteOverride) private var paletteOverride
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
     @Binding var overrides: [String: Bool]
     @Binding var selectedDate: Date
     var overtimeDates: [String: Double]
@@ -68,7 +70,8 @@ struct HolidayCalendarView: View {
         self.leaveDays = leaveDays
         self.rhythm = rhythm; self.weekdays = weekdays; self.workCalendar = workCalendar
     }
-    private var palette: AppearancePalette { appearance.palette }
+    private var palette: BrewPalette { paletteOverride ?? appearance.palette }
+    private var style: BrewVisualStyle { styleOverride ?? appearance.style }
     private var readingColor: Color { palette.isDark ? .white.opacity(0.94) : Color(white: 0.14) }
     private var calendar: Calendar {
         var value = workCalendar; value.locale = language.currentLocale; value.firstWeekday = 2; return value
@@ -227,7 +230,7 @@ struct HolidayCalendarView: View {
             ?? (status == .work ? shiftLabel ?? " " : L10n.text(status.title))
         return Button { select(date) } label: {
             HolidayCalendarDayContent(day: calendar.component(.day, from: date), label: label, kind: status,
-                palette: palette, selected: selected || last, inRange: inRange,
+                style: style, palette: palette, selected: selected || last, inRange: inRange,
                 confirmed: confirmedRange.map { contains(date, in: $0) } == true,
                 holidayDot: rhythm.observesPublicHolidays == false && official(date)?.off == true,
                 isSelectable: selectionBounds.map { contains(date, in: $0) } ?? true)
@@ -257,7 +260,8 @@ struct HolidayCalendarDayContent: View {
     var day: Int
     var label: String
     var kind: CalendarDayKind
-    var palette: AppearancePalette
+    var style: BrewVisualStyle
+    var palette: BrewPalette
     var selected = false
     var inRange = false
     var confirmed = false
@@ -277,8 +281,8 @@ struct HolidayCalendarDayContent: View {
         }.shadow(color: palette.canvas.opacity(0.85), radius: 0.7)
             .frame(maxWidth: .infinity).frame(height: 48)
             .background(selected ? palette.color.opacity(0.20) : inRange ? palette.color.opacity(0.10)
-                : palette.color.opacity(isSelectable ? 0.045 : 0.018), in: RoundedRectangle(cornerRadius: 7))
-            .overlay(RoundedRectangle(cornerRadius: 7).stroke(selected ? palette.color : .clear))
+                : palette.color.opacity(isSelectable ? 0.045 : 0.018), in: BrewContour(style: style))
+            .overlay(BrewContour(style: style).stroke(selected ? palette.color : .clear))
     }
 }
 

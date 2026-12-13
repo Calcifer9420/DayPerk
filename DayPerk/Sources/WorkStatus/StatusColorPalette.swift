@@ -5,9 +5,9 @@ struct StatusColorSample: View {
     var color: Color
     @ObservedObject private var appearance = AppearanceSettings.shared
     var body: some View {
-        RoundedRectangle(cornerRadius: 5).fill(color)
-            .background(appearance.palette.surface, in: RoundedRectangle(cornerRadius: 5))
-            .overlay(RoundedRectangle(cornerRadius: 5).stroke(.secondary.opacity(0.6), lineWidth: 1))
+        BrewContour(style: appearance.style, radius: 5).fill(color)
+            .background(appearance.palette.surface, in: BrewContour(style: appearance.style, radius: 5))
+            .overlay(BrewContour(style: appearance.style, radius: 5).stroke(appearance.palette.border, lineWidth: appearance.style.skin.borderWidth))
     }
 }
 

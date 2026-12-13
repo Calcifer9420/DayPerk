@@ -16,9 +16,10 @@ final class BrewMenuRowView: NSView {
     }
 
     required init?(coder: NSCoder) {
-        let fallback = AppearanceSettings.shared.palette
+        let style = (coder.decodeObject(forKey: "BrewMenuStyle") as? String).flatMap(BrewVisualStyle.init(rawValue:)) ?? .custom
+        let fallback = style.palette()
         func color(_ key: String, _ fallback: NSColor) -> NSColor { coder.decodeObject(of: NSColor.self, forKey: key) ?? fallback }
-        theme = BrewMenuTheme(palette: AppearancePalette(
+        theme = BrewMenuTheme(style: style, palette: BrewPalette(
             accent: color("BrewMenuAccent", fallback.nsColor), canvas: color("BrewMenuCanvas", fallback.canvasNSColor),
             surface: color("BrewMenuSurface", fallback.surfaceNSColor), sidebar: color("BrewMenuSidebar", fallback.sidebarNSColor),
             secondary: color("BrewMenuSecondary", fallback.secondaryNSColor), dark: coder.decodeBool(forKey: "BrewMenuDark")))
@@ -29,6 +30,7 @@ final class BrewMenuRowView: NSView {
 
     override func encode(with coder: NSCoder) {
         super.encode(with: coder)
+        coder.encode(theme.style.rawValue, forKey: "BrewMenuStyle")
         coder.encode(theme.palette.nsColor, forKey: "BrewMenuAccent")
         coder.encode(theme.palette.canvasNSColor, forKey: "BrewMenuCanvas")
         coder.encode(theme.palette.surfaceNSColor, forKey: "BrewMenuSurface")
@@ -98,7 +100,7 @@ final class BrewMenuRowView: NSView {
         palette.surfaceNSColor.setFill(); bounds.fill()
         let selected = highlighted && item.isEnabled
         if selected {
-            context.addPath(RoundedRectangle(cornerRadius: 5).path(in: bounds.insetBy(dx: 2, dy: 1)).cgPath)
+            context.addPath(BrewContour(style: theme.style, radius: 5).path(in: bounds.insetBy(dx: 2, dy: 1)).cgPath)
             context.setFillColor(palette.nsColor.cgColor); context.fillPath()
         }
         let color = item.isEnabled ? selected ? NSColor(palette.onAccent) : palette.nsColor : NSColor.disabledControlTextColor

@@ -4,6 +4,44 @@ import Testing
 @testable import DayPerk
 
 struct MenuBarAmountTests {
+    @MainActor @Test(.enabled(if: Bundle.main.bundleIdentifier == "app.dayperk.tests.menu-amount"))
+    func nativeMenuBarSettingsRenderInBothReadmeLanguagesWithoutOpeningWindows() async throws {
+        let saved = UserDataStore.shared.dictionaryRepresentation()
+        let language = LocalizationManager.shared, previous = LocalizationManager.shared.currentLanguage
+        try UserDataStore.shared.replace(with: ["dayperkBaseSalary": 10000])
+        let model = DayPerkModel(authenticate: { _, done in done(true) })
+        model.access.dataDidUnlock = nil
+        model.access.unlockAllData(); model.access.unlockSettings()
+        defer {
+            model.tracking.discardForRestore(); model.shortcuts.stop()
+            try? UserDataStore.shared.replace(with: saved)
+            MoneyDisplaySettings.shared.reloadFromStorage(); AppearanceSettings.shared.reloadFromStorage()
+            language.setLanguage(previous)
+        }
+        model.currency.setMenuBarAmountContent(.earned); model.currency.setMenuBarAmountColors(true)
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("DayPerkMenuBarOptionsReview")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        for locale in [AppLanguage.chinese, .english] {
+            language.setLanguage(locale)
+            let style: BrewVisualStyle = locale == .chinese ? .ink : .artDeco
+            model.appearance.selectStyle(style)
+            let artwork = BrewPreparedArtwork(paintings: BrewStyleArtworkPreparation.preparedPaintings(style))
+            let host = NSHostingView(rootView: DayPerkPreferencesView(model: model, initialPage: .display, initialSettingsCategory: .menuBar)
+                .environment(\.brewPreparedArtwork, artwork))
+            host.sizingOptions = []; host.safeAreaRegions = []
+            let window = NSWindow(contentRect: CGRect(x: -10000, y: -10000, width: 980, height: 680), styleMask: .borderless, backing: .buffered, defer: false)
+            window.isReleasedWhenClosed = false; window.contentView = host
+            defer { window.contentView = nil; window.close() }
+            host.layoutSubtreeIfNeeded()
+            try await Task.sleep(for: .milliseconds(120))
+            host.layoutSubtreeIfNeeded(); host.displayIfNeeded()
+            let bitmap = try #require(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+            host.cacheDisplay(in: host.bounds, to: bitmap)
+            try #require(bitmap.representation(using: .png, properties: [:])).write(to: directory.appendingPathComponent(locale.rawValue + ".png"))
+            #expect(!window.isVisible && !window.isKeyWindow)
+        }
+    }
+
     @Test func oldDataKeepsEarnedValueAndOptionsSurviveBackupAndRestore() throws {
         let old = UserDataStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
         let settings = MoneyDisplaySettings(defaults: old)

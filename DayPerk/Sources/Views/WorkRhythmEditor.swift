@@ -105,7 +105,7 @@ struct WorkRhythmEditor: View {
                         }
                     }
                     DayWorkScheduleFields(schedule: Binding(get: { rhythm.cycleSchedules?[slot] ?? fallback }, set: { rhythm.cycleSchedules?[slot] = $0 }), calendar: calendar)
-                }.padding(14).background(.secondary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+                }.padding(14).brewCard(fill: Color.secondary.opacity(0.06))
             }
         } else {
             HStack(spacing: 10) {
@@ -230,14 +230,14 @@ struct ScheduleTimeRange: View {
             HStack(spacing: 8) {
                 Text(L10n.text(startTitle))
                 DatePicker(L10n.text(startTitle), selection: $start, displayedComponents: .hourAndMinute)
-                    .labelsHidden().fixedSize().background(BrewScheduleRowSurface(field: true))
+                    .labelsHidden().fixedSize()
             }
             HStack(spacing: 8) {
                 Text(L10n.text(endTitle))
                 DatePicker(L10n.text(endTitle), selection: $end, displayedComponents: .hourAndMinute)
-                    .labelsHidden().fixedSize().background(BrewScheduleRowSurface(field: true))
+                    .labelsHidden().fixedSize()
             }
             Spacer(minLength: 0)
-        }.datePickerStyle(.field).background(BrewScheduleRowSurface())
+        }.datePickerStyle(.field)
     }
 }

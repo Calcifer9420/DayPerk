@@ -1,0 +1,31 @@
+{
+  "title": "PostImpressionCloud",
+  "kind": "original-generated-artwork",
+  "generator": "Built-in image_gen",
+  "generationTool": "image_gen.imagegen",
+  "generationDate": "2026-12-03",
+  "generationTaskID": "861554c4-eb17-4b4c-b555-d2696ec97480",
+  "generationSessionID": "01a23b0d-444a-7840-bc3a-1db37bbdeba1",
+  "generationRecord": "LocalPreview/GeneratedArtwork/PostImpCloud-20261203/generation.json",
+  "generationRecordSha256": "a1d3b59ee1e04d97784edcc4c1c6f85d32fc59f50245ab10e52fd38184d9c34d",
+  "originalGeneratedFilename": "exec-861554c4-eb17-4b4c-b555-d2696ec97480.png",
+  "originalSha256": "389f92cb41fa069dedf69c570a2b270bece752fda017dcee8acfcac0d31a4970",
+  "externalReferenceImages": [],
+  "derivedFromHistoricalArtifact": false,
+  "prompt": "Use case: stylized-concept\nAsset type: a single original painted cloud cutout for a macOS UI toggle thumb, recognizable when rendered at 25 by 14 points.\nPrimary request: an independent post-Impressionist impasto oil-paint cloud. Make it read immediately as one cloud: a broad relatively flat lower base and an asymmetric group of billowing rounded lobes above. Low, horizontally wide silhouette, width approximately twice its height.\nStyle and pigment: vivid cobalt blue, ultramarine and lavender, with warm cream and yellow highlights. Short, thick, broken directional brush strokes and layered tactile oil pigment. Cohesive cloud silhouette with soft irregular painted edges; the blue pigment is clearly visible rather than mostly a pale white cloud.\nComposition: one cloud centered, largely filling the canvas with only a small transparent margin; entire cloud in frame.\nBackground: genuinely transparent alpha, no opaque backdrop and no checkerboard painted into the image.\nConstraints: original standalone illustration, not a crop of an existing painting. No frame, track, button, sky, stars, landscape, ground, cast shadow, text, border outline, vector-art finish, concentric lines or decorative spirals. Do not draw a UI mockup.",
+  "promptFile": "PostImpressionCloud-Prompt.txt",
+  "promptSha256": "11b2372d37aad7832ae26214d1fb026e8c5db3be75602cf466784a4c4192b7fe",
+  "terms": "https://openai.com/policies/terms-of-use/",
+  "termsEffectiveDate": "2026-01-01",
+  "termsCheckedDate": "2026-12-03",
+  "rightsNote": "Original generated artwork governed by the applicable generation-service terms; no Public Domain, CC0, exclusive copyright or third-party copyright/trademark-clearance claim is made.",
+  "bundledFile": "Assets.xcassets/PostImpressionCloud.imageset/impasto-cloud.png",
+  "bundledPixels": [
+    1774,
+    887
+  ],
+  "bundledBytes": 2243962,
+  "sha256": "389f92cb41fa069dedf69c570a2b270bece752fda017dcee8acfcac0d31a4970",
+  "transparentBackground": true,
+  "presentation": "Original generated PNG bytes copied unchanged. No re-encoding, retouching, recoloring, compositing or derived image file. UI placement and animation are applied at runtime."
+}

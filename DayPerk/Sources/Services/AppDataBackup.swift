@@ -18,7 +18,7 @@ enum AppDataBackup {
         "launchAtLoginEnabled", PayrollTemplateStore.storageKey,
         WorkStatusController.storageKey, GlobalShortcutController.storageKey, GlobalShortcutController.presetSeedKey, RewardGoalsController.storageKey,
         LeaveRequests.storageKey, OvertimePayRule.storageKey,
-        "userProfile_current", "workSchedule_current", "manualWorkTrackingV1", "appLanguage", "appCurrency", "amountDecimalPlaces", "menuBarDecimalPlaces", "brewTheme", "brewBackground",
+        "userProfile_current", "workSchedule_current", "manualWorkTrackingV1", "appLanguage", "appCurrency", "amountDecimalPlaces", "menuBarDecimalPlaces", "brewTheme", "brewBackground", "brewVisualStyle",
         "isPrivacyModeEnabled", "isMenuBarAmountHidden", "menuBarAmountContent", "menuBarAmountColors", "allDataLocked", "salaryDashboardProtected", "hideAmountWhenPaused", "statisticsShowcaseEnabled", SalaryAccessController.durationKey,
         "dayperkLeaveDays", "dayperkBaseSalary", "includeHousingFundInRate", "includeHousingFundInEstimate", "dayperkBreakMode", "dayperkBreakPeriods", "dayperkLinkCaffeine", "dayperkOvertimeDates", "dayperkDailyBreakMinutes", "dayperkDayStartMinute", "dayperkPaydayRule", "dayperkWorkRhythm", "dayperkAutomationRules", "dayperkOvertimeMultiplier", "dayperkWorkdayOverrides",
         "payrollFollowsCurrentMonth", "payrollPolicyV1", "payrollIncludeAnnualBonus", "payrollAnnualBonusBase", "payrollAnnualBonusMonths", "payrollAnnualBonusTaxMethod", "payrollDeductionEnabled", "payrollContributionBase", "payrollHousingFundBase", "payrollHousingFundRate", "payrollMonthlySpecialAdditionalDeduction", "payrollTaxMonth", "payrollTaxYear", "payrollEmploymentStartMonth", "payrollEmploymentStartYear", "payrollProrateAnnualBonus", "payrollAnnualBonusStartDate", "payrollIncomeRecords",
@@ -116,6 +116,9 @@ enum AppDataBackup {
         _ = try decode("dayperkPaydayRule", PaydayRule.self)
         _ = try decode("dayperkBreakPeriods", [WorkBreak].self)
         _ = try decode("brewBackground", BackgroundPreferences.self)
+        if let value = values["brewVisualStyle"] {
+            guard let name = value as? String, BrewVisualStyle(rawValue: name) != nil else { throw invalid() }
+        }
         for (key, value) in values {
             if let n = value as? NSNumber, !n.doubleValue.isFinite { throw invalid() }
             if key == "dayperkWorkTimeZone", let zone = value as? String, TimeZone(identifier: zone) == nil { throw invalid() }

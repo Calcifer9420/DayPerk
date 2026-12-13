@@ -3,10 +3,10 @@ import QuartzCore
 import SwiftUI
 
 enum PanelWindowOutline {
-    @discardableResult static func apply(to frame: NSView, content: NSView) -> Bool {
+    @discardableResult static func apply(to frame: NSView, content: NSView, style: BrewVisualStyle) -> Bool {
         let contentRect = content.convert(content.bounds, to: frame)
         guard contentRect.width > 0, contentRect.height > 0 else { return false }
-        let path = RoundedRectangle(cornerRadius: 12).path(in: CGRect(origin: .zero, size: contentRect.size)).cgPath
+        let path = BrewPanelOutline(style: style).path(in: CGRect(origin: .zero, size: contentRect.size)).cgPath
         var transform = CGAffineTransform(translationX: contentRect.minX,
             y: frame.isFlipped ? contentRect.minY : contentRect.maxY)
             .scaledBy(x: 1, y: frame.isFlipped ? 1 : -1)

@@ -1,0 +1,31 @@
+{
+  "title": "PostImpressionSun",
+  "kind": "original-generated-artwork",
+  "generator": "Built-in image_gen",
+  "generationTool": "image_gen.imagegen",
+  "generationDate": "2026-12-03",
+  "generationTaskID": "58972da2-cec0-4a93-a0c1-9769c9ec5087",
+  "generationSessionID": "01a23b0d-444a-7840-bc3a-1db37bbdeba1",
+  "generationRecord": "LocalPreview/GeneratedArtwork/PostImpCelestial-20261203/sun/generation.json",
+  "generationRecordSha256": "1f7021be75d8027b0f44ffce0aca3755203382ad8a4db147020bbd733b977852",
+  "originalGeneratedFilename": "exec-58972da2-cec0-4a93-a0c1-9769c9ec5087.png",
+  "originalSha256": "18ca51fc3c499b615533c0badfb801e19976c1f33fb6ff3262969be4fc747635",
+  "externalReferenceImages": [],
+  "derivedFromHistoricalArtifact": false,
+  "prompt": "Use case: stylized-concept\nAsset type: a single transparent painted sun cutout for a macOS day/night UI toggle, clearly recognizable at only 9–11 points.\nPrimary request: one small round golden-yellow sun, with an ochre-and-gold circular body and a few broad painterly ray dabs around it. A simple unmistakable sun silhouette, not a ring and not a flower.\nStyle and pigment: tactile post-Impressionist impasto oil paint, short thick broken directional brush strokes and layered pigment. Warm gold, yellow and ochre with creamy yellow highlights; a few restrained lavender shadows to harmonize with a blue/lavender impasto cloud. Soft irregular painted edges and visible brush texture.\nComposition: one isolated sun centered on a square canvas, largely filling it while retaining a small transparent margin on every side; entire object in frame.\nBackground: genuinely transparent alpha, including spaces between the ray dabs. No background color, no painted checkerboard and no cast shadow.\nConstraints: original standalone illustration. No face, eyes, stars, moon, cloud, sky, landscape, frame, track, button, text, watermark, vector contour or thin hairline rays. Do not draw a UI mockup.",
+  "promptFile": "PostImpressionSun-Prompt.txt",
+  "promptSha256": "1dbf94723b87fbf24c7ac27d984c590cae896778bb1347b5ba3b3a6d247f4c07",
+  "terms": "https://openai.com/policies/terms-of-use/",
+  "termsEffectiveDate": "2026-01-01",
+  "termsCheckedDate": "2026-12-03",
+  "rightsNote": "Original generated artwork governed by the applicable generation-service terms; no Public Domain, CC0, exclusive copyright or third-party copyright/trademark-clearance claim is made.",
+  "bundledFile": "Assets.xcassets/PostImpressionSun.imageset/impasto-sun.png",
+  "bundledPixels": [
+    1254,
+    1254
+  ],
+  "bundledBytes": 1925985,
+  "sha256": "18ca51fc3c499b615533c0badfb801e19976c1f33fb6ff3262969be4fc747635",
+  "transparentBackground": true,
+  "presentation": "Original generated PNG bytes copied unchanged. No re-encoding, retouching, recoloring, compositing or derived image file. UI placement and animation are applied at runtime."
+}

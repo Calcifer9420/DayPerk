@@ -29,7 +29,7 @@ struct WorkDataCorrectionView: View {
 
     var body: some View {
         Form {
-            Section {
+            BrewSection {
                 HStack {
                     Text(L10n.text("correction.choose_date"))
                     Spacer()
@@ -44,7 +44,7 @@ struct WorkDataCorrectionView: View {
             }
             if !range { actualSection }
             scheduleSection
-        }.formStyle(.grouped).onAppear {
+        }.formStyle(.grouped).modifier(BrewFormSurface()).onAppear {
             guard !hasLoaded else { return }
             hasLoaded = true
             load()
@@ -57,7 +57,7 @@ struct WorkDataCorrectionView: View {
         let seconds = (try? WorkDurationInput.parse(time)) ?? 0
         let expectedSeconds = model.expectedWorkSeconds(for: record)
         let preview = model.previewWorkCorrection(key, seconds: seconds)
-        return Section(L10n.text("correction.actual_hours")) {
+        return BrewSection(L10n.text("correction.actual_hours")) {
             HStack {
                 Text(L10n.text("ui.tracked_time_hh_mm_ss.9fa0699c"))
                 Spacer()
@@ -89,7 +89,7 @@ struct WorkDataCorrectionView: View {
     }
 
     private var scheduleSection: some View {
-        Section {
+        BrewSection {
             BrewSegmentedControl(title: L10n.text("correction.method"), selection: $useRule, options: [
                 .init(value: false, title: L10n.text("correction.manual_schedule")),
                 .init(value: true, title: L10n.text("correction.use_rule")),

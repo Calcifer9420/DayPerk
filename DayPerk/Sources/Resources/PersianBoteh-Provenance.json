@@ -1,0 +1,27 @@
+{
+  "title": "Simple paisley",
+  "creator": "Aliraeisdanaei",
+  "source": "https://commons.wikimedia.org/wiki/File:Simple_paisley.svg",
+  "originalImage": "https://upload.wikimedia.org/wikipedia/commons/3/37/Simple_paisley.svg",
+  "license": "CC0-1.0",
+  "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "culturalReference": "https://collections.si.edu/search/detail/edanmdm:fsg_S2017.14?print=yes",
+  "scope": "Boteh is documented in Iranian termeh textiles and is also shared with other textile traditions. This modern CC0 outline is not described as an antique artifact or an exclusively Iranian motif. No nazar eye or religious text.",
+  "original": {
+    "bundledFile": "PersianBoteh-Original.svg",
+    "bytes": 2952,
+    "sha256": "fbf155682c5cbd17a86e4ba7c368b2c0715490079b5af85c4303a9752c1a6af4"
+  },
+  "derivative": "The filled silhouette uses only the original outer path, for clipping existing CC0 floral ornament. No original path is traced or redrawn.",
+  "upstreamOriginal": {
+    "bytes": 3009,
+    "sha256": "38c4d2ab08afa6d1346b404835970a72bf17082e04829daa42fc56c602e0a583"
+  },
+  "bundledMetadata": "The bundled SVG contains the original graphic data without generator comments.",
+  "derivedMask": {
+    "bundledFile": "PersianBoteh-Mask.svg",
+    "bytes": 1143,
+    "sha256": "d793787f86beb471f3e9b3e2836a05bdbd15337f2d77d992206a13535bf24015",
+    "hashRecordScope": "Current local derivative file recorded for identification; no previously recorded expected digest was available for historical comparison."
+  }
+}
