@@ -1,0 +1,217 @@
+{
+  "revision": "dayperk-official-holidays-2026-12-05",
+  "supportedBundledYears": [
+    2026,
+    2027
+  ],
+  "sourceDatePolicy": "Source update dates are unknown unless explicitly recorded; compilation/retrieval times are separately recorded in RegionalHolidays-Retrieval.json. A retrieval timestamp is not a source modification date.",
+  "thirdPartyCalendarCodeIncluded": false,
+  "countries": [
+    {
+      "country": "CN",
+      "sourceID": "dayperk-official-holidays-2026-12-05-CN",
+      "sourceName": "State Council announcements / holiday-cn",
+      "licenseName": "MIT (holiday-cn data files)",
+      "licenseURL": "https://github.com/NateScarlet/holiday-cn/blob/master/LICENSE",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.gov.cn/zhengce/"
+      ],
+      "scope": "Existing independently implemented calendar source.",
+      "method": "Official open-data normalization"
+    },
+    {
+      "country": "SG",
+      "sourceID": "dayperk-official-holidays-2026-12-05-SG",
+      "sourceName": "Ministry of Manpower, Singapore / data.gov.sg",
+      "licenseName": "Singapore Open Data Licence 1.0",
+      "licenseURL": "https://developers.data.gov.sg/open-data-licence",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://data.gov.sg/collections/691/view",
+        "https://data.gov.sg/datasets/d_149b61ad0a22f61c09dc80f2df5bbec8/view",
+        "https://data.gov.sg/datasets/d_0ba69fc6d56717ff0bf8083c6af3bb84/view",
+        "https://data.gov.sg/api/action/datastore_search?resource_id=d_149b61ad0a22f61c09dc80f2df5bbec8&limit=1000",
+        "https://data.gov.sg/api/action/datastore_search?resource_id=d_0ba69fc6d56717ff0bf8083c6af3bb84&limit=1000"
+      ],
+      "scope": "Official Ministry of Manpower datasets published on data.gov.sg for 2026/2027, including original and observed public-holiday entries. Saturday replacement depends on the employment agreement.",
+      "method": "Normalization of the actual data.gov.sg annual API records, including the declared observed dates; original response bytes and SHA-256 are retained separately."
+    },
+    {
+      "country": "AU",
+      "sourceID": "dayperk-official-holidays-2026-12-05-AU",
+      "sourceName": "Australian state and territory statutory calendars",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://legislation.nsw.gov.au/view/html/inforce/current/act-2010-115",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.nsw.gov.au/about-nsw/public-holidays",
+        "https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving",
+        "https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026",
+        "https://mcv.vic.gov.au/sites/default/files/2026-09/MCV_2027_Calendar.pdf",
+        "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia",
+        "https://www.qld.gov.au/recreation/travel/holidays/public"
+      ],
+      "scope": "Supported city presets in NSW, VIC, QLD (Brisbane), WA (Perth) and ACT; no part-day holiday is promoted to a full-day holiday. State/local variations outside these cities require manual arrangement.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "US",
+      "sourceID": "dayperk-official-holidays-2026-12-05-US",
+      "sourceName": "OPM and supported state statutory calendars",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section6103",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+        "https://app.leg.wa.gov/rcw/default.aspx?cite=1.16.050",
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=6700.&lawCode=GOV",
+        "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.662.htm",
+        "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0110/Sections/0110.117.html",
+        "https://dchr.dc.gov/page/holiday-schedules",
+        "https://www.sos.ca.gov/state-holidays",
+        "https://dir.ca.gov/OPRL/Important_Notices_Archive/03-30-2026.pdf",
+        "https://www.calhr.ca.gov/about-calhr/divisions-programs/personnel-management/leave-benefits/state-holidays/",
+        "https://dor.wa.gov/contact/state-holiday-schedule",
+        "https://hr.sao.texas.gov/holidays"
+      ],
+      "scope": "Official public-sector reference calendars for supported DC/CA/WA/TX/FL city presets. Different observed-day rules are preserved. Optional personal holidays and skeleton-crew-only observances are not automatically full-day closures; none of these dates implies a paid day off under every private employment contract.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "CA",
+      "sourceID": "dayperk-official-holidays-2026-12-05-CA",
+      "sourceName": "Canadian federal and provincial statutory calendars",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://laws-lois.justice.gc.ca/eng/regulations/SI-97-5/page-1.html",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays",
+        "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays",
+        "https://www.alberta.ca/alberta-general-holidays",
+        "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/statutory-holidays/statutory-holidays"
+      ],
+      "scope": "Supported BC/ON/QC/AB city presets. Quebec employers may choose Good Friday or Easter Monday; the reference uses Good Friday. Alternative days when not normally scheduled must follow the employment agreement rather than be inferred as universal law.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "GB",
+      "sourceID": "dayperk-official-holidays-2026-12-05-GB",
+      "sourceName": "GOV.UK Bank Holidays API",
+      "licenseName": "Open Government Licence v3.0",
+      "licenseURL": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.gov.uk/bank-holidays.json",
+        "https://www.gov.uk/help/reuse-govuk-content"
+      ],
+      "scope": "England/Wales, Scotland and Northern Ireland official division events, including announced one-off holidays.",
+      "method": "Official open-data normalization"
+    },
+    {
+      "country": "JP",
+      "sourceID": "dayperk-official-holidays-2026-12-05-JP",
+      "sourceName": "Cabinet Office, Government of Japan",
+      "licenseName": "Public Data Licence 1.0",
+      "licenseURL": "https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+        "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv",
+        "https://www.cao.go.jp/notice/rule.html"
+      ],
+      "scope": "Official published national holidays, citizen holidays and substitute holidays; no prediction of unpublished years.",
+      "method": "Official open-data normalization"
+    },
+    {
+      "country": "KR",
+      "sourceID": "dayperk-official-holidays-2026-12-05-KR",
+      "sourceName": "Korean official gazette and public-holiday legislation",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://www.law.go.kr/법령/저작권법/제7조",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?cntId=4250&mode=view",
+        "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431",
+        "https://www.law.go.kr/법령/관공서의공휴일에관한규정",
+        "https://astro.kasi.re.kr/kor/life/post/calendarData?year=2026",
+        "https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027"
+      ],
+      "scope": "Published 2026/2027 dates, 2026 labour/constitution-day amendment and substitutes. Lunar dates are published facts rather than predictions using the Chinese calendar.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "NZ",
+      "sourceID": "dayperk-official-holidays-2026-12-05-NZ",
+      "sourceName": "New Zealand statutory dates and local anniversary calendar",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://www.legislation.govt.nz/copyright/",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.govt.nz/browse/work-and-tax/public-holidays-and-work/dates-for-public-holidays-and-anniversary-days/",
+        "https://www.legislation.govt.nz/act/public/2022/0014/latest/whole.html"
+      ],
+      "scope": "National 2026/2027 actual and observed dates, Matariki, and anniversaries for Auckland/Waikato, Wellington, Christchurch/Canterbury and Dunedin/Otago. Other historic provincial boundaries are not inferred from ISO subdivisions.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "DE",
+      "sourceID": "dayperk-official-holidays-2026-12-05-DE",
+      "sourceName": "German Länder public-holiday legislation",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://www.gesetze-im-internet.de/urhg/__5.html",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.gesetze-bayern.de/Content/Document/BayFTG-1",
+        "https://www.gesetze-im-internet.de/urhg/__5.html",
+        "https://recht.nrw.de/lmi/owa/br_text_anzeigen?v_id=2320040121110749913",
+        "https://www.revosax.sachsen.de/vorschrift/4205-SaechsSFG"
+      ],
+      "scope": "National and state reference dates for the supported cities. DE-BY Assumption Day maps the currently supported Munich preset, not every Bavarian municipality; Augsburg Peace Festival is not a Munich holiday.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "FR",
+      "sourceID": "dayperk-official-holidays-2026-12-05-FR",
+      "sourceName": "Direction interministérielle du numérique (DINUM)",
+      "licenseName": "Licence Ouverte / Open Licence 2.0",
+      "licenseURL": "https://raw.githubusercontent.com/etalab/licence-ouverte/master/LO.md",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.data.gouv.fr/datasets/jours-feries-en-france",
+        "https://calendrier.api.gouv.fr/jours-feries/metropole/{year}.json",
+        "https://calendrier.api.gouv.fr/jours-feries/alsace-moselle/{year}.json"
+      ],
+      "scope": "Metropolitan national dates plus Alsace-Moselle additions for FR-57/67/68.",
+      "method": "Official open-data normalization"
+    },
+    {
+      "country": "HK",
+      "sourceID": "dayperk-official-holidays-2026-12-05-HK",
+      "sourceName": "Hong Kong Government, Digital Policy Office / DATA.GOV.HK",
+      "licenseName": "DATA.GOV.HK terms of use",
+      "licenseURL": "https://data.gov.hk/en/terms-and-conditions",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.1823.gov.hk/common/ical/en.json",
+        "https://www.1823.gov.hk/en/hong-kong-public-holidays-ical",
+        "https://data.gov.hk/en/terms-and-conditions"
+      ],
+      "scope": "General public holidays. This is not a claim that every listed day is an Employment Ordinance statutory holiday.",
+      "method": "Official open-data normalization"
+    },
+    {
+      "country": "MO",
+      "sourceID": "dayperk-official-holidays-2026-12-05-MO",
+      "sourceName": "Macao Official Gazette, Executive Order 60/2000",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://bo.dsaj.gov.mo/bo/i/2000/40/ordem60_cn.asp",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://bo.dsaj.gov.mo/bo/i/2000/40/ordem60_cn.asp"
+      ],
+      "scope": "Existing independently implemented calendar source.",
+      "method": "Independent statutory-date fact compilation"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+DayPerk（偷闲）
+Copyright 2026 DayPerk contributors
+Original DayPerk code is source-available under PolyForm Strict License 1.0.0.
+This does not replace or restrict the licenses of third-party components.
+
+Third-party acknowledgements:
+- domzilla/Caffeine — MIT License.
+  The full copyright and license text is included in
+  DayPerk/Sources/Resources/Caffeine-LICENSE.txt.
+- NateScarlet/holiday-cn — MIT License, Copyright (c) 2019 NateScarlet.
+  License: DayPerk/Sources/Resources/HolidayPlans-LICENSE.txt.
+  Government source links remain in each calendar JSON papers field.
+
+
+- Public-holiday reference calendars — official open data and independently
+  compiled statutory date facts for the app's supported regions and years.
+  Source authorities, licences, scopes and effective source URLs are included in
+  Resources/HolidayData-NOTICE.txt and Resources/RegionalHolidays-Sources.json.
+  Retrieval checksums and compilation dates are separate from source-update dates.
+  These reference calendars do not establish every employment contract's days off.
+
+- French public holiday data — Direction interministérielle du numérique (DINUM),
+  Licence Ouverte / Open Licence 2.0; commercial reuse permitted.
+  Effective source and update information:
+  https://www.data.gouv.fr/datasets/jours-feries-en-france
+  API: https://calendrier.api.gouv.fr/jours-feries/
+  Licence: https://github.com/etalab/licence-ouverte/blob/master/LO.md
+  National and Alsace-Moselle reference dates are normalized to the app format.
+  Attribution and source-update limitations are included in
+  Resources/FrenchHolidays-NOTICE.txt. No official endorsement is implied.
+
+- StarLoveSweety（宅在家粉條甜）— author-published commercial-use permission.
+  Source and permission: DayPerk/Sources/Resources/StarLoveSweety-AUTHORIZATION.txt.
+- DynaPuff, Mochiy Pop One and Bagel Fat One — SIL Open Font License 1.1.
+  Fixed vector title artwork is derived from these fonts; copyright and license
+  texts are retained in Resources/DynaPuff-LICENSE.txt,
+  Resources/MochiyPopOne-LICENSE.txt and Resources/BagelFatOne-LICENSE.txt.
+
+Third-party materials retain their respective licenses. Attribution does not
+imply endorsement of DayPerk by the third-party authors.

@@ -1,0 +1,138 @@
+Public-holiday reference data
+
+Reference years bundled with this app: 2026 and 2027.
+These reference calendars are not a determination of every employee’s leave or pay entitlement. Applicable law, local or sector rules and employment arrangements may differ. Manual schedules take precedence.
+
+Individual date facts have been independently compiled or normalized from the public sources listed below. No third-party calendar library or commercial holiday API is included. Compilation and response checksums are recorded separately in RegionalHolidays-Retrieval.json; source update times are unknown unless explicitly stated. A retrieval date is not a source-update date.
+
+CN — State Council announcements / holiday-cn
+Licence / method: MIT (holiday-cn data files)
+Licence or statutory reference: https://github.com/NateScarlet/holiday-cn/blob/master/LICENSE
+Scope: Existing independently implemented calendar source.
+Source update: Not separately provided; consult the effective source URLs below.
+https://www.gov.cn/zhengce/
+
+SG — Ministry of Manpower, Singapore / data.gov.sg
+Licence / method: Singapore Open Data Licence 1.0
+Licence or statutory reference: https://developers.data.gov.sg/open-data-licence
+Scope: Official Ministry of Manpower datasets published on data.gov.sg for 2026/2027, including original and observed public-holiday entries. Saturday replacement depends on the employment agreement.
+Source update: Not separately provided; consult the effective source URLs below.
+https://data.gov.sg/collections/691/view
+https://data.gov.sg/datasets/d_149b61ad0a22f61c09dc80f2df5bbec8/view
+https://data.gov.sg/datasets/d_0ba69fc6d56717ff0bf8083c6af3bb84/view
+https://data.gov.sg/api/action/datastore_search?resource_id=d_149b61ad0a22f61c09dc80f2df5bbec8&limit=1000
+https://data.gov.sg/api/action/datastore_search?resource_id=d_0ba69fc6d56717ff0bf8083c6af3bb84&limit=1000
+
+AU — Australian state and territory statutory calendars
+Licence / method: Independently compiled statutory date facts
+Licence or statutory reference: https://legislation.nsw.gov.au/view/html/inforce/current/act-2010-115
+Scope: Supported city presets in NSW, VIC, QLD (Brisbane), WA (Perth) and ACT; no part-day holiday is promoted to a full-day holiday. State/local variations outside these cities require manual arrangement.
+Source update: Not separately provided; consult the effective source URLs below.
+https://www.nsw.gov.au/about-nsw/public-holidays
+https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving
+https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026
+https://mcv.vic.gov.au/sites/default/files/2026-09/MCV_2027_Calendar.pdf
+https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia
+https://www.qld.gov.au/recreation/travel/holidays/public
+
+US — OPM and supported state statutory calendars
+Licence / method: Independently compiled statutory date facts
+Licence or statutory reference: https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section6103
+Scope: Official public-sector reference calendars for supported DC/CA/WA/TX/FL city presets. Different observed-day rules are preserved. Optional personal holidays and skeleton-crew-only observances are not automatically full-day closures; none of these dates implies a paid day off under every private employment contract.
+Source update: Not separately provided; consult the effective source URLs below.
+https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/
+https://app.leg.wa.gov/rcw/default.aspx?cite=1.16.050
+https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=6700.&lawCode=GOV
+https://statutes.capitol.texas.gov/Docs/GV/htm/GV.662.htm
+https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0110/Sections/0110.117.html
+https://dchr.dc.gov/page/holiday-schedules
+https://www.sos.ca.gov/state-holidays
+https://dir.ca.gov/OPRL/Important_Notices_Archive/03-30-2026.pdf
+https://www.calhr.ca.gov/about-calhr/divisions-programs/personnel-management/leave-benefits/state-holidays/
+https://dor.wa.gov/contact/state-holiday-schedule
+https://hr.sao.texas.gov/holidays
+
+CA — Canadian federal and provincial statutory calendars
+Licence / method: Independently compiled statutory date facts
+Licence or statutory reference: https://laws-lois.justice.gc.ca/eng/regulations/SI-97-5/page-1.html
+Scope: Supported BC/ON/QC/AB city presets. Quebec employers may choose Good Friday or Easter Monday; the reference uses Good Friday. Alternative days when not normally scheduled must follow the employment agreement rather than be inferred as universal law.
+Source update: Not separately provided; consult the effective source URLs below.
+https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays
+https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays
+https://www.alberta.ca/alberta-general-holidays
+https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/statutory-holidays/statutory-holidays
+
+GB — GOV.UK Bank Holidays API
+Licence / method: Open Government Licence v3.0
+Licence or statutory reference: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Scope: England/Wales, Scotland and Northern Ireland official division events, including announced one-off holidays.
+Source update: Not separately provided; consult the effective source URLs below.
+https://www.gov.uk/bank-holidays.json
+https://www.gov.uk/help/reuse-govuk-content
+
+JP — Cabinet Office, Government of Japan
+Licence / method: Public Data Licence 1.0
+Licence or statutory reference: https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0
+Scope: Official published national holidays, citizen holidays and substitute holidays; no prediction of unpublished years.
+Source update: Not separately provided; consult the effective source URLs below.
+https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html
+https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv
+https://www.cao.go.jp/notice/rule.html
+
+KR — Korean official gazette and public-holiday legislation
+Licence / method: Independently compiled statutory date facts
+Licence or statutory reference: https://www.law.go.kr/법령/저작권법/제7조
+Scope: Published 2026/2027 dates, 2026 labour/constitution-day amendment and substitutes. Lunar dates are published facts rather than predictions using the Chinese calendar.
+Source update: Not separately provided; consult the effective source URLs below.
+https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?cntId=4250&mode=view
+https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431
+https://www.law.go.kr/법령/관공서의공휴일에관한규정
+https://astro.kasi.re.kr/kor/life/post/calendarData?year=2026
+https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027
+
+NZ — New Zealand statutory dates and local anniversary calendar
+Licence / method: Independently compiled statutory date facts
+Licence or statutory reference: https://www.legislation.govt.nz/copyright/
+Scope: National 2026/2027 actual and observed dates, Matariki, and anniversaries for Auckland/Waikato, Wellington, Christchurch/Canterbury and Dunedin/Otago. Other historic provincial boundaries are not inferred from ISO subdivisions.
+Source update: Not separately provided; consult the effective source URLs below.
+https://www.govt.nz/browse/work-and-tax/public-holidays-and-work/dates-for-public-holidays-and-anniversary-days/
+https://www.legislation.govt.nz/act/public/2022/0014/latest/whole.html
+
+DE — German Länder public-holiday legislation
+Licence / method: Independently compiled statutory date facts
+Licence or statutory reference: https://www.gesetze-im-internet.de/urhg/__5.html
+Scope: National and state reference dates for the supported cities. DE-BY Assumption Day maps the currently supported Munich preset, not every Bavarian municipality; Augsburg Peace Festival is not a Munich holiday.
+Source update: Not separately provided; consult the effective source URLs below.
+https://www.gesetze-bayern.de/Content/Document/BayFTG-1
+https://www.gesetze-im-internet.de/urhg/__5.html
+https://recht.nrw.de/lmi/owa/br_text_anzeigen?v_id=2320040121110749913
+https://www.revosax.sachsen.de/vorschrift/4205-SaechsSFG
+
+FR — Direction interministérielle du numérique (DINUM)
+Licence / method: Licence Ouverte / Open Licence 2.0
+Licence or statutory reference: https://raw.githubusercontent.com/etalab/licence-ouverte/master/LO.md
+Scope: Metropolitan national dates plus Alsace-Moselle additions for FR-57/67/68.
+Source update: Not separately provided; consult the effective source URLs below.
+https://www.data.gouv.fr/datasets/jours-feries-en-france
+https://calendrier.api.gouv.fr/jours-feries/metropole/{year}.json
+https://calendrier.api.gouv.fr/jours-feries/alsace-moselle/{year}.json
+
+HK — Hong Kong Government, Digital Policy Office / DATA.GOV.HK
+Licence / method: DATA.GOV.HK terms of use
+Licence or statutory reference: https://data.gov.hk/en/terms-and-conditions
+Scope: General public holidays. This is not a claim that every listed day is an Employment Ordinance statutory holiday.
+Source update: Not separately provided; consult the effective source URLs below.
+https://www.1823.gov.hk/common/ical/en.json
+https://www.1823.gov.hk/en/hong-kong-public-holidays-ical
+https://data.gov.hk/en/terms-and-conditions
+
+MO — Macao Official Gazette, Executive Order 60/2000
+Licence / method: Independently compiled statutory date facts
+Licence or statutory reference: https://bo.dsaj.gov.mo/bo/i/2000/40/ordem60_cn.asp
+Scope: Existing independently implemented calendar source.
+Source update: Not separately provided; consult the effective source URLs below.
+https://bo.dsaj.gov.mo/bo/i/2000/40/ordem60_cn.asp
+
+France: additional attribution is in FrenchHolidays-NOTICE.txt.
+China: the holiday-cn MIT copyright and licence are retained in HolidayPlans-LICENSE.txt.
+No government source endorses this application.
