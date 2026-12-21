@@ -1,0 +1,67 @@
+{
+  "sourceRevision": "dayperk-official-holidays-2026-12-05",
+  "compiledAt": "2026-12-05T06:24:26.779232+00:00",
+  "supportedYears": [
+    2026,
+    2027
+  ],
+  "capturedOfficialResponses": [
+    {
+      "id": "gb",
+      "url": "https://www.gov.uk/bank-holidays.json",
+      "sha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
+      "bytes": 20070
+    },
+    {
+      "id": "jp",
+      "url": "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv",
+      "sha256": "cec37a743c96995cdb9cb52b685c9003634682a9b0e1a640a6b9b96881fe964a",
+      "bytes": 21538
+    },
+    {
+      "id": "hk",
+      "url": "https://www.1823.gov.hk/common/ical/en.json",
+      "sha256": "8d797fb380825eec3f53fe456cc85ad30e2f91635675081abb671eca3bfd757d",
+      "bytes": 15520
+    },
+    {
+      "id": "sg-2026",
+      "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_149b61ad0a22f61c09dc80f2df5bbec8&limit=1000",
+      "sha256": "87cea6d99f91f7c48a52efb81fe9ca15ac70e3250825eba35dcaac7d37de8f34",
+      "bytes": 1486
+    },
+    {
+      "id": "fr-metropole-2026",
+      "url": "https://calendrier.api.gouv.fr/jours-feries/metropole/2026.json",
+      "sha256": "8993c59425bbc75cc96112fa0b3ec4259e27583a1f46e7d5283c8b957c8ff58f",
+      "bytes": 318
+    },
+    {
+      "id": "fr-alsace-moselle-2026",
+      "url": "https://calendrier.api.gouv.fr/jours-feries/alsace-moselle/2026.json",
+      "sha256": "8b0806b56e94a038b17a2abdadbd448f2bd9e36348c3f5dfc9abb4441292231e",
+      "bytes": 387
+    },
+    {
+      "id": "sg-2027",
+      "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_0ba69fc6d56717ff0bf8083c6af3bb84&limit=1000",
+      "sha256": "1bc292d9633728ea5cd3bb8af7fee5633fa92ca4a9b88b1149702e155a0f506e",
+      "bytes": 1334
+    },
+    {
+      "id": "fr-metropole-2027",
+      "url": "https://calendrier.api.gouv.fr/jours-feries/metropole/2027.json",
+      "sha256": "744cfb57caa30cbb9e6c07a7435f66cc7ee03bf0be74b408b8ec9f01db535f9d",
+      "bytes": 318
+    },
+    {
+      "id": "fr-alsace-moselle-2027",
+      "url": "https://calendrier.api.gouv.fr/jours-feries/alsace-moselle/2027.json",
+      "sha256": "aeec70497030574c5ff4bd4dc7c83747389fa98375cf53a6316a92787a985d69",
+      "bytes": 387
+    }
+  ],
+  "snapshotSHA256": "7a5e6b2d42e8bb4806aecfd4340600b57e2b4166b3a01e0d668d169194d73ae3",
+  "method": "Independent statutory-date compilation and normalization of the identified official open-data responses. No third-party calendar library or hosted holiday aggregator is used.",
+  "scope": "Reference calendars for supported city presets; statutory employment entitlements depend on the applicable jurisdiction, employment agreement and working pattern. Partial-day holidays are not modeled as full-day public holidays."
+}

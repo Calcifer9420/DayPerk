@@ -1,0 +1,5957 @@
+{
+ "version": 2,
+ "updated": "2026-12-14",
+ "jurisdictions": [
+  {
+   "id": "sg-income-tax",
+   "name": "Singapore",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "IRAS resident income tax rates",
+     "url": "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates"
+    },
+    {
+     "title": "CPF contribution rates and wage ceilings",
+     "url": "https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "CPF preset covers citizens and PRs from the third year, with monthly wages above SGD 750.",
+    "Foreigners have no CPF; PR years one and two require a custom CPF rate.",
+    "Earned income relief and employee CPF relief are included; additional reliefs are entered manually."
+   ],
+   "unverified": [],
+   "inputs": [
+    {
+     "id": "age",
+     "kind": "count",
+     "default": 35,
+     "max": 120
+    },
+    {
+     "id": "resident",
+     "kind": "toggle",
+     "default": 1
+    }
+   ],
+   "taxes": [
+    {
+     "id": "sgIncomeTax",
+     "name": "Singapore income tax",
+     "level": "national",
+     "withheld": false,
+     "base": "gross - cpf",
+     "allowanceFormula": "if(resident == 1, if(age < 55, 1000, if(age < 60, 6000, 8000)), 0)",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0
+      },
+      {
+       "lower": 20000,
+       "rate": 0.02
+      },
+      {
+       "lower": 30000,
+       "rate": 0.035
+      },
+      {
+       "lower": 40000,
+       "rate": 0.07
+      },
+      {
+       "lower": 80000,
+       "rate": 0.115
+      },
+      {
+       "lower": 120000,
+       "rate": 0.15
+      },
+      {
+       "lower": 160000,
+       "rate": 0.18
+      },
+      {
+       "lower": 200000,
+       "rate": 0.19
+      },
+      {
+       "lower": 240000,
+       "rate": 0.195
+      },
+      {
+       "lower": 280000,
+       "rate": 0.2
+      },
+      {
+       "lower": 320000,
+       "rate": 0.22
+      },
+      {
+       "lower": 500000,
+       "rate": 0.23
+      },
+      {
+       "lower": 1000000,
+       "rate": 0.24
+      }
+     ],
+     "formula": "if(resident == 1, bandTax, max(bandTax, gross * 0.15))"
+    }
+   ]
+  },
+  {
+   "id": "sg-cpf",
+   "name": "Singapore CPF",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "IRAS resident income tax rates",
+     "url": "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates"
+    },
+    {
+     "title": "CPF contribution rates and wage ceilings",
+     "url": "https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "CPF preset covers citizens and PRs from the third year, with monthly wages above SGD 750.",
+    "Foreigners have no CPF; PR years one and two require a custom CPF rate.",
+    "Earned income relief and employee CPF relief are included; additional reliefs are entered manually."
+   ],
+   "unverified": [],
+   "inputs": [
+    {
+     "id": "cpfStatus",
+     "kind": "choice",
+     "options": [
+      "citizen",
+      "prThird",
+      "foreigner"
+     ],
+     "default": "citizen"
+    }
+   ],
+   "contributions": [
+    {
+     "id": "cpf",
+     "name": "CPF",
+     "condition": "cpfStatus_foreigner == 0",
+     "period": "month",
+     "ceiling": 8000,
+     "bonus": "separate",
+     "annualCeiling": 102000,
+     "employeeRate": 0.2,
+     "employerRate": 0.17,
+     "ageTiers": [
+      {
+       "fromAge": 56,
+       "employeeRate": 0.18,
+       "employerRate": 0.16
+      },
+      {
+       "fromAge": 61,
+       "employeeRate": 0.125,
+       "employerRate": 0.125
+      },
+      {
+       "fromAge": 66,
+       "employeeRate": 0.075,
+       "employerRate": 0.09
+      },
+      {
+       "fromAge": 71,
+       "employeeRate": 0.05,
+       "employerRate": 0.075
+      }
+     ],
+     "employeeFormula": "if(base <= 500, 0, if(base <= 750, 0.6 * (base - 500), subject * rate))"
+    }
+   ]
+  },
+  {
+   "id": "sg-domestic-worker",
+   "name": "Singapore migrant domestic worker",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "IRAS resident income tax rates",
+     "url": "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates"
+    },
+    {
+     "title": "CPF contribution rates and wage ceilings",
+     "url": "https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay"
+    },
+    {
+     "title": "MOM: MDW rest-day pay",
+     "url": "https://www.mom.gov.sg/faq/work-permit-for-fdw/how-do-i-calculate-my-fdws-pay-in-lieu-of-a-weekly-rest-day"
+    },
+    {
+     "title": "MOM: MDW CPF and employer levy",
+     "url": "https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-domestic-worker/foreign-domestic-worker-levy/paying-levy"
+    },
+    {
+     "title": "MOM: levy cannot be recovered from workers",
+     "url": "https://www.mom.gov.sg/faq/levy/can-employers-pass-on-the-foreign-worker-levy-costs--to-their-foreign-workers"
+    }
+   ],
+   "assumptions": [
+    "Migrant domestic worker: no CPF. Employer levy is not deducted from employee pay.",
+    "Tax residency remains a separate input; resident rates are applied unless non-resident is selected.",
+    "Registered rest-day work pays at least monthly basic salary / 26 per worked date, independent of that month's calendar divisor. One rest day each month cannot be compensated away.",
+    "A contractual work pattern and reference hours must be agreed separately; the preset does not assert statutory working hours or overtime eligibility."
+   ],
+   "unverified": [],
+   "values": {
+    "cpf": 0,
+    "restDaySalaryDivisor": 26
+   }
+  },
+  {
+   "id": "au-national",
+   "name": "Australia",
+   "validFrom": "2026-07-01",
+   "validThrough": "2027-06-30",
+   "taxYear": 2026,
+   "taxYearStartMonth": 7,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "ATO resident tax rates",
+     "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+    },
+    {
+     "title": "ATO super guarantee",
+     "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+    },
+    {
+     "title": "ATO Medicare levy surcharge",
+     "url": "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "2026-27 resident rates; single person, no HELP debt and private hospital cover by default.",
+    "LITO and standard Medicare levy are included. Set the published low-income threshold before estimating income at or below AUD 45000.",
+    "Salary excludes employer super unless the package option is selected. State payroll taxes are employer-specific and not deducted from employee wages."
+   ],
+   "unverified": [
+    "The 2026-27 Medicare levy low-income threshold had not been published when this catalog was prepared; the 2025-26 threshold (27,222) is used for the phase-in."
+   ],
+   "regularFormula": "if(includesSuper == 1, if(package / (1 + superRate) <= superCap, package / (1 + superRate), max(0, package - superCap * superRate)), package)",
+   "values": {
+    "superRate": 0.12,
+    "superCap": 270830,
+    "medicareThreshold": 27222
+   },
+   "inputs": [
+    {
+     "id": "includesSuper",
+     "kind": "toggle",
+     "default": 0
+    },
+    {
+     "id": "privateHospitalCover",
+     "kind": "toggle",
+     "default": 1
+    }
+   ],
+   "contributions": [
+    {
+     "id": "super",
+     "name": "Employer super",
+     "employeeRate": 0,
+     "employerRate": 0.12,
+     "ceiling": 270830
+    }
+   ],
+   "taxes": [
+    {
+     "id": "auIncomeTax",
+     "name": "Income tax",
+     "level": "national",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0
+      },
+      {
+       "lower": 18200,
+       "rate": 0.15
+      },
+      {
+       "lower": 45000,
+       "rate": 0.3
+      },
+      {
+       "lower": 135000,
+       "rate": 0.37
+      },
+      {
+       "lower": 190000,
+       "rate": 0.45
+      }
+     ],
+     "credit": "linear(taxable, 37500, 700, 45000, 325, 66666.67, 0)"
+    },
+    {
+     "id": "medicareLevy",
+     "name": "Medicare levy",
+     "level": "national",
+     "formula": "min(taxable * 0.02, max(0, taxable - medicareThreshold) * 0.1) + if(privateHospitalCover == 1, 0, taxable * table(taxable, 0, 0, 105000.01, 0.01, 123000.01, 0.0125, 164000.01, 0.015))"
+    }
+   ]
+  },
+  {
+   "id": "nz-national",
+   "name": "New Zealand",
+   "validFrom": "2026-04-01",
+   "validThrough": "2027-03-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 4,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "IRD individual tax rates and PAYE",
+     "url": "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/about-tax-codes"
+    },
+    {
+     "title": "IRD KiwiSaver changes from April 2026",
+     "url": "https://www.ird.govt.nz/kiwisaver-changes"
+    },
+    {
+     "title": "IRD ACC earners levy",
+     "url": "https://www.ird.govt.nz/acclevy"
+    },
+    {
+     "title": "IRD independent earner tax credit",
+     "url": "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/individual-tax-credits/independent-earner-tax-credit-ietc"
+    }
+   ],
+   "assumptions": [
+    "Resident employee, primary employment income; tax year April 2026 to March 2027.",
+    "KiwiSaver defaults to 3.5%; switch it off if not enrolled or eligible. Employer contributions are shown before ESCT and are not available cash.",
+    "IETC applies only when explicitly selected; student loans, Working for Families and other personal entitlements are not assumed.",
+    "Regional anniversary holidays follow the selected city; the employment agreement can override the calendar."
+   ],
+   "unverified": [],
+   "inputs": [
+    {
+     "id": "kiwiSaverRate",
+     "kind": "percent",
+     "default": 0.035,
+     "max": 0.1
+    },
+    {
+     "id": "ietcEligible",
+     "kind": "toggle",
+     "default": 0
+    }
+   ],
+   "contributions": [
+    {
+     "id": "acc",
+     "name": "ACC earners levy",
+     "employeeRate": 0.0175,
+     "employerRate": 0,
+     "ceiling": 156641
+    },
+    {
+     "id": "kiwisaver",
+     "name": "KiwiSaver",
+     "condition": "kiwiSaverRate > 0",
+     "employeeRateFormula": "kiwiSaverRate",
+     "employerRate": 0.035
+    }
+   ],
+   "taxes": [
+    {
+     "id": "nzIncomeTax",
+     "name": "Income tax",
+     "level": "national",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.105
+      },
+      {
+       "lower": 15600,
+       "rate": 0.175
+      },
+      {
+       "lower": 53500,
+       "rate": 0.3
+      },
+      {
+       "lower": 78100,
+       "rate": 0.33
+      },
+      {
+       "lower": 180000,
+       "rate": 0.39
+      }
+     ],
+     "credit": "if(ietcEligible == 1 && gross >= 24000 && gross <= 70000, max(0, 520 - max(0, gross - 66000) * 0.13), 0)"
+    }
+   ]
+  },
+  {
+   "id": "hk-national",
+   "name": "Hong Kong",
+   "validFrom": "2026-04-01",
+   "validThrough": "2027-03-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 4,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "policy.source.hk_tax",
+     "url": "https://www.ird.gov.hk/eng/pdf/pam61e.pdf"
+    },
+    {
+     "title": "policy.source.hk_allowances",
+     "url": "https://www.ird.gov.hk/eng/tax/budget.htm"
+    },
+    {
+     "title": "policy.source.hk_mpf",
+     "url": "https://www.mpfa.org.hk/mpf-system/mandatory-contributions/employees"
+    }
+   ],
+   "assumptions": [
+    "policy.assumption.hk_tax",
+    "policy.assumption.hk_mpf"
+   ],
+   "unverified": [],
+   "inputs": [
+    {
+     "id": "age",
+     "kind": "count",
+     "default": 35,
+     "max": 120
+    }
+   ],
+   "contributions": [
+    {
+     "id": "mpf",
+     "name": "payroll.mpf",
+     "period": "month",
+     "ceiling": 30000,
+     "threshold": 7100,
+     "bonus": "onePeriod",
+     "employeeRate": 0,
+     "employerRate": 0,
+     "ageTiers": [
+      {
+       "fromAge": 18,
+       "employeeRate": 0.05,
+       "employerRate": 0.05
+      },
+      {
+       "fromAge": 65,
+       "employeeRate": 0,
+       "employerRate": 0
+      }
+     ]
+    }
+   ],
+   "taxes": [
+    {
+     "id": "salariesTax",
+     "name": "Salaries tax",
+     "level": "national",
+     "withheld": false,
+     "base": "gross - min(mpf, 18000)",
+     "allowance": 145000,
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.02
+      },
+      {
+       "lower": 50000,
+       "rate": 0.06
+      },
+      {
+       "lower": 100000,
+       "rate": 0.1
+      },
+      {
+       "lower": 150000,
+       "rate": 0.14
+      },
+      {
+       "lower": 200000,
+       "rate": 0.17
+      }
+     ],
+     "formula": "min(bandTax, tax(base, 0, 0.15, 5000000, 0.16))"
+    }
+   ]
+  },
+  {
+   "id": "mo-national",
+   "name": "Macao",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "policy.source.mo_tax",
+     "url": "https://bo.dsaj.gov.mo/bo/i/78/08/lei02_cn.asp"
+    },
+    {
+     "title": "policy.source.mo_budget",
+     "url": "https://bo.dsaj.gov.mo/bo/i/2025/52/lei13_cn.asp"
+    },
+    {
+     "title": "policy.source.mo_social",
+     "url": "https://www.fss.gov.mo/zh-hant/social/social-mandatory"
+    }
+   ],
+   "assumptions": [
+    "policy.assumption.mo_tax",
+    "policy.assumption.mo_social"
+   ],
+   "unverified": [],
+   "inputs": [
+    {
+     "id": "age",
+     "kind": "count",
+     "default": 35,
+     "max": 120
+    }
+   ],
+   "contributions": [
+    {
+     "id": "fss",
+     "name": "payroll.mo_social",
+     "period": "month",
+     "employeeFixed": 30,
+     "employerFixed": 60
+    }
+   ],
+   "taxes": [
+    {
+     "id": "professionalTax",
+     "name": "Professional tax",
+     "level": "national",
+     "base": "gross * 0.75",
+     "allowanceFormula": "if(age >= 65, 198000, 144000)",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.07
+      },
+      {
+       "lower": 20000,
+       "rate": 0.08
+      },
+      {
+       "lower": 40000,
+       "rate": 0.09
+      },
+      {
+       "lower": 80000,
+       "rate": 0.1
+      },
+      {
+       "lower": 160000,
+       "rate": 0.11
+      },
+      {
+       "lower": 280000,
+       "rate": 0.12
+      }
+     ],
+     "formula": "ceil(bandTax * 0.7)"
+    }
+   ]
+  },
+  {
+   "id": "jp-national",
+   "name": "Japan",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "NTA 2026 salary deduction",
+     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm"
+    },
+    {
+     "title": "NTA 2026 basic deduction",
+     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm"
+    },
+    {
+     "title": "NTA income tax rates",
+     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"
+    },
+    {
+     "title": "2026 prefectural health insurance",
+     "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "2026 annual income tax and year-end adjustment rules effective 1 December 2026; monthly withholding before December differs.",
+    "Current social-insurance rates are annualised; enter the declared standard monthly remuneration for a closer estimate.",
+    "Assumes one bonus payment and ordinary industry employment insurance. Resident tax uses previous-year gross when entered, otherwise steady income is assumed.",
+    "Fixed resident levy and special local reliefs remain editable.",
+    "2026 year-end annual estimate using December reform rules; not the current monthly withholding table. Social contributions annualize the selected current rates, not a retrospective payslip calculation."
+   ],
+   "unverified": [],
+   "inputs": [
+    {
+     "id": "age",
+     "kind": "count",
+     "default": 35,
+     "max": 120
+    },
+    {
+     "id": "dependants",
+     "kind": "count",
+     "default": 0,
+     "max": 30
+    },
+    {
+     "id": "declaredMonthlyBase",
+     "kind": "monthlyAmount",
+     "default": 0
+    },
+    {
+     "id": "previousYearGross",
+     "kind": "amount",
+     "default": 0
+    }
+   ],
+   "values": {
+    "residentFixedLevy": 5000
+   },
+   "functions": {
+    "jpSalaryDeduction": "if(x <= 2200000, min(x, 740000), if(x <= 3600000, x * 0.3 + 80000, if(x <= 6600000, x * 0.2 + 440000, if(x <= 8500000, x * 0.1 + 1100000, 1950000))))"
+   },
+   "contributions": [
+    {
+     "id": "pension",
+     "name": "Employees pension",
+     "base": "if(declaredMonthlyBase > 0, declaredMonthlyBase * 12, regular) + bonus",
+     "period": "month",
+     "ceiling": 650000,
+     "bonus": "separate",
+     "bonusCeiling": 1500000,
+     "employeeRate": 0.0915,
+     "employerRate": 0.0915
+    },
+    {
+     "id": "health",
+     "name": "Health insurance",
+     "base": "if(declaredMonthlyBase > 0, declaredMonthlyBase * 12, regular) + bonus",
+     "period": "month",
+     "ceiling": 1390000,
+     "bonus": "separate",
+     "bonusCeiling": 5730000,
+     "employeeRateFormula": "jpHealthRate",
+     "employerRateFormula": "jpHealthRate"
+    },
+    {
+     "id": "care",
+     "name": "Nursing care, age 40-64",
+     "base": "if(declaredMonthlyBase > 0, declaredMonthlyBase * 12, regular) + bonus",
+     "period": "month",
+     "ceiling": 1390000,
+     "bonus": "separate",
+     "bonusCeiling": 5730000,
+     "employeeRate": 0,
+     "employerRate": 0,
+     "ageTiers": [
+      {
+       "fromAge": 40,
+       "employeeRate": 0.0081,
+       "employerRate": 0.0081
+      },
+      {
+       "fromAge": 65,
+       "employeeRate": 0,
+       "employerRate": 0
+      }
+     ]
+    },
+    {
+     "id": "childSupport",
+     "name": "Child and family support",
+     "base": "if(declaredMonthlyBase > 0, declaredMonthlyBase * 12, regular) + bonus",
+     "period": "month",
+     "ceiling": 1390000,
+     "bonus": "separate",
+     "bonusCeiling": 5730000,
+     "employeeRate": 0.00115,
+     "employerRate": 0.00115
+    },
+    {
+     "id": "employment",
+     "name": "Employment insurance",
+     "employeeRate": 0.005,
+     "employerRate": 0.0085
+    }
+   ],
+   "taxes": [
+    {
+     "id": "jpIncomeTax",
+     "name": "Income tax",
+     "level": "national",
+     "base": "gross - jpSalaryDeduction(gross)",
+     "allowanceFormula": "pension + health + care + childSupport + employment + table(base, 0, 1040000, 4890000.01, 670000, 6550000.01, 620000, 23500000.01, 480000, 24000000.01, 320000, 24500000.01, 160000, 25000000.01, 0) + dependants * 380000",
+     "taxableFormula": "floor(max(0, base - allowance) / 1000) * 1000",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.05
+      },
+      {
+       "lower": 1950000,
+       "rate": 0.1
+      },
+      {
+       "lower": 3300000,
+       "rate": 0.2
+      },
+      {
+       "lower": 6950000,
+       "rate": 0.23
+      },
+      {
+       "lower": 9000000,
+       "rate": 0.33
+      },
+      {
+       "lower": 18000000,
+       "rate": 0.4
+      },
+      {
+       "lower": 40000000,
+       "rate": 0.45
+      }
+     ],
+     "formula": "floor(bandTax * 1.021 / 100) * 100"
+    },
+    {
+     "id": "residentTax",
+     "name": "Resident tax",
+     "level": "local",
+     "base": "if(previousYearGross > 0, previousYearGross, gross)",
+     "allowanceFormula": "jpSalaryDeduction(base) + pension + health + care + childSupport + employment + 430000 + dependants * 330000",
+     "formula": "if(taxable > 0, floor(taxable * 0.1 / 100) * 100 + residentFixedLevy, 0)"
+    }
+   ]
+  },
+  {
+   "id": "jp-13",
+   "name": "Tokyo",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "NTA 2026 salary deduction",
+     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm"
+    },
+    {
+     "title": "NTA 2026 basic deduction",
+     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm"
+    },
+    {
+     "title": "NTA income tax rates",
+     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"
+    },
+    {
+     "title": "2026 prefectural health insurance",
+     "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "2026 annual income tax and year-end adjustment rules effective 1 December 2026; monthly withholding before December differs.",
+    "Current social-insurance rates are annualised; enter the declared standard monthly remuneration for a closer estimate.",
+    "Assumes one bonus payment and ordinary industry employment insurance. Resident tax uses previous-year gross when entered, otherwise steady income is assumed.",
+    "Fixed resident levy and special local reliefs remain editable.",
+    "2026 year-end annual estimate using December reform rules; not the current monthly withholding table. Social contributions annualize the selected current rates, not a retrospective payslip calculation."
+   ],
+   "unverified": [],
+   "values": {
+    "jpHealthRate": 0.04925
+   }
+  },
+  {
+   "id": "jp-27",
+   "name": "Osaka",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "NTA 2026 salary deduction",
+     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm"
+    },
+    {
+     "title": "NTA 2026 basic deduction",
+     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm"
+    },
+    {
+     "title": "NTA income tax rates",
+     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"
+    },
+    {
+     "title": "2026 prefectural health insurance",
+     "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "2026 annual income tax and year-end adjustment rules effective 1 December 2026; monthly withholding before December differs.",
+    "Current social-insurance rates are annualised; enter the declared standard monthly remuneration for a closer estimate.",
+    "Assumes one bonus payment and ordinary industry employment insurance. Resident tax uses previous-year gross when entered, otherwise steady income is assumed.",
+    "Fixed resident levy and special local reliefs remain editable.",
+    "2026 year-end annual estimate using December reform rules; not the current monthly withholding table. Social contributions annualize the selected current rates, not a retrospective payslip calculation."
+   ],
+   "unverified": [],
+   "values": {
+    "jpHealthRate": 0.05065
+   }
+  },
+  {
+   "id": "jp-23",
+   "name": "Aichi",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "NTA 2026 salary deduction",
+     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm"
+    },
+    {
+     "title": "NTA 2026 basic deduction",
+     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm"
+    },
+    {
+     "title": "NTA income tax rates",
+     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"
+    },
+    {
+     "title": "2026 prefectural health insurance",
+     "url": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "2026 annual income tax and year-end adjustment rules effective 1 December 2026; monthly withholding before December differs.",
+    "Current social-insurance rates are annualised; enter the declared standard monthly remuneration for a closer estimate.",
+    "Assumes one bonus payment and ordinary industry employment insurance. Resident tax uses previous-year gross when entered, otherwise steady income is assumed.",
+    "Fixed resident levy and special local reliefs remain editable.",
+    "2026 year-end annual estimate using December reform rules; not the current monthly withholding table. Social contributions annualize the selected current rates, not a retrospective payslip calculation."
+   ],
+   "unverified": [],
+   "values": {
+    "jpHealthRate": 0.04965
+   }
+  },
+  {
+   "id": "kr-national",
+   "name": "South Korea",
+   "validFrom": "2026-07-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "Korean income tax and employment tax credit",
+     "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=2227"
+    },
+    {
+     "title": "Korean employment income deduction",
+     "url": "https://t.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7871&mi=6435"
+    },
+    {
+     "title": "2026 NHIS rates",
+     "url": "https://www.nhis.or.kr/english/wbheaa02500m01.do"
+    },
+    {
+     "title": "National Pension contribution base",
+     "url": "https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do?menuId=MN24001113&tab=tab5"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "Resident employee; pension rate 9.5% total and July 2026 pension base limits, annualised.",
+    "Includes employment income deduction, basic personal deduction, earned income tax credit, standard credit and local income tax.",
+    "Employer employment-insurance levy assumes a small ordinary business; industry injury premiums and special deductions are user-entered."
+   ],
+   "unverified": [],
+   "inputs": [
+    {
+     "id": "age",
+     "kind": "count",
+     "default": 35,
+     "max": 120
+    },
+    {
+     "id": "dependants",
+     "kind": "count",
+     "default": 0,
+     "max": 30
+    },
+    {
+     "id": "declaredMonthlyBase",
+     "kind": "monthlyAmount",
+     "default": 0
+    }
+   ],
+   "functions": {
+    "krEarnedDeduction": "min(20000000, if(x <= 5000000, x * 0.7, if(x <= 15000000, 3500000 + (x - 5000000) * 0.4, if(x <= 45000000, 7500000 + (x - 15000000) * 0.15, if(x <= 100000000, 12000000 + (x - 45000000) * 0.05, 14750000 + (x - 100000000) * 0.02)))))",
+    "krCreditLimit": "if(x <= 33000000, 740000, if(x <= 70000000, max(660000, 740000 - (x - 33000000) * 0.008), if(x <= 120000000, max(500000, 660000 - (x - 70000000) * 0.5), max(200000, 500000 - (x - 120000000) * 0.5))))"
+   },
+   "contributions": [
+    {
+     "id": "pension",
+     "name": "National Pension",
+     "base": "if(declaredMonthlyBase > 0, declaredMonthlyBase * 12, gross)",
+     "period": "month",
+     "minimumBase": 410000,
+     "ceiling": 6590000,
+     "employeeRate": 0.0475,
+     "employerRate": 0.0475,
+     "ageTiers": [
+      {
+       "fromAge": 60,
+       "employeeRate": 0,
+       "employerRate": 0
+      }
+     ]
+    },
+    {
+     "id": "health",
+     "name": "National Health Insurance",
+     "employeeRate": 0.03595,
+     "employerRate": 0.03595
+    },
+    {
+     "id": "care",
+     "name": "Long-term care",
+     "employeeRate": 0.00472383,
+     "employerRate": 0.00472383
+    },
+    {
+     "id": "employment",
+     "name": "Employment insurance",
+     "employeeRate": 0.009,
+     "employerRate": 0.0115
+    }
+   ],
+   "taxes": [
+    {
+     "id": "krIncomeTax",
+     "name": "Income tax",
+     "level": "national",
+     "base": "gross - pension - health - care - employment",
+     "allowanceFormula": "krEarnedDeduction(gross) + (1 + dependants) * 1500000",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.06
+      },
+      {
+       "lower": 14000000,
+       "rate": 0.15
+      },
+      {
+       "lower": 50000000,
+       "rate": 0.24
+      },
+      {
+       "lower": 88000000,
+       "rate": 0.35
+      },
+      {
+       "lower": 150000000,
+       "rate": 0.38
+      },
+      {
+       "lower": 300000000,
+       "rate": 0.4
+      },
+      {
+       "lower": 500000000,
+       "rate": 0.42
+      },
+      {
+       "lower": 1000000000,
+       "rate": 0.45
+      }
+     ],
+     "credit": "min(if(tax <= 1300000, tax * 0.55, 715000 + (tax - 1300000) * 0.3), krCreditLimit(gross)) + 130000"
+    },
+    {
+     "id": "krLocalTax",
+     "name": "Local income tax",
+     "level": "local",
+     "formula": "krIncomeTax * 0.1"
+    }
+   ]
+  },
+  {
+   "id": "kr-self-employed",
+   "name": "South Korea self-employed",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "Korean income tax and employment tax credit",
+     "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=2227"
+    },
+    {
+     "title": "Korean employment income deduction",
+     "url": "https://t.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7871&mi=6435"
+    },
+    {
+     "title": "2026 NHIS rates",
+     "url": "https://www.nhis.or.kr/english/wbheaa02500m01.do"
+    },
+    {
+     "title": "National Pension contribution base",
+     "url": "https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do?menuId=MN24001113&tab=tab5"
+    },
+    {
+     "title": "Income Tax Act: standard tax credit",
+     "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280405"
+    }
+   ],
+   "assumptions": [
+    "Resident sole proprietor: enter business profit before personal insurance payments, not turnover.",
+    "Employment-income deduction and earned-income tax credit do not apply. Progressive national income tax and 10% local income tax are estimated.",
+    "Enter actual monthly pension and health/care bills; regional health insurance depends on household and assessed data and cannot be inferred from pay alone. No employee employment-insurance deduction is assumed.",
+    "VAT, corporation tax, mixed income, tax filing and individual special reliefs are outside this profit estimate.",
+    "Assumes the ordinary 70,000 KRW standard business tax credit without itemized special credits; adjust the editable credit for a different assessment."
+   ],
+   "unverified": [],
+   "inputs": [
+    {
+     "id": "dependants",
+     "kind": "count",
+     "default": 0,
+     "max": 30
+    },
+    {
+     "id": "declaredPension",
+     "kind": "monthlyAmount",
+     "required": true
+    },
+    {
+     "id": "declaredHealth",
+     "kind": "monthlyAmount",
+     "required": true
+    }
+   ],
+   "values": {
+    "standardBusinessTaxCredit": 70000
+   },
+   "contributions": [
+    {
+     "id": "pensionBill",
+     "name": "National Pension bill",
+     "period": "month",
+     "employeeFormula": "declaredPension"
+    },
+    {
+     "id": "healthBill",
+     "name": "Health and long-term care bill",
+     "period": "month",
+     "employeeFormula": "declaredHealth"
+    }
+   ],
+   "taxes": [
+    {
+     "id": "krIncomeTax",
+     "name": "Income tax",
+     "level": "national",
+     "base": "gross - pensionBill - healthBill",
+     "allowanceFormula": "(1 + dependants) * 1500000",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.06
+      },
+      {
+       "lower": 14000000,
+       "rate": 0.15
+      },
+      {
+       "lower": 50000000,
+       "rate": 0.24
+      },
+      {
+       "lower": 88000000,
+       "rate": 0.35
+      },
+      {
+       "lower": 150000000,
+       "rate": 0.38
+      },
+      {
+       "lower": 300000000,
+       "rate": 0.4
+      },
+      {
+       "lower": 500000000,
+       "rate": 0.42
+      },
+      {
+       "lower": 1000000000,
+       "rate": 0.45
+      }
+     ],
+     "credit": "standardBusinessTaxCredit"
+    },
+    {
+     "id": "krLocalTax",
+     "name": "Local income tax",
+     "level": "local",
+     "formula": "krIncomeTax * 0.1"
+    }
+   ]
+  },
+  {
+   "id": "gb-uk",
+   "name": "United Kingdom",
+   "validFrom": "2026-04-06",
+   "validThrough": "2027-04-05",
+   "taxYear": 2026,
+   "taxYearStartMonth": 4,
+   "taxYearStartDay": 6,
+   "sources": [
+    {
+     "title": "HMRC 2026-27 rates and thresholds",
+     "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"
+    },
+    {
+     "title": "UK personal allowance",
+     "url": "https://www.gov.uk/income-tax-rates"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "Ordinary employee, standard personal allowance with high-income taper, category A National Insurance.",
+    "Annualised projection; emergency tax codes, student loans and pension arrangements require custom adjustments."
+   ],
+   "unverified": [
+    "2026-27 student loan repayment thresholds (Plan 1 26,900; Plan 2 29,385; Plan 4 33,795) were not re-checked against the GOV.UK page in this update.",
+    "Relief-at-source contributions extending the basic-rate band are not modelled."
+   ],
+   "inputs": [
+    {
+     "id": "taxCode",
+     "kind": "count",
+     "default": 1257,
+     "max": 99999
+    },
+    {
+     "id": "pensionScheme",
+     "kind": "choice",
+     "options": [
+      "netPay",
+      "reliefAtSource",
+      "salarySacrifice"
+     ],
+     "default": "netPay"
+    },
+    {
+     "id": "pensionRate",
+     "kind": "percent",
+     "default": 0,
+     "max": 1
+    },
+    {
+     "id": "studentLoanPlan",
+     "kind": "choice",
+     "options": [
+      "none",
+      "plan1",
+      "plan2",
+      "plan4",
+      "plan5"
+     ],
+     "default": "none"
+    },
+    {
+     "id": "postgraduateLoan",
+     "kind": "toggle",
+     "default": 0
+    }
+   ],
+   "deductions": [
+    {
+     "id": "pension",
+     "name": "Workplace pension",
+     "amount": "regular * pensionRate * if(pensionScheme_reliefAtSource, 0.8, 1)"
+    }
+   ],
+   "contributions": [
+    {
+     "id": "nationalInsurance",
+     "name": "National Insurance",
+     "base": "gross - if(pensionScheme_salarySacrifice, pension, 0)",
+     "employeeFormula": "0.08 * clamp(base - 12570, 0, 37700) + 0.02 * max(0, base - 50270)",
+     "employerFormula": "0.15 * max(0, base - 5000)"
+    },
+    {
+     "id": "studentLoan1",
+     "name": "Student loan Plan 1",
+     "base": "gross - if(pensionScheme_salarySacrifice, pension, 0)",
+     "condition": "studentLoanPlan_plan1",
+     "floor": 26900,
+     "employeeRate": 0.09
+    },
+    {
+     "id": "studentLoan2",
+     "name": "Student loan Plan 2",
+     "base": "gross - if(pensionScheme_salarySacrifice, pension, 0)",
+     "condition": "studentLoanPlan_plan2",
+     "floor": 29385,
+     "employeeRate": 0.09
+    },
+    {
+     "id": "studentLoan4",
+     "name": "Student loan Plan 4",
+     "base": "gross - if(pensionScheme_salarySacrifice, pension, 0)",
+     "condition": "studentLoanPlan_plan4",
+     "floor": 33795,
+     "employeeRate": 0.09
+    },
+    {
+     "id": "studentLoan5",
+     "name": "Student loan Plan 5",
+     "base": "gross - if(pensionScheme_salarySacrifice, pension, 0)",
+     "condition": "studentLoanPlan_plan5",
+     "floor": 25000,
+     "employeeRate": 0.09
+    },
+    {
+     "id": "postgraduateLoanRepayment",
+     "name": "Postgraduate loan",
+     "base": "gross - if(pensionScheme_salarySacrifice, pension, 0)",
+     "condition": "postgraduateLoan",
+     "floor": 21000,
+     "employeeRate": 0.06
+    }
+   ]
+  },
+  {
+   "id": "gb-ruk-tax",
+   "name": "England, Wales and Northern Ireland income tax",
+   "validFrom": "2026-04-06",
+   "validThrough": "2027-04-05",
+   "taxYear": 2026,
+   "taxYearStartMonth": 4,
+   "taxYearStartDay": 6,
+   "sources": [
+    {
+     "title": "HMRC 2026-27 rates and thresholds",
+     "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"
+    },
+    {
+     "title": "UK personal allowance",
+     "url": "https://www.gov.uk/income-tax-rates"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "Ordinary employee, standard personal allowance with high-income taper, category A National Insurance.",
+    "Annualised projection; emergency tax codes, student loans and pension arrangements require custom adjustments."
+   ],
+   "unverified": [],
+   "taxes": [
+    {
+     "id": "ukIncomeTax",
+     "name": "Income tax",
+     "level": "national",
+     "base": "gross - if(pensionScheme_reliefAtSource, 0, pension)",
+     "allowanceFormula": "max(0, taxCode * 10 - max(0, base - 100000) / 2)",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.2
+      },
+      {
+       "lower": 37700,
+       "rate": 0.4
+      },
+      {
+       "lower": 125140,
+       "rate": 0.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gb-sct-tax",
+   "name": "Scottish income tax",
+   "validFrom": "2026-04-06",
+   "validThrough": "2027-04-05",
+   "taxYear": 2026,
+   "taxYearStartMonth": 4,
+   "taxYearStartDay": 6,
+   "sources": [
+    {
+     "title": "HMRC 2026-27 rates and thresholds",
+     "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"
+    },
+    {
+     "title": "UK personal allowance",
+     "url": "https://www.gov.uk/income-tax-rates"
+    },
+    {
+     "title": "Scottish 2026-27 income tax bands",
+     "url": "https://www.gov.uk/scottish-income-tax/how-it-works"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "Ordinary employee, standard personal allowance with high-income taper, category A National Insurance.",
+    "Annualised projection; emergency tax codes, student loans and pension arrangements require custom adjustments."
+   ],
+   "unverified": [],
+   "taxes": [
+    {
+     "id": "ukIncomeTax",
+     "name": "Scottish income tax",
+     "level": "national",
+     "base": "gross - if(pensionScheme_reliefAtSource, 0, pension)",
+     "allowanceFormula": "max(0, taxCode * 10 - max(0, base - 100000) / 2)",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.19
+      },
+      {
+       "lower": 3967,
+       "rate": 0.2
+      },
+      {
+       "lower": 16956,
+       "rate": 0.21
+      },
+      {
+       "lower": 31092,
+       "rate": 0.42
+      },
+      {
+       "lower": 62430,
+       "rate": 0.45
+      },
+      {
+       "lower": 125140,
+       "rate": 0.48
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de-federal",
+   "name": "Germany",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "BMF 2026 income tax changes",
+     "url": "https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/das-aendert-sich-2026.html"
+    },
+    {
+     "title": "EStG section 32a tariff",
+     "url": "https://www.gesetze-im-internet.de/estg/__32a.html"
+    },
+    {
+     "title": "BMAS social insurance ceilings 2026",
+     "url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html"
+    },
+    {
+     "title": "DRV social contribution rates",
+     "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Zahlen-und-Fakten/Werte-der-Rentenversicherung/werte-der-rentenversicherung_node"
+    },
+    {
+     "title": "BMG average additional health contribution 2026",
+     "url": "https://www.bundesanzeiger.de/pub/publication/oUJYVk8GYRXybnb9Y4h/content/oUJYVk8GYRXybnb9Y4h/BAnz%20AT%2010.11.2025%20B7.pdf?inline="
+    },
+    {
+     "title": "Solidarity surcharge legislation",
+     "url": "https://www.gesetze-im-internet.de/solzg_1995/__3.html"
+    }
+   ],
+   "assumptions": [
+    "Single resident employee, individual assessment, statutory health insurance and regular employment above the Midijob range.",
+    "Uses the 2026 progressive tariff, solidarity surcharge, employee expense allowance and deductible social contributions.",
+    "Average additional health contribution is 2.9%; change the health contribution to match your insurer. Childless surcharge and eligible child reductions follow the entered family details.",
+    "Church tax is off by default; enable it if applicable. Joint assessment, private insurance, Minijob/Midijob and special tax-class withholding require custom rules.",
+    "Public holidays follow the federal state; municipal exceptions can be added manually."
+   ],
+   "unverified": [
+    "Steuerklasse V and VI use the §39b(2) sentence 7 formula without the 2026 W1/W2/W3 caps; Steuerklasse II uses the 4,260 relief amount only."
+   ],
+   "inputs": [
+    {
+     "id": "steuerklasse",
+     "kind": "choice",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "default": "1"
+    },
+    {
+     "id": "age",
+     "kind": "count",
+     "default": 35,
+     "max": 120
+    },
+    {
+     "id": "parent",
+     "kind": "toggle",
+     "default": 0
+    },
+    {
+     "id": "children",
+     "kind": "count",
+     "default": 0,
+     "max": 10
+    },
+    {
+     "id": "churchMember",
+     "kind": "toggle",
+     "default": 0
+    }
+   ],
+   "functions": {
+    "deEst": "if(floor(x) <= 12348, 0, if(floor(x) <= 17799, floor((914.51 * ((floor(x) - 12348) / 10000) + 1400) * ((floor(x) - 12348) / 10000)), if(floor(x) <= 69878, floor((173.1 * ((floor(x) - 17799) / 10000) + 2397) * ((floor(x) - 17799) / 10000) + 1034.87), if(floor(x) <= 277825, floor(0.42 * floor(x) - 11135.63), floor(0.45 * floor(x) - 19470.38)))))"
+   },
+   "contributions": [
+    {
+     "id": "pension",
+     "name": "Statutory pension",
+     "ceiling": 101400,
+     "employeeRate": 0.093,
+     "employerRate": 0.093
+    },
+    {
+     "id": "unemployment",
+     "name": "Unemployment insurance",
+     "ceiling": 101400,
+     "employeeRate": 0.013,
+     "employerRate": 0.013
+    },
+    {
+     "id": "health",
+     "name": "Statutory health insurance",
+     "ceiling": 69750,
+     "employeeRate": 0.0875,
+     "employerRate": 0.0875
+    },
+    {
+     "id": "care",
+     "name": "Long-term care insurance",
+     "ceiling": 69750,
+     "employeeRateFormula": "if(parent == 0 && children == 0, if(age >= 23, deCareRate + 0.006, deCareRate), max(0, deCareRate - min(4, max(0, children - 1)) * 0.0025))",
+     "employerRateFormula": "deCareEmployerRate"
+    }
+   ],
+   "taxes": [
+    {
+     "id": "lohnsteuer",
+     "name": "Wage tax",
+     "level": "national",
+     "base": "gross - pension - 0.96 * health - care",
+     "allowanceFormula": "if(steuerklasse_6, 36, 1266) + if(steuerklasse_2, 4260, 0)",
+     "formula": "if(steuerklasse_3, 2 * deEst(taxable / 2), if(steuerklasse_5 || steuerklasse_6, max(2 * (deEst(taxable * 1.25) - deEst(taxable * 0.75)), floor(taxable * 0.14)), deEst(taxable)))"
+    },
+    {
+     "id": "solidarity",
+     "name": "Solidarity surcharge",
+     "level": "national",
+     "formula": "min(lohnsteuer * 0.055, max(0, lohnsteuer - if(steuerklasse_3, 40700, 20350)) * 0.119)"
+    },
+    {
+     "id": "churchTax",
+     "name": "Church tax",
+     "level": "other",
+     "condition": "churchMember",
+     "formula": "lohnsteuer * deChurchRate"
+    }
+   ]
+  },
+  {
+   "id": "de-be",
+   "name": "Berlin",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "BMF 2026 income tax changes",
+     "url": "https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/das-aendert-sich-2026.html"
+    },
+    {
+     "title": "EStG section 32a tariff",
+     "url": "https://www.gesetze-im-internet.de/estg/__32a.html"
+    },
+    {
+     "title": "BMAS social insurance ceilings 2026",
+     "url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html"
+    },
+    {
+     "title": "DRV social contribution rates",
+     "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Zahlen-und-Fakten/Werte-der-Rentenversicherung/werte-der-rentenversicherung_node"
+    },
+    {
+     "title": "BMG average additional health contribution 2026",
+     "url": "https://www.bundesanzeiger.de/pub/publication/oUJYVk8GYRXybnb9Y4h/content/oUJYVk8GYRXybnb9Y4h/BAnz%20AT%2010.11.2025%20B7.pdf?inline="
+    },
+    {
+     "title": "Solidarity surcharge legislation",
+     "url": "https://www.gesetze-im-internet.de/solzg_1995/__3.html"
+    }
+   ],
+   "assumptions": [
+    "Single resident employee, individual assessment, statutory health insurance and regular employment above the Midijob range.",
+    "Uses the 2026 progressive tariff, solidarity surcharge, employee expense allowance and deductible social contributions.",
+    "Average additional health contribution is 2.9%; change the health contribution to match your insurer. Childless surcharge and eligible child reductions follow the entered family details.",
+    "Church tax is off by default; enable it if applicable. Joint assessment, private insurance, Minijob/Midijob and special tax-class withholding require custom rules.",
+    "Public holidays follow the federal state; municipal exceptions can be added manually."
+   ],
+   "unverified": [],
+   "values": {
+    "deChurchRate": 0.09,
+    "deCareRate": 0.018,
+    "deCareEmployerRate": 0.018
+   }
+  },
+  {
+   "id": "de-hh",
+   "name": "Hamburg",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "BMF 2026 income tax changes",
+     "url": "https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/das-aendert-sich-2026.html"
+    },
+    {
+     "title": "EStG section 32a tariff",
+     "url": "https://www.gesetze-im-internet.de/estg/__32a.html"
+    },
+    {
+     "title": "BMAS social insurance ceilings 2026",
+     "url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html"
+    },
+    {
+     "title": "DRV social contribution rates",
+     "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Zahlen-und-Fakten/Werte-der-Rentenversicherung/werte-der-rentenversicherung_node"
+    },
+    {
+     "title": "BMG average additional health contribution 2026",
+     "url": "https://www.bundesanzeiger.de/pub/publication/oUJYVk8GYRXybnb9Y4h/content/oUJYVk8GYRXybnb9Y4h/BAnz%20AT%2010.11.2025%20B7.pdf?inline="
+    },
+    {
+     "title": "Solidarity surcharge legislation",
+     "url": "https://www.gesetze-im-internet.de/solzg_1995/__3.html"
+    }
+   ],
+   "assumptions": [
+    "Single resident employee, individual assessment, statutory health insurance and regular employment above the Midijob range.",
+    "Uses the 2026 progressive tariff, solidarity surcharge, employee expense allowance and deductible social contributions.",
+    "Average additional health contribution is 2.9%; change the health contribution to match your insurer. Childless surcharge and eligible child reductions follow the entered family details.",
+    "Church tax is off by default; enable it if applicable. Joint assessment, private insurance, Minijob/Midijob and special tax-class withholding require custom rules.",
+    "Public holidays follow the federal state; municipal exceptions can be added manually."
+   ],
+   "unverified": [],
+   "values": {
+    "deChurchRate": 0.09,
+    "deCareRate": 0.018,
+    "deCareEmployerRate": 0.018
+   }
+  },
+  {
+   "id": "de-by",
+   "name": "Bavaria",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "BMF 2026 income tax changes",
+     "url": "https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/das-aendert-sich-2026.html"
+    },
+    {
+     "title": "EStG section 32a tariff",
+     "url": "https://www.gesetze-im-internet.de/estg/__32a.html"
+    },
+    {
+     "title": "BMAS social insurance ceilings 2026",
+     "url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html"
+    },
+    {
+     "title": "DRV social contribution rates",
+     "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Zahlen-und-Fakten/Werte-der-Rentenversicherung/werte-der-rentenversicherung_node"
+    },
+    {
+     "title": "BMG average additional health contribution 2026",
+     "url": "https://www.bundesanzeiger.de/pub/publication/oUJYVk8GYRXybnb9Y4h/content/oUJYVk8GYRXybnb9Y4h/BAnz%20AT%2010.11.2025%20B7.pdf?inline="
+    },
+    {
+     "title": "Solidarity surcharge legislation",
+     "url": "https://www.gesetze-im-internet.de/solzg_1995/__3.html"
+    }
+   ],
+   "assumptions": [
+    "Single resident employee, individual assessment, statutory health insurance and regular employment above the Midijob range.",
+    "Uses the 2026 progressive tariff, solidarity surcharge, employee expense allowance and deductible social contributions.",
+    "Average additional health contribution is 2.9%; change the health contribution to match your insurer. Childless surcharge and eligible child reductions follow the entered family details.",
+    "Church tax is off by default; enable it if applicable. Joint assessment, private insurance, Minijob/Midijob and special tax-class withholding require custom rules.",
+    "Public holidays follow the federal state; municipal exceptions can be added manually."
+   ],
+   "unverified": [],
+   "values": {
+    "deChurchRate": 0.08,
+    "deCareRate": 0.018,
+    "deCareEmployerRate": 0.018
+   }
+  },
+  {
+   "id": "de-he",
+   "name": "Hesse",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "BMF 2026 income tax changes",
+     "url": "https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/das-aendert-sich-2026.html"
+    },
+    {
+     "title": "EStG section 32a tariff",
+     "url": "https://www.gesetze-im-internet.de/estg/__32a.html"
+    },
+    {
+     "title": "BMAS social insurance ceilings 2026",
+     "url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html"
+    },
+    {
+     "title": "DRV social contribution rates",
+     "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Zahlen-und-Fakten/Werte-der-Rentenversicherung/werte-der-rentenversicherung_node"
+    },
+    {
+     "title": "BMG average additional health contribution 2026",
+     "url": "https://www.bundesanzeiger.de/pub/publication/oUJYVk8GYRXybnb9Y4h/content/oUJYVk8GYRXybnb9Y4h/BAnz%20AT%2010.11.2025%20B7.pdf?inline="
+    },
+    {
+     "title": "Solidarity surcharge legislation",
+     "url": "https://www.gesetze-im-internet.de/solzg_1995/__3.html"
+    }
+   ],
+   "assumptions": [
+    "Single resident employee, individual assessment, statutory health insurance and regular employment above the Midijob range.",
+    "Uses the 2026 progressive tariff, solidarity surcharge, employee expense allowance and deductible social contributions.",
+    "Average additional health contribution is 2.9%; change the health contribution to match your insurer. Childless surcharge and eligible child reductions follow the entered family details.",
+    "Church tax is off by default; enable it if applicable. Joint assessment, private insurance, Minijob/Midijob and special tax-class withholding require custom rules.",
+    "Public holidays follow the federal state; municipal exceptions can be added manually."
+   ],
+   "unverified": [],
+   "values": {
+    "deChurchRate": 0.09,
+    "deCareRate": 0.018,
+    "deCareEmployerRate": 0.018
+   }
+  },
+  {
+   "id": "de-nw",
+   "name": "North Rhine-Westphalia",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "BMF 2026 income tax changes",
+     "url": "https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/das-aendert-sich-2026.html"
+    },
+    {
+     "title": "EStG section 32a tariff",
+     "url": "https://www.gesetze-im-internet.de/estg/__32a.html"
+    },
+    {
+     "title": "BMAS social insurance ceilings 2026",
+     "url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html"
+    },
+    {
+     "title": "DRV social contribution rates",
+     "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Zahlen-und-Fakten/Werte-der-Rentenversicherung/werte-der-rentenversicherung_node"
+    },
+    {
+     "title": "BMG average additional health contribution 2026",
+     "url": "https://www.bundesanzeiger.de/pub/publication/oUJYVk8GYRXybnb9Y4h/content/oUJYVk8GYRXybnb9Y4h/BAnz%20AT%2010.11.2025%20B7.pdf?inline="
+    },
+    {
+     "title": "Solidarity surcharge legislation",
+     "url": "https://www.gesetze-im-internet.de/solzg_1995/__3.html"
+    }
+   ],
+   "assumptions": [
+    "Single resident employee, individual assessment, statutory health insurance and regular employment above the Midijob range.",
+    "Uses the 2026 progressive tariff, solidarity surcharge, employee expense allowance and deductible social contributions.",
+    "Average additional health contribution is 2.9%; change the health contribution to match your insurer. Childless surcharge and eligible child reductions follow the entered family details.",
+    "Church tax is off by default; enable it if applicable. Joint assessment, private insurance, Minijob/Midijob and special tax-class withholding require custom rules.",
+    "Public holidays follow the federal state; municipal exceptions can be added manually."
+   ],
+   "unverified": [],
+   "values": {
+    "deChurchRate": 0.09,
+    "deCareRate": 0.018,
+    "deCareEmployerRate": 0.018
+   }
+  },
+  {
+   "id": "de-bw",
+   "name": "Baden-Württemberg",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "BMF 2026 income tax changes",
+     "url": "https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/das-aendert-sich-2026.html"
+    },
+    {
+     "title": "EStG section 32a tariff",
+     "url": "https://www.gesetze-im-internet.de/estg/__32a.html"
+    },
+    {
+     "title": "BMAS social insurance ceilings 2026",
+     "url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html"
+    },
+    {
+     "title": "DRV social contribution rates",
+     "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Zahlen-und-Fakten/Werte-der-Rentenversicherung/werte-der-rentenversicherung_node"
+    },
+    {
+     "title": "BMG average additional health contribution 2026",
+     "url": "https://www.bundesanzeiger.de/pub/publication/oUJYVk8GYRXybnb9Y4h/content/oUJYVk8GYRXybnb9Y4h/BAnz%20AT%2010.11.2025%20B7.pdf?inline="
+    },
+    {
+     "title": "Solidarity surcharge legislation",
+     "url": "https://www.gesetze-im-internet.de/solzg_1995/__3.html"
+    }
+   ],
+   "assumptions": [
+    "Single resident employee, individual assessment, statutory health insurance and regular employment above the Midijob range.",
+    "Uses the 2026 progressive tariff, solidarity surcharge, employee expense allowance and deductible social contributions.",
+    "Average additional health contribution is 2.9%; change the health contribution to match your insurer. Childless surcharge and eligible child reductions follow the entered family details.",
+    "Church tax is off by default; enable it if applicable. Joint assessment, private insurance, Minijob/Midijob and special tax-class withholding require custom rules.",
+    "Public holidays follow the federal state; municipal exceptions can be added manually."
+   ],
+   "unverified": [],
+   "values": {
+    "deChurchRate": 0.08,
+    "deCareRate": 0.018,
+    "deCareEmployerRate": 0.018
+   }
+  },
+  {
+   "id": "de-sn",
+   "name": "Saxony",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "BMF 2026 income tax changes",
+     "url": "https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/das-aendert-sich-2026.html"
+    },
+    {
+     "title": "EStG section 32a tariff",
+     "url": "https://www.gesetze-im-internet.de/estg/__32a.html"
+    },
+    {
+     "title": "BMAS social insurance ceilings 2026",
+     "url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html"
+    },
+    {
+     "title": "DRV social contribution rates",
+     "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Zahlen-und-Fakten/Werte-der-Rentenversicherung/werte-der-rentenversicherung_node"
+    },
+    {
+     "title": "BMG average additional health contribution 2026",
+     "url": "https://www.bundesanzeiger.de/pub/publication/oUJYVk8GYRXybnb9Y4h/content/oUJYVk8GYRXybnb9Y4h/BAnz%20AT%2010.11.2025%20B7.pdf?inline="
+    },
+    {
+     "title": "Solidarity surcharge legislation",
+     "url": "https://www.gesetze-im-internet.de/solzg_1995/__3.html"
+    }
+   ],
+   "assumptions": [
+    "Single resident employee, individual assessment, statutory health insurance and regular employment above the Midijob range.",
+    "Uses the 2026 progressive tariff, solidarity surcharge, employee expense allowance and deductible social contributions.",
+    "Average additional health contribution is 2.9%; change the health contribution to match your insurer. Childless surcharge and eligible child reductions follow the entered family details.",
+    "Church tax is off by default; enable it if applicable. Joint assessment, private insurance, Minijob/Midijob and special tax-class withholding require custom rules.",
+    "Public holidays follow the federal state; municipal exceptions can be added manually."
+   ],
+   "unverified": [],
+   "values": {
+    "deChurchRate": 0.09,
+    "deCareRate": 0.023,
+    "deCareEmployerRate": 0.013
+   }
+  },
+  {
+   "id": "ca-federal",
+   "name": "Canada federal",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "CRA 2026 federal and provincial tax rates",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
+    },
+    {
+     "title": "CRA Ontario payroll formulas and CPP",
+     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html"
+    },
+    {
+     "title": "CRA EI premiums",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rate-maximum.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "Resident employee; no spouse, dependant, tuition or other special credits.",
+    "Includes federal and provincial basic credits, employment credit, CPP/EI treatment and provincial tax reduction.",
+    "Ontario includes surtax and health premium. British Columbia uses annual 5.60%, not the July catch-up withholding rate of 6.14%."
+   ],
+   "unverified": [],
+   "contributions": [
+    {
+     "id": "cppBase",
+     "name": "CPP base",
+     "floor": 3500,
+     "ceiling": 74600,
+     "employeeRate": 0.0495,
+     "employerRate": 0.0495
+    },
+    {
+     "id": "cppAdditional",
+     "name": "CPP additional",
+     "floor": 3500,
+     "ceiling": 74600,
+     "employeeRate": 0.01,
+     "employerRate": 0.01
+    },
+    {
+     "id": "cpp2",
+     "name": "CPP2",
+     "floor": 74600,
+     "ceiling": 85000,
+     "employeeRate": 0.04,
+     "employerRate": 0.04
+    },
+    {
+     "id": "ei",
+     "name": "Employment Insurance",
+     "ceiling": 68900,
+     "employeeRate": 0.0163,
+     "employerRate": 0.022819999999999997
+    }
+   ],
+   "taxes": [
+    {
+     "id": "federalTax",
+     "name": "Federal income tax",
+     "level": "national",
+     "base": "gross - cppAdditional - cpp2",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.14
+      },
+      {
+       "lower": 58523,
+       "rate": 0.205
+      },
+      {
+       "lower": 117045,
+       "rate": 0.26
+      },
+      {
+       "lower": 181440,
+       "rate": 0.29
+      },
+      {
+       "lower": 258482,
+       "rate": 0.33
+      }
+     ],
+     "credit": "0.14 * (linear(taxable, 181440, 16452, 258482, 14829) + min(gross, 1501) + cppBase + ei)"
+    }
+   ]
+  },
+  {
+   "id": "ca-federal-qc",
+   "name": "Canada federal (Quebec)",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "CRA 2026 federal and provincial tax rates",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
+    },
+    {
+     "title": "CRA 2026 payroll formulas",
+     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jul-123rd-edition-effective-july-1-2026/t4127-jul-payroll-deductions-formulas.html"
+    },
+    {
+     "title": "Revenu Quebec 2026 rates and deductions",
+     "url": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2026/"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Federal and selected provincial tax bands, basic personal credits and pension / employment insurance contributions. No spouse, dependant, tuition or other special credits.",
+    "Quebec uses QPP, reduced EI, QPIP, the worker deduction and the 16.5% federal abatement. Employer levies based on total company payroll are not included."
+   ],
+   "unverified": [],
+   "contributions": [
+    {
+     "id": "cppBase",
+     "name": "QPP base",
+     "floor": 3500,
+     "ceiling": 74600,
+     "employeeRate": 0.053,
+     "employerRate": 0.053
+    },
+    {
+     "id": "cppAdditional",
+     "name": "QPP additional",
+     "floor": 3500,
+     "ceiling": 74600,
+     "employeeRate": 0.01,
+     "employerRate": 0.01
+    },
+    {
+     "id": "cpp2",
+     "name": "QPP2",
+     "floor": 74600,
+     "ceiling": 85000,
+     "employeeRate": 0.04,
+     "employerRate": 0.04
+    },
+    {
+     "id": "ei",
+     "name": "Employment Insurance",
+     "ceiling": 68900,
+     "employeeRate": 0.013,
+     "employerRate": 0.0182
+    },
+    {
+     "id": "qpip",
+     "name": "Quebec parental insurance (QPIP)",
+     "ceiling": 103000,
+     "employeeRate": 0.0043,
+     "employerRate": 0.00602
+    }
+   ],
+   "taxes": [
+    {
+     "id": "federalTax",
+     "name": "Federal income tax",
+     "level": "national",
+     "base": "gross - cppAdditional - cpp2",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.14
+      },
+      {
+       "lower": 58523,
+       "rate": 0.205
+      },
+      {
+       "lower": 117045,
+       "rate": 0.26
+      },
+      {
+       "lower": 181440,
+       "rate": 0.29
+      },
+      {
+       "lower": 258482,
+       "rate": 0.33
+      }
+     ],
+     "formula": "max(0, bandTax - 0.14 * (linear(taxable, 181440, 16452, 258482, 14829) + min(gross, 1501) + cppBase + ei + qpip)) * (1 - 0.165)"
+    }
+   ]
+  },
+  {
+   "id": "ca-on",
+   "name": "Ontario",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "CRA 2026 federal and provincial tax rates",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
+    },
+    {
+     "title": "CRA Ontario payroll formulas and CPP",
+     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html"
+    },
+    {
+     "title": "CRA EI premiums",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rate-maximum.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "Resident employee; no spouse, dependant, tuition or other special credits.",
+    "Includes federal and provincial basic credits, employment credit, CPP/EI treatment and provincial tax reduction.",
+    "Ontario includes surtax and health premium. British Columbia uses annual 5.60%, not the July catch-up withholding rate of 6.14%."
+   ],
+   "unverified": [],
+   "functions": {
+    "onSurtax": "x + max(0, x - 5818) * 0.2 + max(0, x - 7446) * 0.36",
+    "onReduce": "x - min(x, max(0, 600 - x))"
+   },
+   "taxes": [
+    {
+     "id": "provincialTax",
+     "name": "Ontario income tax",
+     "level": "state",
+     "base": "gross - cppAdditional - cpp2",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.0505
+      },
+      {
+       "lower": 53891,
+       "rate": 0.0915
+      },
+      {
+       "lower": 107785,
+       "rate": 0.1116
+      },
+      {
+       "lower": 150000,
+       "rate": 0.1216
+      },
+      {
+       "lower": 220000,
+       "rate": 0.1316
+      }
+     ],
+     "formula": "onReduce(onSurtax(max(0, bandTax - (12989 + cppBase + ei) * 0.0505)))"
+    },
+    {
+     "id": "ontarioHealthPremium",
+     "name": "Ontario Health Premium",
+     "level": "state",
+     "base": "gross - cppAdditional - cpp2",
+     "formula": "linear(taxable, 20000, 0, 25000, 300, 36000, 300, 36600, 450, 48000, 450, 48600, 600, 72000, 600, 72600, 750, 200000, 750, 200600, 900)"
+    }
+   ]
+  },
+  {
+   "id": "ca-bc",
+   "name": "British Columbia",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "CRA 2026 federal and provincial tax rates",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
+    },
+    {
+     "title": "CRA Ontario payroll formulas and CPP",
+     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html"
+    },
+    {
+     "title": "CRA EI premiums",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rate-maximum.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "Resident employee; no spouse, dependant, tuition or other special credits.",
+    "Includes federal and provincial basic credits, employment credit, CPP/EI treatment and provincial tax reduction.",
+    "Ontario includes surtax and health premium. British Columbia uses annual 5.60%, not the July catch-up withholding rate of 6.14%."
+   ],
+   "unverified": [],
+   "taxes": [
+    {
+     "id": "provincialTax",
+     "name": "British Columbia income tax",
+     "level": "state",
+     "base": "gross - cppAdditional - cpp2",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.056
+      },
+      {
+       "lower": 50363,
+       "rate": 0.077
+      },
+      {
+       "lower": 100728,
+       "rate": 0.105
+      },
+      {
+       "lower": 115648,
+       "rate": 0.1229
+      },
+      {
+       "lower": 140430,
+       "rate": 0.147
+      },
+      {
+       "lower": 190405,
+       "rate": 0.168
+      },
+      {
+       "lower": 265545,
+       "rate": 0.205
+      }
+     ],
+     "formula": "max(0, bandTax - (13216 + cppBase + ei) * 0.056)",
+     "credit": "max(0, 690 - max(0, taxable - 25570) * 0.0356)"
+    }
+   ]
+  },
+  {
+   "id": "ca-ab",
+   "name": "Alberta",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "CRA 2026 federal and provincial tax rates",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
+    },
+    {
+     "title": "CRA 2026 payroll formulas",
+     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jul-123rd-edition-effective-july-1-2026/t4127-jul-payroll-deductions-formulas.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Federal and selected provincial tax bands, basic personal credits and pension / employment insurance contributions. No spouse, dependant, tuition or other special credits."
+   ],
+   "unverified": [],
+   "taxes": [
+    {
+     "id": "provincialTax",
+     "name": "Alberta income tax",
+     "level": "state",
+     "base": "gross - cppAdditional - cpp2",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.08
+      },
+      {
+       "lower": 61200,
+       "rate": 0.1
+      },
+      {
+       "lower": 154259,
+       "rate": 0.12
+      },
+      {
+       "lower": 185111,
+       "rate": 0.13
+      },
+      {
+       "lower": 246813,
+       "rate": 0.14
+      },
+      {
+       "lower": 370220,
+       "rate": 0.15
+      }
+     ],
+     "formula": "max(0, bandTax - (22769 + cppBase + ei) * 0.08)"
+    }
+   ]
+  },
+  {
+   "id": "ca-qc",
+   "name": "Quebec",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "CRA 2026 federal and provincial tax rates",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
+    },
+    {
+     "title": "CRA 2026 payroll formulas",
+     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jul-123rd-edition-effective-july-1-2026/t4127-jul-payroll-deductions-formulas.html"
+    },
+    {
+     "title": "Revenu Quebec 2026 rates and deductions",
+     "url": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2026/"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Federal and selected provincial tax bands, basic personal credits and pension / employment insurance contributions. No spouse, dependant, tuition or other special credits.",
+    "Quebec uses QPP, reduced EI, QPIP, the worker deduction and the 16.5% federal abatement. Employer levies based on total company payroll are not included."
+   ],
+   "unverified": [],
+   "taxes": [
+    {
+     "id": "provincialTax",
+     "name": "Quebec income tax",
+     "level": "state",
+     "base": "gross - cppAdditional - cpp2",
+     "taxableFormula": "max(0, base - min(1450, gross * 0.06))",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.14
+      },
+      {
+       "lower": 54345,
+       "rate": 0.19
+      },
+      {
+       "lower": 108680,
+       "rate": 0.24
+      },
+      {
+       "lower": 132245,
+       "rate": 0.2575
+      }
+     ],
+     "formula": "max(0, bandTax - 18952 * 0.14)"
+    }
+   ]
+  },
+  {
+   "id": "us-ca",
+   "name": "California",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "IRS 2026 rate tables and deductions",
+     "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+     "title": "SSA contribution and benefit base",
+     "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+     "title": "IRS employment taxes",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes"
+    },
+    {
+     "title": "California 2026 tax schedules",
+     "url": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf"
+    },
+    {
+     "title": "California 2026 indexed deductions",
+     "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html"
+    },
+    {
+     "title": "EDD SDI contribution rate",
+     "url": "https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "Single filer with standard deduction, salary only, no itemised deductions or refundable credits.",
+    "State disability and leave contributions are included where listed. Employer unemployment, industry insurance and optional benefits are not inferred."
+   ],
+   "unverified": [
+    "Head-of-household filers use the single schedule (California publishes a separate head-of-household schedule)."
+   ],
+   "taxes": [
+    {
+     "id": "californiaTax",
+     "name": "California income tax",
+     "level": "state",
+     "base": "gross - k401 - section125",
+     "allowance": 5900,
+     "allowanceByStatus": {
+      "married": 11800
+     },
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.01
+      },
+      {
+       "lower": 11456,
+       "rate": 0.02
+      },
+      {
+       "lower": 27157,
+       "rate": 0.04
+      },
+      {
+       "lower": 42861,
+       "rate": 0.06
+      },
+      {
+       "lower": 59498,
+       "rate": 0.08
+      },
+      {
+       "lower": 75197,
+       "rate": 0.093
+      },
+      {
+       "lower": 384109,
+       "rate": 0.103
+      },
+      {
+       "lower": 460927,
+       "rate": 0.113
+      },
+      {
+       "lower": 768213,
+       "rate": 0.123
+      }
+     ],
+     "bandsByStatus": {
+      "married": [
+       {
+        "lower": 0,
+        "rate": 0.01
+       },
+       {
+        "lower": 22912,
+        "rate": 0.02
+       },
+       {
+        "lower": 54314,
+        "rate": 0.04
+       },
+       {
+        "lower": 85722,
+        "rate": 0.06
+       },
+       {
+        "lower": 118996,
+        "rate": 0.08
+       },
+       {
+        "lower": 150394,
+        "rate": 0.093
+       },
+       {
+        "lower": 768218,
+        "rate": 0.103
+       },
+       {
+        "lower": 921854,
+        "rate": 0.113
+       },
+       {
+        "lower": 1536426,
+        "rate": 0.123
+       }
+      ]
+     },
+     "formula": "bandTax + max(0, taxable - 1000000) * 0.01",
+     "credit": "if(filingStatus_married, 316, 158)"
+    }
+   ]
+  },
+  {
+   "id": "us-ca-leave",
+   "name": "California SDI",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "IRS 2026 rate tables and deductions",
+     "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+     "title": "SSA contribution and benefit base",
+     "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+     "title": "IRS employment taxes",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes"
+    },
+    {
+     "title": "California 2026 tax schedules",
+     "url": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf"
+    },
+    {
+     "title": "California 2026 indexed deductions",
+     "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html"
+    },
+    {
+     "title": "EDD SDI contribution rate",
+     "url": "https://edd.ca.gov/en/Payroll_Taxes/Rates_and_Withholding"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "Single filer with standard deduction, salary only, no itemised deductions or refundable credits.",
+    "State disability and leave contributions are included where listed. Employer unemployment, industry insurance and optional benefits are not inferred."
+   ],
+   "unverified": [],
+   "contributions": [
+    {
+     "id": "caSdi",
+     "name": "California SDI",
+     "employeeRate": 0.013
+    }
+   ]
+  },
+  {
+   "id": "us-dc",
+   "name": "District of Columbia",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "IRS 2026 rate tables and deductions",
+     "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+     "title": "SSA contribution and benefit base",
+     "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+     "title": "IRS employment taxes",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes"
+    },
+    {
+     "title": "DC 2026 tax rate table",
+     "url": "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2026_D40ES_Book_wLinks04012026.pdf"
+    },
+    {
+     "title": "DC 2026 standard deduction",
+     "url": "https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "Single filer with standard deduction, salary only, no itemised deductions or refundable credits.",
+    "State disability and leave contributions are included where listed. Employer unemployment, industry insurance and optional benefits are not inferred."
+   ],
+   "unverified": [
+    "The District standard deduction follows the federal amount for married and head-of-household filers; only the single amount was carried over."
+   ],
+   "taxes": [
+    {
+     "id": "dcTax",
+     "name": "District of Columbia income tax",
+     "level": "state",
+     "base": "gross - k401 - hsa - section125",
+     "allowance": 15000,
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.04
+      },
+      {
+       "lower": 10000,
+       "rate": 0.06
+      },
+      {
+       "lower": 40000,
+       "rate": 0.065
+      },
+      {
+       "lower": 60000,
+       "rate": 0.085
+      },
+      {
+       "lower": 250000,
+       "rate": 0.0925
+      },
+      {
+       "lower": 500000,
+       "rate": 0.0975
+      },
+      {
+       "lower": 1000000,
+       "rate": 0.1075
+      }
+     ],
+     "allowanceByStatus": {
+      "married": 32200,
+      "headOfHousehold": 24150
+     }
+    }
+   ]
+  },
+  {
+   "id": "us-wa-leave",
+   "name": "Washington paid leave and WA Cares",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "IRS 2026 rate tables and deductions",
+     "url": "https://www.irs.gov/irb/2025-45_IRB"
+    },
+    {
+     "title": "SSA contribution and benefit base",
+     "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+     "title": "IRS employment taxes",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes"
+    },
+    {
+     "title": "Washington paid leave and WA Cares",
+     "url": "https://paidleave.wa.gov/estimate-your-paid-leave-payments/"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Personal deductions and contribution rates remain editable.",
+    "Single filer with standard deduction, salary only, no itemised deductions or refundable credits.",
+    "State disability and leave contributions are included where listed. Employer unemployment, industry insurance and optional benefits are not inferred.",
+    "Paid Leave employer share assumes 50 or more employees; change it for a smaller employer or an exemption."
+   ],
+   "unverified": [],
+   "contributions": [
+    {
+     "id": "waPfml",
+     "name": "Washington paid leave",
+     "ceiling": 184500,
+     "employeeRate": 0.00807159,
+     "employerRate": 0.0032284099999999997
+    },
+    {
+     "id": "waCares",
+     "name": "WA Cares",
+     "employeeRate": 0.0058
+    }
+   ]
+  },
+  {
+   "id": "us-federal",
+   "name": "United States federal",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "IRS Rev. Proc. 2025-32 (2026 inflation adjustments: tax rate tables, standard deduction, aged additional deduction, child tax credit)",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+    },
+    {
+     "title": "IRS 2026 inflation adjustments news release",
+     "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+    },
+    {
+     "title": "SSA contribution and benefit base (2026: 184,500)",
+     "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+     "title": "IRS 401(k) limit 24,500 for 2026 (Notice 2025-67)",
+     "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"
+    },
+    {
+     "title": "IRS Retirement topics - Catch-up contributions",
+     "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions"
+    },
+    {
+     "title": "IRS Rev. Proc. 2025-19 (2026 HSA limits 4,400 / 8,750)",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf"
+    },
+    {
+     "title": "IRS: deductions for working Americans and seniors (senior deduction 6,000, phase-out over 75,000 / 150,000)",
+     "url": "https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors"
+    },
+    {
+     "title": "IRS Publication 15 (Additional Medicare Tax withholding over 200,000)",
+     "url": "https://www.irs.gov/pub/irs-pdf/p15.pdf"
+    }
+   ],
+   "assumptions": [
+    "Annualised liability with the standard deduction; withholding per paycheck may differ.",
+    "Additional Medicare Tax is withheld on wages above 200,000 regardless of filing status.",
+    "Child tax credit (2,200 per child, reduced by 50 per 1,000 of income over 200,000 / 400,000 married) is applied as a non-refundable credit.",
+    "Age 65 or older: the additional standard deduction (2,050 unmarried, 1,650 married) and the 2025-2028 senior deduction of 6,000 (reduced by 6% of income over 75,000 / 150,000 married) are applied for the user only; a married spouse's age is not modelled.",
+    "Income for phase-outs is approximated by wages minus pre-tax 401(k), HSA and section 125 amounts.",
+    "HSA limit uses the family-coverage maximum (8,750) plus the 1,000 catch-up from age 55; the user enters the actual amount.",
+    "No itemized deductions, tips/overtime deductions or other income."
+   ],
+   "unverified": [],
+   "values": {},
+   "inputs": [
+    {
+     "id": "filingStatus",
+     "kind": "choice",
+     "options": [
+      "single",
+      "married",
+      "headOfHousehold"
+     ],
+     "default": "single"
+    },
+    {
+     "id": "age",
+     "kind": "count",
+     "default": 35,
+     "max": 120
+    },
+    {
+     "id": "children",
+     "kind": "count",
+     "default": 0,
+     "max": 20
+    },
+    {
+     "id": "k401Rate",
+     "kind": "percent",
+     "default": 0,
+     "max": 1
+    },
+    {
+     "id": "hsaAnnual",
+     "kind": "amount",
+     "default": 0
+    },
+    {
+     "id": "healthPremiumAnnual",
+     "kind": "amount",
+     "default": 0
+    }
+   ],
+   "deductions": [
+    {
+     "id": "k401",
+     "name": "401(k)",
+     "amount": "min(regular * k401Rate, 24500 + if(age >= 60 && age <= 63, 11250, if(age >= 50, 8000, 0)))"
+    },
+    {
+     "id": "hsa",
+     "name": "HSA",
+     "amount": "min(hsaAnnual, 8750 + if(age >= 55, 1000, 0))"
+    },
+    {
+     "id": "section125",
+     "name": "Pre-tax health premiums",
+     "amount": "healthPremiumAnnual"
+    }
+   ],
+   "contributions": [
+    {
+     "id": "socialSecurity",
+     "name": "Social Security",
+     "base": "gross - hsa - section125",
+     "ceiling": 184500,
+     "employeeRate": 0.062,
+     "employerRate": 0.062
+    },
+    {
+     "id": "medicare",
+     "name": "Medicare",
+     "base": "gross - hsa - section125",
+     "employeeRate": 0.0145,
+     "employerRate": 0.0145
+    },
+    {
+     "id": "additionalMedicare",
+     "name": "Additional Medicare",
+     "base": "gross - hsa - section125",
+     "floor": 200000,
+     "employeeRate": 0.009,
+     "employerRate": 0
+    }
+   ],
+   "taxes": [
+    {
+     "id": "federalTax",
+     "name": "Federal income tax",
+     "level": "national",
+     "withheld": true,
+     "base": "gross - k401 - hsa - section125",
+     "allowanceFormula": "if(filingStatus_married, 32200, if(filingStatus_headOfHousehold, 24150, 16100)) + if(age >= 65, if(filingStatus_married, 1650, 2050) + max(0, 6000 - 0.06 * max(0, base - if(filingStatus_married, 150000, 75000))), 0)",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.1
+      },
+      {
+       "lower": 12400,
+       "rate": 0.12
+      },
+      {
+       "lower": 50400,
+       "rate": 0.22
+      },
+      {
+       "lower": 105700,
+       "rate": 0.24
+      },
+      {
+       "lower": 201775,
+       "rate": 0.32
+      },
+      {
+       "lower": 256225,
+       "rate": 0.35
+      },
+      {
+       "lower": 640600,
+       "rate": 0.37
+      }
+     ],
+     "bandsByStatus": {
+      "married": [
+       {
+        "lower": 0,
+        "rate": 0.1
+       },
+       {
+        "lower": 24800,
+        "rate": 0.12
+       },
+       {
+        "lower": 100800,
+        "rate": 0.22
+       },
+       {
+        "lower": 211400,
+        "rate": 0.24
+       },
+       {
+        "lower": 403550,
+        "rate": 0.32
+       },
+       {
+        "lower": 512450,
+        "rate": 0.35
+       },
+       {
+        "lower": 768700,
+        "rate": 0.37
+       }
+      ],
+      "headOfHousehold": [
+       {
+        "lower": 0,
+        "rate": 0.1
+       },
+       {
+        "lower": 17700,
+        "rate": 0.12
+       },
+       {
+        "lower": 67450,
+        "rate": 0.22
+       },
+       {
+        "lower": 105700,
+        "rate": 0.24
+       },
+       {
+        "lower": 201750,
+        "rate": 0.32
+       },
+       {
+        "lower": 256200,
+        "rate": 0.35
+       },
+       {
+        "lower": 640600,
+        "rate": 0.37
+       }
+      ]
+     },
+     "credit": "max(0, children * 2200 - 50 * ceil(max(0, base - if(filingStatus_married, 400000, 200000)) / 1000))"
+    }
+   ]
+  },
+  {
+   "id": "us-federal",
+   "name": "United States federal",
+   "validFrom": "2027-01-01",
+   "validThrough": "2027-12-31",
+   "taxYear": 2027,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "IRS Rev. Proc. 2026-35 (2027 inflation adjustments: tax rate tables, standard deduction, aged additional deduction, child tax credit)",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+    },
+    {
+     "title": "IRS 2027 inflation adjustments news release",
+     "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
+    },
+    {
+     "title": "SSA contribution and benefit base (2027: 192,300)",
+     "url": "https://www.ssa.gov/oact/cola/cbb.html"
+    },
+    {
+     "title": "IRS Publication 15 for 2027 (draft): social security wage base 192,300",
+     "url": "https://www.irs.gov/pub/irs-dft/p15--dft.pdf"
+    },
+    {
+     "title": "IRS Notice 2026-66 (2027 401(k) 25,500, catch-up 8,500, ages 60-63 11,750)",
+     "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf"
+    },
+    {
+     "title": "IRS Rev. Proc. 2026-24 (2027 HSA limits 4,500 / 9,000)",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf"
+    },
+    {
+     "title": "IRS: deductions for working Americans and seniors (senior deduction 2025-2028)",
+     "url": "https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors"
+    }
+   ],
+   "assumptions": [
+    "Annualised liability with the standard deduction; withholding per paycheck may differ.",
+    "Additional Medicare Tax is withheld on wages above 200,000 regardless of filing status.",
+    "Child tax credit (2,300 per child, reduced by 50 per 1,000 of income over 200,000 / 400,000 married) is applied as a non-refundable credit.",
+    "Age 65 or older: the additional standard deduction (2,100 unmarried, 1,700 married) and the 2025-2028 senior deduction of 6,000 (reduced by 6% of income over 75,000 / 150,000 married) are applied for the user only; a married spouse's age is not modelled.",
+    "Income for phase-outs is approximated by wages minus pre-tax 401(k), HSA and section 125 amounts.",
+    "HSA limit uses the family-coverage maximum (9,000) plus the 1,000 catch-up from age 55; the user enters the actual amount.",
+    "No itemized deductions, tips/overtime deductions or other income.",
+    "Figures as published in November 2026; later 2027 legislation is not reflected."
+   ],
+   "unverified": [
+    "The SSA contribution-and-benefit-base page and 2027 COLA fact sheet refused automated access (HTTP 403); the 2027 wage base 192,300 was confirmed from the IRS 2027 Publication 15 draft."
+   ],
+   "values": {},
+   "inputs": [
+    {
+     "id": "filingStatus",
+     "kind": "choice",
+     "options": [
+      "single",
+      "married",
+      "headOfHousehold"
+     ],
+     "default": "single"
+    },
+    {
+     "id": "age",
+     "kind": "count",
+     "default": 35,
+     "max": 120
+    },
+    {
+     "id": "children",
+     "kind": "count",
+     "default": 0,
+     "max": 20
+    },
+    {
+     "id": "k401Rate",
+     "kind": "percent",
+     "default": 0,
+     "max": 1
+    },
+    {
+     "id": "hsaAnnual",
+     "kind": "amount",
+     "default": 0
+    },
+    {
+     "id": "healthPremiumAnnual",
+     "kind": "amount",
+     "default": 0
+    }
+   ],
+   "deductions": [
+    {
+     "id": "k401",
+     "name": "401(k)",
+     "amount": "min(regular * k401Rate, 25500 + if(age >= 60 && age <= 63, 11750, if(age >= 50, 8500, 0)))"
+    },
+    {
+     "id": "hsa",
+     "name": "HSA",
+     "amount": "min(hsaAnnual, 9000 + if(age >= 55, 1000, 0))"
+    },
+    {
+     "id": "section125",
+     "name": "Pre-tax health premiums",
+     "amount": "healthPremiumAnnual"
+    }
+   ],
+   "contributions": [
+    {
+     "id": "socialSecurity",
+     "name": "Social Security",
+     "base": "gross - hsa - section125",
+     "ceiling": 192300,
+     "employeeRate": 0.062,
+     "employerRate": 0.062
+    },
+    {
+     "id": "medicare",
+     "name": "Medicare",
+     "base": "gross - hsa - section125",
+     "employeeRate": 0.0145,
+     "employerRate": 0.0145
+    },
+    {
+     "id": "additionalMedicare",
+     "name": "Additional Medicare",
+     "base": "gross - hsa - section125",
+     "floor": 200000,
+     "employeeRate": 0.009,
+     "employerRate": 0
+    }
+   ],
+   "taxes": [
+    {
+     "id": "federalTax",
+     "name": "Federal income tax",
+     "level": "national",
+     "withheld": true,
+     "base": "gross - k401 - hsa - section125",
+     "allowanceFormula": "if(filingStatus_married, 33200, if(filingStatus_headOfHousehold, 24925, 16600)) + if(age >= 65, if(filingStatus_married, 1700, 2100) + max(0, 6000 - 0.06 * max(0, base - if(filingStatus_married, 150000, 75000))), 0)",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.1
+      },
+      {
+       "lower": 12800,
+       "rate": 0.12
+      },
+      {
+       "lower": 52025,
+       "rate": 0.22
+      },
+      {
+       "lower": 109125,
+       "rate": 0.24
+      },
+      {
+       "lower": 208325,
+       "rate": 0.32
+      },
+      {
+       "lower": 264550,
+       "rate": 0.35
+      },
+      {
+       "lower": 661375,
+       "rate": 0.37
+      }
+     ],
+     "bandsByStatus": {
+      "married": [
+       {
+        "lower": 0,
+        "rate": 0.1
+       },
+       {
+        "lower": 25600,
+        "rate": 0.12
+       },
+       {
+        "lower": 104050,
+        "rate": 0.22
+       },
+       {
+        "lower": 218250,
+        "rate": 0.24
+       },
+       {
+        "lower": 416650,
+        "rate": 0.32
+       },
+       {
+        "lower": 529100,
+        "rate": 0.35
+       },
+       {
+        "lower": 793650,
+        "rate": 0.37
+       }
+      ],
+      "headOfHousehold": [
+       {
+        "lower": 0,
+        "rate": 0.1
+       },
+       {
+        "lower": 18250,
+        "rate": 0.12
+       },
+       {
+        "lower": 69650,
+        "rate": 0.22
+       },
+       {
+        "lower": 109100,
+        "rate": 0.24
+       },
+       {
+        "lower": 208300,
+        "rate": 0.32
+       },
+       {
+        "lower": 264550,
+        "rate": 0.35
+       },
+       {
+        "lower": 661350,
+        "rate": 0.37
+       }
+      ]
+     },
+     "credit": "max(0, children * 2300 - 50 * ceil(max(0, base - if(filingStatus_married, 400000, 200000)) / 1000))"
+    }
+   ]
+  },
+  {
+   "id": "fr-national",
+   "name": "France",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-04-30",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "BOFiP BOI-BAREME-000037 PAS default-rate grids (2025 grid from 1 May 2025; 2026 grid from 1 May 2026)",
+     "url": "https://bofip.impots.gouv.fr/bofip/11255-PGP.html/identifiant=BOI-BAREME-000037-20260407"
+    },
+    {
+     "title": "Service Public F2302 employee contributions 2026 (PASS 4,005/month, CSG/CRDS, Agirc-Arrco T1/T2, CEG, CET, APEC)",
+     "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F2302"
+    },
+    {
+     "title": "Service Public F34009 prelevement a la source",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34009"
+    },
+    {
+     "title": "Urssaf private-sector contribution rates",
+     "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html"
+    }
+   ],
+   "assumptions": [
+    "Private-sector employee under the general regime; withholding (prelevement a la source) is shown instead of the final annual income tax. The September regularisation of the annual tax is not modelled.",
+    "Personalized mode applies the rate notified by the tax administration (pasRate) to the net taxable salary. Neutral mode applies the metropolitan monthly default-rate grid (grid applicable from 1 May 2025 until 30 April 2026) to the monthly net taxable salary; a bonus is treated as paid in one month on top of regular pay.",
+    "Net taxable salary = gross minus deductible employee contributions (basic pension, Agirc-Arrco, CEG, CET, APEC, deductible CSG 6.8%, Alsace-Moselle health contribution where applicable). Non-deductible CSG 2.4% + CRDS 0.5% stay in the taxable base. Employer health/provident shares added to taxable pay are not modelled.",
+    "Cadre adds APEC (0.024% employee / 0.036% employer up to 4 PASS). Since the 2019 Agirc-Arrco merger tranche 2 (1 to 8 PASS, 8.64% + CEG 1.08%) and CET apply identically to cadres and non-cadres, so the toggle does not change T2. The employer-only 1.50% cadre provident contribution and complementary health contributions are not modelled.",
+    "Contributions are computed on the annual salary spread evenly over 12 months (PASS 48,060 / 4,005 per month)."
+   ],
+   "unverified": [
+    "Employer basic pension (uncapped) rate 2.11% for 2026 taken from the existing catalog; only the employee rates were confirmed on Service Public F2302."
+   ],
+   "functions": {
+    "frPasGrid": "table(x, 0, 0, 1620, 0.005, 1683, 0.013, 1791, 0.021, 1911, 0.029, 2042, 0.035, 2151, 0.041, 2294, 0.053, 2714, 0.075, 3107, 0.099, 3539, 0.119, 3983, 0.138, 4648, 0.158, 5574, 0.179, 6974, 0.2, 8711, 0.24, 12091, 0.28, 16376, 0.33, 25706, 0.38, 55062, 0.43)",
+    "frPasNeutral": {
+     "parameters": [
+      "m",
+      "b"
+     ],
+     "expression": "11 * frPasGrid(m) * m + frPasGrid(m + b) * (m + b)"
+    }
+   },
+   "inputs": [
+    {
+     "id": "cadre",
+     "kind": "toggle",
+     "default": 0
+    },
+    {
+     "id": "pasMode",
+     "kind": "choice",
+     "options": [
+      "neutral",
+      "personalized"
+     ],
+     "default": "neutral"
+    },
+    {
+     "id": "pasRate",
+     "kind": "percent",
+     "default": 0,
+     "max": 0.6
+    }
+   ],
+   "contributions": [
+    {
+     "id": "pensionCapped",
+     "name": "Basic pension (capped)",
+     "employeeRate": 0.069,
+     "employerRate": 0.0855,
+     "ceiling": 48060
+    },
+    {
+     "id": "pensionUncapped",
+     "name": "Basic pension (uncapped)",
+     "employeeRate": 0.004,
+     "employerRate": 0.0211
+    },
+    {
+     "id": "arrcoT1",
+     "name": "Agirc-Arrco tranche 1",
+     "employeeRate": 0.0315,
+     "employerRate": 0.0472,
+     "ceiling": 48060
+    },
+    {
+     "id": "arrcoT2",
+     "name": "Agirc-Arrco tranche 2",
+     "employeeRate": 0.0864,
+     "employerRate": 0.1295,
+     "floor": 48060,
+     "ceiling": 384480
+    },
+    {
+     "id": "cegT1",
+     "name": "CEG tranche 1",
+     "employeeRate": 0.0086,
+     "employerRate": 0.0129,
+     "ceiling": 48060
+    },
+    {
+     "id": "cegT2",
+     "name": "CEG tranche 2",
+     "employeeRate": 0.0108,
+     "employerRate": 0.0162,
+     "floor": 48060,
+     "ceiling": 384480
+    },
+    {
+     "id": "cet",
+     "name": "CET",
+     "employeeRate": 0.0014,
+     "employerRate": 0.0021,
+     "ceiling": 384480,
+     "condition": "gross > 48060"
+    },
+    {
+     "id": "apec",
+     "name": "APEC (executives)",
+     "employeeRate": 0.00024,
+     "employerRate": 0.00036,
+     "ceiling": 192240,
+     "condition": "cadre"
+    },
+    {
+     "id": "csgDeductible",
+     "name": "Deductible CSG",
+     "base": "min(gross, 4 * 48060) * 0.9825 + max(0, gross - 4 * 48060)",
+     "employeeRate": 0.068
+    },
+    {
+     "id": "csgCrds",
+     "name": "Non-deductible CSG / CRDS",
+     "base": "min(gross, 4 * 48060) * 0.9825 + max(0, gross - 4 * 48060)",
+     "employeeRate": 0.029
+    }
+   ],
+   "taxes": [
+    {
+     "id": "frPas",
+     "name": "Income tax withheld at source (PAS)",
+     "level": "national",
+     "withheld": true,
+     "base": "gross - (pensionCapped + pensionUncapped + arrcoT1 + arrcoT2 + cegT1 + cegT2 + cet + apec + csgDeductible + alsaceHealth)",
+     "formula": "if(pasMode_personalized, pasRate * base, frPasNeutral((gross - bonus) * base / max(gross, 1) / 12, bonus * base / max(gross, 1)))"
+    }
+   ]
+  },
+  {
+   "id": "fr-national",
+   "name": "France",
+   "validFrom": "2026-05-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "BOFiP BOI-BAREME-000037 PAS default-rate grids (2025 grid from 1 May 2025; 2026 grid from 1 May 2026)",
+     "url": "https://bofip.impots.gouv.fr/bofip/11255-PGP.html/identifiant=BOI-BAREME-000037-20260407"
+    },
+    {
+     "title": "Service Public F2302 employee contributions 2026 (PASS 4,005/month, CSG/CRDS, Agirc-Arrco T1/T2, CEG, CET, APEC)",
+     "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F2302"
+    },
+    {
+     "title": "Service Public F34009 prelevement a la source",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34009"
+    },
+    {
+     "title": "Urssaf private-sector contribution rates",
+     "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html"
+    }
+   ],
+   "assumptions": [
+    "Private-sector employee under the general regime; withholding (prelevement a la source) is shown instead of the final annual income tax. The September regularisation of the annual tax is not modelled.",
+    "Personalized mode applies the rate notified by the tax administration (pasRate) to the net taxable salary. Neutral mode applies the metropolitan monthly default-rate grid (grid applicable from 1 May 2026) to the monthly net taxable salary; a bonus is treated as paid in one month on top of regular pay.",
+    "Net taxable salary = gross minus deductible employee contributions (basic pension, Agirc-Arrco, CEG, CET, APEC, deductible CSG 6.8%, Alsace-Moselle health contribution where applicable). Non-deductible CSG 2.4% + CRDS 0.5% stay in the taxable base. Employer health/provident shares added to taxable pay are not modelled.",
+    "Cadre adds APEC (0.024% employee / 0.036% employer up to 4 PASS). Since the 2019 Agirc-Arrco merger tranche 2 (1 to 8 PASS, 8.64% + CEG 1.08%) and CET apply identically to cadres and non-cadres, so the toggle does not change T2. The employer-only 1.50% cadre provident contribution and complementary health contributions are not modelled.",
+    "Contributions are computed on the annual salary spread evenly over 12 months (PASS 48,060 / 4,005 per month)."
+   ],
+   "unverified": [
+    "Employer basic pension (uncapped) rate 2.11% for 2026 taken from the existing catalog; only the employee rates were confirmed on Service Public F2302."
+   ],
+   "functions": {
+    "frPasGrid": "table(x, 0, 0, 1635, 0.005, 1698, 0.013, 1807, 0.021, 1928, 0.029, 2060, 0.035, 2170, 0.041, 2315, 0.053, 2738, 0.075, 3135, 0.099, 3571, 0.119, 4019, 0.138, 4690, 0.158, 5624, 0.179, 7037, 0.2, 8789, 0.24, 12200, 0.28, 16523, 0.33, 25937, 0.38, 55558, 0.43)",
+    "frPasNeutral": {
+     "parameters": [
+      "m",
+      "b"
+     ],
+     "expression": "11 * frPasGrid(m) * m + frPasGrid(m + b) * (m + b)"
+    }
+   },
+   "inputs": [
+    {
+     "id": "cadre",
+     "kind": "toggle",
+     "default": 0
+    },
+    {
+     "id": "pasMode",
+     "kind": "choice",
+     "options": [
+      "neutral",
+      "personalized"
+     ],
+     "default": "neutral"
+    },
+    {
+     "id": "pasRate",
+     "kind": "percent",
+     "default": 0,
+     "max": 0.6
+    }
+   ],
+   "contributions": [
+    {
+     "id": "pensionCapped",
+     "name": "Basic pension (capped)",
+     "employeeRate": 0.069,
+     "employerRate": 0.0855,
+     "ceiling": 48060
+    },
+    {
+     "id": "pensionUncapped",
+     "name": "Basic pension (uncapped)",
+     "employeeRate": 0.004,
+     "employerRate": 0.0211
+    },
+    {
+     "id": "arrcoT1",
+     "name": "Agirc-Arrco tranche 1",
+     "employeeRate": 0.0315,
+     "employerRate": 0.0472,
+     "ceiling": 48060
+    },
+    {
+     "id": "arrcoT2",
+     "name": "Agirc-Arrco tranche 2",
+     "employeeRate": 0.0864,
+     "employerRate": 0.1295,
+     "floor": 48060,
+     "ceiling": 384480
+    },
+    {
+     "id": "cegT1",
+     "name": "CEG tranche 1",
+     "employeeRate": 0.0086,
+     "employerRate": 0.0129,
+     "ceiling": 48060
+    },
+    {
+     "id": "cegT2",
+     "name": "CEG tranche 2",
+     "employeeRate": 0.0108,
+     "employerRate": 0.0162,
+     "floor": 48060,
+     "ceiling": 384480
+    },
+    {
+     "id": "cet",
+     "name": "CET",
+     "employeeRate": 0.0014,
+     "employerRate": 0.0021,
+     "ceiling": 384480,
+     "condition": "gross > 48060"
+    },
+    {
+     "id": "apec",
+     "name": "APEC (executives)",
+     "employeeRate": 0.00024,
+     "employerRate": 0.00036,
+     "ceiling": 192240,
+     "condition": "cadre"
+    },
+    {
+     "id": "csgDeductible",
+     "name": "Deductible CSG",
+     "base": "min(gross, 4 * 48060) * 0.9825 + max(0, gross - 4 * 48060)",
+     "employeeRate": 0.068
+    },
+    {
+     "id": "csgCrds",
+     "name": "Non-deductible CSG / CRDS",
+     "base": "min(gross, 4 * 48060) * 0.9825 + max(0, gross - 4 * 48060)",
+     "employeeRate": 0.029
+    }
+   ],
+   "taxes": [
+    {
+     "id": "frPas",
+     "name": "Income tax withheld at source (PAS)",
+     "level": "national",
+     "withheld": true,
+     "base": "gross - (pensionCapped + pensionUncapped + arrcoT1 + arrcoT2 + cegT1 + cegT2 + cet + apec + csgDeductible + alsaceHealth)",
+     "formula": "if(pasMode_personalized, pasRate * base, frPasNeutral((gross - bonus) * base / max(gross, 1) / 12, bonus * base / max(gross, 1)))"
+    }
+   ]
+  },
+  {
+   "id": "fr-general",
+   "name": "France general regime",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "Service Public published income tax scale",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34328"
+    },
+    {
+     "title": "Urssaf private-sector contribution rates",
+     "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html"
+    },
+    {
+     "title": "Service Public employment expense deduction",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1989"
+    },
+    {
+     "title": "Agirc-Arrco contribution rates",
+     "url": "https://www.agirc-arrco.fr/entreprises/calculer-et-declarer/les-cotisations-sociales/"
+    }
+   ],
+   "assumptions": [
+    "Single resident private-sector employee, non-executive, one tax part. Household income, dependants and executive-specific benefits require custom rules.",
+    "2026 social contribution limits; income tax uses the latest published 2026 assessment scale. Final tax on 2026 earnings depends on the next enacted scale.",
+    "Includes capped pension and supplementary pension, CEG/CET, CSG/CRDS, employment expense deduction and single-person decote. Enter actual complementary health contributions in Edit policy.",
+    "Employer amounts include only the listed contributions, not total employer cost or employer reliefs. Withholding on the payslip can differ from annual income tax."
+   ],
+   "unverified": [],
+   "values": {
+    "alsaceHealth": 0
+   }
+  },
+  {
+   "id": "fr-alsace-moselle",
+   "name": "Alsace-Moselle local regime",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "Service Public published income tax scale",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34328"
+    },
+    {
+     "title": "Urssaf private-sector contribution rates",
+     "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html"
+    },
+    {
+     "title": "Service Public employment expense deduction",
+     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1989"
+    },
+    {
+     "title": "Agirc-Arrco contribution rates",
+     "url": "https://www.agirc-arrco.fr/entreprises/calculer-et-declarer/les-cotisations-sociales/"
+    }
+   ],
+   "assumptions": [
+    "Single resident private-sector employee, non-executive, one tax part. Household income, dependants and executive-specific benefits require custom rules.",
+    "2026 social contribution limits; income tax uses the latest published 2026 assessment scale. Final tax on 2026 earnings depends on the next enacted scale.",
+    "Includes capped pension and supplementary pension, CEG/CET, CSG/CRDS, employment expense deduction and single-person decote. Enter actual complementary health contributions in Edit policy.",
+    "Employer amounts include only the listed contributions, not total employer cost or employer reliefs. Withholding on the payslip can differ from annual income tax."
+   ],
+   "unverified": [],
+   "contributions": [
+    {
+     "id": "alsaceHealth",
+     "name": "Alsace-Moselle health contribution",
+     "employeeRate": 0.013
+    }
+   ]
+  },
+  {
+   "id": "ca-sk",
+   "name": "Saskatchewan",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "CRA 2026 federal and provincial tax rates",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
+    },
+    {
+     "title": "CRA 2026 payroll formulas",
+     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jul-123rd-edition-effective-july-1-2026/t4127-jul-payroll-deductions-formulas.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Federal and selected provincial tax bands, basic personal credits and pension / employment insurance contributions. No spouse, dependant, tuition or other special credits.",
+    "Annual rates and basic personal credits only. Provincial low-income reductions and midyear catch-up deductions are excluded."
+   ],
+   "unverified": [],
+   "taxes": [
+    {
+     "id": "provincialTax",
+     "name": "Saskatchewan income tax",
+     "level": "state",
+     "base": "gross - cppAdditional - cpp2",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.105
+      },
+      {
+       "lower": 54532,
+       "rate": 0.125
+      },
+      {
+       "lower": 155805,
+       "rate": 0.145
+      }
+     ],
+     "formula": "max(0, bandTax - (20381 + cppBase + ei) * 0.105)"
+    }
+   ]
+  },
+  {
+   "id": "ca-mb",
+   "name": "Manitoba",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "CRA 2026 federal and provincial tax rates",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
+    },
+    {
+     "title": "CRA 2026 payroll formulas",
+     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jul-123rd-edition-effective-july-1-2026/t4127-jul-payroll-deductions-formulas.html"
+    },
+    {
+     "title": "CRA 2026 Manitoba basic personal amount",
+     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Federal and selected provincial tax bands, basic personal credits and pension / employment insurance contributions. No spouse, dependant, tuition or other special credits.",
+    "Annual rates and basic personal credits only. Provincial low-income reductions and midyear catch-up deductions are excluded."
+   ],
+   "unverified": [],
+   "taxes": [
+    {
+     "id": "provincialTax",
+     "name": "Manitoba income tax",
+     "level": "state",
+     "base": "gross - cppAdditional - cpp2",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.108
+      },
+      {
+       "lower": 47000,
+       "rate": 0.1275
+      },
+      {
+       "lower": 100000,
+       "rate": 0.174
+      }
+     ],
+     "formula": "max(0, bandTax - (max(0, 15780 - max(0, taxable - 200000) * 0.0789) + cppBase + ei) * 0.108)"
+    }
+   ]
+  },
+  {
+   "id": "ca-nb",
+   "name": "New Brunswick",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "CRA 2026 federal and provincial tax rates",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
+    },
+    {
+     "title": "CRA 2026 payroll formulas",
+     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jul-123rd-edition-effective-july-1-2026/t4127-jul-payroll-deductions-formulas.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Federal and selected provincial tax bands, basic personal credits and pension / employment insurance contributions. No spouse, dependant, tuition or other special credits.",
+    "Annual rates and basic personal credits only. Provincial low-income reductions and midyear catch-up deductions are excluded."
+   ],
+   "unverified": [],
+   "taxes": [
+    {
+     "id": "provincialTax",
+     "name": "New Brunswick income tax",
+     "level": "state",
+     "base": "gross - cppAdditional - cpp2",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.094
+      },
+      {
+       "lower": 52333,
+       "rate": 0.14
+      },
+      {
+       "lower": 104666,
+       "rate": 0.16
+      },
+      {
+       "lower": 193861,
+       "rate": 0.195
+      }
+     ],
+     "formula": "max(0, bandTax - (13664 + cppBase + ei) * 0.094)"
+    }
+   ]
+  },
+  {
+   "id": "ca-ns",
+   "name": "Nova Scotia",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "CRA 2026 federal and provincial tax rates",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
+    },
+    {
+     "title": "CRA 2026 payroll formulas",
+     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jul-123rd-edition-effective-july-1-2026/t4127-jul-payroll-deductions-formulas.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Federal and selected provincial tax bands, basic personal credits and pension / employment insurance contributions. No spouse, dependant, tuition or other special credits.",
+    "Annual rates and basic personal credits only. Provincial low-income reductions and midyear catch-up deductions are excluded."
+   ],
+   "unverified": [],
+   "taxes": [
+    {
+     "id": "provincialTax",
+     "name": "Nova Scotia income tax",
+     "level": "state",
+     "base": "gross - cppAdditional - cpp2",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.0879
+      },
+      {
+       "lower": 30995,
+       "rate": 0.1495
+      },
+      {
+       "lower": 61991,
+       "rate": 0.1667
+      },
+      {
+       "lower": 97417,
+       "rate": 0.175
+      },
+      {
+       "lower": 157124,
+       "rate": 0.21
+      }
+     ],
+     "formula": "max(0, bandTax - (11932 + cppBase + ei) * 0.0879)"
+    }
+   ]
+  },
+  {
+   "id": "ca-pe",
+   "name": "Prince Edward Island",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "CRA 2026 federal and provincial tax rates",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
+    },
+    {
+     "title": "CRA 2026 payroll formulas",
+     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jul-123rd-edition-effective-july-1-2026/t4127-jul-payroll-deductions-formulas.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Federal and selected provincial tax bands, basic personal credits and pension / employment insurance contributions. No spouse, dependant, tuition or other special credits.",
+    "Annual rates and basic personal credits only. Provincial low-income reductions and midyear catch-up deductions are excluded."
+   ],
+   "unverified": [],
+   "taxes": [
+    {
+     "id": "provincialTax",
+     "name": "Prince Edward Island income tax",
+     "level": "state",
+     "base": "gross - cppAdditional - cpp2",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.095
+      },
+      {
+       "lower": 33928,
+       "rate": 0.1347
+      },
+      {
+       "lower": 65820,
+       "rate": 0.166
+      },
+      {
+       "lower": 106890,
+       "rate": 0.1762
+      },
+      {
+       "lower": 142520,
+       "rate": 0.19
+      },
+      {
+       "lower": 200000,
+       "rate": 0.2
+      }
+     ],
+     "formula": "max(0, bandTax - (15000 + cppBase + ei) * 0.095)"
+    }
+   ]
+  },
+  {
+   "id": "ca-nl",
+   "name": "Newfoundland and Labrador",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "taxYearStartMonth": 1,
+   "taxYearStartDay": 1,
+   "sources": [
+    {
+     "title": "CRA 2026 federal and provincial tax rates",
+     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"
+    },
+    {
+     "title": "CRA 2026 payroll formulas",
+     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jul-123rd-edition-effective-july-1-2026/t4127-jul-payroll-deductions-formulas.html"
+    }
+   ],
+   "assumptions": [
+    "Annualised resident employee estimate; actual payroll withholding may differ.",
+    "Federal and selected provincial tax bands, basic personal credits and pension / employment insurance contributions. No spouse, dependant, tuition or other special credits.",
+    "Annual rates and basic personal credits only. Provincial low-income reductions and midyear catch-up deductions are excluded."
+   ],
+   "unverified": [],
+   "taxes": [
+    {
+     "id": "provincialTax",
+     "name": "Newfoundland and Labrador income tax",
+     "level": "state",
+     "base": "gross - cppAdditional - cpp2",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.087
+      },
+      {
+       "lower": 44678,
+       "rate": 0.145
+      },
+      {
+       "lower": 89354,
+       "rate": 0.158
+      },
+      {
+       "lower": 159528,
+       "rate": 0.178
+      },
+      {
+       "lower": 223340,
+       "rate": 0.198
+      },
+      {
+       "lower": 285319,
+       "rate": 0.208
+      },
+      {
+       "lower": 570638,
+       "rate": 0.213
+      },
+      {
+       "lower": 1141275,
+       "rate": 0.218
+      }
+     ],
+     "formula": "max(0, bandTax - (13094 + cppBase + ei) * 0.087)"
+    }
+   ]
+  },
+  {
+   "id": "us-ny",
+   "name": "US-NY",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "sources": [
+    {
+     "title": "NY IT-2105-I 2026",
+     "url": "https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf"
+    },
+    {
+     "title": "NY Paid Family Leave 2026",
+     "url": "https://docs.paidfamilyleave.ny.gov/content/main/PressRe/paid-family-leave-2026.jsp"
+    }
+   ],
+   "assumptions": [
+    "NY resident, standard deduction. Excludes refundable credits and optional disability deductions."
+   ],
+   "taxes": [
+    {
+     "id": "nyTax",
+     "name": "New York State tax",
+     "level": "state",
+     "base": "gross - k401 - hsa - section125",
+     "allowanceFormula": "if(filingStatus_married,16050,if(filingStatus_headOfHousehold,11200,8000)) + children * 1000",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.039
+      },
+      {
+       "lower": 8500,
+       "rate": 0.044
+      },
+      {
+       "lower": 11700,
+       "rate": 0.0515
+      },
+      {
+       "lower": 13900,
+       "rate": 0.054
+      },
+      {
+       "lower": 80650,
+       "rate": 0.059
+      },
+      {
+       "lower": 215400,
+       "rate": 0.0685
+      },
+      {
+       "lower": 1077550,
+       "rate": 0.0965
+      },
+      {
+       "lower": 5000000,
+       "rate": 0.103
+      },
+      {
+       "lower": 25000000,
+       "rate": 0.109
+      }
+     ],
+     "bandsByStatus": {
+      "married": [
+       {
+        "lower": 0,
+        "rate": 0.039
+       },
+       {
+        "lower": 17150,
+        "rate": 0.044
+       },
+       {
+        "lower": 23600,
+        "rate": 0.0515
+       },
+       {
+        "lower": 27900,
+        "rate": 0.054
+       },
+       {
+        "lower": 161550,
+        "rate": 0.059
+       },
+       {
+        "lower": 323200,
+        "rate": 0.0685
+       },
+       {
+        "lower": 2155350,
+        "rate": 0.0965
+       },
+       {
+        "lower": 5000000,
+        "rate": 0.103
+       },
+       {
+        "lower": 25000000,
+        "rate": 0.109
+       }
+      ],
+      "headOfHousehold": [
+       {
+        "lower": 0,
+        "rate": 0.039
+       },
+       {
+        "lower": 12800,
+        "rate": 0.044
+       },
+       {
+        "lower": 17650,
+        "rate": 0.0515
+       },
+       {
+        "lower": 20900,
+        "rate": 0.054
+       },
+       {
+        "lower": 107650,
+        "rate": 0.059
+       },
+       {
+        "lower": 269300,
+        "rate": 0.0685
+       },
+       {
+        "lower": 1616450,
+        "rate": 0.0965
+       },
+       {
+        "lower": 5000000,
+        "rate": 0.103
+       },
+       {
+        "lower": 25000000,
+        "rate": 0.109
+       }
+      ]
+     },
+     "formula": "if(base > 25000000, taxable * 0.109, if(taxable > 5000000, 0.0965 * taxable + (0.103 - 0.0965) * (5000000) * min(1, (base - (5000000)) / 50000) + (0.103 - 0.0965) * (taxable - (5000000)), if(taxable > if(filingStatus_married,2155350,if(filingStatus_headOfHousehold,1616450,1077550)), 0.0685 * taxable + (0.0965 - 0.0685) * (if(filingStatus_married,2155350,if(filingStatus_headOfHousehold,1616450,1077550))) * min(1, (base - (if(filingStatus_married,2155350,if(filingStatus_headOfHousehold,1616450,1077550)))) / 50000) + (0.0965 - 0.0685) * (taxable - (if(filingStatus_married,2155350,if(filingStatus_headOfHousehold,1616450,1077550)))), if(taxable > if(filingStatus_married,323200,if(filingStatus_headOfHousehold,269300,215400)), 0.059 * taxable + (0.0685 - 0.059) * (if(filingStatus_married,323200,if(filingStatus_headOfHousehold,269300,215400))) * min(1, (base - (if(filingStatus_married,323200,if(filingStatus_headOfHousehold,269300,215400)))) / 50000) + (0.0685 - 0.059) * (taxable - (if(filingStatus_married,323200,if(filingStatus_headOfHousehold,269300,215400)))), if(filingStatus_married && taxable > 161550, 0.059 * taxable - 807.75 * max(0, 1 - (base - 161550) / 50000), bandTax + max(0, taxable * if(filingStatus_married,0.054,0.059) - bandTax) * min(1,max(0,(base - 107650)/50000)))))))"
+    }
+   ],
+   "contributions": [
+    {
+     "id": "nyPfl",
+     "name": "NY PFL",
+     "employeeRate": 0.00432,
+     "employerRate": 0,
+     "employeeCap": 411.91
+    }
+   ]
+  },
+  {
+   "id": "us-nyc",
+   "name": "US-NYC",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "sources": [
+    {
+     "title": "NY IT-2105-I 2026",
+     "url": "https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf"
+    }
+   ],
+   "assumptions": [
+    "NYC residents only. Excludes school tax credits."
+   ],
+   "taxes": [
+    {
+     "id": "nycTax",
+     "name": "New York City tax",
+     "level": "local",
+     "base": "nyTax_taxable",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.03078
+      },
+      {
+       "lower": 12000,
+       "rate": 0.03762
+      },
+      {
+       "lower": 25000,
+       "rate": 0.03819
+      },
+      {
+       "lower": 50000,
+       "rate": 0.03876
+      }
+     ],
+     "bandsByStatus": {
+      "married": [
+       {
+        "lower": 0,
+        "rate": 0.03078
+       },
+       {
+        "lower": 21600,
+        "rate": 0.03762
+       },
+       {
+        "lower": 45000,
+        "rate": 0.03819
+       },
+       {
+        "lower": 90000,
+        "rate": 0.03876
+       }
+      ],
+      "headOfHousehold": [
+       {
+        "lower": 0,
+        "rate": 0.03078
+       },
+       {
+        "lower": 14400,
+        "rate": 0.03762
+       },
+       {
+        "lower": 30000,
+        "rate": 0.03819
+       },
+       {
+        "lower": 60000,
+        "rate": 0.03876
+       }
+      ]
+     }
+    }
+   ],
+   "contributions": []
+  },
+  {
+   "id": "us-ma",
+   "name": "US-MA",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "sources": [
+    {
+     "title": "Massachusetts Circular M 2026",
+     "url": "https://www.mass.gov/doc/massachusetts-circular-m-income-tax-withholding-tables-at-50-effective-january-1-2026/download"
+    },
+    {
+     "title": "Massachusetts exemptions",
+     "url": "https://www.mass.gov/info-details/personal-income-tax-exemptions"
+    },
+    {
+     "title": "Massachusetts PFML",
+     "url": "https://www.mass.gov/info-details/pfml-registration-contributions-and-payments"
+    }
+   ],
+   "assumptions": [
+    "MA resident, one earner, 25+ employees. Low-income credits excluded."
+   ],
+   "taxes": [
+    {
+     "id": "maTax",
+     "name": "Massachusetts income tax",
+     "level": "state",
+     "base": "gross - k401 - hsa - section125 - min(2000,socialSecurity + medicare)",
+     "allowanceFormula": "if(filingStatus_married,8800,if(filingStatus_headOfHousehold,6800,4400)) + children * 1000",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.05
+      },
+      {
+       "lower": 1107750,
+       "rate": 0.09
+      }
+     ]
+    }
+   ],
+   "contributions": [
+    {
+     "id": "maPfml",
+     "name": "MA PFML",
+     "employeeRate": 0.0046,
+     "employerRate": 0.0042,
+     "ceiling": 184500
+    }
+   ]
+  },
+  {
+   "id": "nl-box1",
+   "name": "NL-BOX1",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "sources": [
+    {
+     "title": "Box 1 2026",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1"
+    },
+    {
+     "title": "Arbeidskorting 2026",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2026"
+    },
+    {
+     "title": "Algemene heffingskorting 2026",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026"
+    }
+   ],
+   "assumptions": [
+    "Under AOW age, salary only. Excludes occupational pensions and private health premiums."
+   ],
+   "taxes": [
+    {
+     "id": "nlBox1",
+     "name": "Box 1",
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0.3575
+      },
+      {
+       "lower": 38883,
+       "rate": 0.3756
+      },
+      {
+       "lower": 78426,
+       "rate": 0.495
+      }
+     ],
+     "credit": "max(0,3115 - 0.06398 * max(0, taxable - 29736)) + if(base <= 11965,0.08324 * base,if(base <= 25845,996 + 0.31009 * (base - 11965),if(base <= 45592,5300 + 0.0195 * (base - 25845),max(0,5685 - 0.0651 * (base - 45592)))))"
+    }
+   ],
+   "contributions": []
+  },
+  {
+   "id": "th-pit",
+   "name": "TH-PIT",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "sources": [
+    {
+     "title": "Revenue Department PND 91",
+     "url": "https://www.rd.go.th/fileadmin/download/english_form/Guide91_220261.pdf"
+    },
+    {
+     "title": "Thai Tax Booklet 2026/27",
+     "url": "https://www.pwc.com/th/en/tax/assets/thai-tax/2026-2027/thai-tax-booklet-2026-27.pdf"
+    },
+    {
+     "title": "Thailand social security",
+     "url": "https://taxsummaries.pwc.com/thailand/individual/other-taxes"
+    }
+   ],
+   "assumptions": [
+    "Resident employee under 65, personal allowance only. Regular monthly pay."
+   ],
+   "taxes": [
+    {
+     "id": "thPit",
+     "name": "Personal income tax",
+     "base": "gross - min(gross * 0.5,100000) - thSso",
+     "allowance": 60000,
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0
+      },
+      {
+       "lower": 150000,
+       "rate": 0.05
+      },
+      {
+       "lower": 300000,
+       "rate": 0.1
+      },
+      {
+       "lower": 500000,
+       "rate": 0.15
+      },
+      {
+       "lower": 750000,
+       "rate": 0.2
+      },
+      {
+       "lower": 1000000,
+       "rate": 0.25
+      },
+      {
+       "lower": 2000000,
+       "rate": 0.3
+      },
+      {
+       "lower": 5000000,
+       "rate": 0.35
+      }
+     ]
+    }
+   ],
+   "contributions": [
+    {
+     "id": "thSso",
+     "name": "SSO",
+     "employeeRate": 0.05,
+     "employerRate": 0.05,
+     "period": "month",
+     "ceiling": 17500,
+     "minimumBase": 1650,
+     "base": "regular"
+    }
+   ]
+  },
+  {
+   "id": "my-pit",
+   "name": "MY-PIT",
+   "validFrom": "2026-01-01",
+   "validThrough": "2026-12-31",
+   "taxYear": 2026,
+   "sources": [
+    {
+     "title": "HASiL resident rates",
+     "url": "https://www.hasil.gov.my/en/individu/kadar-cukai/"
+    },
+    {
+     "title": "KWSP",
+     "url": "https://www.kwsp.gov.my/en/employer/responsibilities/mandatory-contribution"
+    },
+    {
+     "title": "PERKESO",
+     "url": "https://www.perkeso.gov.my/en/our-services/protection/pekerja-bermajikan.html"
+    },
+    {
+     "title": "HASiL 2026",
+     "url": "https://www.hasil.gov.my/wp-content/uploads/Pelepasan-Cukai-TT2026.pdf"
+    },
+    {
+     "title": "PERKESO 3/2024",
+     "url": "https://www.perkeso.gov.my/images/arahan/011024%20-%20EMPLOYERS%20CIRCULAR%20NO.%203%20YEAR%202024%20-%20INCREMENT%20OF%20THE%20WAGE%20CEILING%20FOR%20MONTHLY%20CONTRIBUTIONS%20FROM%20RM5K%20TO%20RM6K.pdf"
+    }
+   ],
+   "assumptions": [
+    "Malaysian resident under 60. Contributions use approximate percentages, not monthly wage bands."
+   ],
+   "taxes": [
+    {
+     "id": "myPit",
+     "name": "Personal income tax",
+     "base": "gross - min(4000,myEpf) - min(350,mySocso + myEis)",
+     "allowance": 9000,
+     "bands": [
+      {
+       "lower": 0,
+       "rate": 0
+      },
+      {
+       "lower": 5000,
+       "rate": 0.01
+      },
+      {
+       "lower": 20000,
+       "rate": 0.03
+      },
+      {
+       "lower": 35000,
+       "rate": 0.06
+      },
+      {
+       "lower": 50000,
+       "rate": 0.11
+      },
+      {
+       "lower": 70000,
+       "rate": 0.19
+      },
+      {
+       "lower": 100000,
+       "rate": 0.25
+      },
+      {
+       "lower": 400000,
+       "rate": 0.26
+      },
+      {
+       "lower": 600000,
+       "rate": 0.28
+      },
+      {
+       "lower": 2000000,
+       "rate": 0.3
+      }
+     ],
+     "credit": "if(taxable <= 35000,400,0)"
+    }
+   ],
+   "contributions": [
+    {
+     "id": "myEpf",
+     "name": "EPF",
+     "employeeRate": 0.11,
+     "employerRate": 0,
+     "employerRateFormula": "if(regular <= 60000,0.13,0.12)"
+    },
+    {
+     "id": "mySocso",
+     "name": "SOCSO",
+     "employeeRate": 0.005,
+     "employerRate": 0.0175,
+     "period": "month",
+     "ceiling": 6000,
+     "base": "regular"
+    },
+    {
+     "id": "myEis",
+     "name": "EIS",
+     "employeeRate": 0.002,
+     "employerRate": 0.002,
+     "period": "month",
+     "ceiling": 6000,
+     "base": "regular"
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "id": "sg-singapore",
+   "country": "SG",
+   "subdivision": "SG",
+   "subdivisionName": "",
+   "city": "Singapore",
+   "timeZone": "Asia/Singapore",
+   "currency": "SGD",
+   "jurisdictions": [
+    "sg-income-tax",
+    "sg-cpf"
+   ]
+  },
+  {
+   "id": "sg-domestic-worker",
+   "country": "SG",
+   "subdivision": "SG",
+   "subdivisionName": "",
+   "city": "Singapore",
+   "timeZone": "Asia/Singapore",
+   "currency": "SGD",
+   "jurisdictions": [
+    "sg-domestic-worker",
+    "sg-income-tax"
+   ],
+   "employmentKind": "Migrant domestic worker"
+  },
+  {
+   "id": "au-sydney",
+   "country": "AU",
+   "subdivision": "AU-NSW",
+   "subdivisionName": "New South Wales",
+   "city": "Sydney",
+   "timeZone": "Australia/Sydney",
+   "currency": "AUD",
+   "jurisdictions": [
+    "au-national"
+   ]
+  },
+  {
+   "id": "au-melbourne",
+   "country": "AU",
+   "subdivision": "AU-VIC",
+   "subdivisionName": "Victoria",
+   "city": "Melbourne",
+   "timeZone": "Australia/Melbourne",
+   "currency": "AUD",
+   "jurisdictions": [
+    "au-national"
+   ]
+  },
+  {
+   "id": "au-brisbane",
+   "country": "AU",
+   "subdivision": "AU-QLD",
+   "subdivisionName": "Queensland",
+   "city": "Brisbane",
+   "timeZone": "Australia/Brisbane",
+   "currency": "AUD",
+   "jurisdictions": [
+    "au-national"
+   ]
+  },
+  {
+   "id": "au-perth",
+   "country": "AU",
+   "subdivision": "AU-WA",
+   "subdivisionName": "Western Australia",
+   "city": "Perth",
+   "timeZone": "Australia/Perth",
+   "currency": "AUD",
+   "jurisdictions": [
+    "au-national"
+   ]
+  },
+  {
+   "id": "au-canberra",
+   "country": "AU",
+   "subdivision": "AU-ACT",
+   "subdivisionName": "Australian Capital Territory",
+   "city": "Canberra",
+   "timeZone": "Australia/Sydney",
+   "currency": "AUD",
+   "jurisdictions": [
+    "au-national"
+   ]
+  },
+  {
+   "id": "nz-auckland",
+   "country": "NZ",
+   "subdivision": "NZ-AUK",
+   "subdivisionName": "Auckland",
+   "city": "Auckland",
+   "timeZone": "Pacific/Auckland",
+   "currency": "NZD",
+   "jurisdictions": [
+    "nz-national"
+   ]
+  },
+  {
+   "id": "nz-wellington",
+   "country": "NZ",
+   "subdivision": "NZ-WGN",
+   "subdivisionName": "Wellington",
+   "city": "Wellington",
+   "timeZone": "Pacific/Auckland",
+   "currency": "NZD",
+   "jurisdictions": [
+    "nz-national"
+   ]
+  },
+  {
+   "id": "nz-christchurch",
+   "country": "NZ",
+   "subdivision": "NZ-CAN",
+   "subdivisionName": "Canterbury",
+   "city": "Christchurch",
+   "timeZone": "Pacific/Auckland",
+   "currency": "NZD",
+   "jurisdictions": [
+    "nz-national"
+   ]
+  },
+  {
+   "id": "nz-hamilton",
+   "country": "NZ",
+   "subdivision": "NZ-WKO",
+   "subdivisionName": "Waikato",
+   "city": "Hamilton",
+   "timeZone": "Pacific/Auckland",
+   "currency": "NZD",
+   "jurisdictions": [
+    "nz-national"
+   ]
+  },
+  {
+   "id": "nz-dunedin",
+   "country": "NZ",
+   "subdivision": "NZ-OTA",
+   "subdivisionName": "Otago",
+   "city": "Dunedin",
+   "timeZone": "Pacific/Auckland",
+   "currency": "NZD",
+   "jurisdictions": [
+    "nz-national"
+   ]
+  },
+  {
+   "id": "hk-hong-kong",
+   "country": "HK",
+   "subdivision": "HK",
+   "subdivisionName": "",
+   "city": "Hong Kong",
+   "timeZone": "Asia/Hong_Kong",
+   "currency": "HKD",
+   "jurisdictions": [
+    "hk-national"
+   ]
+  },
+  {
+   "id": "mo-macau",
+   "country": "MO",
+   "subdivision": "MO",
+   "subdivisionName": "",
+   "city": "Macau",
+   "timeZone": "Asia/Macau",
+   "currency": "MOP",
+   "jurisdictions": [
+    "mo-national"
+   ]
+  },
+  {
+   "id": "jp-tokyo",
+   "country": "JP",
+   "subdivision": "JP-13",
+   "subdivisionName": "Tokyo",
+   "city": "Tokyo",
+   "timeZone": "Asia/Tokyo",
+   "currency": "JPY",
+   "jurisdictions": [
+    "jp-13",
+    "jp-national"
+   ]
+  },
+  {
+   "id": "jp-osaka",
+   "country": "JP",
+   "subdivision": "JP-27",
+   "subdivisionName": "Osaka",
+   "city": "Osaka",
+   "timeZone": "Asia/Tokyo",
+   "currency": "JPY",
+   "jurisdictions": [
+    "jp-27",
+    "jp-national"
+   ]
+  },
+  {
+   "id": "jp-nagoya",
+   "country": "JP",
+   "subdivision": "JP-23",
+   "subdivisionName": "Aichi",
+   "city": "Nagoya",
+   "timeZone": "Asia/Tokyo",
+   "currency": "JPY",
+   "jurisdictions": [
+    "jp-23",
+    "jp-national"
+   ]
+  },
+  {
+   "id": "kr-seoul",
+   "country": "KR",
+   "subdivision": "KR-11",
+   "subdivisionName": "Seoul",
+   "city": "Seoul",
+   "timeZone": "Asia/Seoul",
+   "currency": "KRW",
+   "jurisdictions": [
+    "kr-national"
+   ]
+  },
+  {
+   "id": "kr-seoul-self-employed",
+   "country": "KR",
+   "subdivision": "KR-11",
+   "subdivisionName": "Seoul",
+   "city": "Seoul",
+   "timeZone": "Asia/Seoul",
+   "currency": "KRW",
+   "jurisdictions": [
+    "kr-self-employed"
+   ],
+   "employmentKind": "Self-employed"
+  },
+  {
+   "id": "kr-busan",
+   "country": "KR",
+   "subdivision": "KR-26",
+   "subdivisionName": "Busan",
+   "city": "Busan",
+   "timeZone": "Asia/Seoul",
+   "currency": "KRW",
+   "jurisdictions": [
+    "kr-national"
+   ]
+  },
+  {
+   "id": "kr-busan-self-employed",
+   "country": "KR",
+   "subdivision": "KR-26",
+   "subdivisionName": "Busan",
+   "city": "Busan",
+   "timeZone": "Asia/Seoul",
+   "currency": "KRW",
+   "jurisdictions": [
+    "kr-self-employed"
+   ],
+   "employmentKind": "Self-employed"
+  },
+  {
+   "id": "kr-incheon",
+   "country": "KR",
+   "subdivision": "KR-28",
+   "subdivisionName": "Incheon",
+   "city": "Incheon",
+   "timeZone": "Asia/Seoul",
+   "currency": "KRW",
+   "jurisdictions": [
+    "kr-national"
+   ]
+  },
+  {
+   "id": "kr-incheon-self-employed",
+   "country": "KR",
+   "subdivision": "KR-28",
+   "subdivisionName": "Incheon",
+   "city": "Incheon",
+   "timeZone": "Asia/Seoul",
+   "currency": "KRW",
+   "jurisdictions": [
+    "kr-self-employed"
+   ],
+   "employmentKind": "Self-employed"
+  },
+  {
+   "id": "gb-london",
+   "country": "GB",
+   "subdivision": "GB-ENG",
+   "subdivisionName": "England",
+   "city": "London",
+   "timeZone": "Europe/London",
+   "currency": "GBP",
+   "jurisdictions": [
+    "gb-uk",
+    "gb-ruk-tax"
+   ]
+  },
+  {
+   "id": "gb-manchester",
+   "country": "GB",
+   "subdivision": "GB-ENG",
+   "subdivisionName": "England",
+   "city": "Manchester",
+   "timeZone": "Europe/London",
+   "currency": "GBP",
+   "jurisdictions": [
+    "gb-uk",
+    "gb-ruk-tax"
+   ]
+  },
+  {
+   "id": "gb-birmingham",
+   "country": "GB",
+   "subdivision": "GB-ENG",
+   "subdivisionName": "England",
+   "city": "Birmingham",
+   "timeZone": "Europe/London",
+   "currency": "GBP",
+   "jurisdictions": [
+    "gb-uk",
+    "gb-ruk-tax"
+   ]
+  },
+  {
+   "id": "gb-cardiff",
+   "country": "GB",
+   "subdivision": "GB-WLS",
+   "subdivisionName": "Wales",
+   "city": "Cardiff",
+   "timeZone": "Europe/London",
+   "currency": "GBP",
+   "jurisdictions": [
+    "gb-uk",
+    "gb-ruk-tax"
+   ]
+  },
+  {
+   "id": "gb-belfast",
+   "country": "GB",
+   "subdivision": "GB-NIR",
+   "subdivisionName": "Northern Ireland",
+   "city": "Belfast",
+   "timeZone": "Europe/London",
+   "currency": "GBP",
+   "jurisdictions": [
+    "gb-uk",
+    "gb-ruk-tax"
+   ]
+  },
+  {
+   "id": "gb-edinburgh",
+   "country": "GB",
+   "subdivision": "GB-SCT",
+   "subdivisionName": "Scotland",
+   "city": "Edinburgh",
+   "timeZone": "Europe/London",
+   "currency": "GBP",
+   "jurisdictions": [
+    "gb-uk",
+    "gb-sct-tax"
+   ]
+  },
+  {
+   "id": "de-berlin",
+   "country": "DE",
+   "subdivision": "DE-BE",
+   "subdivisionName": "Berlin",
+   "city": "Berlin",
+   "timeZone": "Europe/Berlin",
+   "currency": "EUR",
+   "jurisdictions": [
+    "de-be",
+    "de-federal"
+   ]
+  },
+  {
+   "id": "de-hamburg",
+   "country": "DE",
+   "subdivision": "DE-HH",
+   "subdivisionName": "Hamburg",
+   "city": "Hamburg",
+   "timeZone": "Europe/Berlin",
+   "currency": "EUR",
+   "jurisdictions": [
+    "de-hh",
+    "de-federal"
+   ]
+  },
+  {
+   "id": "de-munich",
+   "country": "DE",
+   "subdivision": "DE-BY",
+   "subdivisionName": "Bavaria",
+   "city": "Munich",
+   "timeZone": "Europe/Berlin",
+   "currency": "EUR",
+   "jurisdictions": [
+    "de-by",
+    "de-federal"
+   ]
+  },
+  {
+   "id": "de-frankfurt",
+   "country": "DE",
+   "subdivision": "DE-HE",
+   "subdivisionName": "Hesse",
+   "city": "Frankfurt",
+   "timeZone": "Europe/Berlin",
+   "currency": "EUR",
+   "jurisdictions": [
+    "de-he",
+    "de-federal"
+   ]
+  },
+  {
+   "id": "de-cologne",
+   "country": "DE",
+   "subdivision": "DE-NW",
+   "subdivisionName": "North Rhine-Westphalia",
+   "city": "Cologne",
+   "timeZone": "Europe/Berlin",
+   "currency": "EUR",
+   "jurisdictions": [
+    "de-nw",
+    "de-federal"
+   ]
+  },
+  {
+   "id": "de-stuttgart",
+   "country": "DE",
+   "subdivision": "DE-BW",
+   "subdivisionName": "Baden-Württemberg",
+   "city": "Stuttgart",
+   "timeZone": "Europe/Berlin",
+   "currency": "EUR",
+   "jurisdictions": [
+    "de-bw",
+    "de-federal"
+   ]
+  },
+  {
+   "id": "de-leipzig",
+   "country": "DE",
+   "subdivision": "DE-SN",
+   "subdivisionName": "Saxony",
+   "city": "Leipzig",
+   "timeZone": "Europe/Berlin",
+   "currency": "EUR",
+   "jurisdictions": [
+    "de-sn",
+    "de-federal"
+   ]
+  },
+  {
+   "id": "ca-toronto",
+   "country": "CA",
+   "subdivision": "CA-ON",
+   "subdivisionName": "Ontario",
+   "city": "Toronto",
+   "timeZone": "America/Toronto",
+   "currency": "CAD",
+   "jurisdictions": [
+    "ca-federal",
+    "ca-on"
+   ]
+  },
+  {
+   "id": "ca-ottawa",
+   "country": "CA",
+   "subdivision": "CA-ON",
+   "subdivisionName": "Ontario",
+   "city": "Ottawa",
+   "timeZone": "America/Toronto",
+   "currency": "CAD",
+   "jurisdictions": [
+    "ca-federal",
+    "ca-on"
+   ]
+  },
+  {
+   "id": "ca-waterloo",
+   "country": "CA",
+   "subdivision": "CA-ON",
+   "subdivisionName": "Ontario",
+   "city": "Waterloo",
+   "timeZone": "America/Toronto",
+   "currency": "CAD",
+   "jurisdictions": [
+    "ca-federal",
+    "ca-on"
+   ]
+  },
+  {
+   "id": "ca-vancouver",
+   "country": "CA",
+   "subdivision": "CA-BC",
+   "subdivisionName": "British Columbia",
+   "city": "Vancouver",
+   "timeZone": "America/Vancouver",
+   "currency": "CAD",
+   "jurisdictions": [
+    "ca-federal",
+    "ca-bc"
+   ]
+  },
+  {
+   "id": "ca-calgary",
+   "country": "CA",
+   "subdivision": "CA-AB",
+   "subdivisionName": "Alberta",
+   "city": "Calgary",
+   "timeZone": "America/Edmonton",
+   "currency": "CAD",
+   "jurisdictions": [
+    "ca-federal",
+    "ca-ab"
+   ]
+  },
+  {
+   "id": "ca-montreal",
+   "country": "CA",
+   "subdivision": "CA-QC",
+   "subdivisionName": "Quebec",
+   "city": "Montreal",
+   "timeZone": "America/Toronto",
+   "currency": "CAD",
+   "jurisdictions": [
+    "ca-federal-qc",
+    "ca-qc"
+   ]
+  },
+  {
+   "id": "us-los-angeles",
+   "country": "US",
+   "subdivision": "US-CA",
+   "subdivisionName": "California",
+   "city": "Los Angeles",
+   "timeZone": "America/Los_Angeles",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal",
+    "us-ca",
+    "us-ca-leave"
+   ]
+  },
+  {
+   "id": "us-san-francisco",
+   "country": "US",
+   "subdivision": "US-CA",
+   "subdivisionName": "California",
+   "city": "San Francisco",
+   "timeZone": "America/Los_Angeles",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal",
+    "us-ca",
+    "us-ca-leave"
+   ]
+  },
+  {
+   "id": "us-san-jose",
+   "country": "US",
+   "subdivision": "US-CA",
+   "subdivisionName": "California",
+   "city": "San Jose",
+   "timeZone": "America/Los_Angeles",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal",
+    "us-ca",
+    "us-ca-leave"
+   ]
+  },
+  {
+   "id": "us-san-diego",
+   "country": "US",
+   "subdivision": "US-CA",
+   "subdivisionName": "California",
+   "city": "San Diego",
+   "timeZone": "America/Los_Angeles",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal",
+    "us-ca",
+    "us-ca-leave"
+   ]
+  },
+  {
+   "id": "us-washington-dc",
+   "country": "US",
+   "subdivision": "US-DC",
+   "subdivisionName": "District of Columbia",
+   "city": "Washington, DC",
+   "timeZone": "America/New_York",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal",
+    "us-dc"
+   ]
+  },
+  {
+   "id": "us-seattle",
+   "country": "US",
+   "subdivision": "US-WA",
+   "subdivisionName": "Washington",
+   "city": "Seattle",
+   "timeZone": "America/Los_Angeles",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal",
+    "us-wa-leave"
+   ]
+  },
+  {
+   "id": "us-austin",
+   "country": "US",
+   "subdivision": "US-TX",
+   "subdivisionName": "Texas",
+   "city": "Austin",
+   "timeZone": "America/Chicago",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal"
+   ]
+  },
+  {
+   "id": "us-houston",
+   "country": "US",
+   "subdivision": "US-TX",
+   "subdivisionName": "Texas",
+   "city": "Houston",
+   "timeZone": "America/Chicago",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal"
+   ]
+  },
+  {
+   "id": "us-dallas",
+   "country": "US",
+   "subdivision": "US-TX",
+   "subdivisionName": "Texas",
+   "city": "Dallas",
+   "timeZone": "America/Chicago",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal"
+   ]
+  },
+  {
+   "id": "us-miami",
+   "country": "US",
+   "subdivision": "US-FL",
+   "subdivisionName": "Florida",
+   "city": "Miami",
+   "timeZone": "America/New_York",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal"
+   ]
+  },
+  {
+   "id": "fr-paris",
+   "country": "FR",
+   "subdivision": "FR-75",
+   "subdivisionName": "Île-de-France",
+   "city": "Paris",
+   "timeZone": "Europe/Paris",
+   "currency": "EUR",
+   "jurisdictions": [
+    "fr-general",
+    "fr-national"
+   ]
+  },
+  {
+   "id": "fr-lyon",
+   "country": "FR",
+   "subdivision": "FR-69",
+   "subdivisionName": "Auvergne-Rhône-Alpes",
+   "city": "Lyon",
+   "timeZone": "Europe/Paris",
+   "currency": "EUR",
+   "jurisdictions": [
+    "fr-general",
+    "fr-national"
+   ]
+  },
+  {
+   "id": "fr-marseille",
+   "country": "FR",
+   "subdivision": "FR-13",
+   "subdivisionName": "Provence-Alpes-Côte d'Azur",
+   "city": "Marseille",
+   "timeZone": "Europe/Paris",
+   "currency": "EUR",
+   "jurisdictions": [
+    "fr-general",
+    "fr-national"
+   ]
+  },
+  {
+   "id": "fr-toulouse",
+   "country": "FR",
+   "subdivision": "FR-31",
+   "subdivisionName": "Occitanie",
+   "city": "Toulouse",
+   "timeZone": "Europe/Paris",
+   "currency": "EUR",
+   "jurisdictions": [
+    "fr-general",
+    "fr-national"
+   ]
+  },
+  {
+   "id": "fr-lille",
+   "country": "FR",
+   "subdivision": "FR-59",
+   "subdivisionName": "Hauts-de-France",
+   "city": "Lille",
+   "timeZone": "Europe/Paris",
+   "currency": "EUR",
+   "jurisdictions": [
+    "fr-general",
+    "fr-national"
+   ]
+  },
+  {
+   "id": "fr-strasbourg",
+   "country": "FR",
+   "subdivision": "FR-67",
+   "subdivisionName": "Grand Est",
+   "city": "Strasbourg",
+   "timeZone": "Europe/Paris",
+   "currency": "EUR",
+   "jurisdictions": [
+    "fr-alsace-moselle",
+    "fr-national"
+   ]
+  },
+  {
+   "id": "ca-regina",
+   "country": "CA",
+   "subdivision": "CA-SK",
+   "subdivisionName": "Saskatchewan",
+   "city": "Regina",
+   "timeZone": "America/Regina",
+   "currency": "CAD",
+   "jurisdictions": [
+    "ca-federal",
+    "ca-sk"
+   ]
+  },
+  {
+   "id": "ca-winnipeg",
+   "country": "CA",
+   "subdivision": "CA-MB",
+   "subdivisionName": "Manitoba",
+   "city": "Winnipeg",
+   "timeZone": "America/Winnipeg",
+   "currency": "CAD",
+   "jurisdictions": [
+    "ca-federal",
+    "ca-mb"
+   ]
+  },
+  {
+   "id": "ca-moncton",
+   "country": "CA",
+   "subdivision": "CA-NB",
+   "subdivisionName": "New Brunswick",
+   "city": "Moncton",
+   "timeZone": "America/Moncton",
+   "currency": "CAD",
+   "jurisdictions": [
+    "ca-federal",
+    "ca-nb"
+   ]
+  },
+  {
+   "id": "ca-halifax",
+   "country": "CA",
+   "subdivision": "CA-NS",
+   "subdivisionName": "Nova Scotia",
+   "city": "Halifax",
+   "timeZone": "America/Halifax",
+   "currency": "CAD",
+   "jurisdictions": [
+    "ca-federal",
+    "ca-ns"
+   ]
+  },
+  {
+   "id": "ca-charlottetown",
+   "country": "CA",
+   "subdivision": "CA-PE",
+   "subdivisionName": "Prince Edward Island",
+   "city": "Charlottetown",
+   "timeZone": "America/Halifax",
+   "currency": "CAD",
+   "jurisdictions": [
+    "ca-federal",
+    "ca-pe"
+   ]
+  },
+  {
+   "id": "ca-st-johns",
+   "country": "CA",
+   "subdivision": "CA-NL",
+   "subdivisionName": "Newfoundland and Labrador",
+   "city": "St. John's",
+   "timeZone": "America/St_Johns",
+   "currency": "CAD",
+   "jurisdictions": [
+    "ca-federal",
+    "ca-nl"
+   ]
+  },
+  {
+   "id": "us-las-vegas",
+   "country": "US",
+   "subdivision": "US-NV",
+   "subdivisionName": "Nevada",
+   "city": "Las Vegas",
+   "timeZone": "America/Los_Angeles",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal"
+   ],
+   "assumptions": [
+    "No state or local personal income tax; federal income tax and FICA still apply."
+   ]
+  },
+  {
+   "id": "us-manchester",
+   "country": "US",
+   "subdivision": "US-NH",
+   "subdivisionName": "New Hampshire",
+   "city": "Manchester",
+   "timeZone": "America/New_York",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal"
+   ],
+   "assumptions": [
+    "No state or local personal income tax; federal income tax and FICA still apply."
+   ]
+  },
+  {
+   "id": "us-nashville",
+   "country": "US",
+   "subdivision": "US-TN",
+   "subdivisionName": "Tennessee",
+   "city": "Nashville",
+   "timeZone": "America/Chicago",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal"
+   ],
+   "assumptions": [
+    "No state or local personal income tax; federal income tax and FICA still apply."
+   ]
+  },
+  {
+   "id": "us-sioux-falls",
+   "country": "US",
+   "subdivision": "US-SD",
+   "subdivisionName": "South Dakota",
+   "city": "Sioux Falls",
+   "timeZone": "America/Chicago",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal"
+   ],
+   "assumptions": [
+    "No state or local personal income tax; federal income tax and FICA still apply."
+   ]
+  },
+  {
+   "id": "us-cheyenne",
+   "country": "US",
+   "subdivision": "US-WY",
+   "subdivisionName": "Wyoming",
+   "city": "Cheyenne",
+   "timeZone": "America/Denver",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal"
+   ],
+   "assumptions": [
+    "No state or local personal income tax; federal income tax and FICA still apply."
+   ]
+  },
+  {
+   "id": "us-new-york-city",
+   "country": "US",
+   "subdivision": "US-NY",
+   "subdivisionName": "New York",
+   "city": "New York City",
+   "timeZone": "America/New_York",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal",
+    "us-ny",
+    "us-nyc"
+   ]
+  },
+  {
+   "id": "us-buffalo",
+   "country": "US",
+   "subdivision": "US-NY",
+   "subdivisionName": "New York",
+   "city": "Buffalo",
+   "timeZone": "America/New_York",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal",
+    "us-ny"
+   ]
+  },
+  {
+   "id": "us-boston",
+   "country": "US",
+   "subdivision": "US-MA",
+   "subdivisionName": "Massachusetts",
+   "city": "Boston",
+   "timeZone": "America/New_York",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal",
+    "us-ma"
+   ]
+  },
+  {
+   "id": "us-cambridge",
+   "country": "US",
+   "subdivision": "US-MA",
+   "subdivisionName": "Massachusetts",
+   "city": "Cambridge",
+   "timeZone": "America/New_York",
+   "currency": "USD",
+   "jurisdictions": [
+    "us-federal",
+    "us-ma"
+   ]
+  },
+  {
+   "id": "nl-amsterdam",
+   "country": "NL",
+   "subdivision": "NL-NH",
+   "subdivisionName": "North Holland",
+   "city": "Amsterdam",
+   "timeZone": "Europe/Amsterdam",
+   "currency": "EUR",
+   "jurisdictions": [
+    "nl-box1"
+   ]
+  },
+  {
+   "id": "nl-rotterdam",
+   "country": "NL",
+   "subdivision": "NL-ZH",
+   "subdivisionName": "South Holland",
+   "city": "Rotterdam",
+   "timeZone": "Europe/Amsterdam",
+   "currency": "EUR",
+   "jurisdictions": [
+    "nl-box1"
+   ]
+  },
+  {
+   "id": "nl-the-hague",
+   "country": "NL",
+   "subdivision": "NL-ZH",
+   "subdivisionName": "South Holland",
+   "city": "The Hague",
+   "timeZone": "Europe/Amsterdam",
+   "currency": "EUR",
+   "jurisdictions": [
+    "nl-box1"
+   ]
+  },
+  {
+   "id": "nl-utrecht",
+   "country": "NL",
+   "subdivision": "NL-UT",
+   "subdivisionName": "Utrecht",
+   "city": "Utrecht",
+   "timeZone": "Europe/Amsterdam",
+   "currency": "EUR",
+   "jurisdictions": [
+    "nl-box1"
+   ]
+  },
+  {
+   "id": "nl-eindhoven",
+   "country": "NL",
+   "subdivision": "NL-NB",
+   "subdivisionName": "North Brabant",
+   "city": "Eindhoven",
+   "timeZone": "Europe/Amsterdam",
+   "currency": "EUR",
+   "jurisdictions": [
+    "nl-box1"
+   ]
+  },
+  {
+   "id": "th-bangkok",
+   "country": "TH",
+   "subdivision": "TH-10",
+   "subdivisionName": "Bangkok",
+   "city": "Bangkok",
+   "timeZone": "Asia/Bangkok",
+   "currency": "THB",
+   "jurisdictions": [
+    "th-pit"
+   ]
+  },
+  {
+   "id": "th-chiang-mai",
+   "country": "TH",
+   "subdivision": "TH-50",
+   "subdivisionName": "Chiang Mai",
+   "city": "Chiang Mai",
+   "timeZone": "Asia/Bangkok",
+   "currency": "THB",
+   "jurisdictions": [
+    "th-pit"
+   ]
+  },
+  {
+   "id": "th-phuket",
+   "country": "TH",
+   "subdivision": "TH-83",
+   "subdivisionName": "Phuket",
+   "city": "Phuket",
+   "timeZone": "Asia/Bangkok",
+   "currency": "THB",
+   "jurisdictions": [
+    "th-pit"
+   ]
+  },
+  {
+   "id": "my-kuala-lumpur",
+   "country": "MY",
+   "subdivision": "MY-14",
+   "subdivisionName": "Kuala Lumpur",
+   "city": "Kuala Lumpur",
+   "timeZone": "Asia/Kuala_Lumpur",
+   "currency": "MYR",
+   "jurisdictions": [
+    "my-pit"
+   ]
+  },
+  {
+   "id": "my-george-town",
+   "country": "MY",
+   "subdivision": "MY-07",
+   "subdivisionName": "Penang",
+   "city": "George Town",
+   "timeZone": "Asia/Kuala_Lumpur",
+   "currency": "MYR",
+   "jurisdictions": [
+    "my-pit"
+   ]
+  },
+  {
+   "id": "my-johor-bahru",
+   "country": "MY",
+   "subdivision": "MY-01",
+   "subdivisionName": "Johor",
+   "city": "Johor Bahru",
+   "timeZone": "Asia/Kuala_Lumpur",
+   "currency": "MYR",
+   "jurisdictions": [
+    "my-pit"
+   ]
+  },
+  {
+   "id": "my-petaling-jaya",
+   "country": "MY",
+   "subdivision": "MY-10",
+   "subdivisionName": "Selangor",
+   "city": "Petaling Jaya",
+   "timeZone": "Asia/Kuala_Lumpur",
+   "currency": "MYR",
+   "jurisdictions": [
+    "my-pit"
+   ]
+  }
+ ],
+ "mainlandChinaCities": [
+  {
+   "id": "beijing",
+   "name": "北京",
+   "period": "五险 2026-07 起；公积金 2026-07 至 2027-06",
+   "values": {
+    "pension": 8.0,
+    "medical": 2.0,
+    "medicalFixed": 3.0,
+    "unemployment": 0.5,
+    "socialMin": 7270.0,
+    "socialMax": 36348.0,
+    "medicalMin": 7270.0,
+    "medicalMax": 36348.0,
+    "unemploymentMin": 7270.0,
+    "unemploymentMax": 36348.0,
+    "fundMin": 2540.0,
+    "fundMax": 36348.0,
+    "fundRate": 12.0,
+    "employerFundRate": 12.0,
+    "employerPension": 16.0,
+    "employerMedical": 9.8,
+    "employerUnemployment": 0.5,
+    "employerMaternity": 0.0,
+    "employerInjury": 0.2,
+    "medicalIncludesMaternity": 1.0
+   },
+   "pending": "工伤采用一类行业基准作默认值，实际浮动费率按单位核定。",
+   "note": "普通单位职工模板：医保含生育，个人另缴3元；公积金比例5%–12%，默认12%。领取基本生活费职工的公积金下限为1778元，须另行调整；工伤默认一类基准。",
+   "sources": [
+    {
+     "title": "2026 养老失业工伤费率表",
+     "url": "https://rsj.beijing.gov.cn/bm/ywml/202611/t20261106_4935571.html"
+    },
+    {
+     "title": "2026 人社缴费比例",
+     "url": "https://www.bjfsh.gov.cn/zsk/zcwd/202608/t20260818_40116625.shtml"
+    },
+    {
+     "title": "2026 五险基数",
+     "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202608/t20260821_4831679.html"
+    },
+    {
+     "title": "医保个人与单位比例",
+     "url": "https://sw.beijing.gov.cn/zwxx/swxx/202605/P020260512520283489932.pdf"
+    },
+    {
+     "title": "2026 公积金通知",
+     "url": "https://gjj.beijing.gov.cn/web/zwgk61/2024zcwj/436433461/744103382/index.html"
+    }
+   ],
+   "province": {
+    "code": "CN-BJ",
+    "name": "北京"
+   }
+  },
+  {
+   "id": "shanghai",
+   "name": "上海",
+   "period": "基数 2026-07 起；医保单位9%至2027-02-28",
+   "values": {
+    "pension": 8.0,
+    "medical": 2.0,
+    "medicalFixed": 0.0,
+    "unemployment": 0.5,
+    "socialMin": 7546.0,
+    "socialMax": 37731.0,
+    "medicalMin": 7546.0,
+    "medicalMax": 37731.0,
+    "unemploymentMin": 7546.0,
+    "unemploymentMax": 37731.0,
+    "fundMin": 2740.0,
+    "fundMax": 37731.0,
+    "fundRate": 7.0,
+    "employerFundRate": 7.0,
+    "fundSupplemental": 5.0,
+    "employerFundSupplemental": 5.0,
+    "employerPension": 16.0,
+    "employerMedical": 9.0,
+    "employerUnemployment": 0.5,
+    "employerMaternity": 0.0,
+    "employerInjury": 0.2,
+    "medicalIncludesMaternity": 1.0
+   },
+   "pending": "失业个人0.5%有2026年办事指南依据；单位0.5%仍为估算，2025年阶段性文件不能证明2026年续期，须按单位经办结果确认；工伤默认一类基准。",
+   "note": "基本公积金可选5%–7%，补充公积金自愿参加、可选1%–5%；模板按基本7%＋补充5%估算，请按单位实际方案修改。医保9%含生育及地方附加，不重复计算生育费。",
+   "sources": [
+    {
+     "title": "2026 工伤基准费率",
+     "url": "https://rsj.sh.gov.cn/cmsres/7d/7da0dbfc4dcc46f5b54fe55e16284d4a/79267e08630e9eefa589bcfb67de68de.pdf"
+    },
+    {
+     "title": "2026 社保基数",
+     "url": "https://shanghai.chinatax.gov.cn/tax/zcfw/rdwd/202608/t481376.html"
+    },
+    {
+     "title": "2026 医保费率",
+     "url": "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/sbf/202603/t479836.html"
+    },
+    {
+     "title": "2026 个人缴费指南",
+     "url": "https://www.shanghai.gov.cn/nw17239/20260913/37398bbb63ad4fffa64e0b9deb0f6afc.html"
+    },
+    {
+     "title": "2026 公积金通知",
+     "url": "https://www.shanghai.gov.cn/gwk/affairs/content/0064@f3d788ec72e9404ebcbf3d27fda98435"
+    },
+    {
+     "title": "2026 医保单位9%、个人2%及有效期",
+     "url": "https://www.shanghai.gov.cn/gwk/search/content/921e047144694b61b6df8ca0c5ef2cfc"
+    },
+    {
+     "title": "失业1%阶段性文件的适用期至2025年底",
+     "url": "https://www.shanghai.gov.cn/gwk/search/content/t0035_1429759"
+    }
+   ],
+   "province": {
+    "code": "CN-SH",
+    "name": "上海"
+   }
+  },
+  {
+   "id": "guangzhou",
+   "name": "广州",
+   "period": "养老 2026-07 起；医保 2026年；失业/公积金下限2026-09起",
+   "values": {
+    "pension": 8.0,
+    "medical": 2.0,
+    "medicalFixed": 0.0,
+    "unemployment": 0.2,
+    "socialMin": 5521.0,
+    "socialMax": 27603.0,
+    "medicalMin": 6234.0,
+    "medicalMax": 31170.0,
+    "fundMin": 2680.0,
+    "fundMax": 41697.0,
+    "fundRate": 12.0,
+    "employerFundRate": 12.0,
+    "employerPension": 16.0,
+    "employerMedical": 6.0,
+    "employerUnemployment": 0.8,
+    "employerMaternity": 0.85,
+    "employerInjury": 0.2,
+    "unemploymentMin": 2680.0,
+    "unemploymentMax": 42933.0
+   },
+   "pending": "失业上限按省条例和2025年在岗年均工资折月取整后测算为42933元，缴费费率及上限取整须按税务经办确认；所列粤人社规〔2021〕4号自2021年5月实施、有效期5年，不能单独证明2026年12月的现行工伤费率。现行依据待核，一类基准仅作估算，实际费率按单位核定。",
+   "note": "企业职工模板：医保6%与生育0.85%分项，不重复计算。失业下限随2026-09最低工资调整为2680元；公积金比例5%–12%，默认12%；工伤默认一类基准。",
+   "sources": [
+    {
+     "title": "2026 广东养老基数",
+     "url": "https://guangdong.chinatax.gov.cn/gdsw/mmsw_gkwj/2026-10/13/content_87b090a21cbb45a3b8adb477f596793a.shtml"
+    },
+    {
+     "title": "2026 广州医保官方答复",
+     "url": "https://wx12345.gzonline.gov.cn/km/showMsg?id=BEAFDBCFD"
+    },
+    {
+     "title": "2026 公积金原文",
+     "url": "https://gjj.gz.gov.cn/gg/tzgg/content/post_10879601.html"
+    },
+    {
+     "title": "2026-09 公积金下限调整",
+     "url": "https://gjj.gz.gov.cn/gkmlpt/content/10/10983/post_10983424.html"
+    },
+    {
+     "title": "2026 失业费率现状",
+     "url": "https://www.gz.gov.cn/ysgz/xwdt/ysdt/content/post_11006324.html"
+    },
+    {
+     "title": "Historical work-injury benchmark (five-year term; current basis unverified)",
+     "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2021-04/22/content_7bf2e4a6abeb4627b8ab72c8c58e544d.shtml"
+    },
+    {
+     "title": "失业旧降费截止日期",
+     "url": "https://hrss.gd.gov.cn/zmhd/cjwtk/rcrs/content/mpost_4712010.html"
+    },
+    {
+     "title": "2026-09 起最低工资2680元",
+     "url": "https://rsj.gz.gov.cn/zzzq/tzgg/content/post_10981804.html"
+    },
+    {
+     "title": "2025 在岗职工年均工资171731元",
+     "url": "https://tjj.gz.gov.cn/stats_newtjyw/tjsj/tjgb/qtgb/content/post_10894378.html"
+    },
+    {
+     "title": "广东省失业保险条例：工资下限及上限计算规则",
+     "url": "https://hrss.zs.gov.cn/zcfg/shbx/content/post_2497251.html"
+    },
+    {
+     "title": "Guangzhou housing fund 2026 adjustment official interpretation",
+     "url": "https://www.gz.gov.cn/gzzcwjk/gzdata/content/post_10983431.html"
+    }
+   ],
+   "province": {
+    "code": "CN-GD",
+    "name": "广东"
+   }
+  },
+  {
+   "id": "shenzhen",
+   "name": "深圳",
+   "period": "养老 2026-07 起；医保2026年；失业下限2026-09起",
+   "values": {
+    "pension": 8.0,
+    "medical": 2.0,
+    "medicalFixed": 0.0,
+    "unemployment": 0.2,
+    "socialMin": 5521.0,
+    "socialMax": 27603.0,
+    "medicalMin": 6727.0,
+    "medicalMax": 33633.0,
+    "fundRate": 12.0,
+    "employerFundRate": 12.0,
+    "employerPension": 16.0,
+    "employerMedical": 6.0,
+    "employerUnemployment": 0.8,
+    "employerMaternity": 0.5,
+    "employerInjury": 0.2,
+    "unemploymentMin": 2700.0,
+    "unemploymentMax": 48471.0,
+    "fundMin": 2520.0,
+    "fundMax": 48471.0
+   },
+   "pending": "失业费率沿用省内参考，深圳2026经办依据仍需确认；失业、公积金上限按2025年在岗年均工资折月取整后测算为48471元，取整以经办为准；所列粤人社规〔2021〕4号有效期5年，2026年12月的现行工伤依据待核，一类基准仅作估算，实际按单位核定。",
+   "note": "采用一档医保，单位6%、个人2%，生育0.5%单列。公积金按存量职工年度规则下限2520元；2026-09起新参加工作或新调入职工下限2700元，须按入职情况修改。深圳户籍单位地方补充养老另计1%，须按实际情况调整。",
+   "sources": [
+    {
+     "title": "2026 广东养老基数",
+     "url": "https://guangdong.chinatax.gov.cn/gdsw/mmsw_gkwj/2026-10/13/content_87b090a21cbb45a3b8adb477f596793a.shtml"
+    },
+    {
+     "title": "深圳工伤省统筹执行",
+     "url": "https://hrss.sz.gov.cn/gkmlpt/content/9/9919/post_9919065.html"
+    },
+    {
+     "title": "Historical work-injury benchmark (five-year term; current basis unverified)",
+     "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2021-04/22/content_7bf2e4a6abeb4627b8ab72c8c58e544d.shtml"
+    },
+    {
+     "title": "2026 深圳医保标准",
+     "url": "https://hsa.sz.gov.cn/gkmlpt/content/12/12567/post_12567884.html"
+    },
+    {
+     "title": "现行生育保险单位 0.5%",
+     "url": "https://hsa.sz.gov.cn/ztzl/szsylbzbf/content/post_10875761.html"
+    },
+    {
+     "title": "单位养老 16%及地方补充",
+     "url": "https://www.sz.gov.cn/hdjlpt/detail?pid=3072960"
+    },
+    {
+     "title": "公积金比例 5%–12%",
+     "url": "https://www.sz.gov.cn/hdjlpt/detail?pid=3463076&via=pc"
+    },
+    {
+     "title": "2026 公积金年度基数计算规则",
+     "url": "https://www.sz.gov.cn/hdjl/ywzsk/jsj/zfgjj/content/post_12893587.html"
+    },
+    {
+     "title": "2026-09 起新入职/新调入公积金下限2700元",
+     "url": "https://zjj.sz.gov.cn/csml/zfgjjtlzx/zmhd/cjwtjd_236/jcyw/content/post_12977412.html"
+    },
+    {
+     "title": "2025 在岗职工年均工资193881元",
+     "url": "https://tjj.sz.gov.cn/zwgk/zfxxgkml/tjsj/tjgb/content/post_12907747.html"
+    },
+    {
+     "title": "2025 最低工资2520元",
+     "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/mpost_12014798.html"
+    },
+    {
+     "title": "广东省失业保险条例：工资下限及上限计算规则",
+     "url": "https://hrss.zs.gov.cn/zcfg/shbx/content/post_2497251.html"
+    },
+    {
+     "title": "2026-09 起最低工资2700元",
+     "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/gzdt/content/post_12981983.html"
+    }
+   ],
+   "province": {
+    "code": "CN-GD",
+    "name": "广东"
+   }
+  },
+  {
+   "id": "hangzhou",
+   "name": "杭州",
+   "period": "社保基数2026-01起（10月公布）；公积金2026-07至2027-06",
+   "values": {
+    "pension": 8.0,
+    "medical": 2.0,
+    "medicalFixed": 0.0,
+    "unemployment": 0.5,
+    "socialMin": 5122.0,
+    "socialMax": 25611.0,
+    "medicalMin": 5122.0,
+    "medicalMax": 25611.0,
+    "unemploymentMin": 5122.0,
+    "unemploymentMax": 25611.0,
+    "fundMin": 2660.0,
+    "fundMax": 42151.0,
+    "fundRate": 12.0,
+    "employerFundRate": 12.0,
+    "employerPension": 16.0,
+    "employerMedical": 9.5,
+    "employerUnemployment": 1.5,
+    "employerMaternity": 0.6,
+    "medicalIncludesMaternity": 1.0,
+    "employerInjury": 0.2
+   },
+   "pending": "失业暂按2015年常规标准估算：单位1.5%、个人0.5%。2026年税务答复确认阶段性降费于2025年底到期，但2026经办费率未直接核定，须按单位实际费率确认；工伤默认一类基准。",
+   "note": "杭州主城区企业职工模板：2026年10月公布的社保基数5122–25611元，自2026-01起执行。医保单位9.5%已含生育0.6%，不重复计算；公积金比例5%–12%，默认12%，桐庐/淳安/建德下限另为2430元。",
+   "sources": [
+    {
+     "title": "浙江省工伤保险费率管理办法",
+     "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2758/site/attach/0/106685e5f44b4729be88288d5788bf8f.pdf"
+    },
+    {
+     "title": "杭州医保现行办法",
+     "url": "https://zfgb.hangzhou.gov.cn/upload/default/bigfile/2025/10/15/20251015_ec3d3e35772bc2a066570411d334c03f.pdf"
+    },
+    {
+     "title": "2026 杭州市级公积金通知",
+     "url": "https://gjj.hangzhou.gov.cn/col/col1229468386/art/2026/art_09cee14331fb44f2967fca0b8ac2ce27.html"
+    },
+    {
+     "title": "公积金 5%–12%规定",
+     "url": "https://zfgb.hangzhou.gov.cn/upload/default/bigfile/2025/06/02/20250602_6ccd0769b6b639b04cb381b9501e8e5e.pdf"
+    },
+    {
+     "title": "2026 失业优惠到期说明",
+     "url": "https://zhejiang.chinatax.gov.cn/art/2026/5/6/art_13129_654020.html"
+    },
+    {
+     "title": "2026 浙江社保基数解读",
+     "url": "https://rlsbt.zj.gov.cn/col/col1229101513/art/2026/art_e8b496ab59834390884b8d375cff1651.html"
+    },
+    {
+     "title": "2026 浙江社保原文",
+     "url": "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html"
+    },
+    {
+     "title": "浙江失业保险常规费率：单位1.5%、个人0.5%",
+     "url": "https://zhejiang.chinatax.gov.cn/art/2015/1/15/art_8410_12307.html"
+    },
+    {
+     "title": "2026-11 税务系统按新基数升级通知",
+     "url": "https://zhejiang.chinatax.gov.cn/art/2026/10/23/art_8414_84627.html"
+    }
+   ],
+   "province": {
+    "code": "CN-ZJ",
+    "name": "浙江"
+   }
+  }
+ ],
+ "holidayProviders": [
+  {
+   "country": "CN",
+   "kind": "china",
+   "url": "https://raw.githubusercontent.com/NateScarlet/holiday-cn/master/{year}.json",
+   "officialURL": "https://www.gov.cn/zhengce/",
+   "sourceName": "State Council announcements / holiday-cn",
+   "licenseName": "MIT (holiday-cn data files)",
+   "licenseURL": "https://github.com/NateScarlet/holiday-cn/blob/master/LICENSE",
+   "sourceUpdatedAt": null,
+   "sourceIdentifier": "dayperk-official-holidays-2026-12-05-CN"
+  },
+  {
+   "country": "SG",
+   "kind": "official-bundled",
+   "url": "https://data.gov.sg/collections/691/view",
+   "officialURL": "https://data.gov.sg/collections/691/view",
+   "sourceName": "Ministry of Manpower, Singapore / data.gov.sg",
+   "licenseName": "Singapore Open Data Licence 1.0",
+   "licenseURL": "https://developers.data.gov.sg/open-data-licence",
+   "sourceUpdatedAt": null,
+   "sourceIdentifier": "dayperk-official-holidays-2026-12-05-SG"
+  },
+  {
+   "country": "AU",
+   "kind": "official-bundled",
+   "url": "https://www.nsw.gov.au/about-nsw/public-holidays",
+   "officialURL": "https://www.nsw.gov.au/about-nsw/public-holidays",
+   "sourceName": "Australian state and territory statutory calendars",
+   "licenseName": "Independently compiled statutory date facts",
+   "licenseURL": "https://legislation.nsw.gov.au/view/html/inforce/current/act-2010-115",
+   "sourceUpdatedAt": null,
+   "sourceIdentifier": "dayperk-official-holidays-2026-12-05-AU"
+  },
+  {
+   "country": "US",
+   "kind": "official-bundled",
+   "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+   "officialURL": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+   "sourceName": "OPM and supported state statutory calendars",
+   "licenseName": "Independently compiled statutory date facts",
+   "licenseURL": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section6103",
+   "sourceUpdatedAt": null,
+   "sourceIdentifier": "dayperk-official-holidays-2026-12-05-US"
+  },
+  {
+   "country": "CA",
+   "kind": "official-bundled",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/",
+   "officialURL": "https://www.canada.ca/en/revenue-agency/services/tax/public-holidays.html",
+   "sourceName": "Canadian federal and provincial statutory calendars",
+   "licenseName": "Independently compiled statutory date facts",
+   "licenseURL": "https://laws-lois.justice.gc.ca/eng/regulations/SI-97-5/page-1.html",
+   "sourceUpdatedAt": null,
+   "sourceIdentifier": "dayperk-official-holidays-2026-12-05-CA"
+  },
+  {
+   "country": "GB",
+   "kind": "govuk",
+   "url": "https://www.gov.uk/bank-holidays.json",
+   "officialURL": "https://www.gov.uk/bank-holidays",
+   "sourceName": "GOV.UK Bank Holidays API",
+   "licenseName": "Open Government Licence v3.0",
+   "licenseURL": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "sourceUpdatedAt": null,
+   "sourceIdentifier": "dayperk-official-holidays-2026-12-05-GB"
+  },
+  {
+   "country": "JP",
+   "kind": "japan",
+   "url": "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv",
+   "officialURL": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+   "sourceName": "Cabinet Office, Government of Japan",
+   "licenseName": "Public Data Licence 1.0",
+   "licenseURL": "https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0",
+   "sourceUpdatedAt": null,
+   "sourceIdentifier": "dayperk-official-holidays-2026-12-05-JP"
+  },
+  {
+   "country": "KR",
+   "kind": "official-bundled",
+   "url": "https://www.law.go.kr/법령/관공서의공휴일에관한규정",
+   "officialURL": "https://www.law.go.kr/법령/관공서의공휴일에관한규정",
+   "sourceName": "Korean official gazette and public-holiday legislation",
+   "licenseName": "Independently compiled statutory date facts",
+   "licenseURL": "https://www.law.go.kr/법령/저작권법/제7조",
+   "sourceUpdatedAt": null,
+   "sourceIdentifier": "dayperk-official-holidays-2026-12-05-KR"
+  },
+  {
+   "country": "NZ",
+   "kind": "official-bundled",
+   "url": "https://www.govt.nz/browse/work-and-tax/public-holidays-and-work/dates-for-public-holidays-and-anniversary-days/",
+   "officialURL": "https://www.employment.govt.nz/leave-and-holidays/public-holidays/public-holidays-and-anniversary-dates",
+   "sourceName": "New Zealand statutory dates and local anniversary calendar",
+   "licenseName": "Independently compiled statutory date facts",
+   "licenseURL": "https://www.legislation.govt.nz/copyright/",
+   "sourceUpdatedAt": null,
+   "sourceIdentifier": "dayperk-official-holidays-2026-12-05-NZ"
+  },
+  {
+   "country": "DE",
+   "kind": "official-bundled",
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayFTG-1",
+   "officialURL": "https://www.germany.info/us-en/service/feiertage-1029626",
+   "sourceName": "German Länder public-holiday legislation",
+   "licenseName": "Independently compiled statutory date facts",
+   "licenseURL": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "sourceUpdatedAt": null,
+   "sourceIdentifier": "dayperk-official-holidays-2026-12-05-DE"
+  },
+  {
+   "country": "FR",
+   "kind": "france",
+   "url": "https://calendrier.api.gouv.fr/jours-feries/{zone}/{year}.json",
+   "officialURL": "https://calendrier.api.gouv.fr/",
+   "sourceName": "Direction interministérielle du numérique (DINUM)",
+   "licenseName": "Licence Ouverte / Open Licence 2.0",
+   "licenseURL": "https://raw.githubusercontent.com/etalab/licence-ouverte/master/LO.md",
+   "sourceUpdatedAt": null,
+   "sourceIdentifier": "dayperk-official-holidays-2026-12-05-FR"
+  },
+  {
+   "country": "HK",
+   "kind": "hongkong",
+   "url": "https://www.1823.gov.hk/common/ical/en.json",
+   "officialURL": "https://www.gov.hk/en/about/abouthk/holiday/",
+   "sourceName": "Hong Kong Government, Digital Policy Office / DATA.GOV.HK",
+   "licenseName": "DATA.GOV.HK terms of use",
+   "licenseURL": "https://data.gov.hk/en/terms-and-conditions",
+   "sourceUpdatedAt": null,
+   "sourceIdentifier": "dayperk-official-holidays-2026-12-05-HK"
+  },
+  {
+   "country": "MO",
+   "kind": "macau",
+   "url": "https://bo.dsaj.gov.mo/bo/i/2000/40/ordem60_cn.asp",
+   "officialURL": "https://bo.dsaj.gov.mo/bo/i/2000/40/ordem60_cn.asp",
+   "sourceName": "Macao Official Gazette, Executive Order 60/2000",
+   "licenseName": "Independently compiled statutory date facts",
+   "licenseURL": "https://bo.dsaj.gov.mo/bo/i/2000/40/ordem60_cn.asp",
+   "sourceUpdatedAt": null,
+   "sourceIdentifier": "dayperk-official-holidays-2026-12-05-MO"
+  }
+ ]
+}
