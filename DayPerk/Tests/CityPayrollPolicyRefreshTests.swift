@@ -21,7 +21,9 @@ struct CityPayrollPolicyRefreshTests {
             "shanghai": [2740, 37731, 7546, 37731],
             "guangzhou": [2680, 41697, 2680, 42933],
             "shenzhen": [2520, 48471, 2700, 48471],
-            "hangzhou": [2660, 42151, 5122, 25611]
+            "hangzhou": [2660, 42151, 5122, 25611],
+            "nanjing": [2660, 42400, 5025, 25127],
+            "suzhou": [5025, 40600, 5025, 25127]
         ]
         for city in CityPayrollTemplates.all {
             let selected = city.applying(to: original), policy = selected.payroll.policy
@@ -73,7 +75,7 @@ struct CityPayrollPolicyRefreshTests {
 
     @Test func loadingStoredCustomPolicyAndConfirmedPayrollNeverAppliesANewTemplate() throws {
         let suite = "app.dayperk.tests.city-policy-" + UUID().uuidString
-        let preferences = try #require(UserDefaults(suiteName: suite))
+        let preferences = try #require(TemporaryTestDefaults(domain: suite))
         defer { preferences.removePersistentDomain(forName: suite) }
         var policy = PayrollPolicy()
         policy.cityTemplateID = "hangzhou"

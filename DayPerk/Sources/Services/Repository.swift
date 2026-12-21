@@ -8,9 +8,8 @@ final class UserDefaultsRepository<T: Codable> {
         UserDataStore.shared.set(try JSONEncoder().encode(entity), forKey: keyPrefix + key)
     }
 
-    func load(key: String) throws -> T? {
-        guard let data = UserDataStore.shared.data(forKey: keyPrefix + key) else { return nil }
-        return try JSONDecoder().decode(T.self, from: data)
+    func load(key: String) -> T? {
+        UserDataStore.shared.stored(T.self, forKey: keyPrefix + key)
     }
 }
 

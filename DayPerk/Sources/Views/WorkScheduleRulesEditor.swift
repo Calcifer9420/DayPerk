@@ -19,6 +19,7 @@ struct WorkScheduleRulesEditor: View {
     }
 
     private var rules: [WorkScheduleRule] { rhythm.scheduleRules ?? [] }
+    private var reorderAnimation: Animation? { reduceMotion ? nil : .interactiveSpring(response: 0.25, dampingFraction: 0.85) }
     private var dragLayout: DragReorderLayout? {
         guard let source = rules.firstIndex(where: { $0.id == draggingID }) else { return nil }
         return DragReorderLayout(source: source, translation: dragTranslation, heights: rules.map { rowHeights[$0.id] ?? 0 })
@@ -36,7 +37,7 @@ struct WorkScheduleRulesEditor: View {
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { rowHeights[rule.id] = $0 }
                     .offset(y: dragLayout?.offset(at: index) ?? 0)
                     .zIndex(draggingID == rule.id ? 1 : 0)
-                    .animation(draggingID == rule.id ? nil : .easeInOut(duration: 0.16), value: dragLayout?.target)
+                    .animation(draggingID == rule.id ? nil : reorderAnimation, value: dragLayout?.target)
             }
         }.onChange(of: draggingHandle) { _, active in
             if !active, draggingID != nil { cancelDrag() }
@@ -84,7 +85,7 @@ struct WorkScheduleRulesEditor: View {
                     ActionToastCenter.shared.show(L10n.text("schedule.rule_removed"))
                 } label: { Label(L10n.text("ui.remove.c3812fc4"), systemImage: "trash") }
                     .labelStyle(.iconOnly).help(L10n.text("ui.remove.c3812fc4"))
-                Button {} label: { Image(systemName: "line.3.horizontal").frame(width: 16, height: 16) }
+                Button {} label: { Image(systemName: "line.3.horizontal").frame(width: 18, height: 20) }
                     .buttonStyle(BrewButtonStyle())
                     .highPriorityGesture(DragGesture(minimumDistance: 3, coordinateSpace: .global)
                         .updating($draggingHandle) { _, active, _ in active = true }
@@ -143,15 +144,15 @@ struct WorkScheduleRulesEditor: View {
             }
         }.padding(14)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: expandedID == rule.id)
-            .background(draggingID == rule.id ? appearance.palette.surface : Color.secondary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(appearance.palette.color.opacity(draggingID == rule.id ? 0.9 : 0), lineWidth: 2))
-            .shadow(color: .black.opacity(draggingID == rule.id ? 0.24 : 0), radius: 8, y: 4)
+            .brewCard(fill: draggingID == rule.id ? appearance.palette.surface : Color.secondary.opacity(0.06))
+            .overlay(BrewContour(style: appearance.style, radius: 10).stroke(appearance.palette.color.opacity(draggingID == rule.id ? 0.9 : 0), lineWidth: 2).allowsHitTesting(false))
+            .shadow(color: .black.opacity(draggingID == rule.id ? 0.18 : 0), radius: 8, y: 4)
     }
 
     private func finishDrag() {
         guard let id = draggingID, let layout = dragLayout else { cancelDrag(); return }
         let target = rules[layout.target].id
-        withAnimation(.easeInOut(duration: 0.18)) {
+        withAnimation(reorderAnimation) {
             let moved = rhythm.moveScheduleRule(id, to: target)
             draggingID = nil; dragTranslation = 0
             if moved { ActionToastCenter.shared.show(L10n.text("schedule.rule_reordered")) }
@@ -159,7 +160,7 @@ struct WorkScheduleRulesEditor: View {
     }
 
     private func cancelDrag() {
-        withAnimation(.easeInOut(duration: 0.18)) { draggingID = nil; dragTranslation = 0 }
+        withAnimation(reorderAnimation) { draggingID = nil; dragTranslation = 0 }
         NSCursor.arrow.set()
     }
 
@@ -182,7 +183,7 @@ struct WorkScheduleRulesEditor: View {
 
     private func move(_ rule: WorkScheduleRule, by offset: Int) {
         guard let index = rules.firstIndex(where: { $0.id == rule.id }), rules.indices.contains(index + offset) else { return }
-        withAnimation(.easeInOut(duration: 0.18)) { rhythm.moveScheduleRule(rule.id, to: rules[index + offset].id) }
+        withAnimation(reorderAnimation) { rhythm.moveScheduleRule(rule.id, to: rules[index + offset].id) }
         ActionToastCenter.shared.show(L10n.text("schedule.rule_reordered"))
     }
 }

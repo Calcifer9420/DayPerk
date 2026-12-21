@@ -254,7 +254,7 @@ struct WorkScheduleRulesTests {
 
     @Test func backupRestoresCycleTimesAndRulePriorityAndRejectsInvalidRulesAtomically() throws {
         let domain = "app.dayperk.tests.schedule-backup." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: domain))
+        let defaults = try #require(TemporaryTestDefaults(domain: domain))
         defer { defaults.removePersistentDomain(forName: domain) }
         let imageURL = FileManager.default.temporaryDirectory.appendingPathComponent(domain + ".png")
         var rhythm = WorkRhythm(enabled: true); rhythm.scheduleRules = weeklyRules().reversed()
@@ -268,7 +268,7 @@ struct WorkScheduleRulesTests {
         defaults.set(try JSONEncoder().encode(rhythm), forKey: "dayperkWorkRhythm")
         let invalid = try AppDataBackup.create(defaults: defaults, backgroundURL: imageURL)
         defaults.set("keep", forKey: "dayperkWorkRhythm")
-        #expect(throws: (any Error).self) { try AppDataBackup.restore(invalid, defaults: defaults, domain: domain, backgroundURL: imageURL) }
+        #expect(try AppDataBackup.restore(invalid, defaults: defaults, domain: domain, backgroundURL: imageURL).skipped == ["dayperkWorkRhythm"])
         #expect(defaults.string(forKey: "dayperkWorkRhythm") == "keep")
     }
 

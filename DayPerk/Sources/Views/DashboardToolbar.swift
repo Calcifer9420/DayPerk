@@ -98,7 +98,7 @@ struct QuickTimeCorrection: View {
                         Image(systemName: "arrow.counterclockwise")
                     }.buttonStyle(BrewButtonStyle()).help(L10n.text("correction.reload_actual")).accessibilityLabel(L10n.text("correction.reload_actual"))
                 }
-                TextField("00:00:00", text: Binding(get: { draft.typed ?? WorkDurationInput.format(seconds ?? 0) },
+                TextField("00:00:00", text: Binding(get: { draft.displayTime(recorded: recorded) },
                     set: { draft.typed = $0; error = nil }))
                     .textFieldStyle(BrewTextFieldStyle()).multilineTextAlignment(.center)
                     .font(.system(size: 24, weight: .medium, design: .monospaced))
@@ -144,7 +144,8 @@ struct QuickTimeCorrection: View {
             }
             .padding(22).frame(width: 386)
             .background(BrewBackground(appearance: appearance, panel: true))
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .overlay(BrewPanelTrim(appearance: appearance, panel: true))
+            .clipShape(BrewPanelOutline(style: appearance.style))
             .shadow(color: .black.opacity(0.26), radius: 14, y: 6)
         }
         .onAppear {
@@ -171,6 +172,12 @@ struct QuickTimeDraft {
 
     func preview(recorded: Double) -> Double? {
         seconds(recorded: recorded).map { bounded($0 + Double((hoveredMinutes ?? 0) * 60)) }
+    }
+
+    func displayTime(recorded: Double) -> String {
+        if hoveredMinutes == nil, let typed { return typed }
+        guard let preview = preview(recorded: recorded) else { return typed ?? "" }
+        return WorkDurationInput.format(preview)
     }
 
     mutating func hover(_ minutes: Int, inside: Bool) {

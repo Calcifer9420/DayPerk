@@ -57,10 +57,10 @@
     },
     {
       "country": "US",
-      "sourceID": "dayperk-official-holidays-2026-12-05-US",
+      "sourceID": "dayperk-official-holidays-2026-12-16-US",
       "sourceName": "OPM and supported state statutory calendars",
       "licenseName": "Independently compiled statutory date facts",
-      "licenseURL": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title5-section6103",
+      "licenseURL": "https://www.govinfo.gov/app/details/USCODE-2023-title5/USCODE-2023-title5-partIII-subpartE-chap61-subchapI-sec6103",
       "sourceUpdatedAt": null,
       "references": [
         "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
@@ -73,14 +73,19 @@
         "https://dir.ca.gov/OPRL/Important_Notices_Archive/03-30-2026.pdf",
         "https://www.calhr.ca.gov/about-calhr/divisions-programs/personnel-management/leave-benefits/state-holidays/",
         "https://dor.wa.gov/contact/state-holiday-schedule",
-        "https://hr.sao.texas.gov/holidays"
+        "https://hr.sao.texas.gov/holidays",
+        "https://www.cs.ny.gov/attendance_leave/2026_legal_holidays.cfm",
+        "https://www.cs.ny.gov/attendance_leave/2027_legal_holidays.cfm",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleI/Chapter4/Section7",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12J",
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section12V"
       ],
-      "scope": "Official public-sector reference calendars for supported DC/CA/WA/TX/FL city presets. Different observed-day rules are preserved. Optional personal holidays and skeleton-crew-only observances are not automatically full-day closures; none of these dates implies a paid day off under every private employment contract.",
+      "scope": "Official public-sector reference calendars for supported DC/CA/WA/TX/FL/NY/MA city presets. Different observed-day rules are preserved. Optional personal or floating holidays, county-only days and skeleton-crew-only observances are not automatically full-day closures; none of these dates implies a paid day off under every private employment contract.",
       "method": "Independent statutory-date fact compilation"
     },
     {
       "country": "CA",
-      "sourceID": "dayperk-official-holidays-2026-12-05-CA",
+      "sourceID": "dayperk-official-holidays-2026-12-16-CA",
       "sourceName": "Canadian federal and provincial statutory calendars",
       "licenseName": "Independently compiled statutory date facts",
       "licenseURL": "https://laws-lois.justice.gc.ca/eng/regulations/SI-97-5/page-1.html",
@@ -89,9 +94,27 @@
         "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays",
         "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays",
         "https://www.alberta.ca/alberta-general-holidays",
-        "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/statutory-holidays/statutory-holidays"
+        "https://saskatchewan.ca/business/employment-standards/public-statutory-holidays/list-of-saskatchewan-public-holidays",
+        "https://www.gov.mb.ca/labour/standards/doc,gen-holidays-after-april-30-07,factsheet.html",
+        "https://laws.gnb.ca/en/document/cs/E-7.2",
+        "https://www.gnb.ca/en/topic/your-gov/work/policies-guidelines/statutory-public-holidays.html",
+        "https://novascotia.ca/lae/employmentrights/holidaypay.asp",
+        "https://novascotia.ca/lae/employmentrights/SummaryofHolidays.asp",
+        "https://novascotia.ca/lae/employmentrights/remembrance.asp",
+        "https://www.princeedwardisland.ca/sites/default/files/b281/E-6.3-Employment%20Standards%20Act.pdf",
+        "https://assembly.nl.ca/Legislation/sr/statutes/l02.htm",
+        "https://assembly.nl.ca/Legislation/sr/Regulations/rc960781.htm",
+        "https://assembly.nl.ca/Legislation/sr/statutes/s15.htm",
+        "https://gnwt.ca/resources/employment-standards-act",
+        "https://gnwt.ca/sites/default/files/documents/Employment%20Standards%20Act_0.pdf",
+        "https://www.assembly.nu.ca/sites/default/files/BILL%2029%20-%20An%20Act%20to%20Amend%20the%20Labour%20Standards%20Act%20and%20the%20Interpretatio..__0.pdf",
+        "https://www.assembly.nu.ca/sites/default/files/Bill%205_re.%20National%20Day%20for%20Truth%20and%20Reconciliation_EF.pdf",
+        "https://www.legisquebec.gouv.qc.ca/en/document/cs/N-1.1",
+        "https://www.nunavutlegislation.ca/en/file-download/download/public/7190",
+        "https://yukon.ca/sites/default/files/2025-12/cs-general-holiday-pay-fact-sheet-dec-2025.pdf",
+        "https://yukon.ca/en/find-yukon-statutory-holiday"
       ],
-      "scope": "Supported BC/ON/QC/AB city presets. Quebec employers may choose Good Friday or Easter Monday; the reference uses Good Friday. Alternative days when not normally scheduled must follow the employment agreement rather than be inferred as universal law.",
+      "scope": "Statutory general holidays on their actual dates for every province and territory with a city preset (AB, BC, MB, NB, NL, NS, NT, NU, ON, PE, QC, SK, YT). Quebec employers may choose Good Friday or Easter Monday; the reference uses Good Friday. Substitute days for a holiday on a non-working day follow the employment relationship and are not encoded; provincial public-service-only days are excluded.",
       "method": "Independent statutory-date fact compilation"
     },
     {
@@ -164,7 +187,7 @@
       "references": [
         "https://www.gesetze-bayern.de/Content/Document/BayFTG-1",
         "https://www.gesetze-im-internet.de/urhg/__5.html",
-        "https://recht.nrw.de/lmi/owa/br_text_anzeigen?v_id=2320040121110749913",
+        "https://recht.nrw.de/lrgv/gesetz/01012000-bekanntmachung-der-neufassung-des-gesetzes-ueber-die-sonn-und-feiertage/",
         "https://www.revosax.sachsen.de/vorschrift/4205-SaechsSFG"
       ],
       "scope": "National and state reference dates for the supported cities. DE-BY Assumption Day maps the currently supported Munich preset, not every Bavarian municipality; Augsburg Peace Festival is not a Munich holiday.",
@@ -211,6 +234,152 @@
         "https://bo.dsaj.gov.mo/bo/i/2000/40/ordem60_cn.asp"
       ],
       "scope": "Existing independently implemented calendar source.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "NL",
+      "sourceID": "dayperk-official-holidays-2026-12-16-NL",
+      "sourceName": "Rijksoverheid.nl / Government.nl: Wanneer zijn de officiële feestdagen in Nederland? (2026 and 2027 lists); Algemene termijnenwet",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://www.rijksoverheid.nl/service/copyright",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/officiele-feestdagen",
+        "https://www.government.nl/documents/question-and-answer/work/public-holidays-in-the-netherlands",
+        "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/goede-vrijdag-vrije-dag",
+        "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/bevrijdingsdag-5-mei-vrije-dag",
+        "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/koningsdag-27-april-vrije-dag",
+        "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bescherming-van-consumenten/zijn-feestdagen-van-invloed-op-een-termijn-waarbinnen-ik-moet-reageren-of-betalen",
+        "https://www.rijksoverheid.nl/service/copyright"
+      ],
+      "scope": "Official public holidays (officiële feestdagen) of the European Netherlands for 2026 and 2027 on which offices are generally closed. Good Friday and Liberation Day are official feestdagen but most employees work, so they are left to the employment contract or CAO and must be marked manually; Dutch law grants no statutory day off on any feestdag.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "ES",
+      "sourceID": "dayperk-official-holidays-2026-12-16-ES",
+      "sourceName": "Boletín Oficial del Estado: Resolución de 17 de octubre de 2025 (BOE-A-2025-21667) and Resolución de 8 de octubre de 2026 (BOE-A-2026-21254) de la Dirección General de Trabajo, relación de fiestas laborales",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://www.boe.es/eli/es/res/2026/10/08/(1)",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667",
+        "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+        "https://www.boe.es/eli/es/res/2025/10/17/(2)",
+        "https://www.boe.es/eli/es/res/2026/10/08/(1)",
+        "https://www.juntadeandalucia.es/boja/2026/210/25"
+      ],
+      "scope": "National and autonomous-community labour holidays (fiestas laborales) for Andalucía, Aragón, Cataluña, Comunidad de Madrid and Comunitat Valenciana in 2026 and 2027; municipal local holidays (two per municipality) and sub-regional exceptions such as Val d'Aran are not covered.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "IT",
+      "sourceID": "dayperk-official-holidays-2026-12-16-IT",
+      "sourceName": "Normattiva / Gazzetta Ufficiale: Legge 27 maggio 1949 n. 260 as amended (L. 5 marzo 1977 n. 54, DPR 28 dicembre 1985 n. 792, L. 20 novembre 2000 n. 336, L. 8 ottobre 2025 n. 151); municipal patron-saint days from the municipalities' official sites",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1949-05-27;260",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1949-05-27;260",
+        "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1977-03-05;54",
+        "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1985-12-28;792",
+        "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-11-20;336",
+        "https://www.normattiva.it/eli/id/2025/10/10/25G00153/ORIGINAL",
+        "https://www.gazzettaufficiale.it/eli/id/2025/10/10/25G00153/sg",
+        "https://www.comune.roma.it/web/it/notizia/29-giugno-girandola-castel-santangelo.page",
+        "https://www.comune.milano.it/documents/20118/5527378/Calendario+Educativo+2026-2027.pdf/030ae71b-4250-7c17-504d-9b5a310c876e?version=1.3&t=1769078826326&download=true",
+        "https://www.comune.napoli.it/novita/presentato-programma-feste-patronali/",
+        "https://www.comune.torino.it/novita/comunicati/san-giovanni-2026-programma-completo-dei-festeggiamenti",
+        "https://archivio-notizie.comune.bologna.it/2017/10/festa-di-san-petronio/",
+        "https://cultura.comune.fi.it/dalle-redazioni/chiusure-festivita-di-san-giovanni-0"
+      ],
+      "scope": "Italian national public holidays under L. 260/1949 as amended, including the new 4 October holiday from 2026, plus the patron-saint day of Rome, Milan, Naples, Turin, Bologna and Florence mapped to IT-62, IT-25, IT-72, IT-21, IT-45 and IT-52; other municipalities' patron days and civil solemnities that are not days off are not covered.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "MY",
+      "sourceID": "dayperk-official-holidays-2026-12-16-MY",
+      "sourceName": "Prime Minister's Department, Bahagian Kabinet, Perlembagaan dan Perhubungan Antara Kerajaan (BKPP): Jadual Hari Kelepasan Am Persekutuan dan Negeri 2026 and 2027",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://www.kabinet.gov.my/hari-kelepasan-am/",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.kabinet.gov.my/hari-kelepasan-am/",
+        "https://www.kabinet.gov.my/storage/2025/08/HKA-2026.pdf",
+        "https://www.kabinet.gov.my/storage/2026/08/HKA_2027.pdf"
+      ],
+      "scope": "Federal and state public holidays from the BKPP lists for 2026 and 2027, mapped to Kuala Lumpur, Penang, Johor, Selangor, Sabah and Sarawak; holidays observed only in other states, Sunday-replacement holidays (cuti gantian) not printed on the lists, and ad-hoc special holidays are not included.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "TH",
+      "sourceID": "dayperk-official-holidays-2026-12-16-TH",
+      "sourceName": "Bank of Thailand announcements on traditional holidays of financial institutions (No. 31/2568 for 2026, No. 37/2569 for 2027) and special holiday announcements No. 26/2569 and No. 61/2569 issued pursuant to Cabinet resolutions",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://www.bot.or.th/th/financial-institutions-holiday.html",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.bot.or.th/th/financial-institutions-holiday.html",
+        "https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2568/ThaiPDF/25680162.pdf",
+        "https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2569/ThaiPDF/25690175.pdf",
+        "https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2569/ThaiPDF/25690116.pdf",
+        "https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2569/ThaiPDF/25690238.pdf",
+        "https://www.bot.or.th/th/news-and-media/news/news-20261117.html",
+        "https://www.bot.or.th/content/dam/bot/fipcs/Index-of-BOT-Announcements-in-Fl-group_upload.pdf"
+      ],
+      "scope": "National public holidays and substitution days as published by the Bank of Thailand for 2026 and 2027, including the original weekend dates named in those announcements and Cabinet-approved special holidays in 2026; civil-service-only days such as Buddhist Lent Day (Khao Phansa) and regional Muslim/Chinese New Year holidays in the five southern provinces are not included.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "VN",
+      "sourceID": "dayperk-official-holidays-2026-12-16-VN",
+      "sourceName": "Labour Code No. 45/2019/QH14, Article 112; National Assembly Resolution No. 28/2026/QH16 (Vietnamese Culture Day); Ministry of Home Affairs holiday notices for 2026 and No. 11483/TB-BNV for 2027",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://vanban.chinhphu.vn/?pageid=27160&docid=198540",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://vanban.chinhphu.vn/?pageid=27160&docid=198540",
+        "https://moc.gov.vn/vn/tin-tuc/1326/93795/quoc-hoi-ban-hanh-nghi-quyet-ve-phat-trien-van-hoa-viet-nam.aspx",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/10065_vpcp-kgvx_02102026_1-signed.signed.pdf",
+        "https://luutru.moha.gov.vn/tin-tong-hop/lich-nghi-tet-nguyen-dan-dinh-mui-va-le-quoc-khanh-nam-2027.htm",
+        "https://hatinh.gov.vn/vi/bai-viet/thong-bao-chi-tiet-lich-nghi-tet-nguyen-dan-nghi-quoc-khanh-nam-2026"
+      ],
+      "scope": "Statutory paid public holidays under Labour Code Article 112 plus Vietnamese Culture Day (24 November, from 1 July 2026), with Tet and National Day dates taken from the Ministry of Home Affairs schedules for civil servants and weekend-compensation days under Article 111(3); civil-service working-day swaps and make-up Saturdays are not included.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "PH",
+      "sourceID": "dayperk-official-holidays-2026-12-16-PH",
+      "sourceName": "Presidential Proclamations No. 1006 s. 2025 (2026 holidays), No. 1189 and No. 1264 s. 2026 (Eid'l Fitr and Eid'l Adha 2026), No. 1447 s. 2026 (NCR special days) and No. 1427 s. 2026 (2027 holidays)",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://www.officialgazette.gov.ph/2026/09/08/proclamation-no-1427-s-2026/",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.pna.gov.ph/article/ltfrb-fields-372-extra-buses-for-asean-holiday-break",
+        "https://www.pna.gov.ph/article/dole-no-work-no-pay-on-nov-1-2",
+        "https://www.pna.gov.ph/article/no-work-no-pay-policy-for-dec-8-dole",
+        "https://www.officialgazette.gov.ph/2026/09/08/proclamation-no-1427-s-2026/",
+        "https://pco.gov.ph/news_releases/pbbm-declares-2027-regular-and-special-holidays/",
+        "https://dole.gov.ph/php_assets/uploads/2026/10/LA-17-26-Payment-of-Wages-for-the-Regular-Holidays-Special-Non-Working-Days-Special-Working-Day-for-2027.pdf"
+      ],
+      "scope": "Nationwide regular holidays and special (non-working) days for 2026 and 2027 plus the 2026 Metro Manila ASEAN Summit special days; special working days and city- or municipality-level special days are not included, and 2027 Eid holidays are not yet proclaimed.",
+      "method": "Independent statutory-date fact compilation"
+    },
+    {
+      "country": "ID",
+      "sourceID": "dayperk-official-holidays-2026-12-16-ID",
+      "sourceName": "Joint Decree of the Minister of Religious Affairs, Minister of Manpower and Minister of State Apparatus Utilization and Bureaucratic Reform (SKB 3 Menteri) on national holidays and collective leave 2026 and 2027",
+      "licenseName": "Independently compiled statutory date facts",
+      "licenseURL": "https://kemenkopmk.go.id/sites/default/files/pengumuman/2026-09/SKB%20Libur%20Nasional%20dan%20Cuti%20Bersama%20Tahun%202027.pdf",
+      "sourceUpdatedAt": null,
+      "references": [
+        "https://www.kemenkopmk.go.id/sites/default/files/pengumuman/2025-09/SKB%20Libur%20Nasional%20dan%20Cuti%20Bersama%20Tahun%202026.pdf",
+        "https://kemenkopmk.go.id/sites/default/files/pengumuman/2026-09/SKB%20Libur%20Nasional%20dan%20Cuti%20Bersama%20Tahun%202027.pdf",
+        "https://www.kemenkopmk.go.id/pemerintah-tetapkan-18-hari-libur-nasional-dan-8-cuti-bersama-tahun-2027",
+        "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2026",
+        "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+      ],
+      "scope": "National holidays (hari libur nasional) from the SKB 3 Menteri for 2026 and 2027; collective leave days (cuti bersama) and regional holidays are not included.",
       "method": "Independent statutory-date fact compilation"
     }
   ]

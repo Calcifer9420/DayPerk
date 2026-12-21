@@ -63,6 +63,7 @@ struct RegionalPayrollView: View {
     @State private var timeZone: String
     private let onApply: () -> Void
     private let onRegionChange: (PayrollRegion) -> Void
+    @State private var refreshingPolicy = false
     @State private var message = ""
     @State private var isError = false
 
@@ -98,6 +99,23 @@ struct RegionalPayrollView: View {
     private var cityChoices: [RegionalPayrollPolicy] {
         kindChoices.filter { $0.subdivision == policy.subdivision }.sorted { L10n.text($0.city).localizedStandardCompare(L10n.text($1.city)) == .orderedAscending }
     }
+    private func refreshPolicy() {
+        let current = policy
+        let day = WorkPlan.dayKey(Date(), calendar: model.workCalendar)
+        refreshingPolicy = true
+        Task { @MainActor in
+            defer { refreshingPolicy = false }
+            do {
+                let updated = try await ReferenceData.refreshed(current, day: day)
+                guard policy == current, region == current.country, model.access.settingsUnlocked, !model.privacy.isPrivacyModeEnabled else { return }
+                policy = updated
+                input = input.adapted(to: updated)
+                message = L10n.text("action.refreshed")
+                isError = false
+            } catch { message = error.localizedDescription; isError = true }
+        }
+    }
+
     private func select(_ selected: RegionalPayrollPolicy) {
         policy = selected; timeZone = selected.timeZone; input = input.adapted(to: selected)
     }
@@ -118,7 +136,7 @@ struct RegionalPayrollView: View {
     private var outdated: Bool { policy.isOutdated(on: WorkPlan.dayKey(Date(), calendar: model.workCalendar)) }
     var body: some View {
         Form {
-            Section {
+            BrewSection {
                 Group {
                 HStack {
                     text(L10n.text("ui.payroll_region.6e425cd7"))
@@ -153,7 +171,7 @@ struct RegionalPayrollView: View {
             }
             if region != .china {
                 if canShowAmounts {
-                    Section {
+                    BrewSection {
                         Group {
                             BrewMenuPicker(selection: $input.frequency) { ForEach(PayFrequency.allCases) { text($0.rawValue).tag($0) } } label: { text(L10n.text("ui.pay_frequency.69918bf2")) }
                             number(policy.effectiveEmploymentKind == .selfEmployed ? L10n.text("ui.business_profit_per_period_before_p.3a8b8f24") : L10n.text("ui.gross_pay_per_period.8050bbe1"), value: $input.amount, unit: policy.currency)
@@ -165,7 +183,7 @@ struct RegionalPayrollView: View {
                         BrewSectionHeading(title: L10n.text("payroll.section.income"), help: L10n.text("payroll.personal_inputs_help"))
                     }
                     withdrawableBenefitSection
-                    Section {
+                    BrewSection {
                         if let result = estimate { estimateRows(result) }
                         else { Text(estimateError).font(.callout).foregroundStyle(model.appearance.palette.danger) }
                     } header: {
@@ -173,9 +191,9 @@ struct RegionalPayrollView: View {
                             help: L10n.text("ui.all_figures_are_annualized_estimate.8c5bf1b8"))
                     }
                 } else {
-                    Section { SalaryUnlockView(access: model.access, settings: true).frame(height: 200).modifier(BrewSectionContentSurface()) }
+                    BrewSection { SalaryUnlockView(access: model.access, settings: true).frame(height: 200).modifier(BrewSectionContentSurface()) }
                 }
-                Section {
+                BrewSection {
                     DisclosureGroup {
                         policyEditor
                     } label: {
@@ -185,7 +203,11 @@ struct RegionalPayrollView: View {
                         .modifier(BrewSectionContentSurface())
                 }
                 if !policy.sources.isEmpty {
-                    Section {
+                    BrewSection {
+                        if ReferenceData.supports(policy) {
+                            Button(L10n.text("payroll.refresh")) { refreshPolicy() }
+                                .disabled(refreshingPolicy || !model.access.settingsUnlocked || model.privacy.isPrivacyModeEnabled)
+                        }
                         ForEach(policy.sources) { source in
                             if let url = URL(string: source.url), url.scheme == "https" { Link(L10n.text(source.title), destination: url) }
                         }.modifier(BrewSectionContentSurface(id: sourceSurfaceID))

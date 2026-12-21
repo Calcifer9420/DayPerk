@@ -155,7 +155,7 @@ struct DayPerkConfigurationTests {
         var c = configuration
         let record = PayrollIncomeRecord(year: 2026, month: 9, isSalary: true, income: 10000, paidTax: 100, employeeDeductions: 2000)
         c.payroll.records = [record]
-        #expect(CityPayrollTemplates.all.count == 5)
+        #expect(CityPayrollTemplates.all.count >= 5 && CityPayrollTemplates.all.count == PayrollCatalog.bundled.mainlandChinaCities.count)
         for template in CityPayrollTemplates.all {
             let selected = template.applying(to: c)
             #expect(selected.baseSalary == c.baseSalary && selected.payroll.records == c.payroll.records)

@@ -29,9 +29,9 @@ final class RewardGoalsController: ObservableObject {
         clock = now
         if defaults.object(forKey: Self.storageKey) != nil {
             do {
-                guard let bytes = defaults.data(forKey: Self.storageKey) else { throw CocoaError(.propertyListReadCorrupt) }
-                var saved = try JSONDecoder().decode(RewardGoalsData.self, from: bytes)
-                try saved.validate()
+                guard var saved = defaults.stored(RewardGoalsData.self, forKey: Self.storageKey, accept: { try $0.validate() }) else {
+                    throw CocoaError(.propertyListReadCorrupt)
+                }
                 for index in saved.goals.indices {
                     if saved.goals[index].checkMode != saved.goals[index].checkMode.scheduledMode {
                         saved.goals[index].checkMode = saved.goals[index].checkMode.scheduledMode

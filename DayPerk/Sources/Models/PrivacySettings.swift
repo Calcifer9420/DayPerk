@@ -170,6 +170,7 @@ final class SalaryAccessController: ObservableObject {
                 try reset()
                 try self.setAuthorizationDuration(600)
                 self.dashboardProtected = true; self.hideWhenPaused = true; self.hideAfterClockOut = true
+                privacy.showcaseAfterClockOut = false
                 self.defaults.set(true, forKey: "hideAmountAfterClockOut")
                 self.defaults.set(true, forKey: "salaryDashboardProtected")
                 self.defaults.set(true, forKey: "hideAmountWhenPaused")
@@ -272,9 +273,20 @@ final class SalaryAccessController: ObservableObject {
 
 final class PrivacySettings: ObservableObject {
     private let defaults: any UserDataPreferences
-    @Published var isStatisticsShowcaseEnabled: Bool {
-        didSet { defaults.set(isStatisticsShowcaseEnabled, forKey: "statisticsShowcaseEnabled") }
+    @Published var isStatisticsShowcaseEnabled = false
+
+    @Published var showcaseAfterClockOut: Bool {
+        didSet { defaults.set(showcaseAfterClockOut, forKey: "showcaseAfterClockOut") }
     }
+
+    func didClockOut() {
+        if showcaseAfterClockOut { isStatisticsShowcaseEnabled = true }
+    }
+
+    func endShowcase() {
+        if isStatisticsShowcaseEnabled { isStatisticsShowcaseEnabled = false }
+    }
+
     @Published private(set) var isPrivacyModeEnabled: Bool {
         didSet { defaults.set(isPrivacyModeEnabled, forKey: "isPrivacyModeEnabled") }
     }
@@ -284,7 +296,10 @@ final class PrivacySettings: ObservableObject {
 
     init(defaults: any UserDataPreferences = UserDataStore.shared) {
         self.defaults = defaults
-        isStatisticsShowcaseEnabled = defaults.bool(forKey: "statisticsShowcaseEnabled")
+        showcaseAfterClockOut = defaults.bool(forKey: "showcaseAfterClockOut")
+        if defaults.object(forKey: "statisticsShowcaseEnabled") != nil {
+            defaults.removeObject(forKey: "statisticsShowcaseEnabled")
+        }
         let legacyHidden = defaults.bool(forKey: "isMenuBarAmountHidden")
         isPrivacyModeEnabled = defaults.bool(forKey: "isPrivacyModeEnabled") || legacyHidden
         if legacyHidden {

@@ -711,8 +711,17 @@
         "counties": [
           "CA-AB",
           "CA-BC",
+          "CA-MB",
+          "CA-NB",
+          "CA-NL",
+          "CA-NS",
+          "CA-NT",
+          "CA-NU",
           "CA-ON",
-          "CA-QC"
+          "CA-PE",
+          "CA-QC",
+          "CA-SK",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -726,7 +735,45 @@
         "counties": [
           "CA-AB",
           "CA-BC",
-          "CA-ON"
+          "CA-NB",
+          "CA-ON",
+          "CA-SK"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-16",
+        "name": "Heritage Day",
+        "localName": "Nova Scotia Heritage Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-NS"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-16",
+        "name": "Islander Day",
+        "localName": "Islander Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-PE"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-16",
+        "name": "Louis Riel Day",
+        "localName": "Louis Riel Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-MB"
         ],
         "types": [
           "Public"
@@ -740,8 +787,17 @@
         "counties": [
           "CA-AB",
           "CA-BC",
+          "CA-MB",
+          "CA-NB",
+          "CA-NL",
+          "CA-NS",
+          "CA-NT",
+          "CA-NU",
           "CA-ON",
-          "CA-QC"
+          "CA-PE",
+          "CA-QC",
+          "CA-SK",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -767,7 +823,25 @@
         "counties": [
           "CA-AB",
           "CA-BC",
-          "CA-ON"
+          "CA-MB",
+          "CA-NT",
+          "CA-NU",
+          "CA-ON",
+          "CA-SK",
+          "CA-YT"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-21",
+        "name": "National Indigenous Peoples Day",
+        "localName": "National Indigenous Peoples Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-NT",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -793,8 +867,29 @@
         "counties": [
           "CA-AB",
           "CA-BC",
+          "CA-MB",
+          "CA-NB",
+          "CA-NL",
+          "CA-NS",
+          "CA-NT",
+          "CA-NU",
           "CA-ON",
-          "CA-QC"
+          "CA-PE",
+          "CA-QC",
+          "CA-SK",
+          "CA-YT"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-07-09",
+        "name": "Nunavut Day",
+        "localName": "Nunavut Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-NU"
         ],
         "types": [
           "Public"
@@ -813,6 +908,55 @@
         ]
       },
       {
+        "date": "2026-08-03",
+        "name": "Civic Holiday",
+        "localName": "Civic Holiday",
+        "countryCode": "CA",
+        "counties": [
+          "CA-NT",
+          "CA-NU"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-08-03",
+        "name": "New Brunswick Day",
+        "localName": "New Brunswick Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-NB"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-08-03",
+        "name": "Saskatchewan Day",
+        "localName": "Saskatchewan Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-SK"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-08-17",
+        "name": "Discovery Day",
+        "localName": "Discovery Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-YT"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
         "date": "2026-09-07",
         "name": "Labour Day",
         "localName": "Labour Day",
@@ -820,8 +964,17 @@
         "counties": [
           "CA-AB",
           "CA-BC",
+          "CA-MB",
+          "CA-NB",
+          "CA-NL",
+          "CA-NS",
+          "CA-NT",
+          "CA-NU",
           "CA-ON",
-          "CA-QC"
+          "CA-PE",
+          "CA-QC",
+          "CA-SK",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -833,7 +986,12 @@
         "localName": "National Day for Truth and Reconciliation",
         "countryCode": "CA",
         "counties": [
-          "CA-BC"
+          "CA-BC",
+          "CA-MB",
+          "CA-NT",
+          "CA-NU",
+          "CA-PE",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -847,7 +1005,13 @@
         "counties": [
           "CA-AB",
           "CA-BC",
-          "CA-ON"
+          "CA-MB",
+          "CA-NT",
+          "CA-NU",
+          "CA-ON",
+          "CA-QC",
+          "CA-SK",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -860,7 +1024,15 @@
         "countryCode": "CA",
         "counties": [
           "CA-AB",
-          "CA-BC"
+          "CA-BC",
+          "CA-NB",
+          "CA-NL",
+          "CA-NS",
+          "CA-NT",
+          "CA-NU",
+          "CA-PE",
+          "CA-SK",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -874,8 +1046,17 @@
         "counties": [
           "CA-AB",
           "CA-BC",
+          "CA-MB",
+          "CA-NB",
+          "CA-NL",
+          "CA-NS",
+          "CA-NT",
+          "CA-NU",
           "CA-ON",
-          "CA-QC"
+          "CA-PE",
+          "CA-QC",
+          "CA-SK",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -892,21 +1073,9 @@
         "types": [
           "Public"
         ]
-      },
-      {
-        "date": "2026-12-28",
-        "name": "Boxing Day (observed)",
-        "localName": "Boxing Day (observed)",
-        "countryCode": "CA",
-        "counties": [
-          "CA-ON"
-        ],
-        "types": [
-          "Public"
-        ]
       }
     ],
-    "sourceID": "dayperk-official-holidays-2026-12-05-CA",
+    "sourceID": "dayperk-official-holidays-2026-12-16-CA",
     "sourceUpdatedAt": null
   },
   {
@@ -922,8 +1091,17 @@
         "counties": [
           "CA-AB",
           "CA-BC",
+          "CA-MB",
+          "CA-NB",
+          "CA-NL",
+          "CA-NS",
+          "CA-NT",
+          "CA-NU",
           "CA-ON",
-          "CA-QC"
+          "CA-PE",
+          "CA-QC",
+          "CA-SK",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -937,7 +1115,45 @@
         "counties": [
           "CA-AB",
           "CA-BC",
-          "CA-ON"
+          "CA-NB",
+          "CA-ON",
+          "CA-SK"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-15",
+        "name": "Heritage Day",
+        "localName": "Nova Scotia Heritage Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-NS"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-15",
+        "name": "Islander Day",
+        "localName": "Islander Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-PE"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-15",
+        "name": "Louis Riel Day",
+        "localName": "Louis Riel Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-MB"
         ],
         "types": [
           "Public"
@@ -951,8 +1167,17 @@
         "counties": [
           "CA-AB",
           "CA-BC",
+          "CA-MB",
+          "CA-NB",
+          "CA-NL",
+          "CA-NS",
+          "CA-NT",
+          "CA-NU",
           "CA-ON",
-          "CA-QC"
+          "CA-PE",
+          "CA-QC",
+          "CA-SK",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -978,7 +1203,25 @@
         "counties": [
           "CA-AB",
           "CA-BC",
-          "CA-ON"
+          "CA-MB",
+          "CA-NT",
+          "CA-NU",
+          "CA-ON",
+          "CA-SK",
+          "CA-YT"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-06-21",
+        "name": "National Indigenous Peoples Day",
+        "localName": "National Indigenous Peoples Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-NT",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -1004,8 +1247,29 @@
         "counties": [
           "CA-AB",
           "CA-BC",
+          "CA-MB",
+          "CA-NB",
+          "CA-NL",
+          "CA-NS",
+          "CA-NT",
+          "CA-NU",
           "CA-ON",
-          "CA-QC"
+          "CA-PE",
+          "CA-QC",
+          "CA-SK",
+          "CA-YT"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-07-09",
+        "name": "Nunavut Day",
+        "localName": "Nunavut Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-NU"
         ],
         "types": [
           "Public"
@@ -1024,6 +1288,55 @@
         ]
       },
       {
+        "date": "2027-08-02",
+        "name": "Civic Holiday",
+        "localName": "Civic Holiday",
+        "countryCode": "CA",
+        "counties": [
+          "CA-NT",
+          "CA-NU"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-08-02",
+        "name": "New Brunswick Day",
+        "localName": "New Brunswick Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-NB"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-08-02",
+        "name": "Saskatchewan Day",
+        "localName": "Saskatchewan Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-SK"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-08-16",
+        "name": "Discovery Day",
+        "localName": "Discovery Day",
+        "countryCode": "CA",
+        "counties": [
+          "CA-YT"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
         "date": "2027-09-06",
         "name": "Labour Day",
         "localName": "Labour Day",
@@ -1031,8 +1344,17 @@
         "counties": [
           "CA-AB",
           "CA-BC",
+          "CA-MB",
+          "CA-NB",
+          "CA-NL",
+          "CA-NS",
+          "CA-NT",
+          "CA-NU",
           "CA-ON",
-          "CA-QC"
+          "CA-PE",
+          "CA-QC",
+          "CA-SK",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -1044,7 +1366,12 @@
         "localName": "National Day for Truth and Reconciliation",
         "countryCode": "CA",
         "counties": [
-          "CA-BC"
+          "CA-BC",
+          "CA-MB",
+          "CA-NT",
+          "CA-NU",
+          "CA-PE",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -1058,7 +1385,13 @@
         "counties": [
           "CA-AB",
           "CA-BC",
-          "CA-ON"
+          "CA-MB",
+          "CA-NT",
+          "CA-NU",
+          "CA-ON",
+          "CA-QC",
+          "CA-SK",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -1071,7 +1404,15 @@
         "countryCode": "CA",
         "counties": [
           "CA-AB",
-          "CA-BC"
+          "CA-BC",
+          "CA-NB",
+          "CA-NL",
+          "CA-NS",
+          "CA-NT",
+          "CA-NU",
+          "CA-PE",
+          "CA-SK",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -1085,8 +1426,17 @@
         "counties": [
           "CA-AB",
           "CA-BC",
+          "CA-MB",
+          "CA-NB",
+          "CA-NL",
+          "CA-NS",
+          "CA-NT",
+          "CA-NU",
           "CA-ON",
-          "CA-QC"
+          "CA-PE",
+          "CA-QC",
+          "CA-SK",
+          "CA-YT"
         ],
         "types": [
           "Public"
@@ -1103,36 +1453,9 @@
         "types": [
           "Public"
         ]
-      },
-      {
-        "date": "2027-12-27",
-        "name": "Christmas Day (observed)",
-        "localName": "Christmas Day (observed)",
-        "countryCode": "CA",
-        "counties": [
-          "CA-AB",
-          "CA-BC",
-          "CA-ON",
-          "CA-QC"
-        ],
-        "types": [
-          "Public"
-        ]
-      },
-      {
-        "date": "2027-12-28",
-        "name": "Boxing Day (observed)",
-        "localName": "Boxing Day (observed)",
-        "countryCode": "CA",
-        "counties": [
-          "CA-ON"
-        ],
-        "types": [
-          "Public"
-        ]
       }
     ],
-    "sourceID": "dayperk-official-holidays-2026-12-05-CA",
+    "sourceID": "dayperk-official-holidays-2026-12-16-CA",
     "sourceUpdatedAt": null
   },
   {
@@ -1542,6 +1865,441 @@
     ],
     "sourceID": "dayperk-official-holidays-2026-12-05-DE",
     "sourceUpdatedAt": null
+  },
+  {
+    "country": "ES",
+    "year": 2026,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2026-01-01",
+        "name": "New Year's Day",
+        "localName": "Año Nuevo",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-01-06",
+        "name": "Epiphany",
+        "localName": "Epifanía del Señor",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-28",
+        "name": "Day of Andalusia",
+        "localName": "Día de Andalucía",
+        "countryCode": "ES",
+        "counties": [
+          "ES-AN"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-03-19",
+        "name": "Saint Joseph's Day",
+        "localName": "San José",
+        "countryCode": "ES",
+        "counties": [
+          "ES-VC"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-02",
+        "name": "Maundy Thursday",
+        "localName": "Jueves Santo",
+        "countryCode": "ES",
+        "counties": [
+          "ES-AN",
+          "ES-AR",
+          "ES-MD"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-03",
+        "name": "Good Friday",
+        "localName": "Viernes Santo",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-06",
+        "name": "Easter Monday",
+        "localName": "Lunes de Pascua",
+        "countryCode": "ES",
+        "counties": [
+          "ES-CT",
+          "ES-VC"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-23",
+        "name": "Saint George's Day (Day of Aragon)",
+        "localName": "San Jorge/Día de Aragón",
+        "countryCode": "ES",
+        "counties": [
+          "ES-AR"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-01",
+        "name": "Labour Day",
+        "localName": "Fiesta del Trabajo",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-02",
+        "name": "Day of the Community of Madrid",
+        "localName": "Fiesta de la Comunidad de Madrid",
+        "countryCode": "ES",
+        "counties": [
+          "ES-MD"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-24",
+        "name": "Saint John's Day",
+        "localName": "San Juan",
+        "countryCode": "ES",
+        "counties": [
+          "ES-CT",
+          "ES-VC"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-08-15",
+        "name": "Assumption of Mary",
+        "localName": "Asunción de la Virgen",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-09-11",
+        "name": "National Day of Catalonia",
+        "localName": "Fiesta Nacional de Cataluña",
+        "countryCode": "ES",
+        "counties": [
+          "ES-CT"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-10-09",
+        "name": "Day of the Valencian Community",
+        "localName": "Día de la Comunitat Valenciana",
+        "countryCode": "ES",
+        "counties": [
+          "ES-VC"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-10-12",
+        "name": "National Day of Spain",
+        "localName": "Fiesta Nacional de España",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-11-02",
+        "name": "Day after All Saints' Day",
+        "localName": "Día siguiente a Todos los Santos",
+        "countryCode": "ES",
+        "counties": [
+          "ES-AN",
+          "ES-AR",
+          "ES-MD"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-07",
+        "name": "Monday after Constitution Day",
+        "localName": "Lunes siguiente al Día de la Constitución Española",
+        "countryCode": "ES",
+        "counties": [
+          "ES-AN",
+          "ES-AR",
+          "ES-MD"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "name": "Immaculate Conception",
+        "localName": "Inmaculada Concepción",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "name": "Christmas Day",
+        "localName": "Natividad del Señor",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-26",
+        "name": "Saint Stephen's Day",
+        "localName": "San Esteban",
+        "countryCode": "ES",
+        "counties": [
+          "ES-CT"
+        ],
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-ES"
+  },
+  {
+    "country": "ES",
+    "year": 2027,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2027-01-01",
+        "name": "New Year's Day",
+        "localName": "Año Nuevo",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-01-06",
+        "name": "Epiphany",
+        "localName": "Epifanía del Señor",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-01",
+        "name": "Day of Andalusia",
+        "localName": "Día de Andalucía",
+        "countryCode": "ES",
+        "counties": [
+          "ES-AN"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-19",
+        "name": "Saint Joseph's Day",
+        "localName": "San José",
+        "countryCode": "ES",
+        "counties": [
+          "ES-MD",
+          "ES-VC"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-25",
+        "name": "Maundy Thursday",
+        "localName": "Jueves Santo",
+        "countryCode": "ES",
+        "counties": [
+          "ES-AN",
+          "ES-AR",
+          "ES-MD"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-26",
+        "name": "Good Friday",
+        "localName": "Viernes Santo",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-29",
+        "name": "Easter Monday",
+        "localName": "Lunes de Pascua",
+        "countryCode": "ES",
+        "counties": [
+          "ES-CT",
+          "ES-VC"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-04-23",
+        "name": "Saint George's Day (Day of Aragon)",
+        "localName": "San Jorge/Día de Aragón",
+        "countryCode": "ES",
+        "counties": [
+          "ES-AR"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-01",
+        "name": "Labour Day",
+        "localName": "Fiesta del Trabajo",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-06-24",
+        "name": "Saint John's Day",
+        "localName": "Día de San Juan",
+        "countryCode": "ES",
+        "counties": [
+          "ES-CT"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-08-16",
+        "name": "Monday after the Assumption of Mary",
+        "localName": "Lunes siguiente a asunción de la Virgen",
+        "countryCode": "ES",
+        "counties": [
+          "ES-AN",
+          "ES-AR",
+          "ES-MD"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-09-11",
+        "name": "National Day of Catalonia",
+        "localName": "Fiesta Nacional de Cataluña",
+        "countryCode": "ES",
+        "counties": [
+          "ES-CT"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-10-09",
+        "name": "Day of the Valencian Community",
+        "localName": "Día de la Comunitat Valenciana",
+        "countryCode": "ES",
+        "counties": [
+          "ES-VC"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-10-12",
+        "name": "National Day of Spain",
+        "localName": "Fiesta Nacional de España",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-11-01",
+        "name": "All Saints' Day",
+        "localName": "Todos los Santos",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-06",
+        "name": "Constitution Day",
+        "localName": "Día de la Constitución Española",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-08",
+        "name": "Immaculate Conception",
+        "localName": "Inmaculada Concepción",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-25",
+        "name": "Christmas Day",
+        "localName": "Natividad del Señor",
+        "countryCode": "ES",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-ES"
   },
   {
     "country": "FR",
@@ -2582,6 +3340,685 @@
     "sourceUpdatedAt": null
   },
   {
+    "country": "ID",
+    "year": 2026,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2026-01-01",
+        "name": "New Year's Day",
+        "localName": "Tahun Baru 2026 Masehi",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-01-16",
+        "name": "Isra and Mi'raj of the Prophet Muhammad",
+        "localName": "Isra Mikraj Nabi Muhammad S.A.W.",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-17",
+        "name": "Chinese New Year",
+        "localName": "Tahun Baru Imlek 2577 Kongzili",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-03-19",
+        "name": "Day of Silence (Nyepi)",
+        "localName": "Hari Suci Nyepi (Tahun Baru Saka 1948)",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-03-21",
+        "name": "Eid al-Fitr",
+        "localName": "Idul Fitri 1447 Hijriah",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-03-22",
+        "name": "Eid al-Fitr (Second Day)",
+        "localName": "Idul Fitri 1447 Hijriah",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-03",
+        "name": "Good Friday",
+        "localName": "Wafat Yesus Kristus",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-05",
+        "name": "Easter Sunday",
+        "localName": "Kebangkitan Yesus Kristus (Paskah)",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-01",
+        "name": "International Labour Day",
+        "localName": "Hari Buruh Internasional",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-14",
+        "name": "Ascension of Jesus Christ",
+        "localName": "Kenaikan Yesus Kristus",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-27",
+        "name": "Eid al-Adha",
+        "localName": "Idul Adha 1447 Hijriah",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-31",
+        "name": "Vesak Day",
+        "localName": "Hari Raya Waisak 2570 BE",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-01",
+        "name": "Pancasila Day",
+        "localName": "Hari Lahir Pancasila",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-16",
+        "name": "Islamic New Year",
+        "localName": "1 Muharam Tahun Baru Islam 1448 Hijriah",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-08-17",
+        "name": "Independence Day",
+        "localName": "Proklamasi Kemerdekaan",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-08-25",
+        "name": "Prophet Muhammad's Birthday",
+        "localName": "Maulid Nabi Muhammad S.A.W.",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "name": "Christmas Day",
+        "localName": "Kelahiran Yesus Kristus",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-ID"
+  },
+  {
+    "country": "ID",
+    "year": 2027,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2027-01-01",
+        "name": "New Year's Day",
+        "localName": "Tahun Baru 2027 Masehi",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-01-05",
+        "name": "Isra and Mi'raj of the Prophet Muhammad",
+        "localName": "Isra Mikraj Nabi Muhammad S.A.W. 1448 Hijriah",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-06",
+        "name": "Chinese New Year",
+        "localName": "Tahun Baru Imlek 2578 Kongzili",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-08",
+        "name": "Day of Silence (Nyepi)",
+        "localName": "Hari Suci Nyepi (Tahun Baru Saka 1949)",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-10",
+        "name": "Eid al-Fitr",
+        "localName": "Idul Fitri 1448 Hijriah",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-11",
+        "name": "Eid al-Fitr (Second Day)",
+        "localName": "Idul Fitri 1448 Hijriah",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-26",
+        "name": "Good Friday",
+        "localName": "Wafat Yesus Kristus",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-28",
+        "name": "Easter Sunday",
+        "localName": "Kebangkitan Yesus Kristus (Paskah)",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-01",
+        "name": "International Labour Day",
+        "localName": "Hari Buruh Internasional",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-06",
+        "name": "Ascension of Jesus Christ",
+        "localName": "Kenaikan Yesus Kristus",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-17",
+        "name": "Eid al-Adha",
+        "localName": "Idul Adha 1448 Hijriah",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-20",
+        "name": "Vesak Day",
+        "localName": "Hari Raya Waisak 2571 BE",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-06-01",
+        "name": "Pancasila Day",
+        "localName": "Hari Lahir Pancasila",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-06-06",
+        "name": "Islamic New Year",
+        "localName": "1 Muharam Tahun Baru Islam 1449 Hijriah",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-08-15",
+        "name": "Prophet Muhammad's Birthday",
+        "localName": "Maulid Nabi Muhammad S.A.W.",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-08-17",
+        "name": "Independence Day",
+        "localName": "Proklamasi Kemerdekaan",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-25",
+        "name": "Christmas Day",
+        "localName": "Kelahiran Yesus Kristus",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-26",
+        "name": "Isra and Mi'raj of the Prophet Muhammad",
+        "localName": "Isra Mikraj Nabi Muhammad S.A.W. 1449 Hijriah",
+        "countryCode": "ID",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-ID"
+  },
+  {
+    "country": "IT",
+    "year": 2026,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2026-01-01",
+        "name": "New Year's Day",
+        "localName": "Capodanno",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-01-06",
+        "name": "Epiphany",
+        "localName": "Epifania",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-05",
+        "name": "Easter Sunday",
+        "localName": "Pasqua",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-06",
+        "name": "Easter Monday",
+        "localName": "Lunedì dell'Angelo",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-25",
+        "name": "Liberation Day",
+        "localName": "Festa della Liberazione",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-01",
+        "name": "Labour Day",
+        "localName": "Festa del Lavoro",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-02",
+        "name": "Republic Day",
+        "localName": "Festa della Repubblica",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-24",
+        "name": "Saint John the Baptist (patron saint of Turin and Florence)",
+        "localName": "San Giovanni Battista",
+        "countryCode": "IT",
+        "counties": [
+          "IT-21",
+          "IT-52"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-29",
+        "name": "Saints Peter and Paul (patron saints of Rome)",
+        "localName": "Santi Pietro e Paolo",
+        "countryCode": "IT",
+        "counties": [
+          "IT-62"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-08-15",
+        "name": "Assumption Day",
+        "localName": "Ferragosto / Assunzione di Maria",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-09-19",
+        "name": "Saint Januarius (patron saint of Naples)",
+        "localName": "San Gennaro",
+        "countryCode": "IT",
+        "counties": [
+          "IT-72"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-10-04",
+        "name": "Saint Francis of Assisi, patron saint of Italy (also Saint Petronius, patron saint of Bologna)",
+        "localName": "Festa nazionale di San Francesco d'Assisi",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-11-01",
+        "name": "All Saints' Day",
+        "localName": "Ognissanti",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-07",
+        "name": "Saint Ambrose (patron saint of Milan)",
+        "localName": "Sant'Ambrogio",
+        "countryCode": "IT",
+        "counties": [
+          "IT-25"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "name": "Immaculate Conception",
+        "localName": "Immacolata Concezione",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "name": "Christmas Day",
+        "localName": "Natale",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-26",
+        "name": "Saint Stephen's Day",
+        "localName": "Santo Stefano",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-IT"
+  },
+  {
+    "country": "IT",
+    "year": 2027,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2027-01-01",
+        "name": "New Year's Day",
+        "localName": "Capodanno",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-01-06",
+        "name": "Epiphany",
+        "localName": "Epifania",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-28",
+        "name": "Easter Sunday",
+        "localName": "Pasqua",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-29",
+        "name": "Easter Monday",
+        "localName": "Lunedì dell'Angelo",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-04-25",
+        "name": "Liberation Day",
+        "localName": "Festa della Liberazione",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-01",
+        "name": "Labour Day",
+        "localName": "Festa del Lavoro",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-06-02",
+        "name": "Republic Day",
+        "localName": "Festa della Repubblica",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-06-24",
+        "name": "Saint John the Baptist (patron saint of Turin and Florence)",
+        "localName": "San Giovanni Battista",
+        "countryCode": "IT",
+        "counties": [
+          "IT-21",
+          "IT-52"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-06-29",
+        "name": "Saints Peter and Paul (patron saints of Rome)",
+        "localName": "Santi Pietro e Paolo",
+        "countryCode": "IT",
+        "counties": [
+          "IT-62"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-08-15",
+        "name": "Assumption Day",
+        "localName": "Ferragosto / Assunzione di Maria",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-09-19",
+        "name": "Saint Januarius (patron saint of Naples)",
+        "localName": "San Gennaro",
+        "countryCode": "IT",
+        "counties": [
+          "IT-72"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-10-04",
+        "name": "Saint Francis of Assisi, patron saint of Italy (also Saint Petronius, patron saint of Bologna)",
+        "localName": "Festa nazionale di San Francesco d'Assisi",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-11-01",
+        "name": "All Saints' Day",
+        "localName": "Ognissanti",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-07",
+        "name": "Saint Ambrose (patron saint of Milan)",
+        "localName": "Sant'Ambrogio",
+        "countryCode": "IT",
+        "counties": [
+          "IT-25"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-08",
+        "name": "Immaculate Conception",
+        "localName": "Immacolata Concezione",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-25",
+        "name": "Christmas Day",
+        "localName": "Natale",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-26",
+        "name": "Saint Stephen's Day",
+        "localName": "Santo Stefano",
+        "countryCode": "IT",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-IT"
+  },
+  {
     "country": "JP",
     "year": 2026,
     "fetchedAt": 818144666.779232,
@@ -3428,6 +4865,942 @@
     "sourceUpdatedAt": null
   },
   {
+    "country": "MY",
+    "year": 2026,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2026-01-01",
+        "name": "New Year's Day",
+        "localName": "Tahun Baharu",
+        "countryCode": "MY",
+        "counties": [
+          "MY-07",
+          "MY-10",
+          "MY-12",
+          "MY-13",
+          "MY-14"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-01",
+        "name": "Federal Territory Day",
+        "localName": "Hari Wilayah Persekutuan",
+        "countryCode": "MY",
+        "counties": [
+          "MY-14"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-01",
+        "name": "Thaipusam",
+        "localName": "Hari Thaipusam",
+        "countryCode": "MY",
+        "counties": [
+          "MY-01",
+          "MY-07",
+          "MY-10",
+          "MY-14"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-17",
+        "name": "Chinese New Year",
+        "localName": "Tahun Baharu Cina",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-18",
+        "name": "Chinese New Year (Second Day)",
+        "localName": "Tahun Baharu Cina (Hari Kedua)",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-19",
+        "name": "Beginning of Ramadan",
+        "localName": "Awal Ramadan",
+        "countryCode": "MY",
+        "counties": [
+          "MY-01"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-03-07",
+        "name": "Nuzul Al-Quran",
+        "localName": "Hari Nuzul Al-Quran",
+        "countryCode": "MY",
+        "counties": [
+          "MY-07",
+          "MY-10",
+          "MY-14"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-03-21",
+        "name": "Hari Raya Aidilfitri",
+        "localName": "Hari Raya Puasa",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-03-22",
+        "name": "Hari Raya Aidilfitri (Second Day)",
+        "localName": "Hari Raya Puasa (Hari Kedua)",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-03-23",
+        "name": "Birthday of the Sultan of Johor",
+        "localName": "Hari Keputeraan Sultan Johor",
+        "countryCode": "MY",
+        "counties": [
+          "MY-01"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-03-30",
+        "name": "Birthday of the Governor of Sabah",
+        "localName": "Hari Jadi Yang di-Pertua Negeri Sabah",
+        "countryCode": "MY",
+        "counties": [
+          "MY-12"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-03",
+        "name": "Good Friday",
+        "localName": "Good Friday",
+        "countryCode": "MY",
+        "counties": [
+          "MY-12",
+          "MY-13"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-01",
+        "name": "Labour Day",
+        "localName": "Hari Pekerja",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-27",
+        "name": "Hari Raya Haji",
+        "localName": "Hari Raya Qurban",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-30",
+        "name": "Harvest Festival",
+        "localName": "Pesta Kaamatan",
+        "countryCode": "MY",
+        "counties": [
+          "MY-12"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-31",
+        "name": "Harvest Festival (Second Day)",
+        "localName": "Pesta Kaamatan",
+        "countryCode": "MY",
+        "counties": [
+          "MY-12"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-31",
+        "name": "Wesak Day",
+        "localName": "Hari Wesak",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-01",
+        "name": "Gawai Dayak",
+        "localName": "Perayaan Hari Gawai Dayak",
+        "countryCode": "MY",
+        "counties": [
+          "MY-13"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-01",
+        "name": "Official Birthday of the Yang di-Pertuan Agong",
+        "localName": "Hari Keputeraan Rasmi Seri Paduka Baginda Yang di-Pertuan Agong",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-02",
+        "name": "Gawai Dayak (Second Day)",
+        "localName": "Perayaan Hari Gawai Dayak",
+        "countryCode": "MY",
+        "counties": [
+          "MY-13"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-17",
+        "name": "Awal Muharram",
+        "localName": "Awal Muharam (Maal Hijrah)",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-07-07",
+        "name": "George Town World Heritage City Day",
+        "localName": "Hari Ulang Tahun Perisytiharan Tapak Warisan Dunia",
+        "countryCode": "MY",
+        "counties": [
+          "MY-07"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-07-11",
+        "name": "Birthday of the Governor of Penang",
+        "localName": "Hari Jadi Yang di-Pertua Negeri Pulau Pinang",
+        "countryCode": "MY",
+        "counties": [
+          "MY-07"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-07-21",
+        "name": "Hol Day of the Late Sultan Iskandar",
+        "localName": "Hari Hol Almarhum Sultan Iskandar",
+        "countryCode": "MY",
+        "counties": [
+          "MY-01"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-07-22",
+        "name": "Sarawak Independence Day",
+        "localName": "Hari Kemerdekaan Sarawak",
+        "countryCode": "MY",
+        "counties": [
+          "MY-13"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-08-25",
+        "name": "Prophet Muhammad's Birthday",
+        "localName": "Hari Keputeraan Nabi Muhammad S.A.W. (Maulidur Rasul)",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-08-31",
+        "name": "National Day",
+        "localName": "Hari Kebangsaan",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-09-16",
+        "name": "Malaysia Day",
+        "localName": "Hari Malaysia",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-10-10",
+        "name": "Birthday of the Governor of Sarawak",
+        "localName": "Hari Jadi Yang di-Pertua Negeri Sarawak",
+        "countryCode": "MY",
+        "counties": [
+          "MY-13"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-11-08",
+        "name": "Deepavali",
+        "localName": "Hari Deepavali",
+        "countryCode": "MY",
+        "counties": [
+          "MY-01",
+          "MY-07",
+          "MY-10",
+          "MY-12",
+          "MY-14"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "name": "Birthday of the Sultan of Selangor",
+        "localName": "Hari Keputeraan Sultan Selangor",
+        "countryCode": "MY",
+        "counties": [
+          "MY-10"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-24",
+        "name": "Christmas Eve",
+        "localName": "Christmas Eve",
+        "countryCode": "MY",
+        "counties": [
+          "MY-12"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "name": "Christmas Day",
+        "localName": "Hari Krismas",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-MY"
+  },
+  {
+    "country": "MY",
+    "year": 2027,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2027-01-01",
+        "name": "New Year's Day",
+        "localName": "Tahun Baharu",
+        "countryCode": "MY",
+        "counties": [
+          "MY-07",
+          "MY-10",
+          "MY-12",
+          "MY-13",
+          "MY-14"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-01-22",
+        "name": "Thaipusam",
+        "localName": "Hari Thaipusam",
+        "countryCode": "MY",
+        "counties": [
+          "MY-01",
+          "MY-07",
+          "MY-10",
+          "MY-14"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-01",
+        "name": "Federal Territory Day",
+        "localName": "Hari Wilayah Persekutuan",
+        "countryCode": "MY",
+        "counties": [
+          "MY-14"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-06",
+        "name": "Chinese New Year",
+        "localName": "Tahun Baharu Cina",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-07",
+        "name": "Chinese New Year (Second Day)",
+        "localName": "Tahun Baharu Cina (Hari Kedua)",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-08",
+        "name": "Beginning of Ramadan",
+        "localName": "Awal Ramadan",
+        "countryCode": "MY",
+        "counties": [
+          "MY-01"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-24",
+        "name": "Nuzul Al-Quran",
+        "localName": "Hari Nuzul Al-Quran",
+        "countryCode": "MY",
+        "counties": [
+          "MY-07",
+          "MY-10",
+          "MY-14"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-10",
+        "name": "Hari Raya Aidilfitri",
+        "localName": "Hari Raya Puasa",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-11",
+        "name": "Hari Raya Aidilfitri (Second Day)",
+        "localName": "Hari Raya Puasa (Hari Kedua)",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-23",
+        "name": "Birthday of the Sultan of Johor",
+        "localName": "Hari Keputeraan Sultan Johor",
+        "countryCode": "MY",
+        "counties": [
+          "MY-01"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-26",
+        "name": "Good Friday",
+        "localName": "Good Friday",
+        "countryCode": "MY",
+        "counties": [
+          "MY-12",
+          "MY-13"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-30",
+        "name": "Birthday of the Governor of Sabah",
+        "localName": "Hari Jadi Yang di-Pertua Negeri Sabah",
+        "countryCode": "MY",
+        "counties": [
+          "MY-12"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-01",
+        "name": "Labour Day",
+        "localName": "Hari Pekerja",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-17",
+        "name": "Hari Raya Haji",
+        "localName": "Hari Raya Qurban",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-20",
+        "name": "Wesak Day",
+        "localName": "Hari Wesak",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-30",
+        "name": "Harvest Festival",
+        "localName": "Pesta Kaamatan",
+        "countryCode": "MY",
+        "counties": [
+          "MY-12"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-31",
+        "name": "Harvest Festival (Second Day)",
+        "localName": "Pesta Kaamatan",
+        "countryCode": "MY",
+        "counties": [
+          "MY-12"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-06-01",
+        "name": "Gawai Dayak",
+        "localName": "Perayaan Hari Gawai Dayak",
+        "countryCode": "MY",
+        "counties": [
+          "MY-13"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-06-02",
+        "name": "Gawai Dayak (Second Day)",
+        "localName": "Perayaan Hari Gawai Dayak",
+        "countryCode": "MY",
+        "counties": [
+          "MY-13"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-06-06",
+        "name": "Awal Muharram",
+        "localName": "Awal Muharam (Maal Hijrah)",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-06-07",
+        "name": "Official Birthday of the Yang di-Pertuan Agong",
+        "localName": "Hari Keputeraan Rasmi Seri Paduka Baginda Yang di-Pertuan Agong",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-07-07",
+        "name": "George Town World Heritage City Day",
+        "localName": "Hari Ulang Tahun Perisytiharan Tapak Warisan Dunia",
+        "countryCode": "MY",
+        "counties": [
+          "MY-07"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-07-10",
+        "name": "Birthday of the Governor of Penang",
+        "localName": "Hari Jadi Yang di-Pertua Negeri Pulau Pinang",
+        "countryCode": "MY",
+        "counties": [
+          "MY-07"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-07-11",
+        "name": "Hol Day of the Late Sultan Iskandar",
+        "localName": "Hari Hol Almarhum Sultan Iskandar",
+        "countryCode": "MY",
+        "counties": [
+          "MY-01"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-07-22",
+        "name": "Sarawak Independence Day",
+        "localName": "Hari Kemerdekaan Sarawak",
+        "countryCode": "MY",
+        "counties": [
+          "MY-13"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-08-15",
+        "name": "Prophet Muhammad's Birthday",
+        "localName": "Hari Keputeraan Nabi Muhammad S.A.W. (Maulidur Rasul)",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-08-31",
+        "name": "National Day",
+        "localName": "Hari Kebangsaan",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-09-16",
+        "name": "Malaysia Day",
+        "localName": "Hari Malaysia",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-10-09",
+        "name": "Birthday of the Governor of Sarawak",
+        "localName": "Hari Jadi Yang di-Pertua Negeri Sarawak",
+        "countryCode": "MY",
+        "counties": [
+          "MY-13"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-10-28",
+        "name": "Deepavali",
+        "localName": "Hari Deepavali",
+        "countryCode": "MY",
+        "counties": [
+          "MY-01",
+          "MY-07",
+          "MY-10",
+          "MY-12",
+          "MY-14"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-11",
+        "name": "Birthday of the Sultan of Selangor",
+        "localName": "Hari Keputeraan Sultan Selangor",
+        "countryCode": "MY",
+        "counties": [
+          "MY-10"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-24",
+        "name": "Christmas Eve",
+        "localName": "Christmas Eve",
+        "countryCode": "MY",
+        "counties": [
+          "MY-12"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-25",
+        "name": "Christmas Day",
+        "localName": "Hari Krismas",
+        "countryCode": "MY",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-MY"
+  },
+  {
+    "country": "NL",
+    "year": 2026,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2026-01-01",
+        "name": "New Year's Day",
+        "localName": "Nieuwjaarsdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-05",
+        "name": "Easter Sunday",
+        "localName": "Eerste Paasdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-06",
+        "name": "Easter Monday",
+        "localName": "Tweede Paasdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-27",
+        "name": "King's Day",
+        "localName": "Koningsdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-14",
+        "name": "Ascension Day",
+        "localName": "Hemelvaartsdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-24",
+        "name": "Whit Sunday",
+        "localName": "Eerste Pinksterdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-25",
+        "name": "Whit Monday",
+        "localName": "Tweede Pinksterdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "name": "Christmas Day",
+        "localName": "Eerste Kerstdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-26",
+        "name": "Second Day of Christmas",
+        "localName": "Tweede Kerstdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-NL"
+  },
+  {
+    "country": "NL",
+    "year": 2027,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2027-01-01",
+        "name": "New Year's Day",
+        "localName": "Nieuwjaarsdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-28",
+        "name": "Easter Sunday",
+        "localName": "Eerste Paasdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-29",
+        "name": "Easter Monday",
+        "localName": "Tweede Paasdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-04-27",
+        "name": "King's Day",
+        "localName": "Koningsdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-06",
+        "name": "Ascension Day",
+        "localName": "Hemelvaartsdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-16",
+        "name": "Whit Sunday",
+        "localName": "Eerste Pinksterdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-17",
+        "name": "Whit Monday",
+        "localName": "Tweede Pinksterdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-25",
+        "name": "Christmas Day",
+        "localName": "Eerste Kerstdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-26",
+        "name": "Second Day of Christmas",
+        "localName": "Tweede Kerstdag",
+        "countryCode": "NL",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-NL"
+  },
+  {
     "country": "NZ",
     "year": 2026,
     "fetchedAt": 818144666.779232,
@@ -3834,6 +6207,400 @@
     "sourceUpdatedAt": null
   },
   {
+    "country": "PH",
+    "year": 2026,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2026-01-01",
+        "name": "New Year's Day",
+        "localName": "Araw ng Bagong Taon",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-17",
+        "name": "Chinese New Year",
+        "localName": "Bagong Taon ng mga Tsino",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-03-20",
+        "name": "Eid'l Fitr",
+        "localName": "Eidul Fitr",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-02",
+        "name": "Maundy Thursday",
+        "localName": "Huwebes Santo",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-03",
+        "name": "Good Friday",
+        "localName": "Biyernes Santo",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-04",
+        "name": "Black Saturday",
+        "localName": "Sabado de Gloria",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-09",
+        "name": "Day of Valor",
+        "localName": "Araw ng Kagitingan",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-01",
+        "name": "Labor Day",
+        "localName": "Araw ng Paggawa",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-27",
+        "name": "Eid'l Adha",
+        "localName": "Eidul Adha",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-12",
+        "name": "Independence Day",
+        "localName": "Araw ng Kalayaan",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-08-21",
+        "name": "Ninoy Aquino Day",
+        "localName": "Araw ng Kabayanihan ni Ninoy Aquino",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-08-31",
+        "name": "National Heroes Day",
+        "localName": "Araw ng mga Bayani",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-11-01",
+        "name": "All Saints' Day",
+        "localName": "Araw ng mga Santo",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-11-02",
+        "name": "All Souls' Day",
+        "localName": "Araw ng mga Kaluluwa",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-11-16",
+        "name": "Special Non-Working Day (49th ASEAN Summit)",
+        "localName": "Espesyal na Araw na Walang Pasok",
+        "countryCode": "PH",
+        "counties": [
+          "PH-00"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-11-17",
+        "name": "Special Non-Working Day (49th ASEAN Summit)",
+        "localName": "Espesyal na Araw na Walang Pasok",
+        "countryCode": "PH",
+        "counties": [
+          "PH-00"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-11-18",
+        "name": "Special Non-Working Day (49th ASEAN Summit)",
+        "localName": "Espesyal na Araw na Walang Pasok",
+        "countryCode": "PH",
+        "counties": [
+          "PH-00"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-11-30",
+        "name": "Bonifacio Day",
+        "localName": "Araw ni Bonifacio",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "name": "Feast of the Immaculate Conception of Mary",
+        "localName": "Kapistahan ng Immaculada Concepcion",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-24",
+        "name": "Christmas Eve",
+        "localName": "Bisperas ng Pasko",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "name": "Christmas Day",
+        "localName": "Araw ng Pasko",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-30",
+        "name": "Rizal Day",
+        "localName": "Araw ni Rizal",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-31",
+        "name": "Last Day of the Year",
+        "localName": "Huling Araw ng Taon",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-PH"
+  },
+  {
+    "country": "PH",
+    "year": 2027,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2027-01-01",
+        "name": "New Year's Day",
+        "localName": "Araw ng Bagong Taon",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-06",
+        "name": "Chinese New Year",
+        "localName": "Bagong Taon ng mga Tsino",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-25",
+        "name": "Maundy Thursday",
+        "localName": "Huwebes Santo",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-26",
+        "name": "Good Friday",
+        "localName": "Biyernes Santo",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-03-27",
+        "name": "Black Saturday",
+        "localName": "Sabado de Gloria",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-04-09",
+        "name": "Day of Valor",
+        "localName": "Araw ng Kagitingan",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-01",
+        "name": "Labor Day",
+        "localName": "Araw ng Paggawa",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-06-12",
+        "name": "Independence Day",
+        "localName": "Araw ng Kalayaan",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-08-21",
+        "name": "Ninoy Aquino Day",
+        "localName": "Araw ng Kabayanihan ni Ninoy Aquino",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-08-30",
+        "name": "National Heroes Day",
+        "localName": "Araw ng mga Bayani",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-11-01",
+        "name": "All Saints' Day",
+        "localName": "Araw ng mga Santo",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-11-02",
+        "name": "All Souls' Day",
+        "localName": "Araw ng mga Kaluluwa",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-11-30",
+        "name": "Bonifacio Day",
+        "localName": "Araw ni Bonifacio",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-08",
+        "name": "Feast of the Immaculate Conception of Mary",
+        "localName": "Kapistahan ng Immaculada Concepcion",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-24",
+        "name": "Christmas Eve",
+        "localName": "Bisperas ng Pasko",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-25",
+        "name": "Christmas Day",
+        "localName": "Araw ng Pasko",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-30",
+        "name": "Rizal Day",
+        "localName": "Araw ni Rizal",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-31",
+        "name": "Last Day of the Year",
+        "localName": "Huling Araw ng Taon",
+        "countryCode": "PH",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-PH"
+  },
+  {
     "country": "SG",
     "year": 2026,
     "fetchedAt": 818144666.779232,
@@ -4112,6 +6879,439 @@
     "sourceUpdatedAt": null
   },
   {
+    "country": "TH",
+    "year": 2026,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2026-01-01",
+        "name": "New Year's Day",
+        "localName": "วันขึ้นปีใหม่",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-01-02",
+        "name": "Special Additional Holiday",
+        "localName": "วันหยุดทำการเพิ่มเป็นกรณีพิเศษ",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-03-03",
+        "name": "Makha Bucha Day",
+        "localName": "วันมาฆบูชา",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-06",
+        "name": "Chakri Memorial Day",
+        "localName": "วันพระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช และวันที่ระลึกมหาจักรีบรมราชวงศ์",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-13",
+        "name": "Songkran Festival",
+        "localName": "วันสงกรานต์",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-14",
+        "name": "Songkran Festival",
+        "localName": "วันสงกรานต์",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-15",
+        "name": "Songkran Festival",
+        "localName": "วันสงกรานต์",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-01",
+        "name": "National Labour Day",
+        "localName": "วันแรงงานแห่งชาติ",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-04",
+        "name": "Coronation Day",
+        "localName": "วันฉัตรมงคล",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-31",
+        "name": "Visakha Bucha Day",
+        "localName": "วันวิสาขบูชา",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-01",
+        "name": "Substitution for Visakha Bucha Day",
+        "localName": "ชดเชยวันวิสาขบูชา",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-06-03",
+        "name": "Queen Suthida's Birthday",
+        "localName": "วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสุทิดา พัชรสุธาพิมลลักษณ พระบรมราชินี",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-07-28",
+        "name": "King Vajiralongkorn's Birthday",
+        "localName": "วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-07-29",
+        "name": "Asarnha Bucha Day",
+        "localName": "วันอาสาฬหบูชา",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-08-12",
+        "name": "Queen Mother Sirikit's Birthday and Mother's Day",
+        "localName": "วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง และวันแม่แห่งชาติ",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-10-13",
+        "name": "King Bhumibol Memorial Day",
+        "localName": "วันนวมินทรมหาราช",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-10-16",
+        "name": "Special Holiday in Bangkok (IMF-World Bank Annual Meetings)",
+        "localName": "วันหยุดทำการเพิ่มเป็นกรณีพิเศษในพื้นที่กรุงเทพมหานคร",
+        "countryCode": "TH",
+        "counties": [
+          "TH-10"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-10-23",
+        "name": "Chulalongkorn Day",
+        "localName": "วันปิยมหาราช",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-05",
+        "name": "King Bhumibol's Birthday, National Day and Father's Day",
+        "localName": "วันคล้ายวันพระบรมราชสมภพพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร วันชาติ และวันพ่อแห่งชาติ",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-07",
+        "name": "Substitution for King Bhumibol's Birthday",
+        "localName": "ชดเชยวันคล้ายวันพระบรมราชสมภพพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "name": "Constitution Day",
+        "localName": "วันรัฐธรรมนูญ",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-16",
+        "name": "Special Holiday for the Royal Cremation of Queen Sirikit",
+        "localName": "วันหยุดราชการกรณีพิเศษ เนื่องในพระราชพิธีถวายพระเพลิงพระบรมศพสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-12-31",
+        "name": "New Year's Eve",
+        "localName": "วันสิ้นปี",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-TH"
+  },
+  {
+    "country": "TH",
+    "year": 2027,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2027-01-01",
+        "name": "New Year's Day",
+        "localName": "วันขึ้นปีใหม่",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-21",
+        "name": "Makha Bucha Day",
+        "localName": "วันมาฆบูชา",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-22",
+        "name": "Substitution for Makha Bucha Day",
+        "localName": "ชดเชยวันมาฆบูชา",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-04-06",
+        "name": "Chakri Memorial Day",
+        "localName": "วันพระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช และวันที่ระลึกมหาจักรีบรมราชวงศ์",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-04-13",
+        "name": "Songkran Festival",
+        "localName": "วันสงกรานต์",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-04-14",
+        "name": "Songkran Festival",
+        "localName": "วันสงกรานต์",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-04-15",
+        "name": "Songkran Festival",
+        "localName": "วันสงกรานต์",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-01",
+        "name": "National Labour Day",
+        "localName": "วันแรงงานแห่งชาติ",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-03",
+        "name": "Substitution for National Labour Day",
+        "localName": "ชดเชยวันแรงงานแห่งชาติ",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-04",
+        "name": "Coronation Day",
+        "localName": "วันฉัตรมงคล",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-20",
+        "name": "Visakha Bucha Day",
+        "localName": "วันวิสาขบูชา",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-06-03",
+        "name": "Queen Suthida's Birthday",
+        "localName": "วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสุทิดา พัชรสุธาพิมลลักษณ พระบรมราชินี",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-07-18",
+        "name": "Asarnha Bucha Day",
+        "localName": "วันอาสาฬหบูชา",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-07-19",
+        "name": "Substitution for Asarnha Bucha Day",
+        "localName": "ชดเชยวันอาสาฬหบูชา",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-07-28",
+        "name": "King Vajiralongkorn's Birthday",
+        "localName": "วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-08-12",
+        "name": "Queen Mother Sirikit's Birthday and Mother's Day",
+        "localName": "วันคล้ายวันพระราชสมภพสมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง และวันแม่แห่งชาติ",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-10-13",
+        "name": "King Bhumibol Memorial Day",
+        "localName": "วันนวมินทรมหาราช",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-10-23",
+        "name": "Chulalongkorn Day",
+        "localName": "วันปิยมหาราช",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-10-25",
+        "name": "Substitution for Chulalongkorn Day",
+        "localName": "ชดเชยวันปิยมหาราช",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-05",
+        "name": "King Bhumibol's Birthday, National Day and Father's Day",
+        "localName": "วันคล้ายวันพระบรมราชสมภพพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร วันชาติ และวันพ่อแห่งชาติ",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-06",
+        "name": "Substitution for King Bhumibol's Birthday",
+        "localName": "ชดเชยวันคล้ายวันพระบรมราชสมภพพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-10",
+        "name": "Constitution Day",
+        "localName": "วันรัฐธรรมนูญ",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-12-31",
+        "name": "New Year's Eve",
+        "localName": "วันสิ้นปี",
+        "countryCode": "TH",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-TH"
+  },
+  {
     "country": "US",
     "year": 2026,
     "fetchedAt": 818144666.779232,
@@ -4125,6 +7325,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4141,6 +7343,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4156,6 +7360,8 @@
         "counties": [
           "US-CA",
           "US-DC",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4188,6 +7394,18 @@
         ]
       },
       {
+        "date": "2026-04-20",
+        "name": "Patriots' Day",
+        "localName": "Patriots' Day",
+        "countryCode": "US",
+        "counties": [
+          "US-MA"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
         "date": "2026-05-25",
         "name": "Memorial Day",
         "localName": "Memorial Day",
@@ -4196,6 +7414,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4210,6 +7430,8 @@
         "countryCode": "US",
         "counties": [
           "US-DC",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4240,6 +7462,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4256,8 +7480,23 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-10-12",
+        "name": "Columbus Day",
+        "localName": "Columbus Day",
+        "countryCode": "US",
+        "counties": [
+          "US-MA",
+          "US-NY"
         ],
         "types": [
           "Public"
@@ -4284,6 +7523,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4300,6 +7541,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4354,6 +7597,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4374,7 +7619,7 @@
         ]
       }
     ],
-    "sourceID": "dayperk-official-holidays-2026-12-05-US",
+    "sourceID": "dayperk-official-holidays-2026-12-16-US",
     "sourceUpdatedAt": null
   },
   {
@@ -4391,6 +7636,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4407,6 +7654,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4422,6 +7671,8 @@
         "counties": [
           "US-CA",
           "US-DC",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4454,6 +7705,18 @@
         ]
       },
       {
+        "date": "2027-04-19",
+        "name": "Patriots' Day",
+        "localName": "Patriots' Day",
+        "countryCode": "US",
+        "counties": [
+          "US-MA"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
         "date": "2027-05-31",
         "name": "Memorial Day",
         "localName": "Memorial Day",
@@ -4462,6 +7725,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4489,6 +7754,8 @@
         "countryCode": "US",
         "counties": [
           "US-DC",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4505,6 +7772,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4521,6 +7790,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-WA"
         ],
         "types": [
@@ -4536,8 +7807,23 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
+        ],
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-10-11",
+        "name": "Columbus Day",
+        "localName": "Columbus Day",
+        "countryCode": "US",
+        "counties": [
+          "US-MA",
+          "US-NY"
         ],
         "types": [
           "Public"
@@ -4564,6 +7850,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4580,6 +7868,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4648,6 +7938,8 @@
           "US-CA",
           "US-DC",
           "US-FL",
+          "US-MA",
+          "US-NY",
           "US-TX",
           "US-WA"
         ],
@@ -4682,7 +7974,275 @@
         ]
       }
     ],
-    "sourceID": "dayperk-official-holidays-2026-12-05-US",
+    "sourceID": "dayperk-official-holidays-2026-12-16-US",
     "sourceUpdatedAt": null
+  },
+  {
+    "country": "VN",
+    "year": 2026,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2026-01-01",
+        "name": "New Year's Day",
+        "localName": "Tết Dương lịch",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-16",
+        "name": "Lunar New Year (29th of the 12th lunar month)",
+        "localName": "Tết Nguyên Đán",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-17",
+        "name": "Lunar New Year's Day",
+        "localName": "Tết Nguyên Đán",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-18",
+        "name": "Lunar New Year (2nd day)",
+        "localName": "Tết Nguyên Đán",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-19",
+        "name": "Lunar New Year (3rd day)",
+        "localName": "Tết Nguyên Đán",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-02-20",
+        "name": "Lunar New Year (4th day)",
+        "localName": "Tết Nguyên Đán",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-26",
+        "name": "Hung Kings Commemoration Day",
+        "localName": "Giỗ Tổ Hùng Vương",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-27",
+        "name": "Hung Kings Commemoration Day (compensatory day)",
+        "localName": "Nghỉ bù Giỗ Tổ Hùng Vương",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-04-30",
+        "name": "Reunification Day",
+        "localName": "Ngày Chiến thắng",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-05-01",
+        "name": "International Labour Day",
+        "localName": "Ngày Quốc tế lao động",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-09-01",
+        "name": "National Day (adjacent day)",
+        "localName": "Quốc khánh",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-09-02",
+        "name": "National Day",
+        "localName": "Quốc khánh",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2026-11-24",
+        "name": "Vietnamese Culture Day",
+        "localName": "Ngày Văn hóa Việt Nam",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-VN"
+  },
+  {
+    "country": "VN",
+    "year": 2027,
+    "fetchedAt": 818144666.779232,
+    "holidays": [
+      {
+        "date": "2027-01-01",
+        "name": "New Year's Day",
+        "localName": "Tết Dương lịch",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-04",
+        "name": "Lunar New Year (28th of the 12th lunar month)",
+        "localName": "Tết Nguyên Đán",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-05",
+        "name": "Lunar New Year (29th of the 12th lunar month)",
+        "localName": "Tết Nguyên Đán",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-06",
+        "name": "Lunar New Year's Day",
+        "localName": "Tết Nguyên Đán",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-07",
+        "name": "Lunar New Year (2nd day)",
+        "localName": "Tết Nguyên Đán",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-08",
+        "name": "Lunar New Year (3rd day)",
+        "localName": "Tết Nguyên Đán",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-09",
+        "name": "Lunar New Year (compensatory day)",
+        "localName": "Nghỉ bù Tết Nguyên Đán",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-02-10",
+        "name": "Lunar New Year (compensatory day)",
+        "localName": "Nghỉ bù Tết Nguyên Đán",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-04-16",
+        "name": "Hung Kings Commemoration Day",
+        "localName": "Giỗ Tổ Hùng Vương",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-04-30",
+        "name": "Reunification Day",
+        "localName": "Ngày Chiến thắng",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-01",
+        "name": "International Labour Day",
+        "localName": "Ngày Quốc tế lao động",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-05-03",
+        "name": "International Labour Day (compensatory day)",
+        "localName": "Nghỉ bù Ngày Quốc tế lao động",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-09-02",
+        "name": "National Day",
+        "localName": "Quốc khánh",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-09-03",
+        "name": "National Day (adjacent day)",
+        "localName": "Quốc khánh",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2027-11-24",
+        "name": "Vietnamese Culture Day",
+        "localName": "Ngày Văn hóa Việt Nam",
+        "countryCode": "VN",
+        "types": [
+          "Public"
+        ]
+      }
+    ],
+    "sourceID": "dayperk-official-holidays-2026-12-16-VN"
   }
 ]

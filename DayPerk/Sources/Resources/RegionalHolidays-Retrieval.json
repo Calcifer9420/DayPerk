@@ -1,6 +1,6 @@
 {
   "sourceRevision": "dayperk-official-holidays-2026-12-05",
-  "compiledAt": "2026-12-05T06:24:26.779232+00:00",
+  "compiledAt": "2026-12-20T09:35:09.981656+00:00",
   "supportedYears": [
     2026,
     2027
@@ -61,7 +61,7 @@
       "bytes": 387
     }
   ],
-  "snapshotSHA256": "7a5e6b2d42e8bb4806aecfd4340600b57e2b4166b3a01e0d668d169194d73ae3",
+  "snapshotSHA256": "cbfa2384ff8e0159e76be4839a748cd2b0d43eb5a9f10826590c1b69e342a9d1",
   "method": "Independent statutory-date compilation and normalization of the identified official open-data responses. No third-party calendar library or hosted holiday aggregator is used.",
   "scope": "Reference calendars for supported city presets; statutory employment entitlements depend on the applicable jurisdiction, employment agreement and working pattern. Partial-day holidays are not modeled as full-day public holidays."
 }

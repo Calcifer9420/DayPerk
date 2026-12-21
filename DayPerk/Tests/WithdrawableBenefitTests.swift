@@ -93,7 +93,7 @@ struct WithdrawableBenefitTests {
     }
     @Test func benefitIsIndependentPerRegionAndCurrency() throws {
         let suite = "DayPerk-benefit-test-" + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: suite))
+        let defaults = try #require(TemporaryTestDefaults(domain: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let settings = RegionalPayrollSettings(defaults: defaults)
         let singapore = try #require(PayrollCatalog.bundled.policies(for: .singapore).first)

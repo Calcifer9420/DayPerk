@@ -145,7 +145,7 @@ struct OvertimePayRuleTests {
         }
     }
 
-    @Test func malformedRuleArchivesCannotModifyExistingData() throws {
+    @Test func malformedRuleArchivesNeverLoadAndAreKeptAside() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("dayperk-overtime-rule-invalid-" + UUID().uuidString)
         let source = UserDataStore(directory: directory.appendingPathComponent("source"))
         let destination = UserDataStore(directory: directory.appendingPathComponent("destination"))
@@ -159,12 +159,15 @@ struct OvertimePayRuleTests {
             try JSONEncoder().encode(["INVALID:CNY": OvertimePayRule()])
         ]
         for bytes in malformed {
+            destination.set(expected, forKey: OvertimePayRule.storageKey)
+            StorageHealth.discardPreservedCopies(in: destination)
             source.set(bytes, forKey: OvertimePayRule.storageKey)
             let archive = try AppDataBackup.create(defaults: source, backgroundURL: background)
-            #expect(throws: (any Error).self) {
-                try AppDataBackup.restore(archive, defaults: destination, domain: "app.dayperk.tests.overtime-rules", backgroundURL: background)
-            }
-            #expect(destination.data(forKey: OvertimePayRule.storageKey) == expected)
+            let report = try AppDataBackup.restore(archive, defaults: destination, domain: "app.dayperk.tests.overtime-rules", backgroundURL: background)
+            #expect(report.setAside + report.skipped.count == 1)
+            let loaded = destination.storedMap(OvertimePayRule.self, forKey: OvertimePayRule.storageKey) ?? [:]
+            #expect(loaded.isEmpty || destination.data(forKey: OvertimePayRule.storageKey) == expected)
+            #expect(!StorageHealth.issues(in: destination).isEmpty)
         }
     }
 }

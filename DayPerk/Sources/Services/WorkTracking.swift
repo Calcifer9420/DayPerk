@@ -688,11 +688,9 @@ final class WorkTrackingController: ObservableObject {
     init(defaults: any UserDataPreferences = UserDataStore.shared, calendar: Calendar = .current, observeSystem: Bool = true, restoringBackup: Bool = false, continueUpdate: Bool = false) {
         self.defaults = defaults
         self.calendar = calendar
-        state = defaults.decodedPreservingUnreadable(WorkTrackingState.self, forKey: "manualWorkTrackingV1") ?? WorkTrackingState()
-        let rules = defaults.data(forKey: "dayperkAutomationRules").flatMap { try? JSONDecoder().decode(WorkAutomationRules.self, from: $0) } ?? WorkAutomationRules()
-        let recordsStatuses = defaults.data(forKey: WorkStatusController.storageKey).flatMap {
-            try? JSONDecoder().decode(WorkStatusData.self, from: $0)
-        }?.enabled == true
+        state = defaults.stored(WorkTrackingState.self, forKey: "manualWorkTrackingV1") ?? WorkTrackingState()
+        let rules = defaults.stored(WorkAutomationRules.self, forKey: "dayperkAutomationRules") ?? WorkAutomationRules()
+        let recordsStatuses = defaults.stored(WorkStatusData.self, forKey: WorkStatusController.storageKey) { try $0.validate() }?.enabled == true
         if restoringBackup {
             importedCaffeine = state.caffeineEnabled
             state.caffeineEnabled = false
@@ -1083,7 +1081,7 @@ extension WorkTrackingState {
         caffeineEnabled = try values.decodeIfPresent(Bool.self, forKey: .caffeineEnabled) ?? caffeineEnabled
         isWorking = try values.decodeIfPresent(Bool.self, forKey: .isWorking) ?? isWorking
         lastTick = try values.decodeIfPresent(Date.self, forKey: .lastTick)
-        days = try values.decodeIfPresent([WorkDayTotal].self, forKey: .days) ?? days
+        days = try values.decodeLossyIfPresent([WorkDayTotal].self, forKey: .days) ?? days
         sessionStartedAt = try values.decodeIfPresent(Date.self, forKey: .sessionStartedAt)
         sessionBaseline = try values.decodeIfPresent([WorkDayTotal].self, forKey: .sessionBaseline)
         pendingPause = try values.decodeIfPresent(WorkPause.self, forKey: .pendingPause)

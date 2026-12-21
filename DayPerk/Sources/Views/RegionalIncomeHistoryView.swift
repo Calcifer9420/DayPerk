@@ -29,7 +29,7 @@ struct RegionalIncomeHistoryView: View {
     private var filtered: [RegionalIncomeRecord] { records.filter { $0.region == model.regional.region && $0.currency == model.activeCurrencyCode }.sorted { $0.month > $1.month } }
     var body: some View {
         Form {
-            Section {
+            BrewSection {
                 HStack(spacing: 12) {
                     BrewDatePicker(title: L10n.text("ui.reporting_month.04bf8d83"), selection: $date, calendar: model.workCalendar, monthsOnly: true)
                     Button(L10n.text("ui.save_record.0ad417a9"), systemImage: "checkmark") { save() }
@@ -45,7 +45,7 @@ struct RegionalIncomeHistoryView: View {
                     InfoHelp(text: L10n.text("ui.keep_actual_payslip_amounts_separat.0ce24cd9")).frame(width: 18, height: 18)
                 }
             }
-            Section {
+            BrewSection {
                 Grid(horizontalSpacing: 20, verticalSpacing: 12) {
                     GridRow { Text(L10n.text("ui.reporting_month.04bf8d83")); Text(L10n.text("ui.actual_gross_pay.5f0e8273")); Text(L10n.text("ui.actual_tax_paid.16474e07")); Text(L10n.text("ui.estimated_monthly_net.5949c66d")) }.font(.caption).foregroundStyle(.secondary)
                     ForEach(filtered) { row in
@@ -58,8 +58,8 @@ struct RegionalIncomeHistoryView: View {
                     }
                 }.frame(maxWidth: .infinity).monospacedDigit()
             } header: { Text(model.activeCurrencyCode + " · " + L10n.text(model.regional.region.name)) }
-        }.formStyle(.grouped).actionFeedback($error, isError: true).onAppear {
-            records = UserDataStore.shared.data(forKey: key).flatMap { try? JSONDecoder().decode([RegionalIncomeRecord].self, from: $0) } ?? []
+        }.formStyle(.grouped).modifier(BrewFormSurface()).actionFeedback($error, isError: true).onAppear {
+            records = UserDataStore.shared.storedList(RegionalIncomeRecord.self, forKey: key) ?? []
         }
     }
     private func field(_ title: String, value: Binding<Double>) -> some View {
@@ -80,5 +80,16 @@ struct RegionalIncomeHistoryView: View {
             UserDataStore.shared.set(try JSONEncoder().encode(replacement), forKey: key)
             records = replacement; error = ""; ActionToastCenter.shared.show(L10n.text("action.saved"))
         } catch { self.error = error.localizedDescription }
+    }
+}
+
+extension RegionalIncomeRecord {
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(region: try values.decode(PayrollRegion.self, forKey: .region), currency: try values.decode(String.self, forKey: .currency),
+                  month: try values.decode(String.self, forKey: .month), gross: try values.decodeIfPresent(Double.self, forKey: .gross) ?? 0,
+                  tax: try values.decodeIfPresent(Double.self, forKey: .tax) ?? 0,
+                  employeeContributions: try values.decodeIfPresent(Double.self, forKey: .employeeContributions) ?? 0)
+        id = try values.decodeIfPresent(UUID.self, forKey: .id) ?? id
     }
 }

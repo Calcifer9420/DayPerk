@@ -100,9 +100,10 @@ struct UserDataStoreTests {
         #expect(UserDataStore(directory: folder).double(forKey: "dayperkBaseSalary") == 1)
     }
 
-    @Test func corruptStoreWithoutPreviousLaunchStartsEmptyAndKeepsTheDamagedCopy() throws {
+    @Test func corruptStoreWithoutAnyIntactCopyStartsEmptyAndKeepsTheDamagedCopy() throws {
         let folder = directory()
         UserDataStore(directory: folder).set("en", forKey: "appLanguage")
+        try FileManager.default.removeItem(at: folder.appendingPathComponent("Domains"))
         let original = Data("corrupt".utf8)
         try original.write(to: folder.appendingPathComponent("settings.plist"))
         let store = UserDataStore(directory: folder)

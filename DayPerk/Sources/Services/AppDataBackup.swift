@@ -13,21 +13,30 @@ struct AppDataArchive: Codable {
     var requiredCapabilities: [String] = []
 }
 
+struct AppDataImport {
+    var values: [String: Any] = [:]
+    var skipped: [String] = []
+    var setAside = 0
+    var backgroundPNG: Data?
+}
+
 enum AppDataBackup {
     static let keys: Set<String> = [
         "launchAtLoginEnabled", PayrollTemplateStore.storageKey,
         WorkStatusController.storageKey, GlobalShortcutController.storageKey, GlobalShortcutController.presetSeedKey, RewardGoalsController.storageKey,
         LeaveRequests.storageKey, OvertimePayRule.storageKey,
-        "userProfile_current", "workSchedule_current", "manualWorkTrackingV1", "appLanguage", "appCurrency", "amountDecimalPlaces", "menuBarDecimalPlaces", "brewTheme", "brewBackground",
-        "isPrivacyModeEnabled", "isMenuBarAmountHidden", "menuBarAmountContent", "menuBarAmountColors", "allDataLocked", "salaryDashboardProtected", "hideAmountWhenPaused", "hideAmountAfterClockOut", LeaveGainPolicy.key, "statisticsShowcaseEnabled", SalaryAccessController.durationKey,
+        "userProfile_current", "workSchedule_current", "manualWorkTrackingV1", "appLanguage", "appCurrency", "amountDecimalPlaces", "menuBarDecimalPlaces", "brewTheme", "brewBackground", "brewVisualStyle",
+        "isPrivacyModeEnabled", "isMenuBarAmountHidden", "menuBarAmountContent", "menuBarAmountColors", "allDataLocked", "salaryDashboardProtected", "hideAmountWhenPaused", "hideAmountAfterClockOut", "showcaseAfterClockOut", LeaveGainPolicy.key, SalaryAccessController.durationKey,
         "dayperkLeaveDays", "dayperkBaseSalary", "includeHousingFundInRate", "includeHousingFundInEstimate", "dayperkBreakMode", "dayperkBreakPeriods", "dayperkLinkCaffeine", "dayperkOvertimeDates", "dayperkDailyBreakMinutes", "dayperkDayStartMinute", "dayperkPaydayRule", "dayperkWorkRhythm", "dayperkAutomationRules", "dayperkOvertimeMultiplier", "dayperkWorkdayOverrides",
         "payrollFollowsCurrentMonth", "payrollPolicyV1", "payrollIncludeAnnualBonus", "payrollAnnualBonusBase", "payrollAnnualBonusMonths", "payrollAnnualBonusTaxMethod", "payrollDeductionEnabled", "payrollContributionBase", "payrollHousingFundBase", "payrollHousingFundRate", "payrollMonthlySpecialAdditionalDeduction", "payrollTaxMonth", "payrollTaxYear", "payrollEmploymentStartMonth", "payrollEmploymentStartYear", "payrollProrateAnnualBonus", "payrollAnnualBonusStartDate", "payrollIncomeRecords",
-        "dayperkPayrollRegion", "dayperkRegionalPayInput", "dayperkRegionalPolicy", "dayperkRegionalDateOverrides", "dayperkWithdrawableBenefits", "dayperkWithdrawableBenefitsV2", "dayperkWorkTimeZone", "dayperkRegionalHolidays", "dayperkInternationalIncomeRecords", "chinaHolidayCalendarV1"
+        "dayperkPayrollRegion", "dayperkRegionalPayInput", "dayperkRegionalPolicy", "dayperkRegionalDateOverrides", "dayperkWithdrawableBenefits", "dayperkWithdrawableBenefitsV2", "dayperkWorkTimeZone", "dayperkRegionalHolidays", "dayperkInternationalIncomeRecords", "chinaHolidayCalendarV1", backgroundImageKey
     ]
+    static let backgroundImageKey = "brewBackgroundImage"
     static var backgroundURL: URL { UserDataStore.directory.appendingPathComponent("Appearance/background.png") }
+    static func includes(_ key: String) -> Bool { key == StorageKeys.versions || keys.contains(StorageKeys.base(of: key)) }
     static func create(defaults: any UserDataPreferences = UserDataStore.shared, backgroundURL: URL = backgroundURL) throws -> AppDataArchive {
         if let store = defaults as? UserDataStore { try store.flush() }
-        let values = try normalizedGoalData(in: defaults.dictionaryRepresentation().filter { keys.contains($0.key) })
+        let values = normalizedGoalData(in: defaults.dictionaryRepresentation().filter { includes($0.key) })
         let preferences = try PropertyListSerialization.data(fromPropertyList: values, format: .binary, options: 0)
         let image = FileManager.default.fileExists(atPath: backgroundURL.path) ? try Data(contentsOf: backgroundURL) : nil
         return AppDataArchive(format: "DayPerk", version: 1, createdAt: Date(), preferences: preferences, backgroundPNG: image, checksum: checksum(preferences, image))
@@ -38,28 +47,72 @@ enum AppDataBackup {
         guard (try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? Int.max) <= 100 * 1024 * 1024 else { throw invalid() }
         let archive: AppDataArchive
         do { archive = try JSONDecoder().decode(AppDataArchive.self, from: Data(contentsOf: url)) } catch { throw invalid() }
-        _ = try validate(archive)
+        _ = try inspect(archive)
         return archive
     }
-    static func validate(_ archive: AppDataArchive) throws -> [String: Any] {
+    static func validate(_ archive: AppDataArchive) throws -> [String: Any] { try inspect(archive).values }
+
+    static func inspect(_ archive: AppDataArchive) throws -> AppDataImport {
         try DataSchemaVersion(archive.schemaVersion).requireReadable()
         guard archive.requiredCapabilities.isEmpty else { throw invalid() }
         guard archive.format == "DayPerk", archive.version == 1, archive.preferences.count < 50 * 1024 * 1024,
               (archive.backgroundPNG?.count ?? 0) <= 50 * 1024 * 1024,
               archive.checksum == checksum(archive.preferences, archive.backgroundPNG),
               let storedValues = try PropertyListSerialization.propertyList(from: archive.preferences, format: nil) as? [String: Any] else { throw invalid() }
-        let values = storedValues.filter { keys.contains($0.key) }
-        if let image = archive.backgroundPNG, NSImage(data: image) == nil { throw invalid() }
-        func decode<T: Decodable>(_ key: String, _ type: T.Type) throws -> T? {
-            guard let value = values[key] else { return nil }
+        let values = storedValues.filter { includes($0.key) }
+        var result = AppDataImport()
+        for (key, value) in values {
+            do {
+                result.setAside += try check(key, value, in: values)
+                result.values[key] = value
+            } catch {
+                result.skipped.append(key)
+                result.values[StorageKeys.preserved(key, value)] = value
+            }
+        }
+        for key in result.skipped {
+            let sidecar = key + StorageKeys.quarantineSuffix
+            if let value = result.values.removeValue(forKey: sidecar) { result.values[StorageKeys.preserved(sidecar, value)] = value }
+        }
+        if let image = archive.backgroundPNG {
+            if NSImage(data: image) != nil { result.backgroundPNG = image }
+            else {
+                result.skipped.append(backgroundImageKey)
+                result.values[StorageKeys.preserved(backgroundImageKey, image)] = image
+            }
+        }
+        result.values = normalizedGoalData(in: result.values)
+        result.skipped.sort()
+        return result
+    }
+
+    private static func check(_ key: String, _ value: Any, in values: [String: Any]) throws -> Int {
+        if let number = value as? NSNumber, !number.doubleValue.isFinite { throw invalid() }
+        if key == StorageKeys.versions {
+            guard value is [String: Int] else { throw invalid() }
+            return 0
+        }
+        if StorageKeys.base(of: key) != key {
+            if key.hasSuffix(StorageKeys.quarantineSuffix) {
+                guard let bytes = value as? Data else { throw invalid() }
+                _ = try JSONDecoder().decode([QuarantinedRecord].self, from: bytes)
+            }
+            return 0
+        }
+        let quarantine = StorageQuarantine(saved: [])
+        func decode<T: Decodable>(_ type: T.Type) throws -> T {
             guard let bytes = value as? Data else { throw invalid() }
-            do { return try JSONDecoder().decode(type, from: bytes) } catch { throw invalid() }
+            let decoder = JSONDecoder()
+            decoder.userInfo[.storageQuarantine] = quarantine
+            do { return try decoder.decode(type, from: bytes) } catch { throw invalid() }
         }
-        if let profile = try decode("userProfile_current", SalaryProfile.self) {
+        switch key {
+        case "userProfile_current":
+            let profile = try decode(SalaryProfile.self)
             guard profile.monthlySalary.isFinite, profile.monthlySalary >= 0, profile.monthlySalary < 1e12, (1 ... 366).contains(profile.workdaysPerMonth) else { throw invalid() }
-        }
-        _ = try decode("workSchedule_current", ReferenceSchedule.self)
-        if let state = try decode("manualWorkTrackingV1", WorkTrackingState.self) {
+        case "workSchedule_current": _ = try decode(ReferenceSchedule.self)
+        case "manualWorkTrackingV1":
+            let state = try decode(WorkTrackingState.self)
             guard Set(state.days.map(\.id)).count == state.days.count else { throw invalid() }
             if let key = state.activeWorkday, ChinaHolidayCalendar.date(key) == nil { throw invalid() }
             let snapshots = state.days + (state.sessionBaseline ?? []) + (state.pendingPause?.days ?? [])
@@ -74,70 +127,67 @@ enum AppDataBackup {
                 }
                 if let start = day.scheduledStart, let end = day.scheduledEnd, end <= start { throw invalid() }
             }
-        }
-        _ = try decode("payrollPolicyV1", PayrollPolicy.self)
-        if let library = try decode(PayrollTemplateStore.storageKey, PayrollTemplateLibrary.self) { try library.validate() }
-        _ = try decode("payrollIncomeRecords", [PayrollIncomeRecord].self)
-        if let value = values["payrollAnnualBonusTaxMethod"] {
+        case "payrollPolicyV1": _ = try decode(PayrollPolicy.self)
+        case PayrollTemplateStore.storageKey: try decode(PayrollTemplateLibrary.self).validate()
+        case "payrollIncomeRecords": _ = try decode(LossyArray<PayrollIncomeRecord>.self)
+        case "payrollAnnualBonusTaxMethod":
             guard let raw = value as? String, AnnualBonusTaxMethod(rawValue: raw) != nil else { throw invalid() }
-        }
-        _ = try decode("dayperkInternationalIncomeRecords", [RegionalIncomeRecord].self)
-        _ = try decode("dayperkRegionalPayInput", RegionalPayInput.self)
-        if let policy = try decode("dayperkRegionalPolicy", RegionalPayrollPolicy.self) { try policy.validate() }
-        if let benefits = try decode("dayperkWithdrawableBenefits", [String: WithdrawableBenefit].self) { for value in benefits.values { try value.validate() } }
-        if let lists = try decode("dayperkWithdrawableBenefitsV2", [String: [WithdrawableBenefit]].self) {
-            for (key, values) in lists {
-                guard let raw = key.split(separator: ":").first, let region = PayrollRegion(rawValue: String(raw)) else { throw CocoaError(.propertyListReadCorrupt) }
-                try WithdrawableBenefit.validate(values, region: region)
+        case "dayperkInternationalIncomeRecords": _ = try decode(LossyArray<RegionalIncomeRecord>.self)
+        case "dayperkRegionalPayInput": _ = try decode(RegionalPayInput.self)
+        case "dayperkRegionalPolicy": try decode(RegionalPayrollPolicy.self).validate()
+        case "dayperkWithdrawableBenefits": for benefit in try decode(LossyDictionary<WithdrawableBenefit>.self).values.values { try benefit.validate() }
+        case "dayperkWithdrawableBenefitsV2":
+            for (key, list) in try decode(LossyDictionary<[WithdrawableBenefit]>.self).values {
+                guard let raw = key.split(separator: ":").first, let region = PayrollRegion(rawValue: String(raw)) else { throw invalid() }
+                try WithdrawableBenefit.validate(list, region: region)
             }
-        }
-        _ = try decode("dayperkRegionalDateOverrides", [String: [String: Bool]].self)
-        if let rules = try decode(OvertimePayRule.storageKey, [String: OvertimePayRule].self) {
-            try OvertimePayRule.validateDictionary(rules)
-        }
-        _ = try decode("dayperkRegionalHolidays", [RegionalHolidaySnapshot].self)
-        _ = try decode("chinaHolidayCalendarV1", ChinaHolidayCache.self)
-        _ = try decode("dayperkWorkdayOverrides", [String: Bool].self)
-        if let rates = try decode("dayperkOvertimeDates", [String: Double].self), !rates.values.allSatisfy(OvertimeRateInput.isValid) { throw invalid() }
-        if let policy = try decode(LeaveGainPolicy.key, LeaveGainPolicy.self),
-           policy.history.keys.contains(where: { ChinaHolidayCalendar.date($0) == nil }) { throw invalid() }
-        if let days = try decode(LeaveLedger.storageKey, [String: LeaveDay].self) { try LeaveLedger.validate(days) }
-        if let requests = try decode(LeaveRequests.storageKey, [LeaveRequest].self) {
+        case "dayperkRegionalDateOverrides": _ = try decode(LossyDictionary<[String: Bool]>.self)
+        case OvertimePayRule.storageKey: try OvertimePayRule.validateDictionary(decode(LossyDictionary<OvertimePayRule>.self).values)
+        case "dayperkRegionalHolidays": _ = try decode(LossyArray<RegionalHolidaySnapshot>.self)
+        case "chinaHolidayCalendarV1": _ = try decode(ChinaHolidayCache.self)
+        case "dayperkWorkdayOverrides": _ = try decode(LossyDictionary<Bool>.self)
+        case "dayperkOvertimeDates":
+            guard try decode(LossyDictionary<Double>.self).values.values.allSatisfy(OvertimeRateInput.isValid) else { throw invalid() }
+        case LeaveGainPolicy.key:
+            guard !(try decode(LeaveGainPolicy.self)).history.keys.contains(where: { ChinaHolidayCalendar.date($0) == nil }) else { throw invalid() }
+        case LeaveLedger.storageKey: try LeaveLedger.validate(decode(LossyDictionary<LeaveDay>.self).values)
+        case LeaveRequests.storageKey:
             var calendar = Calendar(identifier: .gregorian)
             calendar.timeZone = (values["dayperkWorkTimeZone"] as? String).flatMap(TimeZone.init(identifier:)) ?? .current
-            try LeaveRequests.validate(requests, calendar: calendar)
-        }
-        if let rhythm = try decode("dayperkWorkRhythm", WorkRhythm.self) { try rhythm.validate() }
-        if let rules = try decode("dayperkAutomationRules", WorkAutomationRules.self) { try rules.validate() }
-        if let statuses = try decode(WorkStatusController.storageKey, WorkStatusData.self) { try statuses.validate() }
-        if let goals = try decode(RewardGoalsController.storageKey, RewardGoalsData.self) { try goals.validate() }
-        if let shortcuts = try decode(GlobalShortcutController.storageKey, [GlobalShortcutBinding].self) { try GlobalShortcutBinding.validate(shortcuts) }
-        if let value = values[SalaryAccessController.durationKey] {
+            try LeaveRequests.validate(decode(LossyArray<LeaveRequest>.self).values, calendar: calendar)
+        case "dayperkWorkRhythm": try decode(WorkRhythm.self).validate()
+        case "dayperkAutomationRules": try decode(WorkAutomationRules.self).validate()
+        case WorkStatusController.storageKey: try decode(WorkStatusData.self).validate()
+        case RewardGoalsController.storageKey: try decode(RewardGoalsData.self).validate()
+        case GlobalShortcutController.storageKey: try GlobalShortcutBinding.validate(decode(LossyArray<GlobalShortcutBinding>.self).values)
+        case SalaryAccessController.durationKey:
             guard let seconds = value as? Int, (0 ... SalaryAccessController.maximumDuration).contains(seconds) else { throw invalid() }
+        case "dayperkPaydayRule": _ = try decode(PaydayRule.self)
+        case "dayperkBreakPeriods": _ = try decode(LossyArray<WorkBreak>.self)
+        case "brewBackground": _ = try decode(BackgroundPreferences.self)
+        case "brewVisualStyle":
+            guard let name = value as? String, BrewVisualStyle(rawValue: name) != nil else { throw invalid() }
+        case "dayperkWorkTimeZone":
+            guard let zone = value as? String, TimeZone(identifier: zone) != nil else { throw invalid() }
+        default: break
         }
-        _ = try decode("dayperkPaydayRule", PaydayRule.self)
-        _ = try decode("dayperkBreakPeriods", [WorkBreak].self)
-        _ = try decode("brewBackground", BackgroundPreferences.self)
-        for (key, value) in values {
-            if let n = value as? NSNumber, !n.doubleValue.isFinite { throw invalid() }
-            if key == "dayperkWorkTimeZone", let zone = value as? String, TimeZone(identifier: zone) == nil { throw invalid() }
-        }
-        return try normalizedGoalData(in: values)
+        return quarantine.failedInPlace
     }
-    static func restore(_ archive: AppDataArchive, defaults: any UserDataPreferences = UserDataStore.shared, domain: String = Bundle.main.bundleIdentifier!, backgroundURL: URL = backgroundURL) throws {
-        let values = try validate(archive)
-        let previousImage = FileManager.default.fileExists(atPath: backgroundURL.path) ? try Data(contentsOf: backgroundURL) : nil
 
-        if let image = archive.backgroundPNG {
+    @discardableResult
+    static func restore(_ archive: AppDataArchive, defaults: any UserDataPreferences = UserDataStore.shared, domain: String = Bundle.main.bundleIdentifier!, backgroundURL: URL = backgroundURL) throws -> AppDataImport {
+        let imported = try inspect(archive)
+        let previousImage = FileManager.default.fileExists(atPath: backgroundURL.path) ? try Data(contentsOf: backgroundURL) : nil
+        if let image = imported.backgroundPNG {
             try FileManager.default.createDirectory(at: backgroundURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             try image.write(to: backgroundURL, options: .atomic)
-        } else if FileManager.default.fileExists(atPath: backgroundURL.path) {
+        } else if !imported.skipped.contains(backgroundImageKey), FileManager.default.fileExists(atPath: backgroundURL.path) {
             try FileManager.default.removeItem(at: backgroundURL)
         }
-        var domainValues = defaults.persistentDomain(forName: domain) ?? [:]
-        domainValues = domainValues.filter { !keys.contains($0.key) }
-        domainValues.merge(values, uniquingKeysWith: { _, imported in imported })
         let previousDomain = defaults.persistentDomain(forName: domain) ?? [:]
+        let kept = Set(imported.skipped)
+        var domainValues = previousDomain.filter { !includes($0.key) || kept.contains(StorageKeys.base(of: $0.key)) }
+        domainValues.merge(imported.values, uniquingKeysWith: { _, imported in imported })
         do {
             if let store = defaults as? UserDataStore { try store.replace(with: domainValues) }
             else {
@@ -150,20 +200,16 @@ enum AppDataBackup {
             if !(defaults is UserDataStore) { defaults.setPersistentDomain(previousDomain, forName: domain); defaults.synchronize() }
             throw error
         }
+        return imported
     }
-    private static func normalizedGoalData(in values: [String: Any]) throws -> [String: Any] {
-        guard let value = values[RewardGoalsController.storageKey] else { return values }
-        guard let bytes = value as? Data else { throw invalid() }
-        var goals: RewardGoalsData
-        do { goals = try JSONDecoder().decode(RewardGoalsData.self, from: bytes) }
-        catch { throw invalid() }
-        try goals.validate()
+    private static func normalizedGoalData(in values: [String: Any]) -> [String: Any] {
+        guard let bytes = values[RewardGoalsController.storageKey] as? Data,
+              var goals = try? JSONDecoder().decode(RewardGoalsData.self, from: bytes), (try? goals.validate()) != nil else { return values }
         let previous = goals
-        try RewardGoalAllocationPolicy.migrate(&goals)
-        try goals.validate()
-        guard goals != previous else { return values }
+        guard (try? RewardGoalAllocationPolicy.migrate(&goals)) != nil, (try? goals.validate()) != nil, goals != previous,
+              let encoded = try? JSONEncoder().encode(goals) else { return values }
         var result = values
-        result[RewardGoalsController.storageKey] = try JSONEncoder().encode(goals)
+        result[RewardGoalsController.storageKey] = encoded
         return result
     }
 

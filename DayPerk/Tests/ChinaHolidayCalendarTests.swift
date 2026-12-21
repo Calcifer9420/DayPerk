@@ -60,7 +60,7 @@ struct ChinaHolidayCalendarTests {
 
     @MainActor @Test func cachedOfficialPlansAreAvailableWithoutNetwork() throws {
         let name = "ChinaHolidayCalendarTests.\(UUID().uuidString)"
-        let defaults = try #require(UserDefaults(suiteName: name))
+        let defaults = try #require(TemporaryTestDefaults(domain: name))
         defer { defaults.removePersistentDomain(forName: name) }
         let cache = ChinaHolidayCache(plans: [2027: plan], imported: ["2027-01-01": false], updatedAt: Date())
         try defaults.set(JSONEncoder().encode(cache), forKey: "chinaHolidayCalendarV1")

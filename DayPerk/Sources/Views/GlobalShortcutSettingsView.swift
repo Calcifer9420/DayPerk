@@ -3,6 +3,7 @@ import SwiftUI
 
 struct GlobalShortcutSettingsView: View {
     @ObservedObject private var language = LocalizationManager.shared
+    @ObservedObject private var appearance = AppearanceSettings.shared
     @ObservedObject var controller: GlobalShortcutController
     @ObservedObject var workStatus: WorkStatusController
     var isActive = true
@@ -37,7 +38,7 @@ struct GlobalShortcutSettingsView: View {
     var body: some View {
         VStack(spacing: 0) {
             Form {
-                Section {
+                BrewSection {
                     if draft.isEmpty {
                         Text(L10n.text("shortcut.empty")).foregroundStyle(.secondary).padding(.vertical, 12)
                     }
@@ -69,12 +70,9 @@ struct GlobalShortcutSettingsView: View {
                     }
                 }
                 if let loadError = controller.loadError {
-                    Section { Text(loadError).foregroundStyle(.red) }
+                    BrewSection { Text(loadError).font(.callout).foregroundStyle(appearance.palette.danger).textSelection(.enabled) }
                 }
-                if !errorMessage.isEmpty {
-                    Section { Text(errorMessage).foregroundStyle(.red).textSelection(.enabled) }
-                }
-            }.formStyle(.grouped)
+            }.formStyle(.grouped).modifier(BrewFormSurface())
             Divider()
             HStack {
                 Spacer()
@@ -86,6 +84,7 @@ struct GlobalShortcutSettingsView: View {
                     .accessibilityIdentifier("shortcut-save")
             }.padding(14)
         }
+        .actionFeedback($errorMessage, isError: true)
         .onChange(of: isActive) { _, active in if !active { finishInput(); cancelDrag() } }
         .onChange(of: controller.registrationErrors) { _, errors in if !hasChanges { rowErrors = errors } }
         .onChange(of: draft) { _, _ in errorMessage = "" }
@@ -150,7 +149,7 @@ struct GlobalShortcutSettingsView: View {
                     }.buttonStyle(.plain).help(L10n.text("shortcut.rename"))
                         .accessibilityIdentifier("shortcut-title-" + value.id.uuidString)
                 }
-                Button { beginNameEditing(value.id) } label: { Image(systemName: "pencil").font(.system(size: 18)).frame(width: 28, height: 36).contentShape(Rectangle()) }
+                Button { beginNameEditing(value.id) } label: { BrewManagementIcon(action: .edit).frame(width: 28, height: 36).contentShape(Rectangle()) }
                     .buttonStyle(.plain).help(L10n.text("shortcut.rename"))
                     .accessibilityLabel(L10n.text("shortcut.rename"))
                 reorderHandle(value)
@@ -184,9 +183,6 @@ struct GlobalShortcutSettingsView: View {
                         keyControls(binding)
                     }
                 }
-                if recordingID == value.id {
-                    Text(L10n.text("shortcut.recording_help")).font(.caption).foregroundStyle(.secondary)
-                }
                 Divider()
                 Text(L10n.text("shortcut.actions")).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                 ViewThatFits(in: .horizontal) {
@@ -199,7 +195,7 @@ struct GlobalShortcutSettingsView: View {
                 }.frame(maxWidth: .infinity, alignment: .leading)
                 }.padding(.top, 12)
             }
-            if let text = rowErrors[value.id] { Text(text).font(.callout).foregroundStyle(.red).padding(.top, 12) }
+            if let text = rowErrors[value.id] { Text(text).font(.callout).foregroundStyle(appearance.palette.danger).padding(.top, 12) }
         }.padding(.top, 2).padding(.bottom, 10)
     }
 
@@ -274,6 +270,7 @@ struct GlobalShortcutSettingsView: View {
         } else {
             HStack(spacing: 10) {
                 shortcutRecorder(binding)
+                InfoHelp(text: L10n.text("shortcut.recording_help"), preferredEdge: .maxX).frame(width: 18, height: 18)
                 Button {
                     if recordingID == value.id { stopRecording() }
                     binding.wrappedValue.shortcut = nil; rowErrors[value.id] = nil
@@ -303,14 +300,14 @@ struct GlobalShortcutSettingsView: View {
             cancelDrag()
             collapsedIDs.remove(value.id)
             draft.removeAll { $0.id == value.id }; rowErrors[value.id] = nil; rowHeights[value.id] = nil
-        } label: { Image(systemName: "trash").font(.system(size: 18)).foregroundStyle(.red).frame(width: 44, height: 36).contentShape(Rectangle()) }
+        } label: { BrewManagementIcon(action: .trash).frame(width: 44, height: 36).contentShape(Rectangle()) }
             .buttonStyle(.plain)
             .help(L10n.text("shortcut.remove")).accessibilityLabel(L10n.text("shortcut.remove"))
             .accessibilityIdentifier("shortcut-remove-" + value.id.uuidString)
     }
 
     private func reorderHandle(_ value: GlobalShortcutBinding) -> some View {
-        Button {} label: { Image(systemName: "line.3.horizontal").font(.system(size: 18)).frame(width: 40, height: 36).contentShape(Rectangle()) }
+        Button {} label: { BrewManagementIcon(action: .reorder).frame(width: 40, height: 36).contentShape(Rectangle()) }
             .buttonStyle(.plain)
             .highPriorityGesture(DragGesture(minimumDistance: 3, coordinateSpace: .global)
                 .updating($draggingHandle) { _, active, _ in active = true }

@@ -219,7 +219,7 @@ import Testing
         #expect(imported.bindings == bindings)
         source.set(try JSONEncoder().encode([GlobalShortcutBinding(shortcut: key(), actions: [.dataLock, .dataUnlock])]), forKey: GlobalShortcutController.storageKey)
         let invalid = try AppDataBackup.create(defaults: source, backgroundURL: image)
-        #expect(throws: (any Error).self) { try AppDataBackup.validate(invalid) }
+        #expect(try AppDataBackup.inspect(invalid).skipped == [GlobalShortcutController.storageKey])
         source.set(Data("invalid".utf8), forKey: GlobalShortcutController.storageKey)
         let damaged = GlobalShortcutController(defaults: source, registrar: ShortcutTestRegistrar())
         #expect(damaged.loadError != nil && damaged.bindings.isEmpty)

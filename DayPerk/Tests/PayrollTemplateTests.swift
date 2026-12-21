@@ -73,7 +73,7 @@ import Testing
         #expect(node.parentID == "division.US-CA")
         let sg = try #require(library.allTemplates.first { $0.id == "builtin.sg-singapore" })
         #expect(library.allLocations.first { $0.id == sg.locationID }?.parentID == "country.SG")
-        #expect(library.allTemplates.filter { $0.region == .china }.count == 5)
+        #expect(library.allTemplates.filter { $0.region == .china }.count == CityPayrollTemplates.all.count)
     }
     @Test func customNodesAtEveryLevelRoundTripWithCompleteOfflineAncestry() throws {
         let defaults = RulePreferences(); let store = PayrollTemplateStore(defaults: defaults)
@@ -122,7 +122,7 @@ import Testing
         let image = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let archive = try AppDataBackup.create(defaults: defaults, backgroundURL: image)
         var object = try #require(JSONSerialization.jsonObject(with: AppDataBackup.encoded(archive)) as? [String: Any])
-        #expect(object["schemaVersion"] as? String == "1.0")
+        #expect(object["schemaVersion"] as? String == DataSchemaVersion.current.text)
         object.removeValue(forKey: "schemaVersion"); object.removeValue(forKey: "requiredCapabilities")
         let old = try JSONDecoder().decode(AppDataArchive.self, from: JSONSerialization.data(withJSONObject: object))
         #expect(old.schemaVersion == "1.0")
@@ -142,7 +142,7 @@ import Testing
         try raw.write(to: file)
         try LocalDataSchema.prepare(directory: directory)
         #expect(try Data(contentsOf: file) == raw)
-        #expect(try Data(contentsOf: directory.appendingPathComponent("before-schema-1.0.plist")) == raw)
+        #expect(try Data(contentsOf: directory.appendingPathComponent("before-schema-1.1.plist")) == raw)
         let metadata = try Data(contentsOf: directory.appendingPathComponent("schema.json"))
         try LocalDataSchema.prepare(directory: directory)
         #expect(try Data(contentsOf: directory.appendingPathComponent("schema.json")) == metadata)
@@ -367,6 +367,44 @@ private final class RulePreferences: UserDataPreferences {
         }
     }
 
+    @Test func nativeTemplateBrowserAndRuleEditorRenderWithoutOpeningWindows() throws {
+        try withModel { model in
+            let directory = FileManager.default.temporaryDirectory.appendingPathComponent("DayPerkPayrollTemplateReview")
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            let manager = LocalizationManager.shared, previous = LocalizationManager.shared.currentLanguage
+            let previousStyle = model.appearance.style
+            defer { manager.setLanguage(previous); model.appearance.selectStyle(previousStyle) }
+            for language in [AppLanguage.chinese, .english] {
+                manager.setLanguage(language)
+                let style: BrewVisualStyle = language == .chinese ? .ink : .artDeco
+                model.appearance.selectStyle(style)
+                let artwork = BrewPreparedArtwork(paintings: BrewStyleArtworkPreparation.preparedPaintings(style))
+                let browser = NSHostingView(rootView: PayrollTemplateView(model: model).environment(\.brewPreparedArtwork, artwork).environment(\.locale, manager.currentLocale))
+                try render(browser, size: CGSize(width: 1100, height: 780), to: directory.appendingPathComponent("templates-" + language.rawValue + ".png"))
+            }
+            manager.setLanguage(.chinese)
+            model.appearance.selectStyle(.ink)
+            var template = model.currentPayrollTemplate(name: "我的薪酬模板", locationID: "country.CN")
+            template.program.parameters = [PayrollRuleParameter(id: "allowance", name: "每月补贴", value: 1000)]
+            template.program.rules = [PayrollAtomicRule(id: "extra", name: "补贴", expression: "allowance", role: .income)]
+            let editor = NSHostingView(rootView: PayrollTemplateEditor(model: model, store: model.payrollTemplates, original: template, save: { _ in }).environment(\.locale, manager.currentLocale))
+            try render(editor, size: CGSize(width: 800, height: 760), to: directory.appendingPathComponent("rules.png"))
+            model.appearance.selectStyle(.artDeco)
+            let policy = try #require(PayrollCatalog.bundled.policies.first { $0.id == "us-san-jose" })
+            try model.regional.save(region: .unitedStates, input: RegionalPayInput(), policy: policy, timeZoneID: policy.timeZone)
+            let us = NSHostingView(rootView: PayrollTemplateView(model: model).environment(\.locale, manager.currentLocale))
+            try render(us, size: CGSize(width: 780, height: 760), to: directory.appendingPathComponent("templates-us.png"))
+            let node = try #require(model.payrollTemplates.library.allLocations.first { $0.id == "country.ID" })
+            let blank = PayrollTemplate.customDraft(at: node, currency: "CNY", timeZone: "Asia/Jakarta")
+            try model.regional.save(region: node.country, input: RegionalPayInput(), policy: blank.policy, timeZoneID: blank.policy.timeZone)
+            let empty = NSHostingView(rootView: PayrollTemplateView(model: model).environment(\.locale, manager.currentLocale))
+            try render(empty, size: CGSize(width: 780, height: 760), to: directory.appendingPathComponent("templates-empty.png"))
+            let custom = try #require(model.payrollTemplates.library.allLocations.first { $0.country == .custom })
+            let draft = PayrollTemplate.customDraft(at: custom, currency: "CNY", timeZone: "Asia/Shanghai")
+            let create = NSHostingView(rootView: PayrollTemplateEditor(model: model, store: model.payrollTemplates, original: draft, save: { _ in }).environment(\.locale, manager.currentLocale))
+            try render(create, size: CGSize(width: 800, height: 760), to: directory.appendingPathComponent("templates-new.png"))
+        }
+    }
     private func render<V: View>(_ host: NSHostingView<V>, size: CGSize, to url: URL) throws {
         host.sizingOptions = []
         let window = NSWindow(contentRect: CGRect(origin: CGPoint(x: -10000, y: -10000), size: size), styleMask: .borderless, backing: .buffered, defer: false)

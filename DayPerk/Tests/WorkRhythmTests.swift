@@ -45,7 +45,7 @@ struct WorkRhythmTests {
 
     @Test func productionIdentifierCannotSeedHistory() throws {
         let suite = "DayPerk-mock-isolation-" + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: suite))
+        let defaults = try #require(TemporaryTestDefaults(domain: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let sentinel = Data([0, 1, 2]); defaults.set(sentinel, forKey: "manualWorkTrackingV1")
         let seed = LocalPreviewMode.Seed(cityID: "beijing", monthlySalary: 114514, allowance: 0, annualBonusMonths: 2, trackedHours: 6,

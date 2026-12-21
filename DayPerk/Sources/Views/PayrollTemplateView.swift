@@ -394,7 +394,7 @@ struct PayrollTemplateEditor: View {
                 Spacer()
             }.padding(24)
             Form {
-                Section {
+                BrewSection {
                     TextField(L10n.text("templates.name"), text: $draft.name)
                     BrewMenuPicker(L10n.text("templates.location"), selection: $draft.locationID) {
                         ForEach(store.library.allLocations.filter { $0.country == draft.region }) { node in Text(verbatim: store.locationIndex.paths[node.id] ?? node.displayName).tag(node.id) }
@@ -411,7 +411,7 @@ struct PayrollTemplateEditor: View {
                         }
                     }
                 }
-                Section {
+                BrewSection {
                     HStack {
                         Text(L10n.text("rules.mode"))
                         InfoHelp(text: L10n.text("rules.mode_help")).frame(width: 18, height: 18)
@@ -542,7 +542,7 @@ private struct PayrollLedgerView: View {
         VStack {
             Form {
                 ForEach($entries) { $entry in
-                    Section {
+                    BrewSection {
                         HStack {
                             DatePicker(L10n.text("rules.date"), selection: Binding(get: { ChinaHolidayCalendar.date(entry.date) ?? Date() }, set: { entry.date = WorkPlan.dayKey($0, calendar: model.workCalendar) }), displayedComponents: .date)
                             Spacer()
@@ -615,6 +615,8 @@ private struct PayrollSheetChrome: ViewModifier {
         content
             .background { BrewBackground(appearance: appearance) }
             .environment(\.colorScheme, appearance.palette.scheme)
+            .environment(\.brewVisualStyleOverride, appearance.style)
+            .environment(\.brewPaletteOverride, appearance.palette)
             .foregroundStyle(.primary)
             .buttonStyle(BrewButtonStyle()).textFieldStyle(BrewTextFieldStyle()).toggleStyle(BrewToggleStyle())
             .background(InputFocusDismissal()).background(GoalSheetOutsideDismissal())

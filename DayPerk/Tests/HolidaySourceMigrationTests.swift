@@ -28,8 +28,9 @@ struct HolidaySourceMigrationTests {
         let url = try #require(Bundle.main.url(forResource: "RegionalHolidays", withExtension: "json"))
         let data = try Data(contentsOf: url)
         let snapshots = try JSONDecoder().decode([RegionalHolidaySnapshot].self, from: data)
-        #expect(snapshots.count == 22)
-        #expect(Set(snapshots.map(\.country)) == Set(["SG", "AU", "US", "CA", "GB", "JP", "KR", "NZ", "DE", "FR", "HK"]))
+        let bundledCountries = Set(PayrollCatalog.bundled.holidayProviders.filter { !["china", "macau"].contains($0.kind) }.map(\.country))
+        #expect(bundledCountries.isSuperset(of: ["SG", "AU", "US", "CA", "GB", "JP", "KR", "NZ", "DE", "FR", "HK"]))
+        #expect(Set(snapshots.map(\.country)) == bundledCountries)
         #expect(snapshots.allSatisfy(RegionalHolidayCalendar.hasCurrentSource))
         #expect(!String(decoding: data, as: UTF8.self).lowercased().contains("nager"))
         #expect(PayrollCatalog.bundled.holidayProviders.allSatisfy {
@@ -103,17 +104,32 @@ struct HolidaySourceMigrationTests {
         #expect(throws: (any Error).self) { try RegionalHolidayCalendar.hongKongHolidays(Data(#"{"vcalendar":[{"vevent":[{"summary":"Missing date"}]}]}"#.utf8), year: 2026) }
     }
 
+    @Test func threeYearWindowAndRegionalRestrictions() throws {
+        #expect(Array(HolidayFeed.years(2026)) == [2025, 2026, 2027])
+        #expect(Array(HolidayFeed.years(2027)) == [2026, 2027, 2028])
+        let csv = """
+        Id;Country;StartDate;EndDate;Type;RegionalScope;Name;Subdivisions
+        1;IT;2026-06-24;;Public;Local;IT San Giovanni,EN Saint John;TO-FI,LI-GE,PI-TO
+        2;IT;2026-06-25;;Public;Local;IT Locale;LI-GE
+        3;IT;2025-01-01;;Public;National;IT Capodanno;
+        """
+        let days = try HolidayFeed.openHolidays(Data(csv.utf8), country: "IT", year: 2026)
+        #expect(days.count == 1 && days.first?.counties == ["IT-52", "IT-21"])
+        #expect(throws: (any Error).self) { try HolidayFeed.holidays(Data(csv.utf8), country: "IT", year: 2026) }
+        #expect(throws: (any Error).self) { try HolidayFeed.openHolidays(Data(csv.utf8), country: "DE", year: 2026) }
+    }
+
     @MainActor @Test func unavailableFutureYearsKeepKnownDatesAndReportFailure() async throws {
         let calendar = RegionalHolidayCalendar(defaults: try defaults())
         let encoder = JSONEncoder()
         encoder.outputFormatting = .sortedKeys
-        let original = try encoder.encode(calendar.snapshots.filter { $0.country == "SG" })
+        let original = try encoder.encode(calendar.snapshots.filter { $0.country == "US" })
         var civil = Calendar(identifier: .gregorian)
         civil.timeZone = TimeZone(secondsFromGMT: 0)!
         let now = try #require(civil.date(from: DateComponents(year: 2028, month: 1, day: 5)))
-        await calendar.refresh(country: "SG", calendar: civil, now: now)
+        await calendar.refresh(country: "US", calendar: civil, now: now)
         #expect(!calendar.refreshing && !calendar.errorMessage.isEmpty)
         #expect(calendar.errorMessage.contains("2028") && calendar.errorMessage.contains("2029"))
-        #expect(try encoder.encode(calendar.snapshots.filter { $0.country == "SG" }) == original)
+        #expect(try encoder.encode(calendar.snapshots.filter { $0.country == "US" }) == original)
     }
 }

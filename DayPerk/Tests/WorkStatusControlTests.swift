@@ -284,7 +284,7 @@ struct WorkStatusControlTests {
             #expect(throws: DayPerkInputError.self) { try saved.validate() }
             f.defaults.set(try JSONEncoder().encode(saved), forKey: WorkStatusController.storageKey)
             let archive = try AppDataBackup.create(defaults: f.defaults, backgroundURL: f.missingImage)
-            #expect(throws: DayPerkInputError.self) { _ = try AppDataBackup.validate(archive) }
+            #expect(try AppDataBackup.inspect(archive).skipped == [WorkStatusController.storageKey])
         }
         saved.clockOutGap = WorkStatusClockOut(start: Date(timeIntervalSince1970: .infinity), businessDay: "2027-01-15")
         #expect(throws: DayPerkInputError.self) { try saved.validate() }
@@ -347,7 +347,7 @@ private final class StatusFixture {
     var missingImage: URL { FileManager.default.temporaryDirectory.appendingPathComponent(domain + ".png") }
 
     init() throws {
-        defaults = try #require(UserDefaults(suiteName: domain))
+        defaults = try #require(TemporaryTestDefaults(domain: domain))
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
         self.calendar = calendar

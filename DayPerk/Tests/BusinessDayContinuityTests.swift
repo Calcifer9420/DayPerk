@@ -91,7 +91,7 @@ struct BusinessDayContinuityTests {
 
     @Test func correctionAndClockOutTargetTheContinuingWorkday() throws {
         let suite = "app.dayperk.tests.continuity." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: suite))
+        let defaults = try #require(TemporaryTestDefaults(domain: suite))
         let controller = WorkTrackingController(defaults: defaults, calendar: calendar, observeSystem: false)
         defer { controller.shutdown(); defaults.removePersistentDomain(forName: suite) }
         let now = date(24, 5)
@@ -112,7 +112,7 @@ struct BusinessDayContinuityTests {
 
     @Test func aContinuousShiftLongerThanOneDayCanBeEditedWithoutTruncation() throws {
         let suite = "app.dayperk.tests.long-shift." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: suite))
+        let defaults = try #require(TemporaryTestDefaults(domain: suite))
         let controller = WorkTrackingController(defaults: defaults, calendar: calendar, observeSystem: false)
         defer { controller.shutdown(); defaults.removePersistentDomain(forName: suite) }
         controller.updatePlan(plan, at: date(23, 20))

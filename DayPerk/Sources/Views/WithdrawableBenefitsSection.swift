@@ -21,7 +21,7 @@ struct WithdrawableBenefitsSection: View {
                         .buttonStyle(.plain).disabled(!canEdit)
                     InfoHelp(text: L10n.text("benefits.help")).frame(width: 18, height: 18)
                     Spacer()
-                }.modifier(BrewSectionContentSurface())
+                }
             } else {
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(values) { item in

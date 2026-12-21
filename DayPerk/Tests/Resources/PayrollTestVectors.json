@@ -1,0 +1,1415 @@
+[
+ {
+  "location": "ca-calgary",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 85000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 3519.45,
+   "ei": 1123.07,
+   "federalTax": 10226.59,
+   "cpp2": 416.0,
+   "provincialTax": 4970.38,
+   "cashNet": 64033.51
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-vancouver",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 60000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 2796.75,
+   "ei": 978.0,
+   "federalTax": 5338.29,
+   "cpp2": 0.0,
+   "provincialTax": 2567.01,
+   "cashNet": 47754.95
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-winnipeg",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 250000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 3519.45,
+   "ei": 1123.07,
+   "federalTax": 53523.68,
+   "cpp2": 416.0,
+   "provincialTax": 35947.73,
+   "cashNet": 154759.07
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-moncton",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 50000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 2301.75,
+   "ei": 815.0,
+   "federalTax": 3985.14,
+   "cpp2": 0.0,
+   "provincialTax": 3078.9,
+   "cashNet": 39354.21
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-st-johns",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 90000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 3519.45,
+   "ei": 1123.07,
+   "federalTax": 11251.59,
+   "cpp2": 416.0,
+   "provincialTax": 8752.51,
+   "cashNet": 64226.38
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-halifax",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 40000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 1806.75,
+   "ei": 652.0,
+   "federalTax": 2691.26,
+   "cpp2": 0.0,
+   "provincialTax": 2751.49,
+   "cashNet": 31733.5
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-yellowknife",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 120000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 3519.45,
+   "ei": 1123.07,
+   "federalTax": 17502.61,
+   "cpp2": 416.0,
+   "provincialTax": 7907.92,
+   "cashNet": 88819.95
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-iqaluit",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 70000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 3291.75,
+   "ei": 1123.07,
+   "federalTax": 7278.18,
+   "cpp2": 0.0,
+   "provincialTax": 2216.5,
+   "cashNet": 55425.5
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-toronto",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 60000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 2796.75,
+   "ei": 978.0,
+   "federalTax": 5338.29,
+   "cpp2": 0.0,
+   "provincialTax": 2381.73,
+   "ontarioHealthPremium": 600.0,
+   "cashNet": 47340.23
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-charlottetown",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 210000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 3519.45,
+   "ei": 1123.07,
+   "federalTax": 41805.71,
+   "cpp2": 416.0,
+   "provincialTax": 31444.56,
+   "cashNet": 130980.21
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-montreal",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 85000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 3768.3,
+   "ei": 895.7,
+   "federalTax": 8493.97,
+   "cpp2": 416.0,
+   "qpip": 365.5,
+   "provincialTax": 10290.09,
+   "cashNet": 60059.44
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1; Revenu Quebec TP-1015.F 2026 step 1-2"
+ },
+ {
+  "location": "ca-saskatoon",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 100000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 3519.45,
+   "ei": 1123.07,
+   "federalTax": 13301.59,
+   "cpp2": 416.0,
+   "provincialTax": 8640.66,
+   "cashNet": 72288.23
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-whitehorse",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 200000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 3519.45,
+   "ei": 1123.07,
+   "federalTax": 38876.21,
+   "cpp2": 416.0,
+   "provincialTax": 16840.13,
+   "cashNet": 138514.14
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-toronto",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 150000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 3519.45,
+   "ei": 1123.07,
+   "federalTax": 25302.61,
+   "cpp2": 416.0,
+   "provincialTax": 13858.46,
+   "ontarioHealthPremium": 750.0,
+   "cashNet": 104319.41
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 122nd edition (January 2026; 123rd edition for the July 2026 BC, NL and PEI changes) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-toronto",
+  "date": "2027-03-31",
+  "input": {
+   "amount": 85000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 3477.0,
+   "ei": 1161.12,
+   "federalTax": 10075.88,
+   "cpp2": 332.0,
+   "provincialTax": 4520.24,
+   "ontarioHealthPremium": 750.0,
+   "cashNet": 63951.76
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 124th edition (January 2027) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-calgary",
+  "date": "2027-03-31",
+  "input": {
+   "amount": 85000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 3477.0,
+   "ei": 1161.12,
+   "federalTax": 10075.88,
+   "cpp2": 332.0,
+   "provincialTax": 4916.55,
+   "cashNet": 64305.45
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 124th edition (January 2027) Option 1, claim code 1"
+ },
+ {
+  "location": "ca-st-johns",
+  "date": "2027-03-31",
+  "input": {
+   "amount": 60000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "cppBase": 2683.75,
+   "ei": 984.0,
+   "federalTax": 5228.76,
+   "cpp2": 0.0,
+   "provincialTax": 4273.92,
+   "cashNet": 46264.57
+  },
+  "tolerance": 2.0,
+  "source": "hand computed from CRA T4127 124th edition (January 2027) Option 1, claim code 1"
+ },
+ {
+  "location": "nl-amsterdam",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 60000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "nlTax": 15906.47,
+   "nlZvwEmployer_employer": 3660,
+   "nlAwfEmployer_employer": 1644,
+   "cashNet": 44093.53
+  },
+  "tolerance": 0.5,
+  "source": "hand computed: Box 1 21,832.22 - AHK (3,115 - 6.398% x 30,264 = 1,178.71) - AK (5,685 - 6.51% x 14,408 = 4,747.04)."
+ },
+ {
+  "location": "nl-utrecht",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 100000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "pensionRate": 0.05
+   }
+  },
+  "expect": {
+   "nlPension": 5000,
+   "nlTax": 34488.61,
+   "cashNet": 60511.39
+  },
+  "tolerance": 0.5,
+  "source": "hand computed: Taxable 95,000: 13,900.67 + 14,852.35 + 8,204.13 = 36,957.15; AHK 0; AK 5,685 - 6.51% x 49,408 = 2,468.54."
+ },
+ {
+  "location": "es-madrid",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 40000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "esCommonContingencies": 1880,
+   "esUnemployment": 620,
+   "esTraining": 40,
+   "esMei": 60,
+   "esSolidarity": 0,
+   "esStateTax": 3872.5,
+   "esMdTax": 3331.82,
+   "cashNet": 30195.68
+  },
+  "tolerance": 0.5,
+  "source": "hand computed: BL 40,000-2,600-2,000 = 35,400; state 4,399.75-527.25; Madrid 3,838.13-506.32."
+ },
+ {
+  "location": "es-barcelona",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 90000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "esSolidarity": 59.23,
+   "esSolidarity_employer": 294.47,
+   "esStateTax": 13814.91,
+   "esCtTax": 14064.55,
+   "cashNet": 58082.38
+  },
+  "tolerance": 0.5,
+  "source": "hand computed: Base capped 5,101.20/month; solidarity on 2,398.80/month excess (1.15% x 510.12 + 1.25% x 1,888.68) x 4.7/28.3; BL 83,962.32."
+ },
+ {
+  "location": "it-milan",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 35000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "itInps": 3216.5,
+   "itInpsExtra": 0,
+   "itIrpef": 5042.0,
+   "itRegionalLombardia": 454.98,
+   "itMunicipalMilano": 254.27,
+   "cashNet": 26032.25
+  },
+  "tolerance": 0.5,
+  "source": "hand computed: R 31,783.50; gross IRPEF 7,688.56 - detrazione 1,646.55 - cuneo 1,000; Lombardia 184.50+205.40+65.08; Milan 0.8%."
+ },
+ {
+  "location": "it-rome",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 18000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "itInps": 1654.2,
+   "itIrpef": 0,
+   "itRegionalLazio": 282.78,
+   "itMunicipalRoma": 147.11,
+   "cashNet": 15915.91
+  },
+  "tolerance": 0.5,
+  "source": "hand computed: R 16,345.80; IRPEF 3,759.53 - 2,976.81 = 782.73 > 0, cuneo sum 4.8% = 784.60 absorbs it; Lazio flat 1.73% (R <= 28,000); Rome 0.9%."
+ },
+ {
+  "location": "it-naples",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 70000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "itInps": 6433,
+   "itInpsExtra": 137.76,
+   "itIrpef": 19474.57,
+   "itRegionalCampania": 1795.49,
+   "itMunicipalNapoli": 634.29,
+   "cashNet": 41524.89
+  },
+  "tolerance": 0.5,
+  "source": "hand computed: INPS 9.19% + 1% x 13,776; R 63,429.24 -> 6,440 + 7,260 + 43% x 13,429.24; Campania 259.50+384.80+704+447.19."
+ },
+ {
+  "location": "my-kuala-lumpur",
+  "date": "2026-05-31",
+  "input": {
+   "amount": 5000,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "myEpf": 6600,
+   "myEpf_employer": 7800,
+   "mySocso": 297,
+   "mySocso_employer": 1039.8,
+   "myEis": 118.8,
+   "myTax": 1299,
+   "cashNet": 51685.2
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: EPF 11%x5,000; SOCSO band 4,900.01-5,000 = 24.75/86.65; EIS 9.90; chargeable 60,000-9,000-4,000-350 = 46,650 -> 1,299 (LHDN schedule)."
+ },
+ {
+  "location": "my-george-town",
+  "date": "2026-05-31",
+  "input": {
+   "amount": 8000,
+   "frequency": "Monthly",
+   "bonus": 8000,
+   "personal": {
+    "spouseAllowance": 1,
+    "children": 2
+   }
+  },
+  "expect": {
+   "myEpf": 11440,
+   "myEpf_employer": 12480,
+   "mySocso": 357,
+   "mySocso_employer": 1249.8,
+   "myEis": 142.8,
+   "myTax": 6103.5,
+   "cashNet": 85956.7
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: EPF 11% of 104,000 incl. bonus; SOCSO/EIS capped (29.75/11.90); chargeable 104,000-21,350 = 82,650 -> 3,700 + 19% x 12,650."
+ },
+ {
+  "location": "my-johor-bahru",
+  "date": "2026-05-31",
+  "input": {
+   "amount": 2500,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "myEpf": 3300,
+   "mySocso": 147,
+   "myEis": 58.8,
+   "myTax": 0,
+   "cashNet": 26494.2
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: Chargeable 17,494.20 -> 124.94 tax fully offset by the RM400 rebate."
+ },
+ {
+  "location": "th-bangkok",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 50000,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "thSso": 10500,
+   "thSso_employer": 10500,
+   "thTax": 20450,
+   "cashNet": 569050
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: SSO 5% x 17,500 = 875/month; taxable 600,000-100,000-60,000-10,500 = 429,500 -> 7,500 + 12,950."
+ },
+ {
+  "location": "th-chiang-mai",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 40000,
+   "frequency": "Monthly",
+   "bonus": 80000,
+   "personal": {
+    "spouseAllowance": 1,
+    "children": 1
+   }
+  },
+  "expect": {
+   "thSso": 10500,
+   "thTax": 7475,
+   "cashNet": 542025
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: Taxable 560,000-100,000-60,000-60,000-30,000-10,500 = 299,500 -> 5% x 149,500."
+ },
+ {
+  "location": "vn-hanoi",
+  "date": "2026-03-31",
+  "input": {
+   "amount": 30000000,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "vnSocialInsurance": 28800000,
+   "vnHealthInsurance": 5400000,
+   "vnUnemploymentInsurance": 3600000,
+   "vnTax": 7620000,
+   "cashNet": 314580000
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: Insurance 10.5% x 30M; taxable 30M-3.15M-15.5M = 11.35M/month -> 500,000 + 135,000 per month."
+ },
+ {
+  "location": "vn-ho-chi-minh-city",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 80000000,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {
+    "dependants": 2
+   }
+  },
+  "expect": {
+   "vnSocialInsurance": 48576000,
+   "vnHealthInsurance": 9108000,
+   "vnUnemploymentInsurance": 9600000,
+   "vnSocialInsurance_employer": 106260000,
+   "vnTax": 69583200,
+   "cashNet": 823132800
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: SI/HI on 50.6M ceiling (from 1 July 2026), UI 1% x 80M (< 106.2M); taxable 80M-5.607M-15.5M-12.4M = 46.493M -> 0.5M + 2M + 20% x 16.493M per month."
+ },
+ {
+  "location": "ph-manila",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 30000,
+   "frequency": "Monthly",
+   "bonus": 30000,
+   "personal": {}
+  },
+  "expect": {
+   "phSss": 18000,
+   "phSss_employer": 36360,
+   "phPhilHealth": 9000,
+   "phPagIbig": 2400,
+   "phTax": 12090,
+   "cashNet": 348510
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: MSC 30,000 -> 1,500 EE / 3,000 + 30 EC ER; PhilHealth 750; Pag-IBIG 200; taxable 360,000-18,000-9,000-2,400 = 330,600 -> 15% x 80,600 (13th month 30,000 exempt)."
+ },
+ {
+  "location": "ph-cebu-city",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 120000,
+   "frequency": "Monthly",
+   "bonus": 150000,
+   "personal": {}
+  },
+  "expect": {
+   "phSss": 21000,
+   "phPhilHealth": 30000,
+   "phPagIbig": 2400,
+   "phTax": 264150,
+   "cashNet": 1272450
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: MSC capped 35,000; PhilHealth on 100,000 ceiling; taxable 1,590,000-90,000-53,400 = 1,446,600 -> 102,500 + 25% x 646,600."
+ },
+ {
+  "location": "id-jakarta",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 10000000,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "idJht": 2400000,
+   "idJp": 1200000,
+   "idBpjsKesehatan": 1200000,
+   "idBpjsKesehatan_employer": 4800000,
+   "idTax": 3277200,
+   "cashNet": 111922800
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: Bruto 120M + 5.448M employer JKK/JKM/health; biaya jabatan capped 6M; neto 115.848M - PTKP TK/0 54M = 61,848,000 -> 3M + 15% x 1.848M."
+ },
+ {
+  "location": "id-surabaya",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 25000000,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {
+    "married": 1,
+    "dependants": 2
+   }
+  },
+  "expect": {
+   "idJp": 1330356,
+   "idTax": 27982350,
+   "cashNet": 263247294
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: JP capped 10,547,400; Kesehatan capped 12M; bruto 307.38M; neto 294,114,312 - PTKP K/2 67.5M = 226,614,000 -> 3M + 15% x 166.614M."
+ },
+ {
+  "location": "us-los-angeles",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 100000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "single"
+   }
+  },
+  "expect": {
+   "californiaTax": 4910.86,
+   "caSdi": 1300.0
+  },
+  "tolerance": 1.0,
+  "source": "hand computed from FTB 2026 Schedule X: 94,100 taxable; 3,310.88 + 9.3% x 18,903 - 158; SDI 1.3% x 100,000 (EDD)"
+ },
+ {
+  "location": "us-san-francisco",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 150000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "married"
+   }
+  },
+  "expect": {
+   "californiaTax": 5330.24,
+   "federalTax": 15340.0
+  },
+  "tolerance": 1.0,
+  "source": "hand computed from FTB 2026 Schedule Y (MFJ): 138,200 taxable; 4,109.92 + 8% x 19,204 - 316"
+ },
+ {
+  "location": "us-san-jose",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 80000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "headOfHousehold",
+    "children": 1
+   }
+  },
+  "expect": {
+   "californiaTax": 763.41
+  },
+  "tolerance": 1.0,
+  "source": "hand computed from FTB 2026 Schedule Z (HoH): 68,200 taxable; 857.05 + 4% x 13,884 - 158 - 491 = 763.41"
+ },
+ {
+  "location": "us-washington-dc",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 100000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "single"
+   }
+  },
+  "expect": {
+   "dcTax": 5625.0
+  },
+  "tolerance": 1.0,
+  "source": "hand computed from DC OTR rates: taxable 85,000; 3,500 + 8.5% x 25,000"
+ },
+ {
+  "location": "us-boston",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 100000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "single"
+   }
+  },
+  "expect": {
+   "massachusettsTax": 4680.0,
+   "maPfml": 460.0
+  },
+  "tolerance": 1.0,
+  "source": "hand computed: (100,000 - 4,400 - 2,000) x 5%; PFML 0.46%"
+ },
+ {
+  "location": "us-new-york-city",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 100000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "single"
+   }
+  },
+  "expect": {
+   "nyTax": 4860.65,
+   "nycTax": 3440.92,
+   "nySdi": 31.2,
+   "nyPfl": 411.91
+  },
+  "tolerance": 1.0,
+  "source": "hand computed from IT-2105-I (2026) rates: NY taxable 100,000-8,000=92,000 (NYAGI under 107,650, no recapture): 4,191+5.9% x 11,350; NYC 1,813+3.876% x 42,000; DBL 0.60 x 52; PFL capped at 411.91 (OSC bulletin 2402)"
+ },
+ {
+  "location": "us-new-york-city",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 250000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "married"
+   }
+  },
+  "expect": {
+   "nyTax": 13802.6,
+   "nycTax": 8843.5,
+   "nyPfl": 411.91
+  },
+  "tolerance": 1.0,
+  "source": "hand computed from IT-2105-I (2026) married rates and tax computation worksheet 2: taxable 233,950; 8,391+5.9% x 72,400 + recapture base 333 + incremental benefit 807 x 1.0000; NYC 3,264+3.876% x 143,950"
+ },
+ {
+  "location": "us-seattle",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 100000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "single"
+   }
+  },
+  "expect": {
+   "waPfml": 807.16,
+   "waCares": 580.0
+  },
+  "tolerance": 1.0,
+  "source": "hand computed: 1.13% x 71.43% x 100,000 (ESD 2026); WA Cares 0.58%"
+ },
+ {
+  "location": "hk-hong-kong",
+  "input": {
+   "amount": 360000,
+   "frequency": "Annual"
+  },
+  "expect": {
+   "mpf": 18000,
+   "mpf_employer": 18000,
+   "salariesTax": 15580,
+   "setAsideTax": 15580
+  },
+  "source": "IRD salaries tax: 145,000 basic allowance, 2/6/10/14/17% bands, MPF deduction capped at 18,000"
+ },
+ {
+  "location": "hk-hong-kong",
+  "input": {
+   "amount": 84000,
+   "frequency": "Annual",
+   "bonus": 1000
+  },
+  "expect": {
+   "mpf": 400,
+   "mpf_employer": 4250
+  },
+  "source": "MPFA: no employee contribution below 7,100 relevant income per month; bonus month 8,000 × 5%"
+ },
+ {
+  "location": "mo-macau",
+  "input": {
+   "amount": 240000,
+   "frequency": "Annual"
+  },
+  "expect": {
+   "fss": 360,
+   "fss_employer": 720,
+   "professionalTax": 1876
+  },
+  "source": "DSF professional tax: 25% standard deduction, 144,000 allowance, 30% reduction"
+ },
+ {
+  "location": "gb-london",
+  "input": {
+   "amount": 50000,
+   "frequency": "Annual"
+  },
+  "expect": {
+   "ukIncomeTax": 7486,
+   "nationalInsurance": 2994.4,
+   "cashNet": 39519.6
+  },
+  "source": "HMRC 2026-27 rates: 12,570 personal allowance, 20% basic rate, Class 1 8% to 50,270"
+ },
+ {
+  "location": "gb-edinburgh",
+  "input": {
+   "amount": 50000,
+   "frequency": "Annual",
+   "personal": {
+    "studentLoanPlan": "plan4"
+   }
+  },
+  "expect": {
+   "studentLoan4": 1458.45
+  },
+  "source": "Plan 4 9% above 33,795 (2026-27)"
+ },
+ {
+  "location": "au-sydney",
+  "input": {
+   "amount": 100000,
+   "frequency": "Annual"
+  },
+  "expect": {
+   "auIncomeTax": 20520,
+   "medicareLevy": 2000,
+   "super_employer": 12000
+  },
+  "source": "ATO 2026-27 resident rates, LITO nil above 66,667, 2% Medicare levy, 12% SG"
+ },
+ {
+  "location": "nz-auckland",
+  "input": {
+   "amount": 100000,
+   "frequency": "Annual"
+  },
+  "expect": {
+   "nzIncomeTax": 22877.5,
+   "acc": 1750,
+   "kiwisaver": 3500,
+   "cashNet": 71872.5
+  },
+  "source": "IRD 2026-27 rates, ACC 1.75%, KiwiSaver 3.5%"
+ },
+ {
+  "location": "sg-singapore",
+  "input": {
+   "amount": 120000,
+   "frequency": "Annual"
+  },
+  "expect": {
+   "cpf": 19200,
+   "sgIncomeTax": 5627,
+   "setAsideTax": 5627
+  },
+  "source": "CPF OW ceiling 8,000; IRAS YA2027 resident rates with 1,000 earned income relief"
+ },
+ {
+  "location": "kr-seoul",
+  "input": {
+   "amount": 100000000,
+   "frequency": "Annual"
+  },
+  "expect": {
+   "krIncomeTax": 11616316.08,
+   "krLocalTax": 1161631.61
+  },
+  "source": "NTS earned income deduction, basic deduction 1.5m, earned income tax credit and limits"
+ },
+ {
+  "location": "jp-nagoya",
+  "input": {
+   "amount": 8000000,
+   "frequency": "Annual",
+   "personal": {
+    "age": 45,
+    "declaredMonthlyBase": 500000,
+    "previousYearGross": 7000000
+   }
+  },
+  "expect": {
+   "jpIncomeTax": 479700,
+   "residentTax": 387700,
+   "cashNet": 6190200
+  },
+  "source": "NTA salary income deduction and basic deduction 2026; Aichi health rate 9.93%"
+ },
+ {
+  "location": "us-san-jose",
+  "input": {
+   "amount": 150000,
+   "frequency": "Annual"
+  },
+  "expect": {
+   "federalTax": 24734,
+   "californiaTax": 9560.86,
+   "caSdi": 1950,
+   "cashNet": 102280.14
+  },
+  "source": "IRS Rev. Proc. 2025-32 single; FTB 2026 schedule X; EDD SDI 1.3%"
+ },
+ {
+  "location": "ca-vancouver",
+  "input": {
+   "amount": 100000,
+   "frequency": "Annual"
+  },
+  "expect": {
+   "cpp2": 416,
+   "cppBase": 3519.45,
+   "ei": 1123.07
+  },
+  "source": "CRA 2026: YMPE 74,600, YAMPE 85,000, EI 1.63% to 68,900"
+ },
+ {
+  "location": "de-berlin",
+  "input": {
+   "amount": 60000,
+   "frequency": "Annual"
+  },
+  "expect": {
+   "pension": 5580,
+   "unemployment": 780,
+   "health": 5250,
+   "care": 1440
+  },
+  "source": "2026 rates: RV 9.3%, AV 1.3%, KV 8.75% (avg. Zusatzbeitrag), PV 1.8% + 0.6% childless"
+ },
+ {
+  "location": "fr-strasbourg",
+  "input": {
+   "amount": 60000,
+   "frequency": "Annual"
+  },
+  "expect": {
+   "alsaceHealth": 780
+  },
+  "source": "Régime local Alsace-Moselle 1.3%"
+ },
+ {
+  "location": "us-miami",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 100000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "single"
+   }
+  },
+  "expect": {
+   "federalTax": 13170.0,
+   "socialSecurity": 6200.0,
+   "medicare": 1450.0,
+   "cashNet": 79180.0
+  },
+  "tolerance": 0.01,
+  "source": "hand computed from Rev. Proc. 2025-32 Table 3: taxable 100,000-16,100=83,900; 5,800+22%x33,500"
+ },
+ {
+  "location": "us-miami",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 12500,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "married",
+    "children": 2
+   }
+  },
+  "expect": {
+   "federalTax": 10940.0,
+   "socialSecurity": 9300.0,
+   "medicare": 2175.0
+  },
+  "tolerance": 0.01,
+  "source": "hand computed from Rev. Proc. 2025-32 Table 1: taxable 150,000-32,200=117,800; 11,600+22%x17,000=15,340 less child tax credit 2x2,200"
+ },
+ {
+  "location": "us-miami",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 60000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "headOfHousehold",
+    "children": 1
+   }
+  },
+  "expect": {
+   "federalTax": 1748.0
+  },
+  "tolerance": 0.01,
+  "source": "hand computed from Rev. Proc. 2025-32 Table 2: taxable 60,000-24,150=35,850; 1,770+12%x18,150=3,948 less 2,200"
+ },
+ {
+  "location": "us-miami",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 60000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "single",
+    "age": 70
+   }
+  },
+  "expect": {
+   "federalTax": 4054.0
+  },
+  "tolerance": 0.01,
+  "source": "hand computed: Rev. Proc. 2025-32 standard deduction 16,100 + aged 2,050 + IRS senior deduction 6,000 (income under 75,000); taxable 35,850; 1,240+12%x23,450"
+ },
+ {
+  "location": "us-miami",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 250000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "single"
+   }
+  },
+  "expect": {
+   "federalTax": 51304.0,
+   "socialSecurity": 11439.0,
+   "medicare": 3625.0,
+   "additionalMedicare": 450.0
+  },
+  "tolerance": 0.01,
+  "source": "hand computed: SS 6.2% x 184,500 (SSA); Additional Medicare 0.9% x 50,000 (Pub 15); taxable 233,900: 41,024+32%x32,125"
+ },
+ {
+  "location": "us-miami",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 100000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "single",
+    "k401Rate": 0.1
+   }
+  },
+  "expect": {
+   "k401": 10000.0,
+   "federalTax": 10970.0,
+   "socialSecurity": 6200.0
+  },
+  "tolerance": 0.01,
+  "source": "hand computed: 401(k) excluded from income tax but not FICA; taxable 73,900: 5,800+22%x23,500"
+ },
+ {
+  "location": "us-miami",
+  "date": "2027-03-01",
+  "input": {
+   "amount": 100000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "single"
+   }
+  },
+  "expect": {
+   "federalTax": 12889.5,
+   "socialSecurity": 6200.0
+  },
+  "tolerance": 0.01,
+  "source": "hand computed from Rev. Proc. 2026-35 Table 3: taxable 100,000-16,600=83,400; 5,987+22%x31,375"
+ },
+ {
+  "location": "us-miami",
+  "date": "2027-03-01",
+  "input": {
+   "amount": 250000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {
+    "filingStatus": "married"
+   }
+  },
+  "expect": {
+   "federalTax": 36779.0,
+   "socialSecurity": 11922.6
+  },
+  "tolerance": 0.01,
+  "source": "hand computed: SS 6.2% x 192,300 (IRS 2027 Pub 15); Rev. Proc. 2026-35 Table 1 taxable 216,800: 11,974+22%x112,750"
+ },
+ {
+  "location": "fr-paris",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 3000,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {
+    "cadre": 0,
+    "pasMode": "neutral"
+   }
+  },
+  "expect": {
+   "pensionCapped": 2484,
+   "pensionUncapped": 144,
+   "arrcoT1": 1134,
+   "cegT1": 309.6,
+   "arrcoT2": 0,
+   "cet": 0,
+   "apec": 0,
+   "csgDeductible": 2405.16,
+   "csgCrds": 1025.73,
+   "frPas": 1564.73,
+   "cashNet": 26932.78
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: Service Public F2302 rates (PASS 4,005/month) and BOFiP BOI-BAREME-000037 grid. Non-cadre 3,000/month: monthly net taxable 2,460.27 -> 5.3% (2,315-2,738 band of 2026 grid)."
+ },
+ {
+  "location": "fr-paris",
+  "date": "2026-03-31",
+  "input": {
+   "amount": 3000,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {
+    "cadre": 0,
+    "pasMode": "neutral"
+   }
+  },
+  "expect": {
+   "frPas": 1564.73
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: Service Public F2302 rates (PASS 4,005/month) and BOFiP BOI-BAREME-000037 grid. Same case under the 2025 grid (2,294-2,714 band, 5.3%)."
+ },
+ {
+  "location": "fr-paris",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 3000,
+   "frequency": "Monthly",
+   "bonus": 3000,
+   "personal": {
+    "cadre": 0,
+    "pasMode": "neutral"
+   }
+  },
+  "expect": {
+   "frPas": 2211.78
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: Service Public F2302 rates (PASS 4,005/month) and BOFiP BOI-BAREME-000037 grid. Bonus month: 11 x 2,460.27 x 5.3% + 4,920.54 x 15.8%."
+ },
+ {
+  "location": "fr-strasbourg",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 6000,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {
+    "cadre": 1,
+    "pasMode": "personalized",
+    "pasRate": 0.12
+   }
+  },
+  "expect": {
+   "pensionCapped": 3316.14,
+   "pensionUncapped": 288,
+   "arrcoT1": 1513.89,
+   "arrcoT2": 2068.42,
+   "cegT1": 413.32,
+   "cegT2": 258.55,
+   "cet": 100.8,
+   "apec": 17.28,
+   "alsaceHealth": 936,
+   "csgDeductible": 4810.32,
+   "csgCrds": 2051.46,
+   "frPas": 6993.27,
+   "cashNet": 49232.56
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: Service Public F2302 rates (PASS 4,005/month) and BOFiP BOI-BAREME-000037 grid. Cadre 6,000/month Alsace-Moselle, personalized 12% on net taxable 58,277.29."
+ },
+ {
+  "location": "fr-paris",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 6000,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {
+    "cadre": 1,
+    "pasMode": "neutral"
+   }
+  },
+  "expect": {
+   "apec": 17.28,
+   "frPas": 9355.7
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: Service Public F2302 rates (PASS 4,005/month) and BOFiP BOI-BAREME-000037 grid. Cadre 6,000/month: monthly net taxable 4,934.44 -> 15.8%."
+ },
+ {
+  "location": "fr-paris",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 6000,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {
+    "cadre": 0,
+    "pasMode": "personalized",
+    "pasRate": 0.1
+   }
+  },
+  "expect": {
+   "apec": 0,
+   "frPas": 5923.06
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: Service Public F2302 rates (PASS 4,005/month) and BOFiP BOI-BAREME-000037 grid. Non-cadre 6,000/month personalized 10%: net taxable 59,230.57 (no APEC)."
+ },
+ {
+  "location": "my-kuala-lumpur",
+  "date": "2026-09-30",
+  "input": {
+   "amount": 5000,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "myLindung": 450,
+   "myEpf": 6600,
+   "mySocso": 297,
+   "myEis": 118.8,
+   "myTax": 1299,
+   "cashNet": 51235.2
+  },
+  "tolerance": 0.05,
+  "source": "hand computed: PERKESO LINDUNG 24 Jam 0.75% x 5,000 = 37.50 a month from 1 June 2026 (annualised 450); EPF, SOCSO, EIS and PCB as in the January edition (LHDN PCB 2026 specification)."
+ },
+ {
+  "location": "es-valencia",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 1500,
+   "frequency": "Monthly",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "esStateTax": 107.06,
+   "esVcTax": 429.84,
+   "cashNet": 16293.1
+  },
+  "tolerance": 0.5,
+  "source": "hand computed: SS 1,170; art. 20 RN 16,830 -> reduction 3,840.50; BL 10,989.50; state 1,044.00 - 527.25 = 516.75; Valencia 967.08 - 537.24 = 429.84; DA 61 deduction 409.69 credited to the state half."
+ },
+ {
+  "location": "es-seville",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 35000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "esStateTax": 3164.25,
+   "esAnTax": 3100.7,
+   "cashNet": 26460.05
+  },
+  "tolerance": 0.5,
+  "source": "hand computed: SS 2,275; BL 30,725; state 3,691.50 - 527.25; Andalucia 2,207 + 15% x 9,625 = 3,650.75 - 550.05."
+ },
+ {
+  "location": "es-zaragoza",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 60000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "esStateTax": 7332.0,
+   "esArTax": 7256.54,
+   "cashNet": 41511.46
+  },
+  "tolerance": 0.5,
+  "source": "hand computed: SS 3,900; BL 54,100; state 7,859.25 - 527.25; Aragon 7,455.79 + 20.5% x 1,600 = 7,783.79 - 527.25."
+ },
+ {
+  "location": "it-turin",
+  "date": "2026-06-30",
+  "input": {
+   "amount": 45000,
+   "frequency": "Annual",
+   "bonus": 0,
+   "personal": {}
+  },
+  "expect": {
+   "itIrpef": 9892.16,
+   "itRegionalPiemonte": 1017.21,
+   "itMunicipalTorino": 365.51,
+   "cashNet": 29589.62
+  },
+  "tolerance": 0.5,
+  "source": "hand computed: R 40,864.50; IRPEF 10,685.29 - 793.13; Piemonte 243 + 348.40 + 425.81; Torino 224 + 141.51."
+ }
+]

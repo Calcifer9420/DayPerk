@@ -3,7 +3,7 @@ import Foundation
 struct DataSchemaVersion: Codable, Equatable {
     var major: Int
     var minor: Int
-    static let current = Self(major: 1, minor: 0)
+    static let current = Self(major: 1, minor: 1)
     var text: String { "\(major).\(minor)" }
 
     init(major: Int, minor: Int) { self.major = major; self.minor = minor }
@@ -28,26 +28,27 @@ struct LocalDataSchema: Codable {
 
     static func prepare(directory: URL) throws {
         let file = directory.appendingPathComponent("schema.json")
-        if FileManager.default.fileExists(atPath: file.path) {
-            let saved = try JSONDecoder().decode(Self.self, from: Data(contentsOf: file))
-            try DataSchemaVersion(saved.schemaVersion).requireReadable()
-            guard saved.format == "DayPerkLocalData", saved.layout == "preferences-plist", saved.requiredCapabilities.isEmpty else {
-                throw DayPerkInputError(message: L10n.text("schema.invalid"))
-            }
-            return
-        }
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        var savedVersion: DataSchemaVersion?
+        if FileManager.default.fileExists(atPath: file.path) {
+            let raw = try Data(contentsOf: file)
+            if let saved = try? JSONDecoder().decode(Self.self, from: raw), let version = try? DataSchemaVersion(saved.schemaVersion) {
+                try version.requireReadable()
+                guard saved.format == "DayPerkLocalData", saved.layout == "preferences-plist", saved.requiredCapabilities.isEmpty else {
+                    throw DayPerkInputError(message: L10n.text("schema.invalid"))
+                }
+                savedVersion = version
+            } else {
+                try raw.write(to: directory.appendingPathComponent("schema.unreadable-\(Int(Date().timeIntervalSince1970))-\(UUID().uuidString.prefix(8)).json"),
+                              options: .withoutOverwriting)
+            }
+        }
+        if let savedVersion, savedVersion.minor >= DataSchemaVersion.current.minor { return }
         let original = directory.appendingPathComponent("settings.plist")
-        if FileManager.default.fileExists(atPath: original.path) {
-            let raw = try Data(contentsOf: original)
-            guard try PropertyListSerialization.propertyList(from: raw, format: nil) is [String: Any] else {
-                throw CocoaError(.propertyListReadCorrupt)
-            }
-            let backup = directory.appendingPathComponent("before-schema-1.0.plist")
-            if !FileManager.default.fileExists(atPath: backup.path) {
-                try raw.write(to: backup, options: .withoutOverwriting)
-                try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: backup.path)
-            }
+        let backup = directory.appendingPathComponent("before-schema-\(DataSchemaVersion.current.text).plist")
+        if FileManager.default.fileExists(atPath: original.path), !FileManager.default.fileExists(atPath: backup.path) {
+            try Data(contentsOf: original).write(to: backup, options: .withoutOverwriting)
+            try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: backup.path)
         }
         let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         try encoder.encode(Self()).write(to: file, options: .atomic)

@@ -77,7 +77,7 @@ struct AnnualBonusProrationTests {
 
     @MainActor @Test func newFieldsDefaultOffAndPersistWithoutChangingTaxStart() throws {
         let suite = "DayPerk.BonusTests." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: suite))
+        let defaults = try #require(TemporaryTestDefaults(domain: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         defaults.set(2026, forKey: "payrollEmploymentStartYear")
         defaults.set(9, forKey: "payrollEmploymentStartMonth")

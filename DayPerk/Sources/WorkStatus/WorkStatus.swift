@@ -61,7 +61,7 @@ struct WorkStatusData: Codable, Equatable {
         if !definitions.contains(where: { $0.id == "work" }) { definitions.insert(.work, at: 0) }
         if !definitions.contains(where: \.isRest) { definitions.append(.rest) }
         selectedID = try values.decodeIfPresent(String.self, forKey: .selectedID) ?? "work"
-        segments = try values.decodeIfPresent([WorkStatusSegment].self, forKey: .segments) ?? []
+        segments = try values.decodeLossyIfPresent([WorkStatusSegment].self, forKey: .segments) ?? []
         handoffSeconds = try values.decodeIfPresent(Double.self, forKey: .handoffSeconds)
         allowsDirectWorkToggle = try values.decodeIfPresent(Bool.self, forKey: .allowsDirectWorkToggle)
         clockOutGap = try values.decodeIfPresent(WorkStatusClockOut.self, forKey: .clockOutGap)
@@ -116,8 +116,7 @@ final class WorkStatusController: ObservableObject {
 
     init(defaults: any UserDataPreferences = UserDataStore.shared) {
         self.defaults = defaults
-        data = defaults.decodedPreservingUnreadable(WorkStatusData.self, forKey: Self.storageKey,
-                                                    accept: { (try? $0.validate()) != nil }) ?? WorkStatusData()
+        data = defaults.stored(WorkStatusData.self, forKey: Self.storageKey) { try $0.validate() } ?? WorkStatusData()
         dutyDay = data.clockOutGap?.businessDay
         clockedOut = data.clockOutGap != nil
     }

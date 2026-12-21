@@ -257,7 +257,8 @@ struct RewardGoalsTests {
         let values = try AppDataBackup.validate(archive)
         #expect(values[RewardGoalsController.storageKey] as? Data == store.data(forKey: RewardGoalsController.storageKey))
         store.set(Data("{\"goals\":1}".utf8), forKey: RewardGoalsController.storageKey)
-        #expect(throws: (any Error).self) { try AppDataBackup.create(defaults: store, backgroundURL: noImage) }
+        let damaged = try AppDataBackup.create(defaults: store, backgroundURL: noImage)
+        #expect(try AppDataBackup.inspect(damaged).skipped == [RewardGoalsController.storageKey])
     }
 
     @Test func unchangedTicksDoNotWriteStorageOrRestartCelebration() throws {

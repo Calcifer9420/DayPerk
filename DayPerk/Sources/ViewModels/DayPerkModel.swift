@@ -104,7 +104,7 @@ final class DayPerkModel: ObservableObject {
     @Published private(set) var payday: PaydayRule
     @Published private(set) var rhythm: WorkRhythm
     @Published private(set) var automation: WorkAutomationRules
-    @Published var leaveGain = UserDataStore.shared.decodedPreservingUnreadable(LeaveGainPolicy.self, forKey: LeaveGainPolicy.key) ?? LeaveGainPolicy()
+    @Published var leaveGain = UserDataStore.shared.stored(LeaveGainPolicy.self, forKey: LeaveGainPolicy.key) ?? LeaveGainPolicy()
     @Published var leaveDays: [String: LeaveDay]
     @Published var panelMeasurement: PanelMeasurement?
     @Published private(set) var clockOutCelebration: ClockOutCelebrationState?
@@ -123,12 +123,12 @@ final class DayPerkModel: ObservableObject {
         payroll.payrollCalendar = { [regional] in regional.calendar }
         access = SalaryAccessController(startsUnlocked: LocalPreviewMode.startsUnlocked && !restoringBackup,
                                         allowsInitialSetup: !restoringBackup, authenticate: authenticate)
-        leaveDays = UserDataStore.shared.decodedPreservingUnreadable([String: LeaveDay].self, forKey: LeaveLedger.storageKey) ?? [:]
+        leaveDays = UserDataStore.shared.storedMap(LeaveDay.self, forKey: LeaveLedger.storageKey) ?? [:]
         let repo = RepositoryManager.shared
-        let loadedProfile = (try? repo.userProfileRepository.load(key: "current"))
+        let loadedProfile = repo.userProfileRepository.load(key: "current")
             ?? SalaryProfile(name: "User", monthlySalary: 0, workdaysPerMonth: 22, currency: "CNY")
         profile = loadedProfile
-        schedule = (try? repo.workScheduleRepository.load(key: "current"))
+        schedule = repo.workScheduleRepository.load(key: "current")
             ?? ReferenceSchedule(startTime: Date.createTime(hour: 8, minute: 30), endTime: Date.createTime(hour: 17, minute: 30))
         let savedBase = UserDataStore.shared.object(forKey: "dayperkBaseSalary") as? Double
         let bonusBase = UserDataStore.shared.double(forKey: "payrollAnnualBonusBase")
@@ -138,18 +138,16 @@ final class DayPerkModel: ObservableObject {
         baseSalary = initialBase
         housingAllowance = max(0, loadedProfile.monthlySalary - initialBase)
         breakMode = UserDataStore.shared.string(forKey: "dayperkBreakMode").flatMap(WorkBreakMode.init(rawValue:)) ?? .totalHours
-        breakPeriods = UserDataStore.shared.data(forKey: "dayperkBreakPeriods").flatMap { try? JSONDecoder().decode([WorkBreak].self, from: $0) } ?? []
+        breakPeriods = UserDataStore.shared.storedList(WorkBreak.self, forKey: "dayperkBreakPeriods") ?? []
         linkCaffeine = UserDataStore.shared.object(forKey: "dayperkLinkCaffeine") as? Bool ?? false
-        overtimeDates = UserDataStore.shared.data(forKey: "dayperkOvertimeDates").flatMap { try? JSONDecoder().decode([String: Double].self, from: $0) } ?? [:]
+        overtimeDates = UserDataStore.shared.storedMap(Double.self, forKey: "dayperkOvertimeDates") ?? [:]
         dailyBreakMinutes = UserDataStore.shared.integer(forKey: "dayperkDailyBreakMinutes")
         dayStartMinute = UserDataStore.shared.object(forKey: "dayperkDayStartMinute") as? Int ?? 240
-        payday = UserDataStore.shared.data(forKey: "dayperkPaydayRule").flatMap { try? JSONDecoder().decode(PaydayRule.self, from: $0) } ?? PaydayRule()
-        rhythm = UserDataStore.shared.data(forKey: "dayperkWorkRhythm").flatMap { try? JSONDecoder().decode(WorkRhythm.self, from: $0) } ?? WorkRhythm()
-        automation = UserDataStore.shared.data(forKey: "dayperkAutomationRules").flatMap { try? JSONDecoder().decode(WorkAutomationRules.self, from: $0) } ?? WorkAutomationRules()
+        payday = UserDataStore.shared.stored(PaydayRule.self, forKey: "dayperkPaydayRule") ?? PaydayRule()
+        rhythm = UserDataStore.shared.stored(WorkRhythm.self, forKey: "dayperkWorkRhythm") ?? WorkRhythm()
+        automation = UserDataStore.shared.stored(WorkAutomationRules.self, forKey: "dayperkAutomationRules") ?? WorkAutomationRules()
         overtimeMultiplier = UserDataStore.shared.object(forKey: "dayperkOvertimeMultiplier") as? Double ?? 2
-        dateOverrides = UserDataStore.shared.data(forKey: "dayperkWorkdayOverrides").flatMap {
-            try? JSONDecoder().decode([String: Bool].self, from: $0)
-        } ?? [:]
+        dateOverrides = UserDataStore.shared.storedMap(Bool.self, forKey: "dayperkWorkdayOverrides") ?? [:]
         dateOverrides = ChinaHolidayCalendar.merging(ChinaHolidayCalendar.bundledPlans(), into: dateOverrides, imported: [:]).overrides
         access.protectedInformationWillHide = { [weak self] in self?.endClockOutCelebration(); self?.endPaydayCelebration(); self?.goals.clearCompletionCelebration() }
         access.dataWillLock = { [weak self] in self?.tracking.pauseForDataLock() }
@@ -221,7 +219,10 @@ final class DayPerkModel: ObservableObject {
             subdivision: regional.selectedPolicy.subdivision, manual: regional.manualOverrides)
     }
     var activeCurrencyCode: String { usesChinaPayroll ? currency.currentCurrency.currencyCode : regional.selectedPolicy.currency }
-    var reportRecords: [WorkDayTotal] { tracking.state.days.filter { ($0.currencyCode ?? "CNY") == activeCurrencyCode } }
+    var reportRecords: [WorkDayTotal] {
+        let code = activeCurrencyCode
+        return tracking.state.days.filter { ($0.currencyCode ?? "CNY") == code }
+    }
 
     func saveRegionalSettings(region: PayrollRegion, input: RegionalPayInput, policy: RegionalPayrollPolicy, timeZoneID: String, benefit: WithdrawableBenefit? = nil) throws {
         if let benefit { try benefit.validate() }
@@ -317,11 +318,11 @@ final class DayPerkModel: ObservableObject {
     }
 
     var isTodaySettled: Bool { today.settledAt != nil }
-    func balance(for day: WorkDayTotal) -> Double {
-        (leaveSummary(for: day.id).excludesWholeDay ? 0 : expectedIncome(for: day)) - day.earned
+    func balance(for day: WorkDayTotal, income: Double? = nil) -> Double {
+        (leaveSummary(for: day.id).excludesWholeDay ? 0 : (income ?? expectedIncome(for: day))) - day.earned
     }
     var settledBalance: Double { balance(for: today) }
-    var settledBalanceTitle: String {
+    func settledBalanceTitle(for settledBalance: Double) -> String {
         if settledBalance > 0.005 { return L10n.text("ui.today_you_gained.8a4293b8") }
         if settledBalance < -0.005 { return L10n.text("ui.unpaid_overtime_cost_you.7f80cfcd") }
         return L10n.text("ui.all_square_today.0635f05c")
@@ -331,6 +332,7 @@ final class DayPerkModel: ObservableObject {
         let wasSettled = isTodaySettled
         let menuAmountWasVisible = !access.hideAfterClockOut
         tracking.finishToday { self.calculatedExpectedIncome(for: $0) }
+        if !wasSettled, isTodaySettled { privacy.didClockOut() }
         refreshPayroll()
         refreshRewardGoals(clockOut: true)
         guard !wasSettled, isTodaySettled, settledBalance > 0.005, !privacy.isPrivacyModeEnabled, !access.isDataLocked else { return }
@@ -895,11 +897,16 @@ final class DayPerkModel: ObservableObject {
         if excludingDay == nil, let cached = overtimeTotalsDuringRefresh?[cacheKey] { return cached }
         let overtimePlan = WorkPlan(overtimeDates: overtimeDates)
         var values: [Int: Double] = [:]
-        for day in reportRecords {
+        let today = businessTodayKey
+        let code = activeCurrencyCode
+        for day in tracking.state.days {
+            guard day.id != excludingDay, (day.currencyCode ?? "CNY") == code else { continue }
+            let historical = !refreshHistory && day.id < today
+            guard (historical && day.overtimeMultiplier != nil) || overtimeDates[day.id] != nil else { continue }
             let parts = day.id.split(separator: "-").compactMap { Int($0) }
-            guard parts.count == 3, parts[0] == year, day.id != excludingDay else { continue }
+            guard parts.count == 3, parts[0] == year else { continue }
             let rate = overtimeBaseRate(for: day.id)
-            if day.id < businessTodayKey, !refreshHistory {
+            if historical {
                 values[parts[1], default: 0] += overtimePlan.registeredOvertimeGross(for: day, rate: rate)
             } else if let multiplier = overtimeDates[day.id] {
                 values[parts[1], default: 0] += min(day.seconds, Double(max(0, configuration.referenceMinutes(for: day.id)) * 60)) * multiplier * rate

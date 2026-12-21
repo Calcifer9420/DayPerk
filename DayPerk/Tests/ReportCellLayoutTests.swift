@@ -17,7 +17,7 @@ struct ReportCellLayoutTests {
             return NSBitmapImageRep(cgImage: try #require(renderer.cgImage))
         }
         let ordinary = try render(nil)
-        for label in ["带薪 0.5 d", "Paid 0.5 d · Unpaid 0.5 d"] {
+        for label in ["公共假期 · 加班", "调休上班 · 带薪 0.5 d", "带薪 0.5 d", "Paid 0.5 d · Unpaid 0.5 d"] {
             let result = try render(label)
             try #require(result.size == ordinary.size)
             var differences = 0

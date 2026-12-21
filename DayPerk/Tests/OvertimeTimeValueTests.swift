@@ -345,14 +345,15 @@ struct OvertimeTimeValueTests {
             invalid.days[0].timeValueSeconds = value
             try store.persist(["manualWorkTrackingV1": JSONEncoder().encode(invalid)])
             let invalidArchive = try AppDataBackup.create(defaults: store, backgroundURL: image)
-            #expect(throws: (any Error).self) { try AppDataBackup.restore(invalidArchive, defaults: destination, domain: "app.dayperk.tests.overtime-value", backgroundURL: image) }
+            #expect(try AppDataBackup.restore(invalidArchive, defaults: destination, domain: "app.dayperk.tests.overtime-value", backgroundURL: image).skipped == ["manualWorkTrackingV1"])
             #expect(try JSONDecoder().decode(WorkTrackingState.self, from: #require(destination.data(forKey: "manualWorkTrackingV1"))) == restored)
             invalid = state
             var invalidCopy = day; invalidCopy.timeValueSeconds = value
             invalid.pendingPause = WorkPause(at: start, days: [invalidCopy], sessionBaseline: [invalidCopy])
             try store.persist(["manualWorkTrackingV1": JSONEncoder().encode(invalid)])
             let invalidPauseArchive = try AppDataBackup.create(defaults: store, backgroundURL: image)
-            #expect(throws: (any Error).self) { try AppDataBackup.restore(invalidPauseArchive, defaults: destination, domain: "app.dayperk.tests.overtime-value", backgroundURL: image) }
+            #expect(try AppDataBackup.restore(invalidPauseArchive, defaults: destination, domain: "app.dayperk.tests.overtime-value", backgroundURL: image).skipped == ["manualWorkTrackingV1"])
+            #expect(try JSONDecoder().decode(WorkTrackingState.self, from: #require(destination.data(forKey: "manualWorkTrackingV1"))) == restored)
         }
     }
 

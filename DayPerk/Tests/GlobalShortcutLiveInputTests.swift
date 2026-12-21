@@ -7,7 +7,7 @@ import Testing
     func physicalKeyReachesTheRegisteredBindingAndItsActionsWithoutActivatingAWindow() async throws {
         try #require(Bundle.main.bundleIdentifier?.hasPrefix("app.dayperk.tests.") == true)
         let name = "app.dayperk.tests.live-shortcut." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: name))
+        let defaults = try #require(TemporaryTestDefaults(domain: name))
         let controller = GlobalShortcutController(defaults: defaults)
         let model = DayPerkModel(authenticate: { _, done in done(true) }, restoringBackup: true)
         let before = UserDataStore.shared.dictionaryRepresentation()

@@ -19,15 +19,6 @@ extension UserDataPreferences {
     func integer(forKey key: String) -> Int { (object(forKey: key) as? NSNumber)?.intValue ?? 0 }
     func double(forKey key: String) -> Double { (object(forKey: key) as? NSNumber)?.doubleValue ?? 0 }
 
-    func decodedPreservingUnreadable<T: Decodable>(_ type: T.Type, forKey key: String,
-                                                   accept: (T) -> Bool = { _ in true }) -> T? {
-        guard let bytes = data(forKey: key) else { return nil }
-        if let value = try? JSONDecoder().decode(type, from: bytes), accept(value) { return value }
-        let unreadableKey = key + ".unreadable"
-        if object(forKey: unreadableKey) == nil { set(bytes, forKey: unreadableKey) }
-        return nil
-    }
-
     func persist(_ changes: [String: Any]) throws {
         if let store = self as? UserDataStore {
             try store.merge(changes)
@@ -52,30 +43,47 @@ final class UserDataStore: UserDataPreferences, @unchecked Sendable {
     let directory: URL
     private let file: URL
     private var previousFile: URL { directory.appendingPathComponent("settings.previous.plist") }
+    var domainsDirectory: URL { directory.appendingPathComponent("Domains", isDirectory: true) }
     private var values: [String: Any] = [:]
+    private var mirrored: [String: Any] = [:]
+    private let migrations: [StorageMigration]
     private let lock = NSRecursiveLock()
     private var writingDeferred = false
+    private(set) var lockedKeys: Set<String> = []
     private(set) var readError: Error?
     private(set) var recoveredUnreadableFile: URL?
     private(set) var writeError: Error?
 
-    init(directory: URL, legacy: UserDefaults? = nil) {
+    init(directory: URL, legacy: UserDefaults? = nil, migrations: [StorageMigration] = StorageMigration.all) {
         self.directory = directory
+        self.migrations = migrations
         file = directory.appendingPathComponent("settings.plist")
         do {
             try LocalDataSchema.prepare(directory: directory)
+            let mirrors = readMirrors()
+            mirrored = mirrors.values
             if FileManager.default.fileExists(atPath: file.path) {
                 let data = try Data(contentsOf: file)
                 if let saved = Self.settings(from: data) {
                     values = saved
                     try? data.write(to: previousFile, options: .atomic)
+                    syncMirrors()
                 } else {
-                    let preserved = directory.appendingPathComponent("settings.unreadable-\(Int(Date().timeIntervalSince1970)).plist")
+                    let stamp = "\(Int(Date().timeIntervalSince1970))-\(UUID().uuidString.prefix(8))"
+                    let preserved = directory.appendingPathComponent("settings.unreadable-\(stamp).plist")
                     try FileManager.default.copyItem(at: file, to: preserved)
-                    values = (try? Data(contentsOf: previousFile)).flatMap(Self.settings(from:)) ?? [:]
+                    for damaged in mirrors.damaged {
+                        try FileManager.default.copyItem(at: damaged, to: directory.appendingPathComponent(
+                            "domain-" + damaged.deletingPathExtension().lastPathComponent + ".unreadable-\(stamp).plist"))
+                    }
+                    let previous = (try? Data(contentsOf: previousFile)).flatMap(Self.settings(from:)) ?? [:]
+                    values = previous.merging(mirrors.values) { _, mirror in mirror }
                     recoveredUnreadableFile = preserved
                     try flush()
                 }
+            } else if !mirrors.values.isEmpty {
+                values = mirrors.values
+                try flush()
             } else {
                 values = legacy?.dictionaryRepresentation().filter { AppDataBackup.keys.contains($0.key) } ?? [:]
                 let oldImage = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -87,6 +95,7 @@ final class UserDataStore: UserDataPreferences, @unchecked Sendable {
                 }
                 try flush()
             }
+            applyMigrations()
         } catch { readError = error }
     }
 
@@ -99,7 +108,9 @@ final class UserDataStore: UserDataPreferences, @unchecked Sendable {
     func persistentDomain(forName: String) -> [String: Any]? { dictionaryRepresentation() }
     func set(_ value: Any?, forKey key: String) {
         lock.lock(); defer { lock.unlock() }
+        guard !lockedKeys.contains(key) else { return }
         values[key] = value
+        stampVersion(of: key)
         _ = synchronize()
     }
     func removeObject(forKey key: String) { set(nil, forKey: key) }
@@ -107,6 +118,7 @@ final class UserDataStore: UserDataPreferences, @unchecked Sendable {
         lock.lock(); defer { lock.unlock() }
         values = domain
         _ = synchronize()
+        applyMigrations()
     }
     func replace(with replacement: [String: Any]) throws {
         lock.lock(); defer { lock.unlock() }
@@ -114,11 +126,15 @@ final class UserDataStore: UserDataPreferences, @unchecked Sendable {
         values = replacement
         do { try flush(); writeError = nil }
         catch { values = previous; throw error }
+        applyMigrations()
     }
     func merge(_ changes: [String: Any]) throws {
         lock.lock(); defer { lock.unlock() }
         let previous = values
-        values.merge(changes, uniquingKeysWith: { _, new in new })
+        for (key, value) in changes where !lockedKeys.contains(key) {
+            values[key] = value
+            stampVersion(of: key)
+        }
         do { try flush(); writeError = nil }
         catch { values = previous; throw error }
     }
@@ -154,10 +170,77 @@ final class UserDataStore: UserDataPreferences, @unchecked Sendable {
         lock.lock(); defer { lock.unlock() }
         if writingDeferred { return }
         if let readError { throw readError }
-        let data = try PropertyListSerialization.data(fromPropertyList: values, format: .binary, options: 0)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
-        try data.write(to: file, options: .atomic)
-        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
+        try Self.write(PropertyListSerialization.data(fromPropertyList: values, format: .binary, options: 0), to: file)
+        syncMirrors()
+    }
+
+    private static func write(_ data: Data, to url: URL) throws {
+        try data.write(to: url, options: .atomic)
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
+    }
+
+    func mirrorURL(for key: String) -> URL {
+        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-_."))
+        return domainsDirectory.appendingPathComponent((key.addingPercentEncoding(withAllowedCharacters: allowed) ?? key) + ".plist")
+    }
+
+    private func readMirrors() -> (values: [String: Any], damaged: [URL]) {
+        guard let files = try? FileManager.default.contentsOfDirectory(at: domainsDirectory, includingPropertiesForKeys: nil) else { return ([:], []) }
+        var result: [String: Any] = [:], damaged: [URL] = []
+        for url in files where url.pathExtension == "plist" {
+            if let entry = (try? Data(contentsOf: url)).flatMap(Self.settings(from:)), entry.count == 1, let (key, value) = entry.first,
+               mirrorURL(for: key).lastPathComponent == url.lastPathComponent {
+                result[key] = value
+            } else { damaged.append(url) }
+        }
+        return (result, damaged)
+    }
+
+    private func syncMirrors() {
+        guard (try? FileManager.default.createDirectory(at: domainsDirectory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])) != nil else { return }
+        for (key, value) in values where !((mirrored[key] as AnyObject?)?.isEqual(value) ?? false) {
+            guard let data = try? PropertyListSerialization.data(fromPropertyList: [key: value], format: .binary, options: 0),
+                  (try? Self.write(data, to: mirrorURL(for: key))) != nil else { continue }
+            mirrored[key] = value
+        }
+        for key in Array(mirrored.keys) where values[key] == nil {
+            let url = mirrorURL(for: key)
+            if FileManager.default.fileExists(atPath: url.path), (try? FileManager.default.removeItem(at: url)) == nil { continue }
+            mirrored[key] = nil
+        }
+    }
+
+    private func stampVersion(of key: String) {
+        guard values[key] != nil else { return }
+        let version = StorageMigration.supportedVersion(of: key, in: migrations)
+        var versions = values[StorageKeys.versions] as? [String: Int] ?? [:]
+        guard versions[key] ?? 1 != version else { return }
+        versions[key] = version
+        values[StorageKeys.versions] = versions
+    }
+
+    private func applyMigrations() {
+        var versions = values[StorageKeys.versions] as? [String: Int] ?? [:]
+        lockedKeys = Set(versions.filter { values[$0.key] != nil && $0.value > StorageMigration.supportedVersion(of: $0.key, in: migrations) }.map(\.key))
+        for key in Set(migrations.map(\.key)).subtracting(lockedKeys) {
+            guard var value = values[key] else { continue }
+            let original = versions[key] ?? 1
+            var version = original, changes: [String: Any] = [:]
+            do {
+                while let step = migrations.first(where: { $0.key == key && $0.from == version }) {
+                    let backup = key + ".v\(version)"
+                    if values[backup] == nil { changes[backup] = value }
+                    value = try step.migrate(value)
+                    version += 1
+                }
+            } catch { continue }
+            guard version != original else { continue }
+            versions[key] = version
+            changes[key] = value
+            changes[StorageKeys.versions] = versions
+            try? merge(changes)
+        }
     }
 }
 

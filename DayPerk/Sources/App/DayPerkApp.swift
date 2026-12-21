@@ -4,6 +4,7 @@ import SwiftUI
 class AppDelegate: NSObject, NSApplicationDelegate {
     var statusBarController: StatusBarController?
     private var storageObserver: NSObjectProtocol?
+    private var storageNoticeObserver: NSObjectProtocol?
     #if DAYPERK_LOCAL_PREVIEW
     private var previewLanguageObserver: AnyCancellable?
     #endif
@@ -21,6 +22,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
         storageObserver = NotificationCenter.default.addObserver(forName: .dayPerkStorageFailed, object: nil, queue: .main) { notification in
             if let error = notification.object as? Error { NSAlert(error: error).runModal() }
+        }
+        storageNoticeObserver = NotificationCenter.default.addObserver(forName: .dayPerkStorageNeedsAttention, object: nil, queue: .main) { _ in
+            StorageNotice.presentIfNeeded()
         }
         LogService.info(L10n.text("ui.application_started.558781bd"))
 
@@ -52,6 +56,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         } catch { NSAlert(error: error).runModal(); NSApp.terminate(nil); return }
         #endif
         statusBarController = StatusBarController()
+        StorageNotice.presentIfNeeded()
         if LocalPreviewMode.enabled {
             do {
                 let model = statusBarController!.model

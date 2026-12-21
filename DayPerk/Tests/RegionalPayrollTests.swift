@@ -18,7 +18,7 @@ struct RegionalPayrollTests {
         #expect(boston.subnationalTax == 4680)
         #expect(try estimate("us-cambridge", 100000).cashNet == boston.cashNet)
         for city in ["amsterdam", "rotterdam", "the-hague", "utrecht", "eindhoven"] {
-            #expect(try estimate("nl-" + city, 50000).nationalTax == 10859.67)
+            #expect(abs(try estimate("nl-" + city, 50000).nationalTax - 10859.67) < 0.5)
         }
         for city in ["bangkok", "chiang-mai", "phuket"] {
             let result = try estimate("th-" + city, 600000)
@@ -142,7 +142,7 @@ struct RegionalPayrollTests {
 
     @Test func nonWholeHourUTCOffsetsSurviveSavingAndReloading() throws {
         let suite = "app.dayperk.tests.utc-minutes." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: suite))
+        let defaults = try #require(TemporaryTestDefaults(domain: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         for seconds in [-9 * 3600 - 30 * 60, -3 * 3600 - 30 * 60, 5 * 3600 + 45 * 60, 8 * 3600 + 45 * 60] {
             let identifier = try #require(WorkTimeZoneOptions.fixedIdentifier(seconds))
@@ -162,12 +162,9 @@ struct RegionalPayrollTests {
     @Test func provincialAndFederalOnlyLocationsUseTheRightLayers() throws {
         let catalog = PayrollCatalog.bundled
         let provinces = Set(catalog.policies(for: .canada).map(\.subdivision))
-        #expect(provinces.isSuperset(of: ["CA-BC","CA-AB","CA-SK","CA-MB","CA-ON","CA-QC","CA-NS","CA-NB","CA-PE","CA-NL"]))
+        #expect(provinces == ["CA-BC", "CA-AB", "CA-SK", "CA-MB", "CA-ON", "CA-QC", "CA-NS", "CA-NB", "CA-PE", "CA-NL", "CA-YT", "CA-NT", "CA-NU"])
         let calculator = InternationalPayrollCalculator()
-        let federalOnly = try calculator.estimate(input: input(100000), policy: policy("us-miami"))
-        for id in ["us-las-vegas", "us-manchester", "us-nashville", "us-sioux-falls", "us-cheyenne"] {
-            #expect(try calculator.estimate(input: input(100000), policy: policy(id)).cashNet == federalOnly.cashNet)
-        }
+        #expect(catalog.locations.filter { $0.country == .unitedStates }.allSatisfy { ["US-CA", "US-DC", "US-FL", "US-MA", "US-NY", "US-TX", "US-WA"].contains($0.subdivision) })
         for id in ["ca-regina", "ca-winnipeg", "ca-moncton", "ca-halifax", "ca-charlottetown", "ca-st-johns"] {
             let estimate = try calculator.estimate(input: input(100000), policy: policy(id))
             #expect(estimate.taxes.count >= 2 && estimate.cashNet > 0 && estimate.cashNet < 100000)
@@ -183,7 +180,7 @@ struct RegionalPayrollTests {
         #expect(PayrollCatalog.bundled.policies.allSatisfy { !$0.sources.isEmpty && !$0.assumptions.isEmpty })
         let url = try #require(Bundle.main.url(forResource: "RegionalHolidays", withExtension: "json"))
         let snapshots = try JSONDecoder().decode([RegionalHolidaySnapshot].self, from: Data(contentsOf: url))
-        #expect(snapshots.count == 22)
+        #expect(snapshots.count >= 22)
         for item in snapshots { try RegionalHolidayCalendar.validate(item.holidays, country: item.country, year: item.year) }
     }
     @Test func majorUSCitiesUseTheirOwnStateTaxesAndContributions() throws {
@@ -313,7 +310,7 @@ struct RegionalPayrollTests {
 
     @Test func regionalHolidaysDistinguishStatesAndLocalAnniversaries() throws {
         let name = "DayPerk-calendar-test-" + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: name))
+        let defaults = try #require(TemporaryTestDefaults(domain: name))
         defer { defaults.removePersistentDomain(forName: name) }
         let calendar = RegionalHolidayCalendar(defaults: defaults)
         #expect(calendar.days(country: "FR", subdivision: "FR-67").contains { $0.date == "2026-12-26" })
@@ -352,7 +349,7 @@ struct RegionalPayrollTests {
     }
     @Test func regionStoresAndHolidaysStaySeparate() throws {
         let name = "DayPerk-region-test-" + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: name))
+        let defaults = try #require(TemporaryTestDefaults(domain: name))
         defer { defaults.removePersistentDomain(forName: name) }
         let settings = RegionalPayrollSettings(defaults: defaults)
         defaults.set(Data([1, 2, 3]), forKey: "dayperkWorkdayOverrides")

@@ -365,8 +365,9 @@ enum LeaveLedger {
 
 extension DayPerkModel {
     var leaveRequests: [LeaveRequest] {
-        if let data = UserDataStore.shared.data(forKey: LeaveRequests.storageKey),
-           let requests = try? JSONDecoder().decode([LeaveRequest].self, from: data), (try? LeaveRequests.validate(requests, calendar: workCalendar)) != nil { return requests }
+        if let requests = UserDataStore.shared.storedList(LeaveRequest.self, forKey: LeaveRequests.storageKey, accept: {
+            try LeaveRequests.validate($0, calendar: workCalendar)
+        }) { return requests }
         let migrated = LeaveRequests.migrate(leaveDays, plan: tracking.plan, calendar: workCalendar)
         if let data = try? JSONEncoder().encode(migrated) { UserDataStore.shared.set(data, forKey: LeaveRequests.storageKey) }
         return migrated
@@ -489,5 +490,14 @@ extension LeaveRequest {
         id = try values.decodeIfPresent(UUID.self, forKey: .id) ?? id
         segments = try values.decodeIfPresent([LeaveRange].self, forKey: .segments) ?? segments
         excludedPortions = try values.decodeIfPresent([String: LeavePortion].self, forKey: .excludedPortions)
+    }
+}
+
+extension LeaveGainPolicy {
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        self.init()
+        enabled = try values.decodeIfPresent(Bool.self, forKey: .enabled) ?? enabled
+        history = try values.decodeIfPresent([String: Bool].self, forKey: .history) ?? history
     }
 }

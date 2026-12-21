@@ -208,23 +208,20 @@ final class RegionalPayrollSettings: ObservableObject {
     init(defaults: any UserDataPreferences = UserDataStore.shared) {
         self.defaults = defaults
         region = PayrollRegion(rawValue: defaults.string(forKey: "dayperkPayrollRegion") ?? "CN") ?? .china
-        input = defaults.data(forKey: "dayperkRegionalPayInput").flatMap { try? JSONDecoder().decode(RegionalPayInput.self, from: $0) } ?? RegionalPayInput()
-        selectedPolicy = (defaults.data(forKey: "dayperkRegionalPolicy").flatMap { try? JSONDecoder().decode(RegionalPayrollPolicy.self, from: $0) } ?? .custom).refreshedFromCatalog()
-        manualCalendars = defaults.data(forKey: "dayperkRegionalDateOverrides").flatMap { try? JSONDecoder().decode([String: [String: Bool]].self, from: $0) } ?? [:]
-        benefits = defaults.data(forKey: "dayperkWithdrawableBenefits").flatMap { try? JSONDecoder().decode([String: WithdrawableBenefit].self, from: $0) } ?? [:]
-        benefitLists = [:]
-        if let data = defaults.data(forKey: "dayperkWithdrawableBenefitsV2") {
-            do {
-                let values = try JSONDecoder().decode([String: [WithdrawableBenefit]].self, from: data)
-                for (key, list) in values {
-                    guard let raw = key.split(separator: ":").first, let country = PayrollRegion(rawValue: String(raw)) else {
-                        throw CocoaError(.propertyListReadCorrupt)
-                    }
-                    try WithdrawableBenefit.validate(list, region: country)
+        input = defaults.stored(RegionalPayInput.self, forKey: "dayperkRegionalPayInput") ?? RegionalPayInput()
+        selectedPolicy = (defaults.stored(RegionalPayrollPolicy.self, forKey: "dayperkRegionalPolicy") ?? .custom).refreshedFromCatalog()
+        manualCalendars = defaults.storedMap([String: Bool].self, forKey: "dayperkRegionalDateOverrides") ?? [:]
+        benefits = defaults.storedMap(WithdrawableBenefit.self, forKey: "dayperkWithdrawableBenefits") ?? [:]
+        let savedLists = defaults.storedMap([WithdrawableBenefit].self, forKey: "dayperkWithdrawableBenefitsV2") { values in
+            for (key, list) in values {
+                guard let raw = key.split(separator: ":").first, let country = PayrollRegion(rawValue: String(raw)) else {
+                    throw CocoaError(.propertyListReadCorrupt)
                 }
-                benefitLists = values
-            } catch { benefitStorageError = error }
+                try WithdrawableBenefit.validate(list, region: country)
+            }
         }
+        benefitLists = savedLists ?? [:]
+        if savedLists == nil, defaults.object(forKey: "dayperkWithdrawableBenefitsV2") != nil { benefitStorageError = CocoaError(.propertyListReadCorrupt) }
         timeZoneID = defaults.string(forKey: "dayperkWorkTimeZone") ?? TimeZone.current.identifier
     }
 
@@ -237,8 +234,8 @@ final class RegionalPayrollSettings: ObservableObject {
 
     func reloadSelectedPolicy() {
         region = PayrollRegion(rawValue: defaults.string(forKey: "dayperkPayrollRegion") ?? "CN") ?? .china
-        input = defaults.data(forKey: "dayperkRegionalPayInput").flatMap { try? JSONDecoder().decode(RegionalPayInput.self, from: $0) } ?? RegionalPayInput()
-        selectedPolicy = (defaults.data(forKey: "dayperkRegionalPolicy").flatMap { try? JSONDecoder().decode(RegionalPayrollPolicy.self, from: $0) } ?? .custom).refreshedFromCatalog()
+        input = defaults.stored(RegionalPayInput.self, forKey: "dayperkRegionalPayInput") ?? RegionalPayInput()
+        selectedPolicy = (defaults.stored(RegionalPayrollPolicy.self, forKey: "dayperkRegionalPolicy") ?? .custom).refreshedFromCatalog()
         timeZoneID = defaults.string(forKey: "dayperkWorkTimeZone") ?? "Asia/Shanghai"
     }
 

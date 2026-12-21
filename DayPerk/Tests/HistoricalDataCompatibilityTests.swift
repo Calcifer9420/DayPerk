@@ -59,9 +59,9 @@ struct HistoricalDataCompatibilityTests {
         #expect(SalaryAccessController(defaults: reopened).hideWhenPaused)
     }
 
-    @Test func missingRequiredFinancialIdentityAndWrongTypesStillFail() {
-        #expect(throws: (any Error).self) { try decode(WorkTrackingState.self, #"{"days":[{"earned":10}]}"#) }
-        #expect(throws: (any Error).self) { try decode(WorkTrackingState.self, #"{"days":[{"id":"2026-12-01","earned":"bad"}]}"#) }
+    @Test func missingRequiredFinancialIdentityAndWrongTypesNeverLoad() throws {
+        #expect(try decode(WorkTrackingState.self, #"{"days":[{"earned":10}]}"#).days.isEmpty)
+        #expect(try decode(WorkTrackingState.self, #"{"days":[{"id":"2026-12-01","earned":"bad"}]}"#).days.isEmpty)
         #expect(throws: (any Error).self) { try decode(RegionalPayInput.self, #"{"amount":"bad"}"#) }
     }
 }

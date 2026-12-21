@@ -330,7 +330,7 @@ import Testing
             let controller = RewardGoalsController(defaults: store, notifications: AtomicAllocationNotifications())
             #expect(controller.goals.isEmpty && controller.lastError != nil)
             #expect(throws: DayPerkInputError.self) { try controller.save(a) }
-            #expect(store.writes == 0)
+            #expect(store.writes == 1 && store.values.keys.contains { $0.hasPrefix(RewardGoalsController.storageKey + StorageKeys.unreadableMarker) })
         }
         var data = RewardGoalsData(goals: [a], observations: [
             .init(day: "2026-12-01", currencyCode: "CNY", observedCents: 100_000_000_000_000, allocations: [a.runID.uuidString: 100_000_000_000_000]),
@@ -433,7 +433,7 @@ import Testing
         #expect(bytes.count < 50 * 1024 * 1024)
         store.values[RewardGoalsController.storageKey] = bytes
         let controller = RewardGoalsController(defaults: store, notifications: AtomicAllocationNotifications())
-        #expect(controller.goals.isEmpty && controller.lastError != nil && store.writes == 0)
+        #expect(controller.goals.isEmpty && controller.lastError != nil && store.writes == 1)
         #expect(throws: DayPerkInputError.self) { try controller.save(a) }
         #expect(store.values[RewardGoalsController.storageKey] as? Data == bytes)
     }

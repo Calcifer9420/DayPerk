@@ -8,7 +8,7 @@ import Testing
 struct WorkStatusTests {
     @Test func reorderingPersistsWithoutChangingActivitiesOrBilling() throws {
         let domain = "app.dayperk.tests.status-order." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: domain))
+        let defaults = try #require(TemporaryTestDefaults(domain: domain))
         defer { defaults.removePersistentDomain(forName: domain) }
         let sentinel = Data([1, 2, 3]); defaults.set(sentinel, forKey: "manualWorkTrackingV1")
         let controller = WorkStatusController(defaults: defaults)
@@ -38,7 +38,7 @@ struct WorkStatusTests {
 
     @Test func invalidOrUnchangedReordersDoNotWriteData() throws {
         let domain = "app.dayperk.tests.status-order-invalid." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: domain))
+        let defaults = try #require(TemporaryTestDefaults(domain: domain))
         defer { defaults.removePersistentDomain(forName: domain) }
         let controller = WorkStatusController(defaults: defaults)
         try controller.remove("busy", at: at(0))
@@ -62,7 +62,7 @@ struct WorkStatusTests {
         #expect(migrated.definitions.filter { !$0.isRest }.allSatisfy { $0.isWorking })
         try migrated.validate()
         let domain = "app.dayperk.tests.rest-migration." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: domain))
+        let defaults = try #require(TemporaryTestDefaults(domain: domain))
         defer { defaults.removePersistentDomain(forName: domain) }
         defaults.set(bytes, forKey: WorkStatusController.storageKey)
         let controller = WorkStatusController(defaults: defaults)
@@ -74,7 +74,7 @@ struct WorkStatusTests {
 
     @Test func activityTypesPauseBillingAndBreaksAppearUntilClockOut() throws {
         let domain = "app.dayperk.tests.duty-activity." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: domain))
+        let defaults = try #require(TemporaryTestDefaults(domain: domain))
         defer { defaults.removePersistentDomain(forName: domain) }
         var calendar = Calendar(identifier: .gregorian); calendar.timeZone = TimeZone(secondsFromGMT: 0)!
         let tracking = WorkTrackingController(defaults: defaults, calendar: calendar, observeSystem: false)
@@ -157,7 +157,7 @@ struct WorkStatusTests {
 
     @Test func optionalRecordingExcludesPausesAndNeverChangesPayrollValues() throws {
         let domain = "app.dayperk.tests.status." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: domain))
+        let defaults = try #require(TemporaryTestDefaults(domain: domain))
         defer { defaults.removePersistentDomain(forName: domain) }
         let sentinel = Data([1, 2, 3]); defaults.set(sentinel, forKey: "manualWorkTrackingV1")
         let statuses = WorkStatusController(defaults: defaults)
@@ -182,7 +182,7 @@ struct WorkStatusTests {
 
     @Test func disablingPreservesHistoryAndDoesNotRecordOfflineTime() throws {
         let domain = "app.dayperk.tests.status-toggle." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: domain))
+        let defaults = try #require(TemporaryTestDefaults(domain: domain))
         defer { defaults.removePersistentDomain(forName: domain) }
         let statuses = WorkStatusController(defaults: defaults)
         statuses.setEnabled(true, at: at(0)); statuses.updateWorking(true, at: at(0))
@@ -196,7 +196,7 @@ struct WorkStatusTests {
 
     @Test func customNamesColorsArchiveAndBackupRoundTrip() throws {
         let domain = "app.dayperk.tests.status-backup." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: domain))
+        let defaults = try #require(TemporaryTestDefaults(domain: domain))
         defer { defaults.removePersistentDomain(forName: domain) }
         let statuses = WorkStatusController(defaults: defaults)
         try statuses.saveDefinition(name: "내 상태 workstatus.title", colorHex: "ABC12380")

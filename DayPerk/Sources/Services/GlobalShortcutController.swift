@@ -76,12 +76,10 @@ final class GlobalShortcutController: ObservableObject {
     init(defaults: any UserDataPreferences = UserDataStore.shared, registrar: (any GlobalShortcutRegistering)? = nil) {
         self.defaults = defaults
         self.registrar = registrar ?? CarbonGlobalShortcutRegistrar()
-        if let data = defaults.data(forKey: Self.storageKey) {
-            do {
-                let values = try JSONDecoder().decode([GlobalShortcutBinding].self, from: data)
-                try GlobalShortcutBinding.validate(values)
+        if defaults.object(forKey: Self.storageKey) != nil {
+            if let values = defaults.storedList(GlobalShortcutBinding.self, forKey: Self.storageKey, accept: GlobalShortcutBinding.validate) {
                 bindings = values
-            } catch { loadError = L10n.text("shortcut.error.invalid_data") }
+            } else { loadError = L10n.text("shortcut.error.invalid_data") }
         }
         if loadError == nil, !defaults.bool(forKey: Self.presetSeedKey) {
             let preset = GlobalShortcutBinding.defaultStatusItemLock

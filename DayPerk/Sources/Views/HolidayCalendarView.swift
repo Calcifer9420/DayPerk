@@ -7,7 +7,7 @@ extension LeaveKind {
 enum CalendarDayKind {
     case work, rest, holiday, makeup, overtime, leave, compensatoryLeave
     var color: Color { color(in: AppearanceSettings.shared.palette) }
-    func color(in palette: AppearancePalette) -> Color {
+    func color(in palette: BrewPalette) -> Color {
         switch self {
         case .leave: return palette.leave
         case .compensatoryLeave: return palette.compensatory
@@ -33,6 +33,8 @@ enum CalendarDayKind {
 
 struct HolidayCalendarView: View {
     @ObservedObject private var appearance = AppearanceSettings.shared
+    @Environment(\.brewPaletteOverride) private var paletteOverride
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
     @Binding var overrides: [String: Bool]
     @Binding var selectedDate: Date
     var overtimeDates: [String: Double]
@@ -68,7 +70,8 @@ struct HolidayCalendarView: View {
         self.leaveDays = leaveDays
         self.rhythm = rhythm; self.weekdays = weekdays; self.workCalendar = workCalendar
     }
-    private var palette: AppearancePalette { appearance.palette }
+    private var palette: BrewPalette { paletteOverride ?? appearance.palette }
+    private var style: BrewVisualStyle { styleOverride ?? appearance.style }
     private var readingColor: Color { palette.isDark ? .white.opacity(0.94) : Color(white: 0.14) }
     private var calendar: Calendar {
         var value = workCalendar; value.locale = language.currentLocale; value.firstWeekday = 2; return value
@@ -108,12 +111,15 @@ struct HolidayCalendarView: View {
         while result.count < 42 { result.append(nil) }
         return result
     }
-    private var help: String {
-        if region == .china { return L10n.text("ui.state_council_holiday_and_make_up_w.61cc7940") }
-        guard let provider = PayrollCatalog.bundled.holidayProviders.first(where: { $0.country == region.rawValue }) else {
-            return L10n.text("ui.public_holidays_are_filtered_by_cou.e03a7f4b")
+    private var holidaySource: String? {
+        guard region != .china, region != .custom,
+              let provider = PayrollCatalog.bundled.holidayProviders.first(where: { $0.country == region.rawValue }) else { return nil }
+        var lines: [String] = []
+        if let url = HolidayFeed.supplementalURL(region.rawValue), region.rawValue != "SG" {
+            lines.append(L10n.text("holiday.source_label") + ": OpenHolidays API · ODbL 1.0")
+            lines.append(url)
+            lines.append("https://opendatacommons.org/licenses/odbl/1-0/")
         }
-        var lines = ["• " + L10n.text("ui.public_holidays_are_filtered_by_cou.e03a7f4b")]
         if let source = provider.sourceName, !source.isEmpty {
             lines.append(L10n.text("holiday.source_label") + ": " + source)
         }
@@ -125,7 +131,7 @@ struct HolidayCalendarView: View {
         if let updated = provider.sourceUpdatedAt, !updated.isEmpty {
             lines.append(L10n.text("holiday.source_version_label") + ": " + updated)
         }
-        lines.append(L10n.text(["official-bundled", "macau"].contains(provider.kind)
+        lines.append(L10n.text(["official-bundled", "macau"].contains(provider.kind) && HolidayFeed.supplementalURL(region.rawValue) == nil
             ? "holiday.bundled_notice" : "holiday.online_notice"))
         lines.append(L10n.text("holiday.reference_notice"))
         return lines.joined(separator: "\n")
@@ -141,7 +147,6 @@ struct HolidayCalendarView: View {
                     month = today; if selectionEnd == nil { selectedDate = today }
                 }
                 Button { move(1) } label: { Image(systemName: "chevron.right") }.accessibilityLabel(L10n.text("ui.next_month.74e53211"))
-                InfoHelp(text: help).frame(width: 18, height: 18)
             }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 7), spacing: 6) {
                 ForEach(0 ..< 7) { offset in
@@ -175,8 +180,8 @@ struct HolidayCalendarView: View {
             .onChange(of: selectionEnd?.wrappedValue) { _, value in if let value { month = value } }
             .onChange(of: selectionEnd != nil) { _, _ in awaitingRangeEnd = false }
     }
-    private var refreshButton: some View {
-        Button {
+    @ViewBuilder private var refreshButton: some View {
+        let button = Button {
             Task {
                 if region == .china {
                     overrides = await china.refresh(overrides: overrides, currentOverrides: { overrides })
@@ -187,8 +192,10 @@ struct HolidayCalendarView: View {
                 }
             }
         } label: {
-            Label(L10n.text("ui.refresh_holidays.6bead756") + " \(calendar.component(.year, from: Date())) / \(calendar.component(.year, from: Date()) + 1)", systemImage: "arrow.clockwise")
+            let years = HolidayFeed.years((region == .china ? ChinaHolidayCalendar.calendar : calendar).component(.year, from: Date()))
+            Label(L10n.text("ui.refresh_holidays.6bead756") + " \(years.lowerBound)–\(years.upperBound)", systemImage: "arrow.clockwise")
         }.disabled(region == .custom || china.refreshing || international.refreshing)
+        if let holidaySource { button.help(holidaySource) } else { button }
     }
     private func legend(_ kinds: [CalendarDayKind]) -> some View {
         HStack(spacing: 10) {
@@ -227,7 +234,7 @@ struct HolidayCalendarView: View {
             ?? (status == .work ? shiftLabel ?? " " : L10n.text(status.title))
         return Button { select(date) } label: {
             HolidayCalendarDayContent(day: calendar.component(.day, from: date), label: label, kind: status,
-                palette: palette, selected: selected || last, inRange: inRange,
+                style: style, palette: palette, selected: selected || last, inRange: inRange,
                 confirmed: confirmedRange.map { contains(date, in: $0) } == true,
                 holidayDot: rhythm.observesPublicHolidays == false && official(date)?.off == true,
                 isSelectable: selectionBounds.map { contains(date, in: $0) } ?? true)
@@ -257,7 +264,8 @@ struct HolidayCalendarDayContent: View {
     var day: Int
     var label: String
     var kind: CalendarDayKind
-    var palette: AppearancePalette
+    var style: BrewVisualStyle
+    var palette: BrewPalette
     var selected = false
     var inRange = false
     var confirmed = false
@@ -277,8 +285,8 @@ struct HolidayCalendarDayContent: View {
         }.shadow(color: palette.canvas.opacity(0.85), radius: 0.7)
             .frame(maxWidth: .infinity).frame(height: 48)
             .background(selected ? palette.color.opacity(0.20) : inRange ? palette.color.opacity(0.10)
-                : palette.color.opacity(isSelectable ? 0.045 : 0.018), in: RoundedRectangle(cornerRadius: 7))
-            .overlay(RoundedRectangle(cornerRadius: 7).stroke(selected ? palette.color : .clear))
+                : palette.color.opacity(isSelectable ? 0.045 : 0.018), in: BrewContour(style: style))
+            .overlay(BrewContour(style: style).stroke(selected ? palette.color : .clear))
     }
 }
 

@@ -100,8 +100,7 @@ extension DayPerkModel {
     }
 
     var overtimePayRules: [String: OvertimePayRule] {
-        UserDataStore.shared.data(forKey: OvertimePayRule.storageKey)
-            .flatMap { try? JSONDecoder().decode([String: OvertimePayRule].self, from: $0) } ?? [:]
+        UserDataStore.shared.storedMap(OvertimePayRule.self, forKey: OvertimePayRule.storageKey) ?? [:]
     }
 
     func overtimePayRuleKey(currency: String) -> String { regional.region.rawValue + ":" + currency }

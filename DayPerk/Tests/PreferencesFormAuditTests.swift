@@ -3,7 +3,7 @@ import SwiftUI
 import Testing
 @testable import DayPerk
 
-@MainActor @Suite(.serialized, .enabled(if: Bundle.main.bundleIdentifier == "app.dayperk.tests.functional-form-audit"))
+@MainActor @Suite(.serialized, .enabled(if: Bundle.main.bundleIdentifier == "app.dayperk.tests.form-audit"))
 struct PreferencesFormAuditTests {
     @Test func allPagesRegionsAndEmptyStatesRenderWithoutTakingFocus() async throws {
         let saved = UserDataStore.shared.dictionaryRepresentation()
@@ -21,9 +21,10 @@ struct PreferencesFormAuditTests {
             try? UserDataStore.shared.replace(with: saved)
             AppearanceSettings.shared.reloadFromStorage(); LocalizationManager.shared.setLanguage(language)
         }
-        for (locale, prefix) in [(AppLanguage.chinese, "zh-CN"), (.english, "en")] {
+        for (locale, style, prefix) in [(AppLanguage.chinese, BrewVisualStyle.postImpressionism, "zh-Hans"),
+                                        (.english, .artDeco, "en"), (.chinese, .ink, "zh-CN")] {
             LocalizationManager.shared.setLanguage(locale)
-            model.appearance.select(locale == .chinese ? .cyan : .amber)
+            model.appearance.selectStyle(style)
             for page in PreferencePage.allCases {
                 try await capture(DayPerkPreferencesView(model: model, initialPage: page), name: locale.rawValue + "-page-" + page.icon)
             }
@@ -74,7 +75,7 @@ struct PreferencesFormAuditTests {
     }
 
     private func capture<V: View>(_ view: V, name: String, height: CGFloat = 820, width: CGFloat = 980) async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("DayPerkFunctionalFormAudit")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("DayPerkFormAudit")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let size = NSSize(width: width, height: height)
         let host = NSHostingView(rootView: view)

@@ -50,7 +50,7 @@ struct WorkStatusMenu: View {
                 Circle().fill(controller.currentStatusActive ? controller.data.selected.color : .secondary).frame(width: 7, height: 7)
                 Text(verbatim: controller.currentStatusActive ? controller.data.selected.title : L10n.text("ui.clocked_out.c437314b")).lineLimit(1).truncationMode(.tail)
             }.frame(maxWidth: 94)
-        }.fixedSize(horizontal: false, vertical: true)
+        }.fixedSize(horizontal: false, vertical: true).brewMenuTheme()
             .accessibilityLabel(L10n.text("workstatus.current"))
             .accessibilityValue(Text(verbatim: controller.currentStatusActive ? controller.data.selected.title : L10n.text("ui.clocked_out.c437314b")))
             .help(L10n.text("workstatus.help"))
@@ -85,7 +85,7 @@ struct WorkStatusSettingsView: View {
     }
     var body: some View {
         Form {
-            Section {
+            BrewSection {
                 HStack {
                     Text(L10n.text("workstatus.enable"))
                     InfoHelp(text: L10n.text("workstatus.help"), preferredEdge: .maxX).frame(width: 18, height: 18)
@@ -113,7 +113,7 @@ struct WorkStatusSettingsView: View {
                         .accessibilityLabel(L10n.text("workstatus.direct_work_toggle"))
                 }
             }
-            Section(L10n.text("workstatus.options")) {
+            BrewSection(L10n.text("workstatus.options")) {
                 VStack(spacing: 0) {
                     ForEach(Array(statuses.enumerated()), id: \.element.id) { index, status in
                         statusRow(status, index: index)
@@ -124,7 +124,7 @@ struct WorkStatusSettingsView: View {
                     }
                 }
             }
-            Section {
+            BrewSection {
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
                     Text(L10n.text("workstatus.name")).frame(minWidth: 72, alignment: .leading)
                     TextField("", text: $name).labelsHidden().textFieldStyle(BrewTextFieldStyle())
@@ -170,7 +170,7 @@ struct WorkStatusSettingsView: View {
                     if editingID == nil { saveButton }
                 }
             }
-        }.formStyle(.grouped).actionFeedback($error, isError: true)
+        }.formStyle(.grouped).modifier(BrewFormSurface()).actionFeedback($error, isError: true)
             .onAppear(perform: refreshHandoff)
             .onChange(of: handoffFocused) { _, focused in if !focused { commitHandoff() } }
             .onChange(of: controller.data.effectiveHandoffSeconds) { _, _ in if !handoffFocused { refreshHandoff() } }
@@ -221,7 +221,7 @@ struct WorkStatusSettingsView: View {
                         .accessibilityLabel(L10n.format("workstatus.remove", status.title))
                         .help(L10n.format("workstatus.remove", status.title))
                 }
-                Button {} label: { Image(systemName: "line.3.horizontal").frame(width: 16, height: 16) }
+                Button {} label: { Image(systemName: "line.3.horizontal").frame(width: 18, height: 20) }
                     .buttonStyle(BrewButtonStyle())
                     .highPriorityGesture(LongPressGesture(minimumDuration: 0.25).sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
                         .updating($draggingHandle) { value, active, _ in
@@ -248,9 +248,9 @@ struct WorkStatusSettingsView: View {
             }.padding(.vertical, 10).padding(.horizontal, 6)
             if index < statuses.count - 1 { Divider() }
         }
-        .background(draggingID == status.id ? appearance.palette.surface : .clear, in: RoundedRectangle(cornerRadius: 8))
-        .overlay(RoundedRectangle(cornerRadius: 8).stroke(appearance.palette.color.opacity(draggingID == status.id ? 0.9 : 0), lineWidth: 2))
-        .shadow(color: .black.opacity(draggingID == status.id ? 0.24 : 0), radius: 8, y: 4)
+        .background(draggingID == status.id ? appearance.palette.surface : .clear, in: BrewContour(style: appearance.style, radius: 10))
+        .overlay(BrewContour(style: appearance.style, radius: 10).stroke(appearance.palette.color.opacity(draggingID == status.id ? 0.9 : 0), lineWidth: 2))
+        .shadow(color: .black.opacity(draggingID == status.id ? 0.18 : 0), radius: 8, y: 4)
     }
 
     private func finishDrag() {
@@ -305,8 +305,11 @@ struct WorkStatusStatisticsView: View {
     var day: Date? = nil
     var daySelection: Binding<Date?>? = nil
     var selectionBounds: ClosedRange<Date>? = nil
+    var maskDurations = false
     var snapshotDate: Date? = nil
     @Environment(\.locale) private var locale
+    @Environment(\.brewPaletteOverride) private var paletteOverride
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
     var body: some View {
         Group {
             if let snapshotDate { content(at: snapshotDate) }
@@ -336,12 +339,18 @@ struct WorkStatusStatisticsView: View {
                 if totals.isEmpty {
                     Text(L10n.text("workstatus.empty")).foregroundStyle(.secondary).padding(.vertical, 16)
                 }
-                WorkStatusDistributionView(totals: totals, timeline: timeline,
-                    definitions: controller.data.definitions, calendar: calendar)
+                WorkStatusDistributionView(totals: totals, timeline: maskDurations ? nil : timeline,
+                    definitions: controller.data.definitions, calendar: calendar, maskDurations: maskDurations)
                     .id(interval)
             }.padding(18)
-                .background(RoundedRectangle(cornerRadius: 12)
-                    .fill(appearance.palette.surface.opacity(appearance.usesBackgroundImage ? 0.58 : 1)))
+                .background {
+                    if (styleOverride ?? appearance.style).skin.isPlain && !appearance.usesBackgroundImage {
+                        RoundedRectangle(cornerRadius: 12).fill((paletteOverride ?? appearance.palette).surface)
+                    } else {
+                        BrewSurface(appearance: appearance)
+                            .opacity((paletteOverride ?? appearance.palette).isDark ? 0.54 : 0.62)
+                    }
+                }
         }
 
     private var title: String {

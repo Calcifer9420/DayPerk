@@ -77,7 +77,7 @@ struct RewardGoalsInputUITests {
 
     @Test @MainActor func disabledPanelGoalDoesNotAddSpacingOrChangeTheExistingPanelHeight() throws {
         let domain = "app.dayperk.tests.goal-panel-size." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: domain))
+        let defaults = try #require(TemporaryTestDefaults(domain: domain))
         defer { defaults.removePersistentDomain(forName: domain) }
         let controller = RewardGoalsController(defaults: defaults, notifications: GoalSizingNotifications())
         try controller.save(RewardGoal(name: "奖励", reward: "咖啡", targetAmount: 100, currencyCode: "CNY", startDay: "2026-12-01"))

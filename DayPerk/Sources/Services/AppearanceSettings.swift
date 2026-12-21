@@ -42,33 +42,51 @@ enum BrewTheme: String, CaseIterable, Identifiable {
 final class AppearanceSettings: ObservableObject {
     static let shared = AppearanceSettings()
     @Published private(set) var theme: BrewTheme
+    @Published private(set) var style: BrewVisualStyle
     @Published private(set) var backgroundImage: NSImage?
     @Published private(set) var background: BackgroundPreferences
     private let defaults: any UserDataPreferences
     private let imageURL: URL
+    private var latestStyleRequest = UUID()
+    var palette: BrewPalette { style.palette(custom: theme) }
+    var usesBackgroundImage: Bool { style.skin.isCustomizable && background.enabled && backgroundImage != nil }
     init(defaults: any UserDataPreferences = UserDataStore.shared, imageURL: URL? = nil) {
         self.defaults = defaults
         self.imageURL = imageURL ?? UserDataStore.directory.appendingPathComponent("Appearance/background.png")
         theme = defaults.string(forKey: "brewTheme").flatMap(BrewTheme.init(rawValue:)) ?? .cyan
-        background = defaults.data(forKey: "brewBackground").flatMap { try? JSONDecoder().decode(BackgroundPreferences.self, from: $0) } ?? BackgroundPreferences()
+        style = defaults.string(forKey: "brewVisualStyle").flatMap(BrewVisualStyle.init(rawValue:)) ?? .custom
+        background = defaults.stored(BackgroundPreferences.self, forKey: "brewBackground") ?? BackgroundPreferences()
         backgroundImage = NSImage(contentsOf: self.imageURL)
     }
 
-    var palette: AppearancePalette { AppearancePalette(theme: theme) }
-    var usesBackgroundImage: Bool { background.enabled && backgroundImage != nil }
-
     func reloadFromStorage() {
+        latestStyleRequest = UUID()
         let value = AppearanceSettings(defaults: defaults, imageURL: imageURL)
-        theme = value.theme; background = value.background; backgroundImage = value.backgroundImage
+        theme = value.theme; style = value.style; background = value.background; backgroundImage = value.backgroundImage
+    }
+
+    func beginStyleSelection() -> UUID {
+        let request = UUID()
+        latestStyleRequest = request
+        return request
+    }
+
+    func selectStyle(_ style: BrewVisualStyle, request: UUID? = nil) {
+        guard request == nil || request == latestStyleRequest else { return }
+        latestStyleRequest = UUID()
+        guard self.style != style else { return }
+        self.style = style
+        defaults.set(style.rawValue, forKey: "brewVisualStyle")
     }
 
     func select(_ theme: BrewTheme) {
-        guard self.theme != theme else { return }
+        guard style.skin.isCustomizable, self.theme != theme else { return }
         self.theme = theme
         defaults.set(theme.rawValue, forKey: "brewTheme")
     }
 
     func updateBackground(_ value: BackgroundPreferences) {
+        guard style.skin.isCustomizable else { return }
         var safe = value
         safe.windowCrop = safe.windowCrop.sanitized
         safe.panelCrop = safe.panelCrop.sanitized
@@ -84,11 +102,13 @@ final class AppearanceSettings: ObservableObject {
             try FileManager.default.moveItem(at: imageURL, to: backup)
         }
         backgroundImage = nil
+        selectStyle(.custom)
         select(.cyan)
         updateBackground(BackgroundPreferences())
     }
 
     func importBackground(from url: URL) throws {
+        guard style.skin.isCustomizable else { throw DayPerkInputError(message: L10n.text("style.custom_only")) }
         let accessed = url.startAccessingSecurityScopedResource()
         defer { if accessed { url.stopAccessingSecurityScopedResource() } }
         let attributes = try url.resourceValues(forKeys: [.fileSizeKey])
@@ -140,4 +160,25 @@ struct BackgroundPreferences: Codable, Equatable {
     var dimming: Double = 0.3
     var windowCrop = BackgroundCrop()
     var panelCrop = BackgroundCrop()
+}
+
+extension BackgroundCrop {
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        self.init()
+        x = try values.decodeIfPresent(Double.self, forKey: .x) ?? x
+        y = try values.decodeIfPresent(Double.self, forKey: .y) ?? y
+        zoom = try values.decodeIfPresent(Double.self, forKey: .zoom) ?? zoom
+    }
+}
+
+extension BackgroundPreferences {
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        self.init()
+        enabled = try values.decodeIfPresent(Bool.self, forKey: .enabled) ?? enabled
+        dimming = try values.decodeIfPresent(Double.self, forKey: .dimming) ?? dimming
+        windowCrop = try values.decodeIfPresent(BackgroundCrop.self, forKey: .windowCrop) ?? windowCrop
+        panelCrop = try values.decodeIfPresent(BackgroundCrop.self, forKey: .panelCrop) ?? panelCrop
+    }
 }

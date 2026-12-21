@@ -29,7 +29,7 @@ final class RegionalHolidayCalendar: ObservableObject {
 
     init(defaults: any UserDataPreferences = UserDataStore.shared) {
         self.defaults = defaults
-        let previous = defaults.data(forKey: "dayperkRegionalHolidays").flatMap { try? JSONDecoder().decode([RegionalHolidaySnapshot].self, from: $0) } ?? []
+        let previous = defaults.storedList(RegionalHolidaySnapshot.self, forKey: "dayperkRegionalHolidays") ?? []
         let stored = previous.filter(Self.hasCurrentSource)
         let bundled = Bundle.main.url(forResource: "RegionalHolidays", withExtension: "json").flatMap { try? Data(contentsOf: $0) }
             .flatMap { try? JSONDecoder().decode([RegionalHolidaySnapshot].self, from: $0) } ?? []
@@ -68,16 +68,25 @@ final class RegionalHolidayCalendar: ObservableObject {
         defer { refreshing = false }
         let year = calendar.component(.year, from: now)
         var failures: [String] = []
-        for target in [year, year + 1] {
+        var shared: Result<Data, Error>?
+        var updated = snapshots
+        for target in HolidayFeed.years(year) {
+            var source = provider.sourceIdentifier
             do {
                 let days: [RegionalHoliday]
-                if provider.kind == "official-bundled" {
-                    guard let data = Bundle.main.url(forResource: "RegionalHolidays", withExtension: "json").flatMap({ try? Data(contentsOf: $0) }),
-                          let snapshot = try JSONDecoder().decode([RegionalHolidaySnapshot].self, from: data)
-                            .first(where: { $0.country == country && $0.year == target && Self.hasCurrentSource($0) }) else {
-                        throw DayPerkInputError(message: L10n.format("holiday.reference_year_unavailable", String(target)))
+                if let url = try ReferenceData.holidayURL(country, target) {
+                    let data = try await Self.download(url.absoluteString)
+                    let snapshot = try JSONDecoder().decode(RegionalHolidaySnapshot.self, from: data)
+                    guard snapshot.country == country, snapshot.year == target, Self.hasCurrentSource(snapshot) else {
+                        throw URLError(.cannotParseResponse)
                     }
                     days = snapshot.holidays
+                    source = snapshot.sourceID ?? source
+                } else if provider.kind == "official-bundled", HolidayFeed.supplementalURL(country) == nil {
+                    guard snapshots.contains(where: { $0.country == country && $0.year == target }) else {
+                        throw DayPerkInputError(message: L10n.format("holiday.reference_year_unavailable", String(target)))
+                    }
+                    continue
                 } else if provider.kind == "macau" {
                     days = try MacauPublicHolidays.days(year: target)
                 } else if provider.kind == "france" {
@@ -85,20 +94,30 @@ final class RegionalHolidayCalendar: ObservableObject {
                     let national = try await Self.download(template.replacingOccurrences(of: "{zone}", with: "metropole"))
                     let regional = try await Self.download(template.replacingOccurrences(of: "{zone}", with: "alsace-moselle"))
                     days = try Self.frenchHolidays(national: national, alsaceMoselle: regional)
-                } else if provider.kind == "govuk" {
-                    let data = try await Self.download(provider.url.replacingOccurrences(of: "{year}", with: String(target)))
-                    days = try Self.ukHolidays(data, year: target)
-                } else if provider.kind == "japan" {
-                    days = try Self.japaneseHolidays(try await Self.download(provider.url), year: target)
                 } else {
-                    days = try Self.hongKongHolidays(try await Self.download(provider.url), year: target)
+                    let feed = provider.kind == "official-bundled" ? HolidayFeed.supplementalURL(country) : nil
+                    if shared == nil {
+                        do { shared = .success(try await Self.download(feed ?? provider.url)) }
+                        catch { shared = .failure(error) }
+                    }
+                    guard let data = try shared?.get() else { throw URLError(.badServerResponse) }
+                    switch provider.kind {
+                    case "govuk": days = try Self.ukHolidays(data, year: target)
+                    case "japan": days = try Self.japaneseHolidays(data, year: target)
+                    case "hongkong": days = try Self.hongKongHolidays(data, year: target)
+                    default:
+                        guard let feed else { throw URLError(.badURL) }
+                        source = feed
+                        days = try HolidayFeed.holidays(data, country: country, year: target)
+                    }
                 }
                 try Self.validate(days, country: country, year: target)
-                snapshots.removeAll { $0.country == country && $0.year == target }
-                snapshots.append(RegionalHolidaySnapshot(country: country, year: target, fetchedAt: now, holidays: days,
-                    sourceID: provider.sourceIdentifier, sourceUpdatedAt: provider.sourceUpdatedAt))
+                updated.removeAll { $0.country == country && $0.year == target }
+                updated.append(RegionalHolidaySnapshot(country: country, year: target, fetchedAt: now, holidays: days,
+                    sourceID: source, sourceUpdatedAt: source == provider.sourceIdentifier ? provider.sourceUpdatedAt : nil))
             } catch { failures.append("\(target): \(error.localizedDescription)") }
         }
+        snapshots = updated
         if let data = try? JSONEncoder().encode(snapshots) { defaults.set(data, forKey: "dayperkRegionalHolidays") }
         errorMessage = failures.joined(separator: "\n")
     }
@@ -109,7 +128,7 @@ final class RegionalHolidayCalendar: ObservableObject {
 
     static func hasCurrentSource(_ snapshot: RegionalHolidaySnapshot) -> Bool {
         guard let expected = provider(for: snapshot.country)?.sourceIdentifier,
-              snapshot.sourceID == expected else { return false }
+              let id = snapshot.sourceID, id == expected || id == HolidayFeed.supplementalURL(snapshot.country) else { return false }
         return (try? validate(snapshot.holidays, country: snapshot.country, year: snapshot.year)) != nil
     }
 
@@ -160,7 +179,7 @@ final class RegionalHolidayCalendar: ObservableObject {
     private static func download(_ address: String) async throws -> Data {
         guard let url = URL(string: address), url.scheme == "https" else { throw URLError(.badURL) }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
-        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue(address.hasSuffix(".csv") ? "text/csv, text/plain, */*" : "application/json", forHTTPHeaderField: "Accept")
         let (data, response) = try await URLSession.shared.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200, data.count < 1_000_000 else { throw URLError(.badServerResponse) }
         return data

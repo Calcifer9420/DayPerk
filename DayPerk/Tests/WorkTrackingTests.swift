@@ -121,7 +121,7 @@ struct WorkTrackingTests {
 
     @Test func paydayUsesRegionalHolidaysAndScheduledMakeupAcrossYearEnd() throws {
         let name = "DayPerk-payday-calendar-test-" + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: name))
+        let defaults = try #require(TemporaryTestDefaults(domain: name))
         defer { defaults.removePersistentDomain(forName: name) }
         let holidays = RegionalHolidayCalendar(defaults: defaults)
         var c = calendar; c.timeZone = try #require(TimeZone(identifier: "Europe/Berlin"))
@@ -278,7 +278,7 @@ struct WorkTrackingTests {
 
     @Test func nativeSleepAssertionCanBeEnabledAndReleasedWithIsolatedStorage() throws {
         let suite = "DayPerk-work-test-" + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: suite))
+        let defaults = try #require(TemporaryTestDefaults(domain: suite))
         let controller = WorkTrackingController(defaults: defaults, calendar: calendar, observeSystem: false)
         defer {
             controller.shutdown()
@@ -348,7 +348,7 @@ struct WorkTrackingTests {
 
     @Test func todayCorrectionRecalculatesAmountAndPersistsDuration() throws {
         let suite = "app.dayperk.tests.correction-" + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: suite))
+        let defaults = try #require(TemporaryTestDefaults(domain: suite))
         let controller = WorkTrackingController(defaults: defaults, calendar: calendar, observeSystem: false)
         defer { controller.shutdown(); defaults.removePersistentDomain(forName: suite) }
         controller.updatePlan(plan)
@@ -523,7 +523,7 @@ struct WorkTrackingTests {
 
     @Test func correctionBeforeDayStartTargetsPreviousBusinessDay() throws {
         let suite = "app.dayperk.tests.business-correction-" + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: suite))
+        let defaults = try #require(TemporaryTestDefaults(domain: suite))
         let controller = WorkTrackingController(defaults: defaults, calendar: calendar, observeSystem: false)
         defer { controller.shutdown(); defaults.removePersistentDomain(forName: suite) }
         var p = plan; p.dayStartMinute = 240

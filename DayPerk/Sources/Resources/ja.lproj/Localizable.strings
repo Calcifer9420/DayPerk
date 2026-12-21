@@ -679,7 +679,6 @@
 "ui.fixed_monthly_employee_medical_fee.afcc33ba" = "本人の医療保険固定月額";
 "ui.follow_current_year_month.7abf4e9f" = "現在の年と月に合わせる";
 "ui.follow_weekday.da8940f4" = "曜日に従う";
-"ui.fri.572388f3" = "金";
 "ui.from_saved_settings_actual_time_fol.a72ee8fd" = "保存した設定を使用 · 実勤務時間は勤務スイッチで記録";
 "ui.full_year_bonus_months.0a77d19e" = "通年の賞与月数";
 "ui.full_year_bonus_remaining_full_mont.aee7d486" = "通年賞与×（残りの満月数＋入社月の在籍日数÷その月の日数）÷12。入社日を含み賞与対象年末まで計算します。給与の課税開始月は変えず、オフなら通年額を使います";
@@ -750,7 +749,6 @@
 "ui.minimum_medical_base_optional.235bf1b0" = "医療保険基準の下限（任意）";
 "ui.minimum_social_insurance_base.888ad291" = "社会保険基準の下限";
 "ui.minimum_unemployment_base_optional.3ad44c51" = "失業保険基準の下限（任意）";
-"ui.mon.c430f4c1" = "月";
 "ui.monday_to_friday.a16bd7bf" = "月曜から金曜";
 "ui.monthly.797f6f9c" = "月次";
 "ui.monthly_additional_deductions.d50efaaa" = "毎月の特別追加控除";
@@ -811,7 +809,6 @@
 "ui.prorated_bonus_months.1735f7b8" = "按分後の賞与月数";
 "ui.proration_factor.7abe80c0" = "按分率";
 "ui.protect_income_details_while_caffei.bc5ceda6" = "収入明細と給与画面は設定したロック解除の有効期間を共有します。計測とスリープ防止は引き続き使えます。ロックまたは認証の取り消し後は再認証が必要です。この保護を無効にするには Touch ID または Mac のログインパスワードが必要です。";
-"ui.public_holidays_are_filtered_by_cou.e03a7f4b" = "祝日は国と管轄地域で絞り込み、通常の休日は勤務周期に従います";
 "ui.quit.498e1d59" = "終了";
 "ui.rate.2fe0599d" = "税率（%）";
 "ui.rates_must_be_0_100_bonuses_at_most.37f50862" = "割合は0–100%、賞与は24か月以下、残業倍率は0より大きく99999以下、小数第2位までです。倍率の入力は5文字までです。";
@@ -848,7 +845,6 @@
 "ui.salary_income_off_service_income.084c3404" = "給与所得（オフなら業務報酬）";
 "ui.salary_tax_this_month.60d9b798" = "今月の給与所得税";
 "ui.sample_data_is_only_allowed_in_the.82793ddb" = "サンプルデータは独立したテストアプリでのみ使えます";
-"ui.sat.f9aa11db" = "土";
 "ui.save_record.0ad417a9" = "記録を保存";
 "ui.save_record.93426c72" = "記録を保存";
 "ui.save_settings.6e584e3d" = "設定を保存";
@@ -880,9 +876,7 @@
 "ui.start_on_data_unlock_near_a_break_e.b9c804a1" = "休憩終了付近の解除で計測を開始";
 "ui.start_tracking_when_caffeine_turns.e1db1756" = "カフェイン開始で計測を開始";
 "ui.startup_caffeine.14973437" = "起動とスリープ防止";
-"ui.state_council_holiday_and_make_up_w.61cc7940" = "• 国務院の休日・振替日程はholiday-cnの機械可読データを利用します\n• 通常の休日は保存した週・複数週周期に従います\n• 緑は祝日、ミント色は通常の休日、オレンジは振替・独自の出勤日、赤は登録残業日です\n• 独自設定を優先し、取得失敗・未発表の年は元の予定を保持します";
 "ui.subtract_these_periods_from_the_ref.0764cb00" = "指定時間帯を基準勤務から引いて単価を計算し、カフェインの開始連動からも除外します。現在選んだ休憩方式だけを使います。休憩開始ではカフェインを強制停止しません。勤務は手動で一時停止できます";
-"ui.sun.ee239f39" = "日";
 "ui.supplementary_housing_fund.d53e541f" = "補足住宅積立金";
 "ui.system_default.7dfb2723" = "システムの通貨";
 "ui.system_default.8b8d99d0" = "システムの言語";
@@ -901,7 +895,6 @@
 "ui.theme_color.7d5ce714" = "テーマカラー";
 "ui.this_german_preset_covers_regular_e.10c725dd" = "このドイツ設定はMidijob上限を超える通常雇用向けです。Minijob・Midijobは独自ルールを使ってください";
 "ui.this_preset_covers_resident_employe.5395a6a3" = "この設定は居住者の被雇用者向けです。非居住者は独自ルールを使ってください";
-"ui.thu.e9d3b01a" = "木";
 "ui.time_value.a472b6c3" = "時間価値";
 "ui.time_value_rate.7f5be965" = "時間価値の単価";
 "ui.time_zone_mode.7760fd87" = "タイムゾーン方式";
@@ -913,7 +906,6 @@
 "ui.tracked.81c4bc02" = "計測済み";
 "ui.tracked_time_hh_mm_ss.9fa0699c" = "勤務時間（時:分:秒）";
 "ui.tracking_was_interrupted_and_paused.41bffb16" = "計測の中断を検知し停止しました。確認して再開してください";
-"ui.tue.d1378a68" = "火";
 "ui.turn_off_authentication_protection.b7092b4e" = "収入明細の認証保護を解除";
 "ui.turn_this_off_when_public_holidays.d5bb0ccd" = "契約上の勤務予定が祝日で変わらない場合はオフにします。祝日はカレンダーに表示されますが、勤務日は周期と個別日付で決まります。法定の休日手当の権利を判定する設定ではありません。";
 "ui.unable_to_update_launch_at_login_ch.c85f8aa0" = "自動起動を変更できません。システムのログイン項目を確認してください";
@@ -935,7 +927,6 @@
 "ui.utc_offset.3784056b" = "タイムゾーンを手動設定";
 "ui.vertical_position.63e59c9a" = "上下の位置";
 "ui.view_or_edit_personal_pay_data.4bed4781" = "個人の給与データを表示・編集";
-"ui.wed.29611689" = "水";
 "ui.week.5c553ec3" = "週";
 "ui.weekly.949ded34" = "週次";
 "ui.weeks.cf64435f" = "週";
@@ -1087,7 +1078,6 @@
 "backup.authenticate" = "完全バックアップの読み書きを認証";
 "schedule.one_on_one_off" = "1日勤務・1日休み";
 "leave.begin" = "休暇を登録";
-"leave.cancel_selection" = "選択をキャンセル";
 "leave.calendar_help" = "• 通常は日付をクリックして当日の勤務を確認・変更します\n• 「休暇を登録」を選んでから開始日と終了日をクリックします\n• 同じ日を2回クリックすると1日の休暇になります";
 "workstatus.title" = "勤務中の状態";
 "workstatus.enable" = "勤務中の状態を記録";
@@ -1129,7 +1119,7 @@
 "leave.saved_period" = "休暇期間を保存済み";
 "leave.add_next_segment" = "区間を追加";
 "leave.save_segment" = "この区間を保存";
-"leave.finish_adjustments" = "編集を完了";
+"leave.finish" = "登録を完了";
 "leave.saved_next_segment" = "期間を保存しました 区間を選択できます";
 "leave.removed_segment" = "区間を削除し、期間の初期設定に戻しました";
 "leave.remove_period" = "休暇期間をすべて削除";
@@ -1170,8 +1160,8 @@
 
 "settings.language_display_theme" = "言語と設定";
 "language.zh_Hant" = "繁體中文";
-"payroll.region.HK" = "中国香港";
-"payroll.region.MO" = "中国マカオ";
+"payroll.region.HK" = "香港";
+"payroll.region.MO" = "マカオ";
 "Hong Kong" = "香港";
 "Macau" = "マカオ";
 "payroll.mpf" = "強制積立年金（MPF）";
@@ -1373,7 +1363,7 @@
 "time_zone.fixed_offset" = "UTC オフセット";
 
 "report.showcase" = "共有表示モード";
-"report.showcase_help" = "給与と実働時間の列を隠し、予定時間、収支差額、勤務日数、状態の内訳を表示します。";
+"report.showcase_help" = "給与と実働時間、休暇日の差額とそれを含む合計を隠します。活動は割合のみ表示します。";
 "report.showcase_on" = "共有表示モードがオン";
 "report.showcase_off" = "共有表示モードがオフ";
 "report.locked" = "ロック中";
@@ -1409,10 +1399,41 @@
 "schedule.day_arrangement_saved" = "当日の予定を保存しました";
 "schedule.day_arrangement_help" = "振替出勤は休日または休暇の日にのみ設定できます。新しい予定は以前の予定を置き換えます。既定に戻しても、置き換えられた休暇は復元されません。";
 
-"dashboard.showcase_help" = "フローティングパネルでは今日の差額のみを表示します。給与と勤務時間は隠し、時間価値が予定収入の10%以下の場合は差額も隠します。";
+"dashboard.showcase_help" = "給与と勤務時間を隠します。休暇日や時間価値が予定収入の10%以下の日は差額も隠します。";
 
 
+"style.title" = "ビジュアルスタイル";
+"style.preset.title" = "アプリテーマ";
+"style.scope" = "配色、背景、コントロールの形をまとめて切り替えます。";
+"style.custom_only" = "画像を読み込む前にカスタム外観へ切り替えてください。";
+"style.selected" = "選択中";
+"style.custom.title" = "カスタム";
+"style.custom.detail" = "お好みの配色と背景";
+"style.cyberpunk.title" = "サイバーパンク";
+"style.cyberpunk.detail" = "ネオンの縁取り・カットコーナー";
+"style.monet.title" = "ポスト印象派";
+"style.monet.detail" = "星月夜 · 夜の道 · 透ける額縁";
+"style.ink.title" = "水墨画";
+"style.ink.detail" = "墨の山岸 · 霞む水面 · 白い紙の操作部";
+"style.gothic.title" = "ゴシックの彩色窓";
+"style.gothic.detail" = "尖頭アーチ · 彩色光 · 宝石スイッチ";
+"style.ukiyoe.title" = "浮世絵の波";
+"style.ukiyoe.detail" = "北斎の原画 · プルシアンブルー · 版画の余白";
+"style.anime.title" = "アニメスケッチ";
+"style.anime.detail" = "陽光の川辺 · 夕暮れの水路 · 軽やかなコントロール";
+"style.artDeco.title" = "アール・デコ";
+"style.artDeco.detail" = "菱形の象嵌 · 真鍮の細線 · 階段状の操作部";
+"style.bauhaus.title" = "バウハウス";
+"style.bauhaus.detail" = "赤・黄・青 · 円・四角・三角";
+"style.porcelain.title" = "青花のやすらぎ";
+"style.porcelain.detail" = "白い釉薬 · 繊細な貫入 · 淡い藍の唐草";
+"style.diner.title" = "西部のカウボーイ";
+"style.diner.detail" = "西部劇フィルム · 革のプレート · 真鍮の縁取り";
 
+"style.artNouveau.title" = "キュビスム";
+"style.artNouveau.detail" = "多視点の静物 · コラージュ · 黄土色の枠";
+"style.persian.title" = "ペルシャ文様";
+"style.persian.detail" = "絨毯の縁飾り・ボテ文様・エナメル";
 
 "correction.work_time_tab" = "勤務時間・シフト";
 
@@ -1420,6 +1441,15 @@
 
 "correction.records_help" = "記録した勤務時間や過去のシフトを修正し、給与明細の収入や控除を追加できます。過去の収入を表示するには本人認証が必要です。";
 
+"style.preview" = "テーマをプレビュー";
+"style.preview.title" = "%@ のプレビュー";
+"style.preview.description" = "サンプルデータで表示を確認できます。現在の外観と個人データは変更されません。";
+"style.preview.sample" = "サンプルデータ";
+"style.preview.window" = "アプリウインドウ";
+"style.preview.panel" = "メニューバーパネル";
+"style.preview.previous" = "前のテーマ";
+"style.preview.next" = "次のテーマ";
+"style.preview.close" = "プレビューを閉じる";
 "settings.categories" = "設定カテゴリー";
 "settings.category.appearance" = "言語と外観";
 "settings.category.menu_bar" = "メニューバー";
@@ -1518,6 +1548,45 @@
 "shortcut.drag_reorder" = "ドラッグしてショートカットを並べ替え";
 "shortcut.reordered" = "順序を変更しました。保存すると適用されます。";
 
+"style.preview.highlight.custom.material" = "好きな背景";
+"style.preview.highlight.custom.controls" = "自由な配色";
+"style.preview.highlight.custom.charts" = "シンプルなグラフ";
+"style.preview.highlight.cyberpunk.material" = "暗色のパネル";
+"style.preview.highlight.cyberpunk.controls" = "ネオンの切り角";
+"style.preview.highlight.cyberpunk.charts" = "光る輪郭";
+"style.preview.highlight.monet.material" = "星夜の筆致";
+"style.preview.highlight.monet.controls" = "昼夜の雲と光";
+"style.preview.highlight.monet.charts" = "油彩の環";
+"style.preview.highlight.ink.material" = "宣紙の繊維";
+"style.preview.highlight.ink.controls" = "墨池の波紋";
+"style.preview.highlight.ink.charts" = "筆のにじみ";
+"style.preview.highlight.gothic.material" = "彩色ガラスの質感";
+"style.preview.highlight.gothic.controls" = "昼光と月光";
+"style.preview.highlight.gothic.charts" = "鉛線の区切り";
+"style.preview.highlight.ukiyoe.material" = "羊皮紙の風合い";
+"style.preview.highlight.ukiyoe.controls" = "扇の開閉";
+"style.preview.highlight.ukiyoe.charts" = "木版の波紋";
+"style.preview.highlight.anime.material" = "青空と夕映え";
+"style.preview.highlight.anime.controls" = "回る風車";
+"style.preview.highlight.anime.charts" = "輪郭のある色面";
+"style.preview.highlight.artDeco.material" = "漆と金線";
+"style.preview.highlight.artDeco.controls" = "金属スイッチ · 光沢";
+"style.preview.highlight.artDeco.charts" = "段状の環";
+"style.preview.highlight.bauhaus.material" = "マットな紙";
+"style.preview.highlight.bauhaus.controls" = "原色のスライダー";
+"style.preview.highlight.bauhaus.charts" = "幾何学の区切り";
+"style.preview.highlight.porcelain.material" = "柔らかな釉薬";
+"style.preview.highlight.porcelain.controls" = "白黒の碁石";
+"style.preview.highlight.porcelain.charts" = "青い釉薬の貫入";
+"style.preview.highlight.diner.material" = "細かな革目";
+"style.preview.highlight.diner.controls" = "真鍮のバックル";
+"style.preview.highlight.diner.charts" = "縫い目の溝";
+"style.preview.highlight.artNouveau.material" = "コラージュの紙";
+"style.preview.highlight.artNouveau.controls" = "ずらした面構成";
+"style.preview.highlight.artNouveau.charts" = "ずれた面";
+"style.preview.highlight.persian.material" = "絹の織り目";
+"style.preview.highlight.persian.controls" = "灯るオイルランプ";
+"style.preview.highlight.persian.charts" = "菱形の装飾";
 
 "shortcut.expand" = "ショートカットを展開";
 "shortcut.collapse" = "ショートカットを折りたたむ";
@@ -1567,339 +1636,165 @@
 "The fourth day of Lunar New Year" = "旧正月4日目";
 
 "goals.title" = "ごほうび目標";
-
 "goals.help" = "選択した開始日から、退勤後に確定した時間価値の差額を累積します。日・週・月の確認で進捗はリセットされません。達成後は状態と金額が固定されます。名前とごほうびは編集できますが、再集計には手動で再開してください。";
-
 "goals.introduction" = "時間価値を貯めて、自分にごほうびを。利益も損失も反映されます。";
-
 "goals.add" = "目標を追加";
-
 "goals.empty.title" = "小さなごほうびを決めよう";
-
-
 "goals.edit" = "目標を編集";
-
 "goals.name" = "目標名";
-
 "goals.reward" = "ごほうび";
-
 "goals.target" = "目標金額";
-
 "goals.start" = "集計開始日";
-
 "goals.save" = "保存";
-
 "goals.cancel" = "キャンセル";
-
 "goals.delete" = "目標を完全に削除";
-
 "goals.delete.title" = "この目標と記録を完全に削除しますか？";
-
 "goals.priority" = "優先順位 %@";
-
 "goals.move.up" = "上へ移動";
-
 "goals.move.down" = "下へ移動";
-
 "goals.allocation.title" = "配分方法";
-
 "goals.allocation.edit" = "配分を変更";
-
 "goals.allocation.weighted" = "割合で配分";
-
 "goals.allocation.priority" = "優先順に配分";
-
 "goals.allocation.weighted.help" = "同じ通貨の進行中の目標に、1%単位の割合で損益を配分します。合計は100%です。変更は選んだ適用日から反映され、それより前の日は変わりません。";
-
-"goals.allocation.priority.help" = "上の目標を満たしてから下へ配分します。ハンドルを長押しして優先順を変更できます。新しい順序は今後の配分のみに適用されます。";
-
-"goals.check.title" = "確認頻度";
-
-"goals.check.continuous" = "毎日";
-
-"goals.check.daily" = "毎日";
-
-"goals.check.clockOut" = "毎日";
-
-"goals.check.weekly" = "毎週";
-
-"goals.check.monthly" = "毎月";
-
-"goals.check.deadline" = "毎日";
-
-"goals.check.help" = "退勤後に確定した損益のみを計上します。達成の確認は退勤後の確定時に行い、毎日・毎週・毎月から選べます。未達成なら期間をまたいで累積し、達成後は状態と金額が固定されます。";
-
-
-"goals.deadline" = "期限";
-
-
-
-
-"goals.deadline.explanation" = "延長すると、元の開始日を持つ進行中の目標を新しく作り、現在の移行可能額を引き継ぎます。元の期限の記録と金額は履歴に残ります。";
-
-"goals.deadline.new" = "新しい期限";
-
-"goals.extend" = "延長する";
-
-"goals.restart" = "再挑戦";
-
-"goals.negative" = "0%未満を許可";
-
-"goals.notifications" = "達成時に通知";
-
-"goals.panel.show" = "パネルに目標を表示";
-
-"goals.panel.help" = "フローティングパネルには最初の進行中の目標を表示します。ほかの目標と履歴はこのページで確認できます。";
-
-"goals.progress.loss" = "達成前の確定損失は進捗を減らします。達成後は新しい記録で進捗が戻ることはありません。";
-
-"goals.progress.gain" = "達成前は確定利益で進み、後の損失で戻ることがあります。達成後の進捗は固定されます。";
-
-"goals.state.active" = "進行中";
-
-"goals.state.awaitingDecision" = "未達成";
-
-"goals.state.completed" = "達成済み";
-
-"goals.error.invalid" = "有効な名前・金額・日付を入力してください。";
-
-"goals.error.percent" = "各割合は1%〜100%の整数で入力し、合計を100%にしてください。";
-
-"goals.error.missing" = "この目標はもう存在しません。";
-
-"goals.error.completed_edit" = "履歴の目標で変更できるのは名前とご褒美だけです。金額と集計設定は固定されています。新しい集計を始めるには再挑戦を選んでください。";
-
-"goals.error.notification_denied" = "通知が許可されていません。macOSのシステム設定＞通知で変更できます。";
-
-"goals.error.save" = "保存できませんでした。再試行してください。";
-
-"goals.notification.title" = "ごほうび目標を達成";
-
-"goals.notification.body" = "%@ を達成しました。ごほうび：%@";
-
-
-
-
-
-"goals.error.notification_failed" = "目標を達成しましたが、システム通知を送信できませんでした。ごほうびはアプリ内で確認できます。";
-
-"goals.panel.toggle" = "パネルに表示";
-
-"goals.card.more" = "目標の操作";
-
-"goals.period.title" = "集計期間";
-
-"goals.period.ongoing" = "期限なし";
-
-"goals.period.fixed" = "期限あり";
-
-"goals.period.range" = "%@ — %@";
-
-"goals.period.from" = "開始 %@";
-
-"goals.allocation.share" = "利益の配分";
-
-"goals.negative.help" = "オフの場合、表示は0%を下回りません。損失は保持され、今後の利益で先に相殺します。オンにすると負の進捗も表示します。";
-
-"goals.notifications.help" = "オンにするとmacOSの通知許可を求め、達成時にシステム通知を送ります。バナーの表示はシステム設定で決まります。";
-
-"goals.allocation.active_count" = "進行中の目標 %@ 件";
-
-"goals.allocation.unavailable" = "進行中の目標はありません";
-
-"goals.allocation.priority.rank" = "順番";
-
-"goals.allocation.total" = "割合の合計";
-
-
-"goals.period.start_label" = "集計開始日";
-
-"goals.period.range_label" = "集計期間";
-
-"goals.restart.confirm_title" = "この目標に再挑戦しますか？";
-
-"goals.restart.confirm_help" = "現在の勤務日から累計する新しい目標を作ります。元の記録と残高は残り、新しい目標には引き継ぎません。";
-
-"goals.delete.help" = "この目標と記録を完全に削除します。ほかの分類への保管や、今後のエクスポートへの収録は行いません。削除前に現在の残高を移せます。移さなかった残高は放棄されます。この操作は取り消せません。";
-
-"goals.delete.balance" = "累積金額";
-
-"goals.delete.transfer" = "累積金額を転送（損失を含む）";
-
-"goals.delete.transfer_help" = "正負どちらの金額もそのまま転送します。負の金額は受取目標の累積損失になります。次の確認周期を待たず、転送後すぐに達成を確認します。";
-
-"goals.delete.target" = "受取目標";
-
-"goals.delete.choose_target" = "受取目標を選択";
-
-"goals.delete.target_required" = "同じ通貨の進行中の目標を選んでください。";
-
 "goals.allocation.effective.frozen" = "旧バージョンの累計額と手動調整は保持されます。今日新たに精算された分だけを再配分します。";
-
-"goals.import.title" = "ほかの目標の累計額を取り込む";
-
-"goals.import.help" = "同じ通貨で未達成かつ累計額がゼロでない目標を選べます。保存すると損失を含む累計額がここに移り、元の目標の残高はゼロになります。元の目標は残り、達成をすぐに確認します。選択の確定だけでは移りません。編集をキャンセルしても移りません。";
-
-"goals.import.selected" = "%@ 件を選択";
-
-"goals.import.save" = "保存して取り込む";
-
-"goals.import.empty" = "取り込める同じ通貨の目標がありません";
-
-"goals.import.total" = "取り込む純額";
-
-"goals.import.after" = "保存後の累計額";
-
-"goals.import.confirm" = "選択を確定";
-
-"goals.allocation.effective.title" = "適用日";
-
-"goals.allocation.effective.help" = "精算前なら今日の精算に適用します。今日が精算済みなら、今日を再配分するか、今日をそのままにして翌日から適用するかを選んでください。それより前の日は変わりません。達成済みの目標と手動で取り込んだ金額は再配分しません。";
-
-"goals.allocation.effective.settled" = "今日は精算済み · %@";
-
-"goals.allocation.effective.today" = "今日から適用 · %@";
-
-"goals.allocation.effective.reallocate" = "今日を再配分";
-
-"goals.allocation.effective.tomorrow" = "今日はそのまま、翌日から";
-
-"goals.allocation.effective.required" = "今日を再配分するか、翌日から適用するかを選んでください。";
-
-"goals.import.target_changed" = "目標の状態が変わったため、取り込みの選択を取り消しました。内容を確認してから保存してください。";
-
-"goals.state.failed" = "未達成";
-
-"goals.history.empty.completed" = "達成済みの目標はありません";
-
-"goals.history.empty.failed" = "未達成の目標はありません";
-
-"goals.history.failed_amount" = "期限時点の累計額";
-
-"goals.history.transferable" = "現在の移行可能額";
-
-"goals.history.target_amount" = "目標額 %@";
-
-"goals.history.extended" = "延長済み";
-
-"goals.transfer.action" = "残高を移す";
-
-"goals.transfer.title" = "残っている累計額を移す";
-
-"goals.transfer.help" = "移動後も元の目標と終了時の金額は残り、現在残高はゼロになります。移動先は同じ通貨の進行中の目標で、目標額を超えられません。キャンセル済みの場合は保持期間内で、集計期間が重なる必要があります。未達成の目標は期間をまたいで移せます。負の残高はそのまま移り、達成を直ちに確認します。";
-
-"goals.transfer.empty" = "受け取れる同じ通貨の進行中の目標がありません";
-
-"goals.transfer.after" = "受け取り後の累計額";
-
-"goals.transfer.confirm" = "移行を確定";
-
-
-"goals.state.cancelled" = "中止済み";
-
-"goals.history.empty.cancelled" = "中止した目標はありません";
-
-"goals.history.ended_amount" = "終了時の累計額";
-
-"goals.history.reason" = "終了理由";
-
-"goals.history.reason.deadline" = "期限到来";
-
-"goals.cancel_goal.action" = "目標を中止";
-
-"goals.cancel_goal.title" = "この目標を中止しますか？";
-
-"goals.cancel_goal.help" = "キャンセルすると累計を止め、履歴と終了時の金額を残します。今すぐ失効、期間が重なる目標への移動、7日間または1か月の保持から選んでください。閉じると今回の操作は取り消されます。";
-
-"goals.cancel_goal.confirm" = "中止を確定";
-
+"goals.allocation.priority.help" = "上の目標を満たしてから下へ配分します。ハンドルを長押しして優先順を変更できます。新しい順序は今後の配分のみに適用されます。";
+"goals.check.title" = "確認頻度";
+"goals.check.continuous" = "毎日";
+"goals.check.daily" = "毎日";
+"goals.check.clockOut" = "毎日";
+"goals.check.weekly" = "毎週";
+"goals.check.monthly" = "毎月";
+"goals.check.deadline" = "毎日";
+"goals.check.help" = "退勤後に確定した損益のみを計上します。達成の確認は退勤後の確定時に行い、毎日・毎週・毎月から選べます。未達成なら期間をまたいで累積し、達成後は状態と金額が固定されます。";
+"goals.deadline" = "期限";
+"goals.deadline.explanation" = "延長すると、元の開始日を持つ進行中の目標を新しく作り、現在の移行可能額を引き継ぎます。元の期限の記録と金額は履歴に残ります。";
+"goals.deadline.new" = "新しい期限";
+"goals.extend" = "延長する";
+"goals.restart" = "再挑戦";
+"goals.negative" = "0%未満を許可";
+"goals.notifications" = "達成時に通知";
+"goals.panel.show" = "パネルに目標を表示";
+"goals.panel.help" = "フローティングパネルには最初の進行中の目標を表示します。ほかの目標と履歴はこのページで確認できます。";
+"goals.progress.loss" = "達成前の確定損失は進捗を減らします。達成後は新しい記録で進捗が戻ることはありません。";
+"goals.progress.gain" = "達成前は確定利益で進み、後の損失で戻ることがあります。達成後の進捗は固定されます。";
+"goals.state.active" = "進行中";
+"goals.state.awaitingDecision" = "未達成";
+"goals.state.completed" = "達成済み";
+"goals.error.invalid" = "有効な名前・金額・日付を入力してください。";
+"goals.error.percent" = "各割合は1%〜100%の整数で入力し、合計を100%にしてください。";
+"goals.error.missing" = "この目標はもう存在しません。";
+"goals.error.completed_edit" = "履歴の目標で変更できるのは名前とご褒美だけです。金額と集計設定は固定されています。新しい集計を始めるには再挑戦を選んでください。";
+"goals.error.notification_denied" = "通知が許可されていません。macOSのシステム設定＞通知で変更できます。";
+"goals.error.save" = "保存できませんでした。再試行してください。";
+"goals.notification.title" = "ごほうび目標を達成";
+"goals.notification.body" = "%@ を達成しました。ごほうび：%@";
+"goals.error.notification_failed" = "目標を達成しましたが、システム通知を送信できませんでした。ごほうびはアプリ内で確認できます。";
+"goals.panel.toggle" = "パネルに表示";
+"goals.card.more" = "目標の操作";
+"goals.period.title" = "集計期間";
+"goals.period.ongoing" = "期限なし";
+"goals.period.fixed" = "期限あり";
+"goals.period.range" = "%@ — %@";
+"goals.period.from" = "開始 %@";
+"goals.allocation.share" = "利益の配分";
+"goals.negative.help" = "オフの場合、表示は0%を下回りません。損失は保持され、今後の利益で先に相殺します。オンにすると負の進捗も表示します。";
+"goals.notifications.help" = "オンにするとmacOSの通知許可を求め、達成時にシステム通知を送ります。バナーの表示はシステム設定で決まります。";
+"goals.allocation.active_count" = "進行中の目標 %@ 件";
+"goals.allocation.unavailable" = "進行中の目標はありません";
+"goals.allocation.priority.rank" = "順番";
+"goals.allocation.total" = "割合の合計";
+"goals.period.start_label" = "集計開始日";
+"goals.period.range_label" = "集計期間";
+"goals.restart.confirm_title" = "この目標に再挑戦しますか？";
+"goals.restart.confirm_help" = "現在の勤務日から累計する新しい目標を作ります。元の記録と残高は残り、新しい目標には引き継ぎません。";
+"goals.delete.help" = "この目標と記録を完全に削除します。ほかの分類への保管や、今後のエクスポートへの収録は行いません。削除前に現在の残高を移せます。移さなかった残高は放棄されます。この操作は取り消せません。";
+"goals.delete.balance" = "累積金額";
+"goals.delete.transfer" = "累積金額を転送（損失を含む）";
+"goals.delete.transfer_help" = "正負どちらの金額もそのまま転送します。負の金額は受取目標の累積損失になります。次の確認周期を待たず、転送後すぐに達成を確認します。";
+"goals.delete.target" = "受取目標";
+"goals.delete.choose_target" = "受取目標を選択";
+"goals.delete.target_required" = "同じ通貨の進行中の目標を選んでください。";
 "goals.preview.clothes" = "気になっていた服";
-
 "goals.preview.clothing_reward" = "自分に新しい服を買う";
-
 "goals.preview.game" = "遊びたかった新作ゲーム";
-
 "goals.preview.gaming_reward" = "欲しかったゲームを買う";
-
 "goals.preview.dinner" = "友達との食事";
-
 "goals.preview.dining_reward" = "友達と好きな料理を楽しむ";
-
 "goals.preview.headphones" = "気になっていたヘッドホン";
-
 "goals.preview.headphone_reward" = "ずっと欲しかったヘッドホンを買う";
-
 "goals.preview.deadline_dinner" = "行ってみたいレストラン";
-
 "goals.preview.deadline_dining_reward" = "友達を誘って食べに行く";
-
+"goals.import.title" = "ほかの目標の累計額を取り込む";
+"goals.import.help" = "同じ通貨で未達成かつ累計額がゼロでない目標を選べます。保存すると損失を含む累計額がここに移り、元の目標の残高はゼロになります。元の目標は残り、達成をすぐに確認します。選択の確定だけでは移りません。編集をキャンセルしても移りません。";
+"goals.import.selected" = "%@ 件を選択";
+"goals.import.save" = "保存して取り込む";
+"goals.import.empty" = "取り込める同じ通貨の目標がありません";
+"goals.import.total" = "取り込む純額";
+"goals.import.after" = "保存後の累計額";
+"goals.import.confirm" = "選択を確定";
+"goals.allocation.effective.title" = "適用日";
+"goals.allocation.effective.help" = "精算前なら今日の精算に適用します。今日が精算済みなら、今日を再配分するか、今日をそのままにして翌日から適用するかを選んでください。それより前の日は変わりません。達成済みの目標と手動で取り込んだ金額は再配分しません。";
+"goals.allocation.effective.settled" = "今日は精算済み · %@";
+"goals.allocation.effective.today" = "今日から適用 · %@";
+"goals.allocation.effective.reallocate" = "今日を再配分";
+"goals.allocation.effective.tomorrow" = "今日はそのまま、翌日から";
+"goals.allocation.effective.required" = "今日を再配分するか、翌日から適用するかを選んでください。";
+"goals.import.target_changed" = "目標の状態が変わったため、取り込みの選択を取り消しました。内容を確認してから保存してください。";
+"goals.state.failed" = "未達成";
+"goals.history.empty.completed" = "達成済みの目標はありません";
+"goals.history.empty.failed" = "未達成の目標はありません";
+"goals.history.failed_amount" = "期限時点の累計額";
+"goals.history.transferable" = "現在の移行可能額";
+"goals.history.target_amount" = "目標額 %@";
+"goals.history.extended" = "延長済み";
+"goals.transfer.action" = "残高を移す";
+"goals.transfer.title" = "残っている累計額を移す";
+"goals.transfer.help" = "移動後も元の目標と終了時の金額は残り、現在残高はゼロになります。移動先は同じ通貨の進行中の目標で、目標額を超えられません。キャンセル済みの場合は保持期間内で、集計期間が重なる必要があります。未達成の目標は期間をまたいで移せます。負の残高はそのまま移り、達成を直ちに確認します。";
+"goals.transfer.empty" = "受け取れる同じ通貨の進行中の目標がありません";
+"goals.transfer.after" = "受け取り後の累計額";
+"goals.transfer.confirm" = "移行を確定";
+"goals.state.cancelled" = "中止済み";
+"goals.history.empty.cancelled" = "中止した目標はありません";
+"goals.history.ended_amount" = "終了時の累計額";
+"goals.history.reason" = "終了理由";
+"goals.history.reason.deadline" = "期限到来";
+"goals.cancel_goal.action" = "目標を中止";
+"goals.cancel_goal.title" = "この目標を中止しますか？";
+"goals.cancel_goal.help" = "キャンセルすると累計を止め、履歴と終了時の金額を残します。今すぐ失効、期間が重なる目標への移動、7日間または1か月の保持から選んでください。閉じると今回の操作は取り消されます。";
+"goals.cancel_goal.confirm" = "中止を確定";
 "time_value.overtime_help" = "基本給を、固定の賃金計算日数と標準の1日勤務時間、または当月の通常勤務日数と当日の基準時間で時給に換算します。税引前の残業日給と標準の1日勤務時間を直接指定することもできます。中国本土の初期値は21.75日・8時間です。賃金計算日数は実際の勤務日数とは異なり、その年の週末数から直接求めるものではありません。\n\n日給モードの基本時給＝税引前の日給基準額÷標準の1日勤務時間。税引前の残業代＝基本時給×当日の基準時間×選択した倍率。標準の1日分は日給×倍率で計算し、短時間の場合は時間に比例させます。給与明細には実際の時間を使います。月額の初期基準は税引前の基本給です。契約で定めた他の固定項目は指定日給に含められます。\n\n税控除を有効にすると、残業代の全額を当月の給与に加える前後の累計税額の差を見積もります。無効の場合は税引前の金額を表示するだけで、法的な免税を意味しません。変更は本日分を再計算し、過去の精算済みの日は変更しません。";
-
 "time_value.overtime_equivalent" = "本日の残業代";
-
-
 "time_value.incremental_tax" = "税額の増減";
-
 "overtime.rule.title" = "残業代の計算基準";
-
 "overtime.rule.basis.fixedDays" = "固定の賃金計算日数";
-
 "overtime.rule.basis.monthlyWorkdays" = "当月の通常勤務日数";
-
-"overtime.rule.basis.hourly" = "税引前時給を指定";
-
-"overtime.rule.paid_days" = "賃金計算日数";
-
-"overtime.rule.standard_hours" = "標準の1日勤務時間";
-
-"overtime.rule.hourly_amount" = "税引前時給";
-
-"overtime.rule.hourly_unit" = "%@/時間";
-
 "overtime.rule.basis.daily" = "残業日の給与を指定";
-
+"overtime.rule.paid_days" = "賃金計算日数";
+"overtime.rule.standard_hours" = "標準の1日勤務時間";
 "overtime.rule.daily_amount" = "税引前の日給基準額";
-
 "overtime.rule.daily_unit" = "%@/d";
 
 "goals.challenge_again" = "もう一度挑戦";
-
 "goals.challenge_again.confirm_title" = "この目標にもう一度挑戦しますか？";
-
 "goals.error.capacity" = "累計金額は目標金額を超えられません。";
-
 "goals.import.capacity_help" = "取り込み後の累計金額は目標金額を超えられません。先にマイナスの残高を選ぶと、ほかの金額を取り込めます。";
-
 "goals.preview.cancelled_book" = "読みたいあの本";
-
 "goals.preview.cancelled_book_reward" = "読書リストにある本を買う";
 
 "goals.cancel_balance.title" = "残高の扱い";
-
 "goals.cancel_balance.forfeit" = "今すぐ失効";
-
 "goals.cancel_balance.transfer" = "期間が重なる目標に移す";
-
 "goals.cancel_balance.sevenDays" = "7 d後に失効";
-
 "goals.cancel_balance.oneMonth" = "1か月後に失効";
-
 "goals.cancel_balance.required" = "残高の扱いを選んでください。";
-
 "goals.cancel_balance.help" = "集計期間が重なる目標に移せます。保持期間中は正の残高も負の残高も移せます。期限が来ると残高は失効し、元に戻せませんが、キャンセル履歴と終了時の金額は残ります。負の残高もすぐに失効できます。";
-
 "goals.cancel_balance.retained_until" = "残高の保持期限：%@";
-
 "goals.cancel_balance.forfeited" = "残高は失効済み";
-
 "goals.cancel_balance.expired_at" = "%@に残高が失効";
-
 "goals.cancel_balance.transfer_empty" = "同じ通貨で集計期間が重なり、受け入れ可能な目標がありません。";
-
 "goals.error.cancel_expired" = "このキャンセル済み目標の残高は期限切れのため移せません。";
-
 "goals.error.cancel_overlap" = "キャンセル済み目標は集計期間が重なる目標にのみ移せます。";
-
 "goals.error.cancel_disposition" = "有効な残高の扱いを選んでください。";
 
 
@@ -1915,6 +1810,13 @@
 "schema.unsupported" = "このファイルのデータバージョンは %@ です。対応する DayPerk で開いてください。";
 "rules.invalid" = "このルールは使えません：%@";
 "templates.title" = "給与構成テンプレート";
+"templates.library" = "テンプレート一覧";
+"templates.active" = "使用中";
+"templates.empty" = "テンプレートが見つかりません";
+"templates.delete" = "テンプレートを削除";
+"rules.remove_parameter" = "パラメーターを削除";
+"rules.remove_rule" = "ルールを削除";
+"rules.remove_event" = "イベントを削除";
 "templates.name" = "名前";
 "templates.all" = "すべての地域";
 "templates.search" = "都市やテンプレートを検索";
@@ -2006,129 +1908,120 @@
 "settings.menu_amount_colors" = "予定収入に応じて色を変更";
 "settings.menu_amount_colors_help" = "予定収入未満は緑、同額は黒、超過は赤で表示します。";
 
-"report.next.month" = "次の月";
-
-"templates.basis.salary" = "給与に連動";
-
+"report.previous.day" = "前の日";
 "report.previous.week" = "前の週";
-
-"export.start_date" = "開始日";
-
-"export.action" = "書き出す";
-
-"export.style.font" = "文字サイズ";
-
-"export.style.roomy" = "広い";
-
-"export.style.spacing" = "行間";
-
-"export.style.compact" = "狭い";
-
-"export.zoom_out" = "縮小";
-
-"export.preview_size" = "%@行 · %@列";
-
+"report.previous.month" = "前の月";
+"report.next.day" = "次の日";
+"report.next.week" = "次の週";
+"report.next.month" = "次の月";
 "report.current.day" = "今日に戻る";
-
-"export.tab.fields" = "項目";
+"report.current.week" = "今週に戻る";
+"report.current.month" = "今月に戻る";
 
 "export.options" = "レポートを書き出す";
 
-"templates.housing_basis" = "住宅積立金の基数";
-
-"templates.input_help" = "個人の金額は書き出さず、税率や控除枠などの制度値は保存します。課税方法は下の計算ルールで定義します。";
-
-"export.preview_gestures" = "スクロールで移動 · ピンチで拡大縮小";
-
-"export.group.month" = "月別";
+"export.range" = "期間";
 
 "export.grouping" = "集計単位";
 
-"templates.housing_rate" = "個人住宅積立金の料率";
-
-"report.previous.month" = "前の月";
-
-"report.current.month" = "今月に戻る";
-
-"report.previous.day" = "前の日";
 
 "export.fields" = "出力項目";
 
-"templates.structure_detail" = "構成テンプレートにはルール・料率・式が含まれ、個人金額は含まれません。";
+"export.include_status" = "ステータス別の時間を含める";
 
-"export.range" = "期間";
+"export.action" = "書き出す";
 
-"export.unpaid_overtime" = "無給残業時間";
-
-"export.end_date" = "終了日";
-
-"templates.input" = "個人入力";
-
-"export.zoom_reset" = "100%に戻す";
-
-"templates.tax_help" = "課税所得は税額計算前に対応する課税ベースへ加えます。非課税所得は収入にのみ加えます。所得控除は課税ベース、税額控除は税額を減らします。収入ルールだけでは地域の税額は再計算されません。税計算ルールまたは既存の給与控除設定を使います。";
+"export.invalid_options" = "有効な期間と出力項目を選択してください。";
 
 "export.group.day" = "日別";
 
-"templates.base_required" = "給与設定で申告する拠出基数を入力してください。";
+"export.group.week" = "週別";
 
-"templates.basis.declared" = "個人の申告基数";
+"export.group.month" = "月別";
+
+"export.group.year" = "年別";
 
 "export.overtime" = "残業時間";
 
-"report.next.day" = "次の日";
+"export.unpaid_overtime" = "無給残業時間";
 
-"export.preview" = "Excelプレビュー";
-
-"export.tab.range" = "範囲";
-
-"export.group.week" = "週別";
-
-"export.group.year" = "年別";
+"templates.input" = "個人入力";
 
 "templates.constant" = "ルール定数";
 
 "templates.required_input" = "適用する前に「%@」を入力してください。";
 
+"templates.base_required" = "給与設定で申告する拠出基数を入力してください。";
+
+"templates.structure_detail" = "構成テンプレートにはルール・料率・式が含まれ、個人金額は含まれません。";
+
+"templates.basis.salary" = "給与に連動";
+
+"templates.basis.declared" = "個人の申告基数";
+
 "templates.policy_details" = "税・拠出ルール";
 
-"export.zoom_in" = "拡大";
-
-"export.include_status" = "ステータス別の時間を含める";
-
-"export.style.colors" = "差分を色で表示";
-
-"export.style.standard" = "標準";
-
-"export.invalid_options" = "有効な期間と出力項目を選択してください。";
-
-"export.tab.style" = "スタイル";
+"templates.housing_rate" = "個人住宅積立金の料率";
 
 "templates.social_basis" = "社会保険の基数";
 
-"report.next.week" = "次の週";
+"templates.housing_basis" = "住宅積立金の基数";
+
+"export.start_date" = "開始日";
+
+"export.end_date" = "終了日";
+
+"templates.input_help" = "個人の金額は書き出さず、税率や控除枠などの制度値は保存します。課税方法は下の計算ルールで定義します。";
+
+"export.preview" = "Excelプレビュー";
+
+"export.preview_size" = "%@行 · %@列";
 
 "export.preview_limit" = "先頭100行と全体の合計を表示。書き出しにはすべての行が含まれます。";
 
-"report.current.week" = "今週に戻る";
+"templates.tax_help" = "課税所得は税額計算前に対応する課税ベースへ加えます。非課税所得は収入にのみ加えます。所得控除は課税ベース、税額控除は税額を減らします。収入ルールだけでは地域の税額は再計算されません。税計算ルールまたは既存の給与控除設定を使います。";
+
+"export.tab.range" = "範囲";
+
+"export.tab.fields" = "項目";
+
+"export.tab.style" = "スタイル";
+
+"export.style.colors" = "差分を色で表示";
+
+"export.style.font" = "文字サイズ";
+
+"export.style.spacing" = "行間";
+
+"export.style.compact" = "狭い";
+
+"export.style.standard" = "標準";
+
+"export.style.roomy" = "広い";
+
+"export.preview_gestures" = "スクロールで移動 · ピンチで拡大縮小";
+
+"export.zoom_in" = "拡大";
+
+"export.zoom_out" = "縮小";
+
+"export.zoom_reset" = "100%に戻す";
 
 "payroll.section.region" = "地域とルール";
 
 "payroll.section.income" = "収入と控除";
 
-"export.save_image" = "画像を保存";
-
-"export.zoom_fit" = "全体表示";
-
 "payroll.section.estimate" = "手取り見積もり";
 
 "export.image_preview" = "画像プレビュー";
+
+"export.zoom_fit" = "全体表示";
+
+"export.save_image" = "画像を保存";
 "payday.celebration_title" = "給料日！";
 "ui.policy_outdated_notice" = "このルールの有効期限は %@ です。更新されるまで、このルールで概算します。";
 "storage.recovered.title" = "設定ファイルが破損していました";
-"storage.recovered.detail" = "前回起動時の設定に戻しました。それ以降の変更は失われている可能性があります。破損したファイルの保存先：\n%@";
-"payroll.region.HK" = "香港";
-"payroll.region.MO" = "マカオ";
+"storage.recovered.detail" = "DayPerk は項目ごとに保存していたコピーからデータを復元し、新しいコピーがない部分だけ前回起動時の設定を使いました。破損したファイルの保存先：\n%@";
 "payroll.region.NL" = "オランダ";
 "payroll.region.ES" = "スペイン";
 "payroll.region.IT" = "イタリア";
@@ -2255,6 +2148,7 @@
 "Resident employee under 65, personal allowance only. Regular monthly pay." = "65歳未満の居住者、固定月給、本人控除のみ。";
 "Malaysian resident under 60. Contributions use approximate percentages, not monthly wage bands." = "60歳未満のマレーシア人居住者。保険料は月給等級表を使わず料率で概算。";
 "settings.menu_amount_when_idle" = "一時停止中に金額を表示";
+"settings.showcase_after_clock_out" = "退勤時に共有表示モードを自動でオンにする";
 "settings.menu_after" = "退勤後に金額を表示";
 "settings.menu_amount_when_idle_help" = "ロック中も勤務状態に従います。プライバシー・展示モードでは金額を隠します。";
 "leave.gain" = "有給休暇を差額に含める";
@@ -2265,3 +2159,218 @@
 "leave.include" = "差額に含める";
 "leave.exclude" = "差額に含めない";
 "leave.included" = "うち有給休暇 %@";
+
+"report.public_holiday" = "祝日";
+"storage.notice.title" = "保存データの一部を確認してください";
+"storage.notice.detail" = "DayPerk は読み取れるデータをすべて読み込みました。以下の部分は変更せずに取り分けてあり、何も削除していません：\n%@\n\n保管しているコピーの場所：\n%@\nDayPerk は起動するたびに再度読み取りを試みます。";
+"storage.notice.keep" = "保管して続ける";
+"storage.notice.show" = "Finder で表示";
+"storage.notice.discard" = "保管コピーを破棄…";
+"storage.discard.title" = "DayPerk が読み取れなかったコピーを破棄しますか？";
+"storage.discard.detail" = "取り分けた項目だけが削除され、元に戻せません。読み込み済みのデータはそのままです。";
+"storage.discard.confirm" = "破棄";
+"storage.issue.records" = "• %@：読み取れない %@ 件の項目を取り分けました";
+"storage.issue.unreadable" = "• %@：読み取れなかったため、元のコピーを保管しています";
+"storage.issue.newer" = "• %@：新しいバージョンの DayPerk で保存されています。アップデートするまでここでの変更は保存されません";
+"storage.area.tracking" = "勤務時間の記録";
+"storage.area.status" = "作業ステータスの履歴";
+"storage.area.income" = "収入の記録";
+"storage.area.leave" = "休暇";
+"storage.area.goals" = "ごほうび目標";
+"storage.area.templates" = "給与テンプレート";
+"storage.area.schedule" = "勤務スケジュールとカレンダー";
+"storage.area.payroll" = "給与設定";
+"storage.area.appearance" = "外観";
+"storage.area.shortcuts" = "キーボードショートカット";
+"storage.area.other" = "その他の設定";
+"AWf unemployment premium (employer, low)" = "AWf 失業保険料（雇用主・低率）";
+"Addizionale comunale (Bologna)" = "市付加税（ボローニャ）";
+"Addizionale comunale (Florence)" = "市付加税（フィレンツェ）";
+"Addizionale comunale (Milan)" = "市付加税（ミラノ）";
+"Addizionale comunale (Naples)" = "市付加税（ナポリ）";
+"Addizionale comunale (Rome)" = "市付加税（ローマ）";
+"Addizionale comunale (Turin)" = "市付加税（トリノ）";
+"Addizionale regionale (Campania)" = "州付加税（カンパニア）";
+"Addizionale regionale (Emilia-Romagna)" = "州付加税（エミリア＝ロマーニャ）";
+"Addizionale regionale (Lazio)" = "州付加税（ラツィオ）";
+"Addizionale regionale (Lombardia)" = "州付加税（ロンバルディア）";
+"Addizionale regionale (Piemonte)" = "州付加税（ピエモンテ）";
+"Addizionale regionale (Toscana)" = "州付加税（トスカーナ）";
+"Alberta (other cities)" = "アルバータ州（その他の都市）";
+"Alberta income tax" = "アルバータ州所得税";
+"Andalusia" = "アンダルシア州";
+"Aragon" = "アラゴン州";
+"BPJS JHT (old-age savings)" = "BPJS JHT（老齢積立）";
+"BPJS JKK (work accident)" = "BPJS JKK（労災）";
+"BPJS JKM (death)" = "BPJS JKM（死亡）";
+"BPJS JP (pension)" = "BPJS JP（年金）";
+"BPJS Kesehatan (health)" = "BPJS Kesehatan（医療）";
+"Bali" = "バリ州";
+"Bandung" = "バンドン";
+"Barcelona" = "バルセロナ";
+"Bologna" = "ボローニャ";
+"Brandon" = "ブランドン";
+"British Columbia (other cities)" = "ブリティッシュコロンビア州（その他の都市）";
+"British Columbia income tax" = "ブリティッシュコロンビア州所得税";
+"Burnaby" = "バーナビー";
+"CPP first additional" = "CPP 第1追加拠出";
+"CPP2 (second additional)" = "CPP2（第2追加拠出）";
+"California Mental Health Services Tax" = "カリフォルニア州メンタルヘルスサービス税";
+"Campania" = "カンパニア州";
+"Can Tho" = "カントー";
+"Cape Breton (Sydney)" = "ケープブレトン（シドニー）";
+"Catalonia" = "カタルーニャ州";
+"Cebu" = "セブ州";
+"Cebu City" = "セブ市";
+"Chon Buri" = "チョンブリー県";
+"Community of Madrid" = "マドリード州";
+"Conception Bay South" = "コンセプションベイ・サウス";
+"Contingencias comunes" = "共通リスク社会保険料";
+"Cotizacion adicional de solidaridad" = "連帯追加保険料";
+"Da Nang" = "ダナン";
+"Davao City" = "ダバオ市";
+"Davao del Sur" = "南ダバオ州";
+"Dawson" = "ドーソン";
+"Denpasar" = "デンパサール";
+"Desempleo" = "失業保険";
+"EIS (SIP)" = "雇用保険 EIS（SIP）";
+"EPF (KWSP)" = "従業員積立基金 EPF（KWSP）";
+"East Java" = "東ジャワ州";
+"Edmonton" = "エドモントン";
+"Emilia-Romagna" = "エミリア＝ロマーニャ州";
+"Employment Insurance (Quebec rate)" = "雇用保険（ケベック料率）";
+"FOGASA" = "賃金保証基金 FOGASA";
+"Federal income tax" = "連邦所得税";
+"Florence" = "フィレンツェ";
+"Formacion profesional" = "職業訓練拠出金";
+"Fredericton" = "フレデリクトン";
+"Gatineau" = "ガティノー";
+"Hai Phong" = "ハイフォン";
+"Hanoi" = "ハノイ";
+"Hay River" = "ヘイリバー";
+"Health insurance (BHYT)" = "医療保険（BHYT）";
+"Ho Chi Minh City" = "ホーチミン市";
+"INPS additional 1% above first band" = "INPS 第1区分超過分の追加1%";
+"INPS pension (IVS) 9.19%" = "INPS 年金保険（IVS）9.19%";
+"IRPEF" = "個人所得税 IRPEF";
+"IRPF (regional half, Andalucia)" = "個人所得税 IRPF（アンダルシア州分）";
+"IRPF (regional half, Aragon)" = "個人所得税 IRPF（アラゴン州分）";
+"IRPF (regional half, Catalonia)" = "個人所得税 IRPF（カタルーニャ州分）";
+"IRPF (regional half, Comunidad de Madrid)" = "個人所得税 IRPF（マドリード州分）";
+"IRPF (regional half, Comunitat Valenciana)" = "個人所得税 IRPF（バレンシア州分）";
+"IRPF (state half)" = "個人所得税 IRPF（国税分）";
+"Income tax" = "所得税";
+"Income tax (PCB)" = "所得税（PCB 源泉徴収）";
+"Income tax on compensation" = "給与所得税";
+"Indonesia" = "インドネシア";
+"Indonesia (other cities)" = "インドネシア（その他の都市）";
+"Iqaluit" = "イカルイト";
+"Jakarta" = "ジャカルタ";
+"Khon Kaen" = "コーンケン";
+"Kota Kinabalu" = "コタキナバル";
+"Kuching" = "クチン";
+"LINDUNG 24 Jam (SKBBK)" = "LINDUNG 24 Jam 24時間傷害保障（SKBBK）";
+"Laval" = "ラヴァル";
+"Lazio" = "ラツィオ州";
+"Lombardy" = "ロンバルディア州";
+"MEI (intergenerational equity)" = "世代間公平メカニズム MEI";
+"Madrid" = "マドリード";
+"Makassar" = "マカッサル";
+"Makati" = "マカティ";
+"Manila" = "マニラ";
+"Manitoba (other cities)" = "マニトバ州（その他の都市）";
+"Manitoba income tax" = "マニトバ州所得税";
+"Massachusetts PFML" = "マサチューセッツ州有給家族・医療休暇 PFML";
+"Medan" = "メダン";
+"Metro Manila" = "マニラ首都圏";
+"Milan" = "ミラノ";
+"Mississauga" = "ミシサガ";
+"Málaga" = "マラガ";
+"NY disability (DBL)" = "ニューヨーク州障害保険（DBL）";
+"NY paid family leave" = "ニューヨーク州有給家族休暇";
+"Naples" = "ナポリ";
+"Netherlands" = "オランダ";
+"Netherlands (other cities)" = "オランダ（その他の都市）";
+"New Brunswick (other cities)" = "ニューブランズウィック州（その他の都市）";
+"New Brunswick income tax" = "ニューブランズウィック州所得税";
+"New York City resident tax" = "ニューヨーク市住民税";
+"New York State income tax" = "ニューヨーク州所得税";
+"Newfoundland and Labrador (other cities)" = "ニューファンドランド・ラブラドール州（その他の都市）";
+"Newfoundland and Labrador income tax" = "ニューファンドランド・ラブラドール州所得税";
+"North Sumatra" = "北スマトラ州";
+"Northwest Territories" = "ノースウエスト準州";
+"Northwest Territories (other cities)" = "ノースウエスト準州（その他の都市）";
+"Northwest Territories income tax" = "ノースウエスト準州所得税";
+"Nova Scotia (other cities)" = "ノバスコシア州（その他の都市）";
+"Nova Scotia income tax" = "ノバスコシア州所得税";
+"Nunavut" = "ヌナブト準州";
+"Nunavut (other cities)" = "ヌナブト準州（その他の都市）";
+"Nunavut income tax" = "ヌナブト準州所得税";
+"Ontario (other cities)" = "オンタリオ州（その他の都市）";
+"Ontario Health Premium" = "オンタリオ州医療保険料";
+"Ontario income tax" = "オンタリオ州所得税";
+"PPh 21" = "個人所得税 PPh 21";
+"Pag-IBIG (HDMF)" = "住宅積立基金 Pag-IBIG（HDMF）";
+"Pattaya" = "パタヤ";
+"Pension contribution (employee)" = "年金拠出（本人）";
+"PhilHealth" = "健康保険 PhilHealth";
+"Philippines" = "フィリピン";
+"Philippines (other cities)" = "フィリピン（その他の都市）";
+"Piedmont" = "ピエモンテ州";
+"Prince Edward Island (other cities)" = "プリンスエドワードアイランド州（その他の都市）";
+"Prince Edward Island income tax" = "プリンスエドワードアイランド州所得税";
+"QPP first additional" = "QPP 第1追加拠出";
+"QPP2 (second additional)" = "QPP2（第2追加拠出）";
+"Quebec (other cities)" = "ケベック州（その他の都市）";
+"Quebec City" = "ケベック・シティー";
+"Quebec income tax" = "ケベック州所得税";
+"Quebec parental insurance plan (QPIP)" = "ケベック州育児保険（QPIP）";
+"Quezon City" = "ケソン市";
+"Rankin Inlet" = "ランキンインレット";
+"Red Deer" = "レッドディア";
+"Rome" = "ローマ";
+"SOCSO (PERKESO)" = "社会保障 SOCSO（PERKESO）";
+"SSS" = "社会保障 SSS";
+"Sabah" = "サバ州";
+"Saint John" = "セントジョン";
+"Sarawak" = "サラワク州";
+"Saskatchewan (other cities)" = "サスカチュワン州（その他の都市）";
+"Saskatchewan income tax" = "サスカチュワン州所得税";
+"Saskatoon" = "サスカトゥーン";
+"Seville" = "セビリア";
+"Shah Alam" = "シャー・アラム";
+"Social insurance (BHXH)" = "社会保険（BHXH）";
+"Social security (SSO)" = "社会保険（SSO）";
+"South Sulawesi" = "南スラウェシ州";
+"Summerside" = "サマーサイド";
+"Surabaya" = "スラバヤ";
+"Surrey" = "サリー";
+"Thailand" = "タイ";
+"Thailand (other cities)" = "タイ（その他の都市）";
+"Turin" = "トリノ";
+"Tuscany" = "トスカーナ州";
+"Unemployment insurance (BHTN)" = "失業保険（BHTN）";
+"Valencia" = "バレンシア";
+"Valencian Community" = "バレンシア州";
+"Victoria (BC)" = "ビクトリア（ブリティッシュコロンビア州）";
+"Vietnam" = "ベトナム";
+"Vietnam (other cities)" = "ベトナム（その他の都市）";
+"Wage/income tax incl. national insurance (box 1)" = "給与税・所得税（国民保険料込み、Box 1）";
+"West Java" = "西ジャワ州";
+"Whitehorse" = "ホワイトホース";
+"Yellowknife" = "イエローナイフ";
+"Yukon" = "ユーコン準州";
+"Yukon (other cities)" = "ユーコン準州（その他の都市）";
+"Yukon income tax" = "ユーコン準州所得税";
+"Zaragoza" = "サラゴサ";
+"Zvw employer levy" = "Zvw 医療保険事業主負担";
+"payroll.input.lindung24Jam" = "LINDUNG 24 Jam（24時間傷害保障）に加入";
+"payroll.input.lindung24Jam.help" = "2026年6月1日から自動加入です。PERKESOで脱退手続きをした場合のみオフにしてください。";
+"payroll.input.married" = "既婚";
+"payroll.input.spouseAllowance" = "収入のない配偶者（配偶者控除）";
+"payroll.input.spouseAllowance.help" = "配偶者に収入がなく、配偶者控除を申告する場合にオンにします。";
+"南京" = "南京";
+"江苏" = "江蘇省";
+"苏州" = "蘇州";
+
+"payroll.refresh" = "給与・税の規則を更新";

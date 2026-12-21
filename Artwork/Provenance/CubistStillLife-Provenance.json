@@ -1,0 +1,21 @@
+{
+  "title": "Fantômas",
+  "creator": "Juan Gris",
+  "date": "1915",
+  "source": "https://www.nga.gov/artworks/56101-fantomas",
+  "digitization": "Courtesy National Gallery of Art, Washington, 1976.59.1",
+  "license": "CC0 1.0; Public Domain",
+  "licenseEvidence": "https://www.nga.gov/terms-and-notices",
+  "download": "https://api.nga.gov/iiif/dd10b4c4-bc3b-430f-8c6f-918a3ef2cb3b/full/full/0/default.jpg",
+  "sha256": "dea1e00dc4be4b255d8414eac51098191bce4ce32e017837bab4113f7817a36e",
+  "presentation": "Unmodified high-resolution reproduction. Native aspect-preserving cropping and local reading surfaces protect interface legibility.",
+  "bundledPixels": [
+    4096,
+    3385
+  ],
+  "originalSha256": "a17a897fa103302f22393969393eea2afd74b640e351da2c51b17a9a77c73ecc",
+  "originalFile": "CubistStillLife.jpg",
+  "bundledFile": "CubistStillLife.jpg",
+  "bundledBytes": 5027668,
+  "bundledEncoding": "Lossless JPEG optimization (jpegtran -copy icc -optimize, baseline) at original resolution; DCT coefficients, decoded pixels and ICC profile are identical to the original file; only non-color metadata is removed."
+}

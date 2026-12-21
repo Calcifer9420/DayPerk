@@ -59,6 +59,26 @@ struct WorkReportNavigationTests {
 
 @MainActor @Suite(.serialized, .enabled(if: Bundle.main.bundleIdentifier == "app.dayperk.tests.report-navigation"))
 struct WorkReportNavigationNativeTests {
+    @Test func overtimeTotalsSkipOrdinaryDaysAndRespectFrozenRatesAndExclusions() throws {
+        let saved = UserDataStore.shared.dictionaryRepresentation()
+        defer {
+            try? UserDataStore.shared.replace(with: saved)
+            MoneyDisplaySettings.shared.reloadFromStorage()
+        }
+        let regular = WorkDayTotal(id: "2020-03-03", seconds: 3600, currencyCode: "CNY")
+        let overtime = WorkDayTotal(id: "2020-03-04", seconds: 3600, overtimeSeconds: 3600,
+            overtimeMultiplier: 2, grossRatePerSecond: 0.1, currencyCode: "CNY")
+        let data = try JSONEncoder().encode(WorkTrackingState(days: [regular, overtime]))
+        try UserDataStore.shared.replace(with: ["dayperkBaseSalary": 10000, "manualWorkTrackingV1": data])
+        let model = DayPerkModel(authenticate: { _, done in done(true) })
+        defer { model.tracking.discardForRestore(); model.shortcuts.stop() }
+        model.currency.setCurrency(.cny)
+        model.tracking.restorePastRecordSnapshots([regular, overtime], before: "2020-04-01")
+        #expect(model.overtimeIncomeByMonth(year: 2020) == [3: 720])
+        #expect(model.overtimeIncomeByMonth(year: 2020, excludingDay: overtime.id).isEmpty)
+        #expect(model.overtimeIncomeByMonth(year: 2020, refreshHistory: true).isEmpty)
+    }
+
     @Test func nativeButtonsNavigateEachReportAndReturnToTheCurrentPeriodWithoutChangingRecords() async throws {
         let saved = UserDataStore.shared.dictionaryRepresentation()
         let manager = LocalizationManager.shared, previousLanguage = LocalizationManager.shared.currentLanguage
@@ -74,7 +94,7 @@ struct WorkReportNavigationNativeTests {
             manager.setLanguage(previousLanguage)
         }
         let records = model.tracking.state.days
-        model.appearance.select(.cyan)
+        model.appearance.selectStyle(.postImpressionism)
         for period in WorkReportPeriod.allCases {
             let probe = ReportNavigationFrames()
             let host = NSHostingView(rootView: WorkStatisticsView(model: model, period: period).buttonStyle(BrewButtonStyle())

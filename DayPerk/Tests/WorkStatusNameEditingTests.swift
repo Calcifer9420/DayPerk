@@ -6,7 +6,7 @@ import Testing
 struct WorkStatusNameEditingTests {
     @Test func unchangedDefaultNamesKeepLocalizationAndRenamesSurviveReload() throws {
         let domain = "app.dayperk.tests.default-names." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: domain))
+        let defaults = try #require(TemporaryTestDefaults(domain: domain))
         defer { defaults.removePersistentDomain(forName: domain) }
         let controller = WorkStatusController(defaults: defaults)
         for id in ["work", "rest"] {
@@ -34,7 +34,7 @@ struct WorkStatusNameEditingTests {
 
     @Test func emptyDefaultNamesAndTypeOrArchiveTamperingAreRejected() throws {
         let domain = "app.dayperk.tests.default-names-invalid." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: domain))
+        let defaults = try #require(TemporaryTestDefaults(domain: domain))
         defer { defaults.removePersistentDomain(forName: domain) }
         let controller = WorkStatusController(defaults: defaults)
         for id in ["work", "rest"] {

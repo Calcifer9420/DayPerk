@@ -4,6 +4,53 @@ import Testing
 @testable import DayPerk
 
 struct MenuBarAmountTests {
+    @MainActor @Test(.enabled(if: Bundle.main.bundleIdentifier == "app.dayperk.tests.menu-amount"))
+    func nativeMenuBarSettingsRenderInBothReadmeLanguagesWithoutOpeningWindows() async throws {
+        let saved = UserDataStore.shared.dictionaryRepresentation()
+        let language = LocalizationManager.shared, previous = LocalizationManager.shared.currentLanguage
+        try UserDataStore.shared.replace(with: ["dayperkBaseSalary": 10000])
+        let model = DayPerkModel(authenticate: { _, done in done(true) })
+        model.access.dataDidUnlock = nil
+        model.access.unlockAllData(); model.access.unlockSettings()
+        defer {
+            model.tracking.discardForRestore(); model.shortcuts.stop()
+            try? UserDataStore.shared.replace(with: saved)
+            MoneyDisplaySettings.shared.reloadFromStorage(); AppearanceSettings.shared.reloadFromStorage()
+            language.setLanguage(previous)
+        }
+        model.currency.setMenuBarAmountContent(.earned); model.currency.setMenuBarAmountColors(true)
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("DayPerkMenuBarOptionsReview")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        for locale in [AppLanguage.chinese, .english] {
+            language.setLanguage(locale)
+            let style: BrewVisualStyle = locale == .chinese ? .ink : .artDeco
+            model.appearance.selectStyle(style)
+            let artwork = BrewPreparedArtwork(paintings: BrewStyleArtworkPreparation.preparedPaintings(style))
+            let host = NSHostingView(rootView: DayPerkPreferencesView(model: model, initialPage: .display, initialSettingsCategory: .menuBar)
+                .environment(\.brewPreparedArtwork, artwork))
+            host.sizingOptions = []; host.safeAreaRegions = []
+            let window = NSWindow(contentRect: CGRect(x: -10000, y: -10000, width: 980, height: 680), styleMask: .borderless, backing: .buffered, defer: false)
+            window.isReleasedWhenClosed = false; window.contentView = host
+            defer { window.contentView = nil; window.close() }
+            host.layoutSubtreeIfNeeded()
+            try await Task.sleep(for: .milliseconds(120))
+            host.layoutSubtreeIfNeeded(); host.displayIfNeeded()
+            let bitmap = try #require(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+            host.cacheDisplay(in: host.bounds, to: bitmap)
+            try #require(bitmap.representation(using: .png, properties: [:])).write(to: directory.appendingPathComponent(locale.rawValue + ".png"))
+            let quick = NSHostingView(rootView: QuickTimeCorrection(model: model, day: model.businessTodayKey, dismiss: {})
+                .buttonStyle(BrewButtonStyle()).environment(\.locale, language.currentLocale))
+            quick.sizingOptions = []
+            window.setContentSize(NSSize(width: 430, height: 420))
+            window.contentView = quick
+            quick.layoutSubtreeIfNeeded()
+            let preview = try #require(quick.bitmapImageRepForCachingDisplay(in: quick.bounds))
+            quick.cacheDisplay(in: quick.bounds, to: preview)
+            try #require(preview.representation(using: .png, properties: [:])).write(to: directory.appendingPathComponent("quick-" + locale.rawValue + ".png"))
+            #expect(!window.isVisible && !window.isKeyWindow)
+        }
+    }
+
     @Test func oldDataKeepsEarnedValueAndOptionsSurviveBackupAndRestore() throws {
         let old = UserDataStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
         let settings = MoneyDisplaySettings(defaults: old)
@@ -12,7 +59,7 @@ struct MenuBarAmountTests {
         settings.reloadFromStorage()
         #expect(settings.menuBarAmountContent == .balance && settings.menuBarAmountColors)
         let archive = try AppDataBackup.create(defaults: old, backgroundURL: old.directory.appendingPathComponent("none.png"))
-        #expect(archive.version == 1 && archive.schemaVersion == "1.0")
+        #expect(archive.version == 1 && archive.schemaVersion == DataSchemaVersion.current.text)
         let restored = UserDataStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
         try AppDataBackup.restore(archive, defaults: restored, backgroundURL: restored.directory.appendingPathComponent("none.png"))
         let loaded = MoneyDisplaySettings(defaults: restored)
@@ -80,6 +127,11 @@ struct MenuBarAmountTests {
         draft.hover(-30, inside: false)
         #expect(draft.preview(recorded: 900) == 900)
         draft.typed = "00:30:00"
+        draft.hover(60, inside: true)
+        #expect(draft.displayTime(recorded: 100) == "01:30:00")
+        #expect(draft.seconds(recorded: 100) == 1800)
+        draft.hover(60, inside: false)
+        #expect(draft.displayTime(recorded: 100) == "00:30:00")
         for _ in 0 ..< 20 { draft.adjust(30, recorded: 100) }
         #expect(draft.typed == "10:30:00")
         draft.typed = "9999:59:59"

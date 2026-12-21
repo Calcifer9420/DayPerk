@@ -122,7 +122,7 @@ struct AnnualBonusTaxTests {
 
     @MainActor @Test func legacyPreferencesKeepSeparateTaxAndTheChoicePersistsAndReloads() throws {
         let name = "app.dayperk.tests.bonus-method." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: name))
+        let defaults = try #require(TemporaryTestDefaults(domain: name))
         defer { defaults.removePersistentDomain(forName: name) }
         let settings = PayrollDeductionSettings(defaults: defaults)
         #expect(settings.annualBonusTaxMethod == .separate)
@@ -136,7 +136,7 @@ struct AnnualBonusTaxTests {
 
     @MainActor @Test func backupRestoresTheChoiceAcceptsOlderArchivesAndRejectsAnUnknownMethod() throws {
         let name = "app.dayperk.tests.bonus-backup." + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: name))
+        let defaults = try #require(TemporaryTestDefaults(domain: name))
         defer { defaults.removePersistentDomain(forName: name) }
         let image = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".png")
         let legacy = try AppDataBackup.create(defaults: defaults, backgroundURL: image)
@@ -145,7 +145,7 @@ struct AnnualBonusTaxTests {
         #expect(try AppDataBackup.validate(selected)["payrollAnnualBonusTaxMethod"] as? String == "combined")
         defaults.set("invalid", forKey: "payrollAnnualBonusTaxMethod")
         let corrupt = try AppDataBackup.create(defaults: defaults, backgroundURL: image)
-        #expect(throws: (any Error).self) { try AppDataBackup.validate(corrupt) }
+        #expect(try AppDataBackup.inspect(corrupt).skipped == ["payrollAnnualBonusTaxMethod"])
         try AppDataBackup.restore(selected, defaults: defaults, domain: name, backgroundURL: image)
         #expect(PayrollDeductionSettings(defaults: defaults).annualBonusTaxMethod == .combined)
         try AppDataBackup.restore(legacy, defaults: defaults, domain: name, backgroundURL: image)

@@ -143,9 +143,7 @@ final class PayrollDeductionSettings: ObservableObject {
     init(defaults: any UserDataPreferences = UserDataStore.shared, calendar: Calendar = .current) {
         self.defaults = defaults
         followsCurrentMonth = defaults.object(forKey: "payrollFollowsCurrentMonth") as? Bool ?? true
-        var loadedPolicy = defaults.data(forKey: "payrollPolicyV1").flatMap {
-            try? JSONDecoder().decode(PayrollPolicy.self, from: $0)
-        } ?? PayrollPolicy()
+        var loadedPolicy = defaults.stored(PayrollPolicy.self, forKey: "payrollPolicyV1") ?? PayrollPolicy()
         if (loadedPolicy.cityTemplateID ?? "hangzhou") == "hangzhou", loadedPolicy.medicalIncludesMaternity == nil {
             loadedPolicy.medicalIncludesMaternity = true
             if loadedPolicy.employerMaternityRate == nil || loadedPolicy.employerMaternityRate == 0 {
@@ -178,7 +176,7 @@ final class PayrollDeductionSettings: ObservableObject {
         annualBonusStartDate = defaults.object(forKey: "payrollAnnualBonusStartDate") as? Date
             ?? calendar.date(from: DateComponents(year: resolvedStartYear, month: resolvedStartMonth, day: 1))
             ?? calendar.startOfDay(for: Date())
-        records = defaults.decodedPreservingUnreadable([PayrollIncomeRecord].self, forKey: "payrollIncomeRecords") ?? []
+        records = defaults.storedList(PayrollIncomeRecord.self, forKey: "payrollIncomeRecords") ?? []
     }
 
     var configuration: PayrollDeductionConfiguration {

@@ -290,8 +290,10 @@ final class PayrollTemplateStore: ObservableObject {
     }
     func reload() {
         do {
-            let value = try defaults.data(forKey: Self.storageKey).map { try JSONDecoder().decode(PayrollTemplateLibrary.self, from: $0) } ?? PayrollTemplateLibrary()
-            try value.validate(); library = value; error = nil
+            if defaults.object(forKey: Self.storageKey) == nil { library = PayrollTemplateLibrary() }
+            else if let saved = defaults.stored(PayrollTemplateLibrary.self, forKey: Self.storageKey, accept: { try $0.validate() }) { library = saved }
+            else { throw CocoaError(.propertyListReadCorrupt) }
+            error = nil
         } catch { self.error = error.localizedDescription }
     }
     func save(_ value: PayrollTemplateLibrary) throws {

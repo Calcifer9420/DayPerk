@@ -679,7 +679,6 @@
 "ui.fixed_monthly_employee_medical_fee.afcc33ba" = "Fixed Monthly Employee Medical Fee";
 "ui.follow_current_year_month.7abf4e9f" = "Follow Current Year & Month";
 "ui.follow_weekday.da8940f4" = "Follow Weekday";
-"ui.fri.572388f3" = "Fri";
 "ui.from_saved_settings_actual_time_fol.a72ee8fd" = "From saved settings · Actual time follows the work switch";
 "ui.full_year_bonus_months.0a77d19e" = "Full-Year Bonus Months";
 "ui.full_year_bonus_remaining_full_mont.aee7d486" = "Full-year bonus × (remaining full months + days employed in the hire month ÷ days in that month) ÷ 12. Includes the hire day and forecasts through the end of the bonus year. The hire date only affects the bonus; salary withholding start dates stay unchanged. Turn off to use the full bonus.";
@@ -750,7 +749,6 @@
 "ui.minimum_medical_base_optional.235bf1b0" = "Minimum Medical Base (optional)";
 "ui.minimum_social_insurance_base.888ad291" = "Minimum Social Insurance Base";
 "ui.minimum_unemployment_base_optional.3ad44c51" = "Minimum Unemployment Base (optional)";
-"ui.mon.c430f4c1" = "Mon";
 "ui.monday_to_friday.a16bd7bf" = "Monday to Friday";
 "ui.monthly.797f6f9c" = "Monthly";
 "ui.monthly_additional_deductions.d50efaaa" = "Monthly Additional Deductions";
@@ -811,7 +809,6 @@
 "ui.prorated_bonus_months.1735f7b8" = "Prorated Bonus Months";
 "ui.proration_factor.7abe80c0" = "Proration Factor";
 "ui.protect_income_details_while_caffei.bc5ceda6" = "Income details and salary pages share the configured unlock validity. Keep-awake and work tracking remain available. Locking or revoking access ends the authorization. Disabling this protection requires Touch ID or your Mac login password.";
-"ui.public_holidays_are_filtered_by_cou.e03a7f4b" = "Public holidays are filtered by country and jurisdiction. Recurring rest days follow your work cycle.";
 "ui.quit.498e1d59" = "Quit";
 "ui.rate.2fe0599d" = "Rate (%)";
 "ui.rates_must_be_0_100_bonuses_at_most.37f50862" = "Rates must be 0–100%, bonuses at most 24 months, and overtime multipliers greater than 0 and at most 99999 with up to two decimal places. Multiplier input allows up to 5 characters.";
@@ -848,7 +845,6 @@
 "ui.salary_income_off_service_income.084c3404" = "Salary Income (off: service income)";
 "ui.salary_tax_this_month.60d9b798" = "Salary Tax This Month";
 "ui.sample_data_is_only_allowed_in_the.82793ddb" = "Sample data is only allowed in the independent preview app.";
-"ui.sat.f9aa11db" = "Sat";
 "ui.save_record.0ad417a9" = "Save Record";
 "ui.save_record.93426c72" = "Save Record";
 "ui.save_settings.6e584e3d" = "Save Settings";
@@ -880,9 +876,7 @@
 "ui.start_on_data_unlock_near_a_break_e.b9c804a1" = "Start on data unlock near a break end";
 "ui.start_tracking_when_caffeine_turns.e1db1756" = "Start tracking when caffeine turns on";
 "ui.startup_caffeine.14973437" = "Startup & Caffeine";
-"ui.state_council_holiday_and_make_up_w.61cc7940" = "• State Council holiday and make-up workday plans are supplied by holiday-cn.\n• Recurring rest days follow the saved work cycle.\n• Green: public holiday. Mint: regular rest. Orange: make-up or custom workday. Red: registered overtime.\n• Custom dates take priority. Failed or unavailable years retain their cached dates.";
 "ui.subtract_these_periods_from_the_ref.0764cb00" = "Subtract these periods from the reference schedule. Caffeine-linked starts exclude them. Only the selected break mode applies. Pause work manually during actual breaks; caffeine stays independent.";
-"ui.sun.ee239f39" = "Sun";
 "ui.supplementary_housing_fund.d53e541f" = "Supplementary Housing Fund";
 "ui.system_default.7dfb2723" = "System Default";
 "ui.system_default.8b8d99d0" = "System Default";
@@ -901,7 +895,6 @@
 "ui.theme_color.7d5ce714" = "Theme Color";
 "ui.this_german_preset_covers_regular_e.10c725dd" = "This German preset covers regular employment above the Midijob range. Use custom rules for Minijob or Midijob pay.";
 "ui.this_preset_covers_resident_employe.5395a6a3" = "This preset covers resident employees. Use a custom policy for non-resident rules.";
-"ui.thu.e9d3b01a" = "Thu";
 "ui.time_value.a472b6c3" = "Time Value";
 "ui.time_value_rate.7f5be965" = "Time Value Rate";
 "ui.time_zone_mode.7760fd87" = "Time zone mode";
@@ -913,7 +906,6 @@
 "ui.tracked.81c4bc02" = "Tracked";
 "ui.tracked_time_hh_mm_ss.9fa0699c" = "Tracked Time (HH:MM:SS)";
 "ui.tracking_was_interrupted_and_paused.41bffb16" = "Tracking was interrupted and paused. Check before restarting.";
-"ui.tue.d1378a68" = "Tue";
 "ui.turn_off_authentication_protection.b7092b4e" = "Turn off authentication protection for DayPerk details";
 "ui.turn_this_off_when_public_holidays.d5bb0ccd" = "Turn this off when public holidays do not change your contracted roster. Official holidays remain visible in the calendar; only your cycle and custom dates determine workdays. This does not decide statutory holiday-pay entitlement.";
 "ui.unable_to_update_launch_at_login_ch.c85f8aa0" = "Unable to update launch at login. Check System Settings.";
@@ -935,7 +927,6 @@
 "ui.utc_offset.3784056b" = "Manual time zone";
 "ui.vertical_position.63e59c9a" = "Vertical Position";
 "ui.view_or_edit_personal_pay_data.4bed4781" = "View or edit personal pay data";
-"ui.wed.29611689" = "Wed";
 "ui.week.5c553ec3" = "Week";
 "ui.weekly.949ded34" = "Weekly";
 "ui.weeks.cf64435f" = "Weeks";
@@ -1082,13 +1073,12 @@
 
 "leave.editing" = "Editing this period · save to apply changes";
 
-"leave.range_help" = "• Choose Request time off, then select start and end dates across months\n• Use Add leave segment inside the card to save your settings and add a segment; edit its dates and type at the top of the card\n• Calendar circles and lines show the full period; segments must stay inside it\n• Removing a segment restores period defaults; deleting the card cancels the request\n• An unpaid half-day costs half a day’s pay; work hours follow your shift";
+"leave.range_help" = "• Choose Record leave, then select start and end dates across months\n• Use Add leave segment inside the card to save your settings and add a segment; edit its dates and type at the top of the card\n• Calendar circles and lines show the full period; segments must stay inside it\n• Removing a segment restores period defaults; deleting the card cancels the request\n• An unpaid half-day costs half a day’s pay; work hours follow your shift";
 
 "backup.authenticate" = "Verify to import or export your complete backup";
 "schedule.one_on_one_off" = "One on, one off";
-"leave.begin" = "Request time off";
-"leave.cancel_selection" = "Cancel selection";
-"leave.calendar_help" = "• Click a date to view or change that day’s schedule\n• Select Request time off before choosing a start and end date\n• Click the same date twice for one day of leave";
+"leave.begin" = "Record leave";
+"leave.calendar_help" = "• Click a date to view or change that day’s schedule\n• Select Record leave before choosing a start and end date\n• Click the same date twice for one day of leave";
 "workstatus.title" = "Activities";
 "workstatus.enable" = "Track activities";
 "workstatus.help" = "• Records time in each activity between starting work and clocking out\n• A non-work status pauses earnings tracking; a work status resumes it\n• Default Work and Rest cannot be deleted; their colors are editable\n• No status is active after clock-out; the gap is recorded as Rest only when work resumes within the same workday\n• Turning this off keeps history; correcting tracked time does not create activity records";
@@ -1129,7 +1119,7 @@
 "leave.saved_period" = "Leave period saved";
 "leave.add_next_segment" = "Add another segment";
 "leave.save_segment" = "Save this segment";
-"leave.finish_adjustments" = "Finish editing";
+"leave.finish" = "Finish & save";
 "leave.saved_next_segment" = "Period saved · choose a segment";
 "leave.removed_segment" = "Segment removed · period defaults restored";
 "leave.remove_period" = "Delete entire leave period";
@@ -1170,8 +1160,8 @@
 
 "settings.language_display_theme" = "Language & settings";
 "language.zh_Hant" = "繁體中文";
-"payroll.region.HK" = "Hong Kong, China";
-"payroll.region.MO" = "Macao, China";
+"payroll.region.HK" = "Hong Kong";
+"payroll.region.MO" = "Macao";
 "Hong Kong" = "Hong Kong";
 "Macau" = "Macao";
 "payroll.mpf" = "Mandatory Provident Fund (MPF)";
@@ -1373,7 +1363,7 @@
 "time_zone.fixed_offset" = "UTC offset";
 
 "report.showcase" = "Showcase mode";
-"report.showcase_help" = "Mask pay and actual-hour columns; keep expected hours, pay balances, workdays and activity charts.";
+"report.showcase_help" = "Hide pay and actual hours. Mask balances for days with leave and totals that include them. Show activity percentages only.";
 "report.showcase_on" = "Showcase mode on";
 "report.showcase_off" = "Showcase mode off";
 "report.locked" = "Locked";
@@ -1409,10 +1399,41 @@
 "schedule.day_arrangement_saved" = "Day arrangement saved";
 "schedule.day_arrangement_help" = "Make-up work is only available on rest days or dates with time off. A new arrangement replaces the old one; returning to the default does not restore replaced time off.";
 
-"dashboard.showcase_help" = "Share only today's balance in the floating panel. Pay and hours stay masked; the balance is also masked when time value is at most 10% of expected income.";
+"dashboard.showcase_help" = "Hide pay and hours. Hide the balance on leave days or when time value is at most 10% of expected income.";
 
 
+"style.title" = "Visual style";
+"style.preset.title" = "App themes";
+"style.scope" = "Choose a style for colors, backgrounds and control shapes.";
+"style.custom_only" = "Switch to Custom appearance before importing an image.";
+"style.selected" = "Selected";
+"style.custom.title" = "Custom";
+"style.custom.detail" = "Your own colors and background";
+"style.cyberpunk.title" = "Cyberpunk";
+"style.cyberpunk.detail" = "Neon edges · cut corners";
+"style.monet.title" = "Post-Impressionism";
+"style.monet.detail" = "Starry Night · Night road · Translucent frames";
+"style.ink.title" = "Ink Painting";
+"style.ink.detail" = "Ink mountains · Misty water · Paper controls";
+"style.gothic.title" = "Gothic stained glass";
+"style.gothic.detail" = "Pointed arches · Stained light · Jewel switches";
+"style.ukiyoe.title" = "Ukiyo-e waves";
+"style.ukiyoe.detail" = "Hokusai artwork · Prussian blue · Woodblock paper";
+"style.anime.title" = "Anime sketch";
+"style.anime.detail" = "Sunlit riverbank · Canal at dusk · Airy controls";
+"style.artDeco.title" = "Art Deco";
+"style.artDeco.detail" = "Diamond inlay · Brass lines · Stepped controls";
+"style.bauhaus.title" = "Bauhaus";
+"style.bauhaus.detail" = "Red, yellow, blue · Circles, squares, triangles";
+"style.porcelain.title" = "Blue-and-white porcelain";
+"style.porcelain.detail" = "Cool white glaze · Fine crackle · Pale cobalt scrolls";
+"style.diner.title" = "Western cowboy";
+"style.diner.detail" = "Western cinema · Leather signs · Brass trim";
 
+"style.artNouveau.title" = "Cubism";
+"style.artNouveau.detail" = "Still-life facets · Collage planes · Ochre frames";
+"style.persian.title" = "Persian ornament";
+"style.persian.detail" = "Carpet border · Boteh motifs · Enamel accents";
 
 "correction.work_time_tab" = "Hours & schedules";
 
@@ -1420,6 +1441,15 @@
 
 "correction.records_help" = "Correct recorded hours and past schedules, or add actual payslip income and deductions. Authenticate to view past income.";
 
+"style.preview" = "Preview style";
+"style.preview.title" = "Preview: %@";
+"style.preview.description" = "Explore with sample data. Your current appearance and personal data stay unchanged.";
+"style.preview.sample" = "Sample data";
+"style.preview.window" = "App window";
+"style.preview.panel" = "Menu bar panel";
+"style.preview.previous" = "Previous style";
+"style.preview.next" = "Next style";
+"style.preview.close" = "Close preview";
 "settings.categories" = "Settings categories";
 "settings.category.appearance" = "Language & appearance";
 "settings.category.menu_bar" = "Menu bar";
@@ -1518,6 +1548,45 @@
 "shortcut.drag_reorder" = "Drag to reorder shortcuts";
 "shortcut.reordered" = "Shortcut order changed. Save to apply.";
 
+"style.preview.highlight.custom.material" = "Your own backdrop";
+"style.preview.highlight.custom.controls" = "Custom colors";
+"style.preview.highlight.custom.charts" = "Clean charts";
+"style.preview.highlight.cyberpunk.material" = "Dark panels";
+"style.preview.highlight.cyberpunk.controls" = "Neon cut corners";
+"style.preview.highlight.cyberpunk.charts" = "Electric outlines";
+"style.preview.highlight.monet.material" = "Starry brushwork";
+"style.preview.highlight.monet.controls" = "Day and night clouds";
+"style.preview.highlight.monet.charts" = "Painted rings";
+"style.preview.highlight.ink.material" = "Rice-paper fibers";
+"style.preview.highlight.ink.controls" = "Ink-pool ripples";
+"style.preview.highlight.ink.charts" = "Brushstroke washes";
+"style.preview.highlight.gothic.material" = "Textured stained glass";
+"style.preview.highlight.gothic.controls" = "Daylight and moonlight";
+"style.preview.highlight.gothic.charts" = "Leaded divisions";
+"style.preview.highlight.ukiyoe.material" = "Parchment grain";
+"style.preview.highlight.ukiyoe.controls" = "Folding fan";
+"style.preview.highlight.ukiyoe.charts" = "Woodblock waves";
+"style.preview.highlight.anime.material" = "Daylight and dusk";
+"style.preview.highlight.anime.controls" = "Turning pinwheel";
+"style.preview.highlight.anime.charts" = "Outlined color blocks";
+"style.preview.highlight.artDeco.material" = "Lacquer and gold";
+"style.preview.highlight.artDeco.controls" = "Metal rocker · Hover sheen";
+"style.preview.highlight.artDeco.charts" = "Stepped rings";
+"style.preview.highlight.bauhaus.material" = "Matte paper";
+"style.preview.highlight.bauhaus.controls" = "Primary-color slider";
+"style.preview.highlight.bauhaus.charts" = "Geometric segments";
+"style.preview.highlight.porcelain.material" = "Soft glaze";
+"style.preview.highlight.porcelain.controls" = "Black and white Go stones";
+"style.preview.highlight.porcelain.charts" = "Blue glaze crackle";
+"style.preview.highlight.diner.material" = "Fine leather grain";
+"style.preview.highlight.diner.controls" = "Brass belt buckle";
+"style.preview.highlight.diner.charts" = "Stitched grooves";
+"style.preview.highlight.artNouveau.material" = "Collage paper";
+"style.preview.highlight.artNouveau.controls" = "Offset facets";
+"style.preview.highlight.artNouveau.charts" = "Offset facets";
+"style.preview.highlight.persian.material" = "Silk weave";
+"style.preview.highlight.persian.controls" = "Glowing oil lamp";
+"style.preview.highlight.persian.charts" = "Diamond ornament";
 
 "shortcut.expand" = "Expand shortcut";
 "shortcut.collapse" = "Collapse shortcut";
@@ -1567,339 +1636,165 @@
 "The fourth day of Lunar New Year" = "The fourth day of Lunar New Year";
 
 "goals.title" = "Reward goals";
-
 "goals.help" = "Goals accumulate time-value balances settled after clocking out, starting from the selected date. Daily, weekly and monthly checks never reset progress. Completion and the achieved amount stay locked. You can edit the name and reward; restart explicitly to begin again.";
-
 "goals.introduction" = "Save time value for a reward. Both gains and losses count.";
-
 "goals.add" = "New goal";
-
 "goals.empty.title" = "Plan a little reward";
-
-
 "goals.edit" = "Edit goal";
-
 "goals.name" = "Goal name";
-
 "goals.reward" = "Your reward";
-
 "goals.target" = "Target amount";
-
 "goals.start" = "Start date";
-
 "goals.save" = "Save";
-
 "goals.cancel" = "Cancel";
-
 "goals.delete" = "Permanently delete goal";
-
 "goals.delete.title" = "Permanently delete this goal and its records?";
-
 "goals.priority" = "Priority %@";
-
 "goals.move.up" = "Move up";
-
 "goals.move.down" = "Move down";
-
 "goals.allocation.title" = "Allocation";
-
 "goals.allocation.edit" = "Adjust allocation";
-
 "goals.allocation.weighted" = "By percentage";
-
 "goals.allocation.priority" = "In priority order";
-
 "goals.allocation.weighted.help" = "Active goals in the same currency share gains and losses in 1% increments, totaling 100%. Changes use the selected effective day and leave earlier dates unchanged.";
-
-"goals.allocation.priority.help" = "Fund the top goal before those below it. Hold the drag handle to change priority. The new order applies to future allocations only.";
-
-"goals.check.title" = "Frequency";
-
-"goals.check.continuous" = "Daily";
-
-"goals.check.daily" = "Daily";
-
-"goals.check.clockOut" = "Daily";
-
-"goals.check.weekly" = "Weekly";
-
-"goals.check.monthly" = "Monthly";
-
-"goals.check.deadline" = "Daily";
-
-"goals.check.help" = "Only settled gains and losses after clocking out count. Completion is checked after settlement, daily, weekly or monthly. Unmet goals keep accumulating across periods. Once achieved, the state and amount stay locked.";
-
-
-"goals.deadline" = "Deadline";
-
-
-
-
-"goals.deadline.explanation" = "Extending creates an active goal with the original start date and transfers the current available balance to it. The original deadline record and amount are preserved.";
-
-"goals.deadline.new" = "New deadline";
-
-"goals.extend" = "Extend";
-
-"goals.restart" = "Try again";
-
-"goals.negative" = "Allow below 0%";
-
-"goals.notifications" = "Notify when met";
-
-"goals.panel.show" = "Show goal in panel";
-
-"goals.panel.help" = "The panel shows the first active goal. Other goals and historical records are available on this page.";
-
-"goals.progress.loss" = "Settled losses reduce progress before completion. New records do not reduce an achieved goal.";
-
-"goals.progress.gain" = "Before completion, settled gains increase progress and later losses can reduce it. Achieved progress stays locked.";
-
-"goals.state.active" = "In progress";
-
-"goals.state.awaitingDecision" = "Not achieved";
-
-"goals.state.completed" = "Achieved";
-
-"goals.error.invalid" = "Enter a valid name, amount and dates.";
-
-"goals.error.percent" = "Use whole percentages from 1% to 100%, with a total of 100%.";
-
-"goals.error.missing" = "This goal no longer exists.";
-
-"goals.error.completed_edit" = "Historical goals allow changes to their name and reward only. Amounts and tracking settings are locked. Choose Try again to start a new goal.";
-
-"goals.error.notification_denied" = "Notifications are not allowed. Enable them in macOS System Settings > Notifications.";
-
-"goals.error.save" = "The goal could not be saved. Try again.";
-
-"goals.notification.title" = "Reward goal achieved";
-
-"goals.notification.body" = "%@ is complete. Your reward: %@";
-
-
-
-
-
-"goals.error.notification_failed" = "Your goal is complete, but the system notification could not be sent. You can still view your reward in the app.";
-
-"goals.panel.toggle" = "Show in panel";
-
-"goals.card.more" = "Goal actions";
-
-"goals.period.title" = "Period";
-
-"goals.period.ongoing" = "Ongoing";
-
-"goals.period.fixed" = "Deadline";
-
-"goals.period.range" = "%@ — %@";
-
-"goals.period.from" = "From %@";
-
-"goals.allocation.share" = "Allocation";
-
-"goals.negative.help" = "When off, displayed progress stops at 0%. Losses are still recorded and future gains must offset them first. Turn this on to display negative progress.";
-
-"goals.notifications.help" = "Enabling this requests macOS notification permission and sends a system notification when the goal is achieved. Banner display is controlled by System Settings.";
-
-"goals.allocation.active_count" = "%@ active goals";
-
-"goals.allocation.unavailable" = "No active goals";
-
-"goals.allocation.priority.rank" = "Order";
-
-"goals.allocation.total" = "Total allocation";
-
-
-"goals.period.start_label" = "Start date";
-
-"goals.period.range_label" = "Period";
-
-"goals.restart.confirm_title" = "Try this goal again?";
-
-"goals.restart.confirm_help" = "A new goal will start accumulating from the current workday. The original record and balance remain and are not carried into the new goal.";
-
-"goals.delete.help" = "Permanently deletes this goal and its records. They will not be archived in another category or included in future exports. You can transfer the current balance first; any balance not transferred is forfeited. This action cannot be undone.";
-
-"goals.delete.balance" = "Accumulated amount";
-
-"goals.delete.transfer" = "Transfer accumulated amount, including losses";
-
-"goals.delete.transfer_help" = "Positive and negative amounts transfer as shown. A negative amount becomes accumulated loss in the receiving goal. Completion is checked immediately, without waiting for the next scheduled check.";
-
-"goals.delete.target" = "Receiving goal";
-
-"goals.delete.choose_target" = "Choose a receiving goal";
-
-"goals.delete.target_required" = "Choose an active goal in the same currency.";
-
 "goals.allocation.effective.frozen" = "Existing balances from older versions and manual adjustments are preserved. Only today’s newly settled amounts are reallocated.";
-
-"goals.import.title" = "Import balances from other goals";
-
-"goals.import.help" = "Choose unfinished goals with a nonzero balance in the same currency. Saving moves their balances, including losses, here and resets their balances to zero. The source goals remain, and achievement is checked immediately. Confirming only stages your selection; cancelling the editor transfers nothing.";
-
-"goals.import.selected" = "%@ selected";
-
-"goals.import.save" = "Save and import";
-
-"goals.import.empty" = "No eligible goals in this currency";
-
-"goals.import.total" = "Net amount to import";
-
-"goals.import.after" = "Balance after saving";
-
-"goals.import.confirm" = "Confirm selection";
-
-"goals.allocation.effective.title" = "Effective from";
-
-"goals.allocation.effective.help" = "Before settlement, changes apply to today. After today is settled, choose to reallocate today or keep today and start tomorrow. Earlier dates remain unchanged. Completed goals and manually imported amounts are excluded from reallocation.";
-
-"goals.allocation.effective.settled" = "Today settled · %@";
-
-"goals.allocation.effective.today" = "Applies today · %@";
-
-"goals.allocation.effective.reallocate" = "Reallocate today";
-
-"goals.allocation.effective.tomorrow" = "Keep today, start tomorrow";
-
-"goals.allocation.effective.required" = "Choose to reallocate today or start tomorrow.";
-
-"goals.import.target_changed" = "The goal’s status changed, so the pending import was cancelled. Review the goal before saving.";
-
-"goals.state.failed" = "Not achieved";
-
-"goals.history.empty.completed" = "No achieved goals yet";
-
-"goals.history.empty.failed" = "No unachieved goals";
-
-"goals.history.failed_amount" = "Balance at the deadline";
-
-"goals.history.transferable" = "Available to transfer";
-
-"goals.history.target_amount" = "Target amount %@";
-
-"goals.history.extended" = "Extended";
-
-"goals.transfer.action" = "Transfer balance";
-
-"goals.transfer.title" = "Transfer the remaining balance";
-
-"goals.transfer.help" = "The original goal and ending amount remain after transfer; its current balance becomes zero. The recipient must be active, use the same currency, and stay within its target amount. Cancelled goals must still be within the retention period and have overlapping reporting dates with the recipient. Unmet goals can transfer across periods. Negative balances retain their sign, and achievement is checked immediately.";
-
-"goals.transfer.empty" = "No active goals in this currency can receive the balance";
-
-"goals.transfer.after" = "Balance after receiving";
-
-"goals.transfer.confirm" = "Confirm transfer";
-
-
-"goals.state.cancelled" = "Cancelled";
-
-"goals.history.empty.cancelled" = "No cancelled goals";
-
-"goals.history.ended_amount" = "Balance when ended";
-
-"goals.history.reason" = "End reason";
-
-"goals.history.reason.deadline" = "Deadline";
-
-"goals.cancel_goal.action" = "Cancel goal";
-
-"goals.cancel_goal.title" = "Cancel this goal?";
-
-"goals.cancel_goal.help" = "Cancellation stops accumulation and keeps the cancelled record and ending amount. Choose to forfeit now, transfer to an overlapping goal, or retain for 7 days or 1 month. Closing this dialog abandons the operation.";
-
-"goals.cancel_goal.confirm" = "Confirm cancellation";
-
+"goals.allocation.priority.help" = "Fund the top goal before those below it. Hold the drag handle to change priority. The new order applies to future allocations only.";
+"goals.check.title" = "Frequency";
+"goals.check.continuous" = "Daily";
+"goals.check.daily" = "Daily";
+"goals.check.clockOut" = "Daily";
+"goals.check.weekly" = "Weekly";
+"goals.check.monthly" = "Monthly";
+"goals.check.deadline" = "Daily";
+"goals.check.help" = "Only settled gains and losses after clocking out count. Completion is checked after settlement, daily, weekly or monthly. Unmet goals keep accumulating across periods. Once achieved, the state and amount stay locked.";
+"goals.deadline" = "Deadline";
+"goals.deadline.explanation" = "Extending creates an active goal with the original start date and transfers the current available balance to it. The original deadline record and amount are preserved.";
+"goals.deadline.new" = "New deadline";
+"goals.extend" = "Extend";
+"goals.restart" = "Try again";
+"goals.negative" = "Allow below 0%";
+"goals.notifications" = "Notify when met";
+"goals.panel.show" = "Show goal in panel";
+"goals.panel.help" = "The panel shows the first active goal. Other goals and historical records are available on this page.";
+"goals.progress.loss" = "Settled losses reduce progress before completion. New records do not reduce an achieved goal.";
+"goals.progress.gain" = "Before completion, settled gains increase progress and later losses can reduce it. Achieved progress stays locked.";
+"goals.state.active" = "In progress";
+"goals.state.awaitingDecision" = "Not achieved";
+"goals.state.completed" = "Achieved";
+"goals.error.invalid" = "Enter a valid name, amount and dates.";
+"goals.error.percent" = "Use whole percentages from 1% to 100%, with a total of 100%.";
+"goals.error.missing" = "This goal no longer exists.";
+"goals.error.completed_edit" = "Historical goals allow changes to their name and reward only. Amounts and tracking settings are locked. Choose Try again to start a new goal.";
+"goals.error.notification_denied" = "Notifications are not allowed. Enable them in macOS System Settings > Notifications.";
+"goals.error.save" = "The goal could not be saved. Try again.";
+"goals.notification.title" = "Reward goal achieved";
+"goals.notification.body" = "%@ is complete. Your reward: %@";
+"goals.error.notification_failed" = "Your goal is complete, but the system notification could not be sent. You can still view your reward in the app.";
+"goals.panel.toggle" = "Show in panel";
+"goals.card.more" = "Goal actions";
+"goals.period.title" = "Period";
+"goals.period.ongoing" = "Ongoing";
+"goals.period.fixed" = "Deadline";
+"goals.period.range" = "%@ — %@";
+"goals.period.from" = "From %@";
+"goals.allocation.share" = "Allocation";
+"goals.negative.help" = "When off, displayed progress stops at 0%. Losses are still recorded and future gains must offset them first. Turn this on to display negative progress.";
+"goals.notifications.help" = "Enabling this requests macOS notification permission and sends a system notification when the goal is achieved. Banner display is controlled by System Settings.";
+"goals.allocation.active_count" = "%@ active goals";
+"goals.allocation.unavailable" = "No active goals";
+"goals.allocation.priority.rank" = "Order";
+"goals.allocation.total" = "Total allocation";
+"goals.period.start_label" = "Start date";
+"goals.period.range_label" = "Period";
+"goals.restart.confirm_title" = "Try this goal again?";
+"goals.restart.confirm_help" = "A new goal will start accumulating from the current workday. The original record and balance remain and are not carried into the new goal.";
+"goals.delete.help" = "Permanently deletes this goal and its records. They will not be archived in another category or included in future exports. You can transfer the current balance first; any balance not transferred is forfeited. This action cannot be undone.";
+"goals.delete.balance" = "Accumulated amount";
+"goals.delete.transfer" = "Transfer accumulated amount, including losses";
+"goals.delete.transfer_help" = "Positive and negative amounts transfer as shown. A negative amount becomes accumulated loss in the receiving goal. Completion is checked immediately, without waiting for the next scheduled check.";
+"goals.delete.target" = "Receiving goal";
+"goals.delete.choose_target" = "Choose a receiving goal";
+"goals.delete.target_required" = "Choose an active goal in the same currency.";
 "goals.preview.clothes" = "That outfit I like";
-
 "goals.preview.clothing_reward" = "Treat myself to something new to wear";
-
 "goals.preview.game" = "The game on my wishlist";
-
 "goals.preview.gaming_reward" = "Buy the game on my wishlist";
-
 "goals.preview.dinner" = "Dinner with friends";
-
 "goals.preview.dining_reward" = "Share a favourite meal with friends";
-
 "goals.preview.headphones" = "The headphones I wanted";
-
 "goals.preview.headphone_reward" = "Treat myself to a new pair of headphones";
-
 "goals.preview.deadline_dinner" = "Dinner at that restaurant";
-
 "goals.preview.deadline_dining_reward" = "Book a table and invite friends";
-
+"goals.import.title" = "Import balances from other goals";
+"goals.import.help" = "Choose unfinished goals with a nonzero balance in the same currency. Saving moves their balances, including losses, here and resets their balances to zero. The source goals remain, and achievement is checked immediately. Confirming only stages your selection; cancelling the editor transfers nothing.";
+"goals.import.selected" = "%@ selected";
+"goals.import.save" = "Save and import";
+"goals.import.empty" = "No eligible goals in this currency";
+"goals.import.total" = "Net amount to import";
+"goals.import.after" = "Balance after saving";
+"goals.import.confirm" = "Confirm selection";
+"goals.allocation.effective.title" = "Effective from";
+"goals.allocation.effective.help" = "Before settlement, changes apply to today. After today is settled, choose to reallocate today or keep today and start tomorrow. Earlier dates remain unchanged. Completed goals and manually imported amounts are excluded from reallocation.";
+"goals.allocation.effective.settled" = "Today settled · %@";
+"goals.allocation.effective.today" = "Applies today · %@";
+"goals.allocation.effective.reallocate" = "Reallocate today";
+"goals.allocation.effective.tomorrow" = "Keep today, start tomorrow";
+"goals.allocation.effective.required" = "Choose to reallocate today or start tomorrow.";
+"goals.import.target_changed" = "The goal’s status changed, so the pending import was cancelled. Review the goal before saving.";
+"goals.state.failed" = "Not achieved";
+"goals.history.empty.completed" = "No achieved goals yet";
+"goals.history.empty.failed" = "No unachieved goals";
+"goals.history.failed_amount" = "Balance at the deadline";
+"goals.history.transferable" = "Available to transfer";
+"goals.history.target_amount" = "Target amount %@";
+"goals.history.extended" = "Extended";
+"goals.transfer.action" = "Transfer balance";
+"goals.transfer.title" = "Transfer the remaining balance";
+"goals.transfer.help" = "The original goal and ending amount remain after transfer; its current balance becomes zero. The recipient must be active, use the same currency, and stay within its target amount. Cancelled goals must still be within the retention period and have overlapping reporting dates with the recipient. Unmet goals can transfer across periods. Negative balances retain their sign, and achievement is checked immediately.";
+"goals.transfer.empty" = "No active goals in this currency can receive the balance";
+"goals.transfer.after" = "Balance after receiving";
+"goals.transfer.confirm" = "Confirm transfer";
+"goals.state.cancelled" = "Cancelled";
+"goals.history.empty.cancelled" = "No cancelled goals";
+"goals.history.ended_amount" = "Balance when ended";
+"goals.history.reason" = "End reason";
+"goals.history.reason.deadline" = "Deadline";
+"goals.cancel_goal.action" = "Cancel goal";
+"goals.cancel_goal.title" = "Cancel this goal?";
+"goals.cancel_goal.help" = "Cancellation stops accumulation and keeps the cancelled record and ending amount. Choose to forfeit now, transfer to an overlapping goal, or retain for 7 days or 1 month. Closing this dialog abandons the operation.";
+"goals.cancel_goal.confirm" = "Confirm cancellation";
 "time_value.overtime_help" = "Convert basic salary using fixed paid days and standard daily hours, or this month’s regular workdays and the date’s reference hours. You can also enter gross overtime daily pay and its standard daily hours. Mainland China defaults to 21.75 paid days and 8 hours; paid days are not actual workdays or a count derived from that year’s weekends.\n\nFor daily pay, basic hourly rate = gross daily pay base ÷ standard daily hours. Gross overtime pay = basic hourly rate × reference hours × selected multiplier. A full standard day earns daily pay × multiplier; shorter periods are prorated. Payroll uses actual hours. The default monthly base is gross basic salary; contractual fixed items can be included in the custom daily pay base.\n\nWhen tax deductions are enabled, estimated tax is the difference in cumulative monthly tax before and after adding the entire overtime payment. Turning deductions off displays gross pay; it does not imply a legal tax exemption. Changes recalculate today; earlier settled dates stay unchanged.";
-
 "time_value.overtime_equivalent" = "Today’s overtime pay";
-
-
 "time_value.incremental_tax" = "Incremental tax";
-
 "overtime.rule.title" = "Overtime pay basis";
-
 "overtime.rule.basis.fixedDays" = "Fixed paid days";
-
 "overtime.rule.basis.monthlyWorkdays" = "Regular workdays this month";
-
-"overtime.rule.basis.hourly" = "Custom gross hourly rate";
-
-"overtime.rule.paid_days" = "Paid days";
-
-"overtime.rule.standard_hours" = "Standard hours per day";
-
-"overtime.rule.hourly_amount" = "Gross hourly rate";
-
-"overtime.rule.hourly_unit" = "%@/hour";
-
 "overtime.rule.basis.daily" = "Custom overtime daily pay";
-
+"overtime.rule.paid_days" = "Paid days";
+"overtime.rule.standard_hours" = "Standard hours per day";
 "overtime.rule.daily_amount" = "Gross daily pay base";
-
 "overtime.rule.daily_unit" = "%@/d";
 
 "goals.challenge_again" = "Take on again";
-
 "goals.challenge_again.confirm_title" = "Take on this goal again?";
-
 "goals.error.capacity" = "The accumulated amount cannot exceed the target amount.";
-
 "goals.import.capacity_help" = "The balance after importing cannot exceed the target. Select negative balances first to make room for other amounts.";
-
 "goals.preview.cancelled_book" = "The book on my reading list";
-
 "goals.preview.cancelled_book_reward" = "Buy the book on my reading list";
 
 "goals.cancel_balance.title" = "Balance handling";
-
 "goals.cancel_balance.forfeit" = "Forfeit now";
-
 "goals.cancel_balance.transfer" = "Transfer to an overlapping goal";
-
 "goals.cancel_balance.sevenDays" = "Forfeit after 7 d";
-
 "goals.cancel_balance.oneMonth" = "Forfeit after 1 month";
-
 "goals.cancel_balance.required" = "Choose how to handle the balance.";
-
 "goals.cancel_balance.help" = "Overlapping goals have reporting date ranges that overlap. Positive or negative balances can be transferred during the retention period. At expiry, the balance is forfeited permanently; the cancelled record and ending amount remain. Negative balances can also be forfeited immediately.";
-
 "goals.cancel_balance.retained_until" = "Balance retained until %@";
-
 "goals.cancel_balance.forfeited" = "Balance forfeited";
-
 "goals.cancel_balance.expired_at" = "Balance forfeited on %@";
-
 "goals.cancel_balance.transfer_empty" = "No goal in this currency has an overlapping date range and enough capacity.";
-
 "goals.error.cancel_expired" = "This cancelled goal’s balance has expired and cannot be transferred.";
-
 "goals.error.cancel_overlap" = "A cancelled goal can only transfer to a goal with an overlapping reporting date range.";
-
 "goals.error.cancel_disposition" = "Choose a valid balance handling option.";
 
 
@@ -1915,6 +1810,13 @@
 "schema.unsupported" = "This file uses data version %@. Open it with a compatible version of DayPerk.";
 "rules.invalid" = "Cannot use this rule: %@";
 "templates.title" = "Pay structure templates";
+"templates.library" = "Template library";
+"templates.active" = "In use";
+"templates.empty" = "No templates found";
+"templates.delete" = "Delete template";
+"rules.remove_parameter" = "Remove parameter";
+"rules.remove_rule" = "Remove rule";
+"rules.remove_event" = "Remove event";
 "templates.name" = "Name";
 "templates.all" = "All regions";
 "templates.search" = "Search cities or templates";
@@ -2006,129 +1908,120 @@
 "settings.menu_amount_colors" = "Color by expected income";
 "settings.menu_amount_colors_help" = "Green below expected income, black at the target, red above it.";
 
-"report.next.month" = "Next month";
-
-"templates.basis.salary" = "Based on salary";
-
+"report.previous.day" = "Previous day";
 "report.previous.week" = "Previous week";
-
-"export.start_date" = "Start date";
-
-"export.action" = "Export";
-
-"export.style.font" = "Font size";
-
-"export.style.roomy" = "Roomy";
-
-"export.style.spacing" = "Row spacing";
-
-"export.style.compact" = "Compact";
-
-"export.zoom_out" = "Zoom out";
-
-"export.preview_size" = "%@ rows · %@ columns";
-
+"report.previous.month" = "Previous month";
+"report.next.day" = "Next day";
+"report.next.week" = "Next week";
+"report.next.month" = "Next month";
 "report.current.day" = "Back to today";
-
-"export.tab.fields" = "Fields";
+"report.current.week" = "Back to this week";
+"report.current.month" = "Back to this month";
 
 "export.options" = "Export report";
 
-"templates.housing_basis" = "Housing-fund base";
-
-"templates.input_help" = "Personal amounts are excluded from structure exports; policy values such as rates and allowances are kept. Define their tax treatment in the rules below.";
-
-"export.preview_gestures" = "Scroll to pan · Pinch to zoom";
-
-"export.group.month" = "Monthly";
+"export.range" = "Date range";
 
 "export.grouping" = "Group by";
 
-"templates.housing_rate" = "Employee housing-fund rate";
-
-"report.previous.month" = "Previous month";
-
-"report.current.month" = "Back to this month";
-
-"report.previous.day" = "Previous day";
 
 "export.fields" = "Fields";
 
-"templates.structure_detail" = "Structure templates include rules, rates and formulas, without personal amounts.";
+"export.include_status" = "Include activity breakdown";
 
-"export.range" = "Date range";
+"export.action" = "Export";
 
-"export.unpaid_overtime" = "Unpaid overtime";
-
-"export.end_date" = "End date";
-
-"templates.input" = "Personal input";
-
-"export.zoom_reset" = "Reset to 100%";
-
-"templates.tax_help" = "Taxable income belongs in its tax base before tax is calculated. Exempt income adds to income only. Deductions reduce the tax base; credits reduce the calculated tax. An Income rule adds an amount without recalculating regional tax. Pair it with tax rules, or use the deduction settings already provided in Pay settings.";
+"export.invalid_options" = "Choose a valid date range and at least one field.";
 
 "export.group.day" = "Daily";
 
-"templates.base_required" = "Enter your declared contribution base in Pay settings first.";
+"export.group.week" = "Weekly";
 
-"templates.basis.declared" = "Personal declared base";
+"export.group.month" = "Monthly";
+
+"export.group.year" = "Yearly";
 
 "export.overtime" = "Overtime";
 
-"report.next.day" = "Next day";
+"export.unpaid_overtime" = "Unpaid overtime";
 
-"export.preview" = "Excel preview";
-
-"export.tab.range" = "Range";
-
-"export.group.week" = "Weekly";
-
-"export.group.year" = "Yearly";
+"templates.input" = "Personal input";
 
 "templates.constant" = "Rule constant";
 
 "templates.required_input" = "Enter “%@” before applying this template.";
 
+"templates.base_required" = "Enter your declared contribution base in Pay settings first.";
+
+"templates.structure_detail" = "Structure templates include rules, rates and formulas, without personal amounts.";
+
+"templates.basis.salary" = "Based on salary";
+
+"templates.basis.declared" = "Personal declared base";
+
 "templates.policy_details" = "Tax and contribution rules";
 
-"export.zoom_in" = "Zoom in";
-
-"export.include_status" = "Include activity breakdown";
-
-"export.style.colors" = "Color the differences";
-
-"export.style.standard" = "Standard";
-
-"export.invalid_options" = "Choose a valid date range and at least one field.";
-
-"export.tab.style" = "Style";
+"templates.housing_rate" = "Employee housing-fund rate";
 
 "templates.social_basis" = "Social-insurance base";
 
-"report.next.week" = "Next week";
+"templates.housing_basis" = "Housing-fund base";
+
+"export.start_date" = "Start date";
+
+"export.end_date" = "End date";
+
+"templates.input_help" = "Personal amounts are excluded from structure exports; policy values such as rates and allowances are kept. Define their tax treatment in the rules below.";
+
+"export.preview" = "Excel preview";
+
+"export.preview_size" = "%@ rows · %@ columns";
 
 "export.preview_limit" = "Previewing the first 100 rows and full totals. All rows are exported.";
 
-"report.current.week" = "Back to this week";
+"templates.tax_help" = "Taxable income belongs in its tax base before tax is calculated. Exempt income adds to income only. Deductions reduce the tax base; credits reduce the calculated tax. An Income rule adds an amount without recalculating regional tax. Pair it with tax rules, or use the deduction settings already provided in Pay settings.";
+
+"export.tab.range" = "Range";
+
+"export.tab.fields" = "Fields";
+
+"export.tab.style" = "Style";
+
+"export.style.colors" = "Color the differences";
+
+"export.style.font" = "Font size";
+
+"export.style.spacing" = "Row spacing";
+
+"export.style.compact" = "Compact";
+
+"export.style.standard" = "Standard";
+
+"export.style.roomy" = "Roomy";
+
+"export.preview_gestures" = "Scroll to pan · Pinch to zoom";
+
+"export.zoom_in" = "Zoom in";
+
+"export.zoom_out" = "Zoom out";
+
+"export.zoom_reset" = "Reset to 100%";
 
 "payroll.section.region" = "Region & rules";
 
 "payroll.section.income" = "Income & deductions";
 
-"export.save_image" = "Save image";
-
-"export.zoom_fit" = "Fit";
-
 "payroll.section.estimate" = "Take-home estimate";
 
 "export.image_preview" = "Image preview";
+
+"export.zoom_fit" = "Fit";
+
+"export.save_image" = "Save image";
 "payday.celebration_title" = "Payday!";
 "ui.policy_outdated_notice" = "These rules were last valid on %@. Until an update arrives, estimates keep using them.";
 "storage.recovered.title" = "Settings file was damaged";
-"storage.recovered.detail" = "DayPerk restored the settings from its previous launch. Changes made since then may be lost. The damaged file was kept at:\n%@";
-"payroll.region.HK" = "Hong Kong";
-"payroll.region.MO" = "Macao";
+"storage.recovered.detail" = "DayPerk restored your data from its separate per-area copies, falling back to the previous launch only where no newer copy existed. The damaged file was kept at:\n%@";
 "payroll.region.NL" = "Netherlands";
 "payroll.region.ES" = "Spain";
 "payroll.region.IT" = "Italy";
@@ -2255,6 +2148,7 @@
 "Resident employee under 65, personal allowance only. Regular monthly pay." = "Resident employee under 65, personal allowance only. Regular monthly pay.";
 "Malaysian resident under 60. Contributions use approximate percentages, not monthly wage bands." = "Malaysian resident under 60. Contributions use approximate percentages, not monthly wage bands.";
 "settings.menu_amount_when_idle" = "Show amount while paused";
+"settings.showcase_after_clock_out" = "Enter showcase mode when clocking out";
 "settings.menu_after" = "Show amount after clocking out";
 "settings.menu_amount_when_idle_help" = "Locking follows your work status. Privacy and showcase modes hide the amount.";
 "leave.gain" = "Count paid leave toward gains";
@@ -2265,3 +2159,218 @@
 "leave.include" = "Include in gains";
 "leave.exclude" = "Exclude from gains";
 "leave.included" = "Incl. paid leave %@";
+
+"report.public_holiday" = "Public holiday";
+"storage.notice.title" = "Some saved data needs a look";
+"storage.notice.detail" = "DayPerk loaded everything it could read. The parts below were set aside unchanged, so nothing has been deleted:\n%@\n\nThe kept copies are in:\n%@\nDayPerk tries them again every time it starts.";
+"storage.notice.keep" = "Keep and Continue";
+"storage.notice.show" = "Show in Finder";
+"storage.notice.discard" = "Discard Kept Copies…";
+"storage.discard.title" = "Discard the copies DayPerk could not read?";
+"storage.discard.detail" = "Only the set-aside entries are removed, and this cannot be undone. Everything DayPerk loaded stays as it is.";
+"storage.discard.confirm" = "Discard";
+"storage.issue.records" = "• %@: %@ unreadable entries set aside";
+"storage.issue.unreadable" = "• %@: could not be read, the original copy is kept";
+"storage.issue.newer" = "• %@: saved by a newer DayPerk; changes here are not saved until you update";
+"storage.area.tracking" = "Work time records";
+"storage.area.status" = "Work status timeline";
+"storage.area.income" = "Income records";
+"storage.area.leave" = "Leave";
+"storage.area.goals" = "Reward goals";
+"storage.area.templates" = "Payroll templates";
+"storage.area.schedule" = "Schedule and calendar";
+"storage.area.payroll" = "Pay settings";
+"storage.area.appearance" = "Appearance";
+"storage.area.shortcuts" = "Keyboard shortcuts";
+"storage.area.other" = "Other settings";
+"AWf unemployment premium (employer, low)" = "AWf unemployment premium (employer, low)";
+"Addizionale comunale (Bologna)" = "Addizionale comunale (Bologna)";
+"Addizionale comunale (Florence)" = "Addizionale comunale (Florence)";
+"Addizionale comunale (Milan)" = "Addizionale comunale (Milan)";
+"Addizionale comunale (Naples)" = "Addizionale comunale (Naples)";
+"Addizionale comunale (Rome)" = "Addizionale comunale (Rome)";
+"Addizionale comunale (Turin)" = "Addizionale comunale (Turin)";
+"Addizionale regionale (Campania)" = "Addizionale regionale (Campania)";
+"Addizionale regionale (Emilia-Romagna)" = "Addizionale regionale (Emilia-Romagna)";
+"Addizionale regionale (Lazio)" = "Addizionale regionale (Lazio)";
+"Addizionale regionale (Lombardia)" = "Addizionale regionale (Lombardia)";
+"Addizionale regionale (Piemonte)" = "Addizionale regionale (Piemonte)";
+"Addizionale regionale (Toscana)" = "Addizionale regionale (Toscana)";
+"Alberta (other cities)" = "Alberta (other cities)";
+"Alberta income tax" = "Alberta income tax";
+"Andalusia" = "Andalusia";
+"Aragon" = "Aragon";
+"BPJS JHT (old-age savings)" = "BPJS JHT (old-age savings)";
+"BPJS JKK (work accident)" = "BPJS JKK (work accident)";
+"BPJS JKM (death)" = "BPJS JKM (death)";
+"BPJS JP (pension)" = "BPJS JP (pension)";
+"BPJS Kesehatan (health)" = "BPJS Kesehatan (health)";
+"Bali" = "Bali";
+"Bandung" = "Bandung";
+"Barcelona" = "Barcelona";
+"Bologna" = "Bologna";
+"Brandon" = "Brandon";
+"British Columbia (other cities)" = "British Columbia (other cities)";
+"British Columbia income tax" = "British Columbia income tax";
+"Burnaby" = "Burnaby";
+"CPP first additional" = "CPP first additional";
+"CPP2 (second additional)" = "CPP2 (second additional)";
+"California Mental Health Services Tax" = "California Mental Health Services Tax";
+"Campania" = "Campania";
+"Can Tho" = "Can Tho";
+"Cape Breton (Sydney)" = "Cape Breton (Sydney)";
+"Catalonia" = "Catalonia";
+"Cebu" = "Cebu";
+"Cebu City" = "Cebu City";
+"Chon Buri" = "Chon Buri";
+"Community of Madrid" = "Community of Madrid";
+"Conception Bay South" = "Conception Bay South";
+"Contingencias comunes" = "Contingencias comunes";
+"Cotizacion adicional de solidaridad" = "Cotizacion adicional de solidaridad";
+"Da Nang" = "Da Nang";
+"Davao City" = "Davao City";
+"Davao del Sur" = "Davao del Sur";
+"Dawson" = "Dawson";
+"Denpasar" = "Denpasar";
+"Desempleo" = "Desempleo";
+"EIS (SIP)" = "EIS (SIP)";
+"EPF (KWSP)" = "EPF (KWSP)";
+"East Java" = "East Java";
+"Edmonton" = "Edmonton";
+"Emilia-Romagna" = "Emilia-Romagna";
+"Employment Insurance (Quebec rate)" = "Employment Insurance (Quebec rate)";
+"FOGASA" = "FOGASA";
+"Federal income tax" = "Federal income tax";
+"Florence" = "Florence";
+"Formacion profesional" = "Formacion profesional";
+"Fredericton" = "Fredericton";
+"Gatineau" = "Gatineau";
+"Hai Phong" = "Hai Phong";
+"Hanoi" = "Hanoi";
+"Hay River" = "Hay River";
+"Health insurance (BHYT)" = "Health insurance (BHYT)";
+"Ho Chi Minh City" = "Ho Chi Minh City";
+"INPS additional 1% above first band" = "INPS additional 1% above first band";
+"INPS pension (IVS) 9.19%" = "INPS pension (IVS) 9.19%";
+"IRPEF" = "IRPEF";
+"IRPF (regional half, Andalucia)" = "IRPF (regional half, Andalucia)";
+"IRPF (regional half, Aragon)" = "IRPF (regional half, Aragon)";
+"IRPF (regional half, Catalonia)" = "IRPF (regional half, Catalonia)";
+"IRPF (regional half, Comunidad de Madrid)" = "IRPF (regional half, Comunidad de Madrid)";
+"IRPF (regional half, Comunitat Valenciana)" = "IRPF (regional half, Comunitat Valenciana)";
+"IRPF (state half)" = "IRPF (state half)";
+"Income tax" = "Income tax";
+"Income tax (PCB)" = "Income tax (PCB)";
+"Income tax on compensation" = "Income tax on compensation";
+"Indonesia" = "Indonesia";
+"Indonesia (other cities)" = "Indonesia (other cities)";
+"Iqaluit" = "Iqaluit";
+"Jakarta" = "Jakarta";
+"Khon Kaen" = "Khon Kaen";
+"Kota Kinabalu" = "Kota Kinabalu";
+"Kuching" = "Kuching";
+"LINDUNG 24 Jam (SKBBK)" = "LINDUNG 24 Jam (SKBBK)";
+"Laval" = "Laval";
+"Lazio" = "Lazio";
+"Lombardy" = "Lombardy";
+"MEI (intergenerational equity)" = "MEI (intergenerational equity)";
+"Madrid" = "Madrid";
+"Makassar" = "Makassar";
+"Makati" = "Makati";
+"Manila" = "Manila";
+"Manitoba (other cities)" = "Manitoba (other cities)";
+"Manitoba income tax" = "Manitoba income tax";
+"Massachusetts PFML" = "Massachusetts PFML";
+"Medan" = "Medan";
+"Metro Manila" = "Metro Manila";
+"Milan" = "Milan";
+"Mississauga" = "Mississauga";
+"Málaga" = "Málaga";
+"NY disability (DBL)" = "NY disability (DBL)";
+"NY paid family leave" = "NY paid family leave";
+"Naples" = "Naples";
+"Netherlands" = "Netherlands";
+"Netherlands (other cities)" = "Netherlands (other cities)";
+"New Brunswick (other cities)" = "New Brunswick (other cities)";
+"New Brunswick income tax" = "New Brunswick income tax";
+"New York City resident tax" = "New York City resident tax";
+"New York State income tax" = "New York State income tax";
+"Newfoundland and Labrador (other cities)" = "Newfoundland and Labrador (other cities)";
+"Newfoundland and Labrador income tax" = "Newfoundland and Labrador income tax";
+"North Sumatra" = "North Sumatra";
+"Northwest Territories" = "Northwest Territories";
+"Northwest Territories (other cities)" = "Northwest Territories (other cities)";
+"Northwest Territories income tax" = "Northwest Territories income tax";
+"Nova Scotia (other cities)" = "Nova Scotia (other cities)";
+"Nova Scotia income tax" = "Nova Scotia income tax";
+"Nunavut" = "Nunavut";
+"Nunavut (other cities)" = "Nunavut (other cities)";
+"Nunavut income tax" = "Nunavut income tax";
+"Ontario (other cities)" = "Ontario (other cities)";
+"Ontario Health Premium" = "Ontario Health Premium";
+"Ontario income tax" = "Ontario income tax";
+"PPh 21" = "PPh 21";
+"Pag-IBIG (HDMF)" = "Pag-IBIG (HDMF)";
+"Pattaya" = "Pattaya";
+"Pension contribution (employee)" = "Pension contribution (employee)";
+"PhilHealth" = "PhilHealth";
+"Philippines" = "Philippines";
+"Philippines (other cities)" = "Philippines (other cities)";
+"Piedmont" = "Piedmont";
+"Prince Edward Island (other cities)" = "Prince Edward Island (other cities)";
+"Prince Edward Island income tax" = "Prince Edward Island income tax";
+"QPP first additional" = "QPP first additional";
+"QPP2 (second additional)" = "QPP2 (second additional)";
+"Quebec (other cities)" = "Quebec (other cities)";
+"Quebec City" = "Quebec City";
+"Quebec income tax" = "Quebec income tax";
+"Quebec parental insurance plan (QPIP)" = "Quebec parental insurance plan (QPIP)";
+"Quezon City" = "Quezon City";
+"Rankin Inlet" = "Rankin Inlet";
+"Red Deer" = "Red Deer";
+"Rome" = "Rome";
+"SOCSO (PERKESO)" = "SOCSO (PERKESO)";
+"SSS" = "SSS";
+"Sabah" = "Sabah";
+"Saint John" = "Saint John";
+"Sarawak" = "Sarawak";
+"Saskatchewan (other cities)" = "Saskatchewan (other cities)";
+"Saskatchewan income tax" = "Saskatchewan income tax";
+"Saskatoon" = "Saskatoon";
+"Seville" = "Seville";
+"Shah Alam" = "Shah Alam";
+"Social insurance (BHXH)" = "Social insurance (BHXH)";
+"Social security (SSO)" = "Social security (SSO)";
+"South Sulawesi" = "South Sulawesi";
+"Summerside" = "Summerside";
+"Surabaya" = "Surabaya";
+"Surrey" = "Surrey";
+"Thailand" = "Thailand";
+"Thailand (other cities)" = "Thailand (other cities)";
+"Turin" = "Turin";
+"Tuscany" = "Tuscany";
+"Unemployment insurance (BHTN)" = "Unemployment insurance (BHTN)";
+"Valencia" = "Valencia";
+"Valencian Community" = "Valencian Community";
+"Victoria (BC)" = "Victoria (BC)";
+"Vietnam" = "Vietnam";
+"Vietnam (other cities)" = "Vietnam (other cities)";
+"Wage/income tax incl. national insurance (box 1)" = "Wage/income tax incl. national insurance (box 1)";
+"West Java" = "West Java";
+"Whitehorse" = "Whitehorse";
+"Yellowknife" = "Yellowknife";
+"Yukon" = "Yukon";
+"Yukon (other cities)" = "Yukon (other cities)";
+"Yukon income tax" = "Yukon income tax";
+"Zaragoza" = "Zaragoza";
+"Zvw employer levy" = "Zvw employer levy";
+"payroll.input.lindung24Jam" = "LINDUNG 24 Jam cover";
+"payroll.input.lindung24Jam.help" = "On by default from 1 June 2026. Turn it off only if you opted out with PERKESO.";
+"payroll.input.married" = "Married";
+"payroll.input.spouseAllowance" = "Spouse without income (spouse relief)";
+"payroll.input.spouseAllowance.help" = "Turn on if your spouse has no income and you claim the spouse relief.";
+"南京" = "Nanjing";
+"江苏" = "Jiangsu";
+"苏州" = "Suzhou";
+
+"payroll.refresh" = "Refresh payroll rules";

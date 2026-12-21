@@ -65,7 +65,7 @@ struct ChinaHolidayCache: Codable {
 
     init(defaults: any UserDataPreferences = UserDataStore.shared) {
         self.defaults = defaults
-        cache = defaults.data(forKey: cacheKey).flatMap { try? JSONDecoder().decode(ChinaHolidayCache.self, from: $0) } ?? ChinaHolidayCache()
+        cache = defaults.stored(ChinaHolidayCache.self, forKey: cacheKey) ?? ChinaHolidayCache()
         cache.plans = cache.plans.filter { (try? $0.value.validated(for: $0.key)) != nil }
         for plan in Self.bundledPlans() where cache.plans[plan.year] == nil {
             cache.plans[plan.year] = plan
@@ -133,14 +133,14 @@ struct ChinaHolidayCache: Codable {
         let year = Self.calendar.component(.year, from: now)
         var succeeded: [ChinaHolidayPlan] = []
         var messages: [String] = []
-        for target in [year, year + 1] {
+        for target in HolidayFeed.years(year) {
             do {
                 let plan = try await Self.fetch(target)
                 succeeded.append(plan)
                 messages.append(L10n.format("ui.1_2.98b3862d", String(describing: target), String(describing: plan.days.count)))
             } catch { messages.append("\(target)：" + error.localizedDescription) }
         }
-        hasRefreshFailures = succeeded.count < 2
+        hasRefreshFailures = succeeded.count < HolidayFeed.years(year).count
         if !succeeded.isEmpty {
             for plan in succeeded {
                 cache.plans[plan.year] = plan
@@ -155,11 +155,11 @@ struct ChinaHolidayCache: Codable {
             return merged.overrides
         }
         result = messages.joined(separator: "\n")
-        return overrides
+        return currentOverrides?() ?? overrides
     }
 
     private static func fetch(_ year: Int) async throws -> ChinaHolidayPlan {
-        let endpoint = URL(string: "https://raw.githubusercontent.com/NateScarlet/holiday-cn/master/\(year).json")!
+        let endpoint = try ReferenceData.holidayURL("CN", year) ?? URL(string: "https://raw.githubusercontent.com/NateScarlet/holiday-cn/master/\(year).json")!
         var request = URLRequest(url: endpoint, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         let (data, response) = try await URLSession.shared.data(for: request)
