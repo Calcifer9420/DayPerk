@@ -73,7 +73,7 @@ struct RewardGoalReorderHandle: View {
     private var animation: Animation? { reduceMotion ? nil : .interactiveSpring(response: 0.25, dampingFraction: 0.85) }
 
     var body: some View {
-        Button {} label: { Image(systemName: "line.3.horizontal").frame(width: 18, height: 20) }.buttonStyle(.plain)
+        BrewManagementButton(action: .reorder) {}
             .highPriorityGesture(LongPressGesture(minimumDuration: 0.25, maximumDistance: 8)
                 .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
                 .updating($pressed) { value, active, _ in

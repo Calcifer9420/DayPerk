@@ -1,0 +1,31 @@
+{
+  "title": "PostImpressionMoon",
+  "kind": "original-generated-artwork",
+  "generator": "Built-in image_gen",
+  "generationTool": "image_gen.imagegen",
+  "generationDate": "2026-12-03",
+  "generationTaskID": "216b511e-7f6b-49c2-b12d-dd5ce614b1ad",
+  "generationSessionID": "01a23b0d-444a-7840-bc3a-1db37bbdeba1",
+  "generationRecord": "LocalPreview/GeneratedArtwork/PostImpCelestial-20261203/moon/generation.json",
+  "generationRecordSha256": "022c72bb692e7300e15c3de2fd044c092238bbfc3c46de36f8f2f8cdfcca7905",
+  "originalGeneratedFilename": "exec-216b511e-7f6b-49c2-b12d-dd5ce614b1ad.png",
+  "originalSha256": "8b784fe0e6090ba15b25b16f21c14bbb4d12d7760cb255cc14723fd4d0ee66f3",
+  "externalReferenceImages": [],
+  "derivedFromHistoricalArtifact": false,
+  "prompt": "Use case: stylized-concept\nAsset type: a single transparent painted crescent moon cutout for a macOS day/night UI toggle, clearly recognizable at only 9–11 points.\nPrimary request: one unmistakable crescent moon, a generous curved crescent body with pointed ends and a clearly empty inner cutout. A strong simple silhouette, not a full disk or a ring.\nStyle and pigment: tactile post-Impressionist impasto oil paint, short thick broken directional brush strokes and layered pigment. Pale cream and cool lavender with soft blue-violet shadow strokes, harmonizing with an ultramarine/lavender impasto cloud. Soft irregular painted edges and visible brush texture.\nComposition: one isolated crescent moon centered on a square canvas, largely filling it with a small transparent margin on every side; entire object in frame.\nBackground: genuinely transparent alpha, including the empty inner crescent cutout. No background color, no painted checkerboard and no cast shadow.\nConstraints: original standalone illustration. No face, eyes, stars, sun, cloud, sky, landscape, frame, track, button, text, watermark, vector contour or concentric outlines. Do not draw a UI mockup.",
+  "promptFile": "PostImpressionMoon-Prompt.txt",
+  "promptSha256": "879b56a22c6b9d0d181f8c1235731bcf02fcac338585ac86fbbc98e7945fab54",
+  "terms": "https://openai.com/policies/terms-of-use/",
+  "termsEffectiveDate": "2026-01-01",
+  "termsCheckedDate": "2026-12-03",
+  "rightsNote": "Original generated artwork governed by the applicable generation-service terms; no Public Domain, CC0, exclusive copyright or third-party copyright/trademark-clearance claim is made.",
+  "bundledFile": "Assets.xcassets/PostImpressionMoon.imageset/impasto-moon.png",
+  "bundledPixels": [
+    1254,
+    1254
+  ],
+  "bundledBytes": 1520022,
+  "sha256": "8b784fe0e6090ba15b25b16f21c14bbb4d12d7760cb255cc14723fd4d0ee66f3",
+  "transparentBackground": true,
+  "presentation": "Original generated PNG bytes copied unchanged. No re-encoding, retouching, recoloring, compositing or derived image file. UI placement and animation are applied at runtime."
+}

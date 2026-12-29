@@ -24,11 +24,11 @@ struct DayPerkConfiguration {
     var payday = PaydayRule()
     var automation = WorkAutomationRules()
     var rhythm = WorkRhythm()
-    var timeZoneID = TimeZone.current.identifier
+    var timeZoneID = WorkTimeZoneOptions.system
     var overtimePayRule = OvertimePayRule()
     var calendar: Calendar {
         var value = Calendar(identifier: .gregorian)
-        value.timeZone = TimeZone(identifier: timeZoneID) ?? .current
+        value.timeZone = WorkTimeZoneOptions.zone(timeZoneID)
         return value
     }
 
@@ -191,6 +191,13 @@ final class DayPerkModel: ObservableObject {
         }.store(in: &cancellables)
         access.objectWillChange.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &cancellables)
         appearance.objectWillChange.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &cancellables)
+        NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)
+            .receive(on: DispatchQueue.main).sink { [weak self] _ in
+                guard let self, self.regional.timeZoneID == WorkTimeZoneOptions.system else { return }
+                self.tracking.updateCalendar(self.regional.calendar)
+                self.refreshPayroll()
+                self.objectWillChange.send()
+            }.store(in: &cancellables)
         tracking.updateCalendar(regional.calendar)
         refreshPayroll()
         if restoringBackup { access.lockAllData(triggerAutomation: false) }
@@ -322,11 +329,6 @@ final class DayPerkModel: ObservableObject {
         (leaveSummary(for: day.id).excludesWholeDay ? 0 : (income ?? expectedIncome(for: day))) - day.earned
     }
     var settledBalance: Double { balance(for: today) }
-    func settledBalanceTitle(for settledBalance: Double) -> String {
-        if settledBalance > 0.005 { return L10n.text("ui.today_you_gained.8a4293b8") }
-        if settledBalance < -0.005 { return L10n.text("ui.unpaid_overtime_cost_you.7f80cfcd") }
-        return L10n.text("ui.all_square_today.0635f05c")
-    }
     func finishToday() {
         endPaydayCelebration()
         let wasSettled = isTodaySettled
@@ -476,25 +478,6 @@ final class DayPerkModel: ObservableObject {
 
     var hasStartedWorkToday: Bool {
         tracking.state.hasStartedWork(on: businessTodayKey)
-    }
-
-    var caffeineRuleExplanation: String {
-        func status(_ title: String, _ on: Bool) -> String { L10n.text(title) + ": " + L10n.text(on ? L10n.text("ui.on.8da97ddd") : L10n.text("ui.off.3fd47edc")) }
-        return [status(L10n.text("ui.start_tracking_when_caffeine_turns.e1db1756"), linkCaffeine && automation.caffeineStartsWork),
-                status(L10n.text("ui.extend_the_linking_window_by_thirty.b4c8c769"), automation.caffeineBuffer),
-                status(L10n.text("ui.pause_when_caffeine_turns_off_outsi.fd0e9bc5"), linkCaffeine && automation.caffeineStopsWork),
-                L10n.text("ui.link_only_on_workdays_or_registered.b8e2acbb"),
-                L10n.text("ui.disable_each_rule_in_work_linking_m.2cf23190")].joined(separator: "\n")
-    }
-
-    var trackingRuleExplanation: String {
-        func status(_ title: String, _ on: Bool) -> String { L10n.text(title) + ": " + L10n.text(on ? L10n.text("ui.on.8da97ddd") : L10n.text("ui.off.3fd47edc")) }
-        return [status(L10n.text("ui.discard_sessions_stopped_within_ten.2cfa4ab1"), automation.discardShortSessions),
-                status(L10n.text("ui.count_pauses_resumed_within_ten_sec.e8e13e4d"), automation.bridgeShortPauses),
-                L10n.format("automation.seconds_summary", String(Int(automation.protectionInterval))),
-                status(L10n.text("ui.pause_on_screen_lock_display_sleep.f3dedfeb"), automation.pauseOnSystemLock),
-                L10n.text("ui.an_interruption_longer_than_five_se.1e22a9c9"),
-                L10n.text("ui.set_each_rule_in_work_linking_data.35bfcb06")].joined(separator: "\n")
     }
 
     private func displayMoney(_ value: Double) -> String {
@@ -754,9 +737,15 @@ final class DayPerkModel: ObservableObject {
     func previewWorkCorrection(_ key: String, seconds: Double) -> WorkDayTotal {
         tracking.previewCorrection(key, seconds: seconds, using: correctionPricingPlan(for: key))
     }
-    func correctWorkTime(_ key: String, seconds: Double) throws {
-        try tracking.correctDay(key, seconds: seconds, using: correctionPricingPlan(for: key))
-        refreshPayroll()
+    func correctWorkTime(_ key: String, seconds: Double, allocation draft: WorkAllocationDraft = .init()) throws {
+        let now = Date()
+        let context = allocationContext(for: key, seconds: seconds, at: now)
+        guard context != nil || draft == WorkAllocationDraft() else { throw WorkStatusData.invalid() }
+        var allocation = try context?.result(draft)
+        let onlyAllocation = context?.delta == 0 && draft.moving
+        if !onlyAllocation { allocation?.through = now }
+        try tracking.correctDay(key, seconds: seconds, using: correctionPricingPlan(for: key), allocation: allocation, at: now)
+        if !onlyAllocation { refreshPayroll() }
     }
 
     func saveWorkConfiguration(_ settings: DayPerkConfiguration) throws {

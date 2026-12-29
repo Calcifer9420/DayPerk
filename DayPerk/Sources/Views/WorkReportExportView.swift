@@ -9,6 +9,7 @@ struct WorkReportExportView: View {
     @State private var options: ReportExportOptions
     @State private var source: WorkReport?
     @State private var segments: [WorkStatusSegment] = []
+    @State private var recordedDays: [WorkDayTotal] = []
     @State private var definitions: [WorkStatusDefinition] = []
     @State private var cells: [[ReportExcelExport.Cell]] = []
     @State private var section = 1
@@ -193,16 +194,20 @@ struct WorkReportExportView: View {
         do {
             let interval = try options.interval(calendar: model.workCalendar)
             if reload || source == nil || source?.interval != interval {
-                source = WorkReport.make(days: model.reportRecords, interval: interval, calendar: model.workCalendar, asOf: model.businessDate,
+                recordedDays = model.reportRecords
+                source = WorkReport.make(days: recordedDays, interval: interval, calendar: model.workCalendar, asOf: model.businessDate,
                     expectedIncome: { model.expectedIncome(for: $0) }, expectedWorkSeconds: { model.expectedWorkSeconds(for: $0) }, leave: { model.leaveSummary(for: $0) })
                 definitions = model.workStatus.data.definitions; segments = model.workStatus.recordedSegments()
             }
             guard let source else { return }
             cells = try ConfiguredReportExport.cells(report: source, options: options, currency: model.activeCurrencyCode, calendar: model.workCalendar,
-                statuses: definitions) { interval in
+                statuses: definitions + [.unassigned]) { interval in
                     let start = model.workCalendar.date(bySettingHour: model.dayStartMinute / 60, minute: model.dayStartMinute % 60, second: 0, of: interval.start) ?? interval.start
                     let end = model.workCalendar.date(bySettingHour: model.dayStartMinute / 60, minute: model.dayStartMinute % 60, second: 0, of: interval.end) ?? interval.end
-                    return Dictionary(uniqueKeysWithValues: WorkStatusReport.totals(segments, definitions: definitions, interval: DateInterval(start: start, end: end)).map { ($0.id, $0.seconds) })
+                    let range = DateInterval(start: start, end: end)
+                    let ledger = WorkAllocationLedger(segments: segments, definitions: definitions, interval: range, plan: model.businessPlan, calendar: model.workCalendar)
+                    let totals = ledger.totals(days: recordedDays, at: Date())
+                    return Dictionary(uniqueKeysWithValues: totals.map { ($0.id, $0.seconds) })
                 }
             widths = ReportExcelExport.columnWidths(rows: cells, locale: locale, fontSize: options.style.fontSize)
             headerHeight = ReportExcelExport.headerHeight(rows: cells, widths: widths, locale: locale, fontSize: options.style.fontSize) + 18

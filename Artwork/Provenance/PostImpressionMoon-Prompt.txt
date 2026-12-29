@@ -1,0 +1,7 @@
+Use case: stylized-concept
+Asset type: a single transparent painted crescent moon cutout for a macOS day/night UI toggle, clearly recognizable at only 9–11 points.
+Primary request: one unmistakable crescent moon, a generous curved crescent body with pointed ends and a clearly empty inner cutout. A strong simple silhouette, not a full disk or a ring.
+Style and pigment: tactile post-Impressionist impasto oil paint, short thick broken directional brush strokes and layered pigment. Pale cream and cool lavender with soft blue-violet shadow strokes, harmonizing with an ultramarine/lavender impasto cloud. Soft irregular painted edges and visible brush texture.
+Composition: one isolated crescent moon centered on a square canvas, largely filling it with a small transparent margin on every side; entire object in frame.
+Background: genuinely transparent alpha, including the empty inner crescent cutout. No background color, no painted checkerboard and no cast shadow.
+Constraints: original standalone illustration. No face, eyes, stars, sun, cloud, sky, landscape, frame, track, button, text, watermark, vector contour or concentric outlines. Do not draw a UI mockup.

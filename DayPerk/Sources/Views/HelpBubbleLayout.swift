@@ -30,10 +30,11 @@ struct HelpBubblePointer: Equatable {
 }
 
 struct BrewHelpBubbleShape: Shape {
+    var style: BrewVisualStyle
     var radius: CGFloat
     var pointer: HelpBubblePointer?
     func path(in rect: CGRect) -> Path {
-        guard let pointer else { return RoundedRectangle(cornerRadius: radius).path(in: rect) }
+        guard let pointer else { return BrewContour(style: style, radius: radius).path(in: rect) }
         let body = rect.insetBy(dx: HelpBubblePointer.inset, dy: HelpBubblePointer.inset)
         let tip = pointer.tip(in: rect.size)
         let half: CGFloat = 7
@@ -54,7 +55,7 @@ struct BrewHelpBubbleShape: Shape {
             triangle.addLine(to: CGPoint(x: pointer.offset + half, y: body.maxY - 1))
         }
         triangle.closeSubpath()
-        return RoundedRectangle(cornerRadius: radius).path(in: body).union(triangle)
+        return BrewContour(style: style, radius: radius).path(in: body).union(triangle)
     }
 }
 

@@ -94,6 +94,7 @@ struct WorkReportNavigationNativeTests {
             manager.setLanguage(previousLanguage)
         }
         let records = model.tracking.state.days
+        model.appearance.selectStyle(.postImpressionism)
         for period in WorkReportPeriod.allCases {
             let probe = ReportNavigationFrames()
             let host = NSHostingView(rootView: WorkStatisticsView(model: model, period: period).buttonStyle(BrewButtonStyle())

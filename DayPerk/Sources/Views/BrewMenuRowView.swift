@@ -5,6 +5,7 @@ final class BrewMenuRowView: NSView {
     var item: NSMenuItem? { enclosingMenuItem }
     private(set) var theme: BrewMenuTheme
     private(set) var highlighted = false
+    private(set) var columnWidth: CGFloat = 0
     private var tracking: NSTrackingArea?
     private var pressArmed = false
 
@@ -16,12 +17,14 @@ final class BrewMenuRowView: NSView {
     }
 
     required init?(coder: NSCoder) {
-        let fallback = AppearanceSettings.shared.palette
+        let style = (coder.decodeObject(forKey: "BrewMenuStyle") as? String).flatMap(BrewVisualStyle.init(rawValue:)) ?? .custom
+        let fallback = style.palette()
         func color(_ key: String, _ fallback: NSColor) -> NSColor { coder.decodeObject(of: NSColor.self, forKey: key) ?? fallback }
-        theme = BrewMenuTheme(palette: AppearancePalette(
+        theme = BrewMenuTheme(style: style, palette: BrewPalette(
             accent: color("BrewMenuAccent", fallback.nsColor), canvas: color("BrewMenuCanvas", fallback.canvasNSColor),
             surface: color("BrewMenuSurface", fallback.surfaceNSColor), sidebar: color("BrewMenuSidebar", fallback.sidebarNSColor),
             secondary: color("BrewMenuSecondary", fallback.secondaryNSColor), dark: coder.decodeBool(forKey: "BrewMenuDark")))
+        columnWidth = coder.decodeDouble(forKey: "BrewMenuColumnWidth")
         super.init(coder: coder)
         autoresizingMask = [.width]
         setAccessibilityElement(true); setAccessibilityRole(.menuItem)
@@ -29,6 +32,8 @@ final class BrewMenuRowView: NSView {
 
     override func encode(with coder: NSCoder) {
         super.encode(with: coder)
+        coder.encode(Double(columnWidth), forKey: "BrewMenuColumnWidth")
+        coder.encode(theme.style.rawValue, forKey: "BrewMenuStyle")
         coder.encode(theme.palette.nsColor, forKey: "BrewMenuAccent")
         coder.encode(theme.palette.canvasNSColor, forKey: "BrewMenuCanvas")
         coder.encode(theme.palette.surfaceNSColor, forKey: "BrewMenuSurface")
@@ -44,7 +49,8 @@ final class BrewMenuRowView: NSView {
     override func isAccessibilityEnabled() -> Bool { item?.isEnabled == true }
     override func accessibilityPerformPress() -> Bool { activate() }
 
-    func update(theme: BrewMenuTheme, width: CGFloat) {
+    func update(theme: BrewMenuTheme, width: CGFloat, columnWidth: CGFloat) {
+        self.columnWidth = columnWidth
         self.theme = theme
         frame.size.width = width
         needsDisplay = true
@@ -92,13 +98,24 @@ final class BrewMenuRowView: NSView {
         return NSApp.sendAction(action, to: target, from: item)
     }
 
+    static func columns(_ item: NSMenuItem) -> (duration: NSString, name: NSString)? {
+        guard item.image != nil, let tab = item.title.firstIndex(of: "\t") else { return nil }
+        let duration = String(item.title[..<tab])
+        guard duration.count >= 8, (try? WorkDurationInput.parse(duration)) != nil else { return nil }
+        return (duration as NSString, String(item.title[item.title.index(after: tab)...]) as NSString)
+    }
+
+    static func durationFont(_ font: NSFont) -> NSFont {
+        .monospacedDigitSystemFont(ofSize: font.pointSize, weight: .medium)
+    }
+
     override func draw(_ dirtyRect: NSRect) {
         guard let item, let context = NSGraphicsContext.current?.cgContext else { return }
         let palette = theme.palette
         palette.surfaceNSColor.setFill(); bounds.fill()
         let selected = highlighted && item.isEnabled
         if selected {
-            context.addPath(RoundedRectangle(cornerRadius: 5).path(in: bounds.insetBy(dx: 2, dy: 1)).cgPath)
+            context.addPath(BrewContour(style: theme.style, radius: 5).path(in: bounds.insetBy(dx: 2, dy: 1)).cgPath)
             context.setFillColor(palette.nsColor.cgColor); context.fillPath()
         }
         let color = item.isEnabled ? selected ? NSColor(palette.onAccent) : palette.nsColor : NSColor.disabledControlTextColor
@@ -106,15 +123,30 @@ final class BrewMenuRowView: NSView {
         let font = item.state == .on ? NSFontManager.shared.convert(base, toHaveTrait: .boldFontMask) : base
         let paragraph = NSMutableParagraphStyle(); paragraph.lineBreakMode = .byTruncatingTail
         let attributes: [NSAttributedString.Key: Any] = [.foregroundColor: color, .font: font, .paragraphStyle: paragraph]
-        let inset = (item.image == nil ? 28.0 : 50.0) + CGFloat(item.indentationLevel) * 12
+        let columns = columnWidth > 0 ? Self.columns(item) : nil
+        let iconX: CGFloat = columns == nil ? 28 : 12
+        var inset = (item.image == nil ? 28.0 : iconX + 22) + CGFloat(item.indentationLevel) * 12
         if let image = item.image {
             let icon = image.isTemplate ? image.withSymbolConfiguration(.init(paletteColors: [color])) ?? image : image
-            icon.draw(in: NSRect(x: 28, y: (bounds.height - 16) / 2, width: 16, height: 16),
-                from: .zero, operation: .sourceOver, fraction: item.isEnabled ? 1 : 0.45, respectFlipped: true, hints: nil)
+            let frame = NSRect(x: iconX, y: (bounds.height - 16) / 2, width: 16, height: 16)
+            icon.draw(in: frame, from: .zero, operation: .sourceOver, fraction: item.isEnabled ? 1 : 0.45, respectFlipped: true, hints: nil)
+            if columns != nil {
+                color.withAlphaComponent(0.28).setStroke()
+                NSBezierPath(ovalIn: frame.insetBy(dx: 1, dy: 1)).stroke()
+            }
+        }
+        if let columns {
+            let digits = Self.durationFont(base)
+            let align = NSMutableParagraphStyle()
+            align.alignment = .right
+            columns.duration.draw(in: NSRect(x: inset, y: (bounds.height - digits.ascender + digits.descender) / 2,
+                width: columnWidth, height: digits.ascender - digits.descender + 2),
+                withAttributes: [.font: digits, .foregroundColor: color, .paragraphStyle: align])
+            inset += columnWidth + 14
         }
         let equivalent = keyEquivalent(item)
         let suffixWidth = equivalent.isEmpty ? item.hasSubmenu ? CGFloat(18) : 0 : (equivalent as NSString).size(withAttributes: attributes).width + 12
-        (item.title as NSString).draw(in: NSRect(x: inset, y: (bounds.height - font.ascender + font.descender) / 2,
+        (columns?.name ?? item.title as NSString).draw(in: NSRect(x: inset, y: (bounds.height - font.ascender + font.descender) / 2,
             width: max(0, bounds.width - inset - suffixWidth - 12), height: font.ascender - font.descender + 2), withAttributes: attributes)
         if item.state != .off {
             symbol(item.state == .on ? "checkmark" : "minus", color: color,

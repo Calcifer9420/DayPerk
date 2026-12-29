@@ -447,6 +447,7 @@
 "export.sheet" = "Work Report";
 "export.total" = "Total";
 "label.value" = "%1$@: %2$@";
+"language.es" = "Español";
 "language.de" = "Deutsch";
 "language.fr" = "Français";
 "minute" = "min";
@@ -846,8 +847,7 @@
 "ui.require_authentication_for_income_b.6a58b99e" = "Require Authentication for Income Breakdown";
 "ui.reset_to_center.83a47278" = "Reset to Center";
 "ui.rest.05863ec2" = "Rest";
-"ui.revoke_access.1d966710" = "Revoke Access";
-"ui.revoke_all_access.47d109d6" = "Revoke All Access";
+"privacy.lock_salary" = "Lock pay settings";
 "ui.salary.7f4e3a98" = "Salary";
 "ui.salary_income_off_service_income.084c3404" = "Salary Income (off: service income)";
 "ui.salary_tax_this_month.60d9b798" = "Salary Tax This Month";
@@ -931,7 +931,6 @@
 "ui.use_generic_calculation.c4c4898b" = "Use generic calculation";
 "ui.use_image_background.bf07114a" = "Use Image Background";
 "ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "Uses holidays, makeup workdays and custom workdays. Personal overtime does not change payday. This is an estimated payment date, not a change to the salary or tax month.";
-"ui.utc_offset.3784056b" = "Manual time zone";
 "ui.vertical_position.63e59c9a" = "Vertical Position";
 "ui.view_or_edit_personal_pay_data.4bed4781" = "View or edit personal pay data";
 "ui.week.5c553ec3" = "Week";
@@ -1064,7 +1063,7 @@
 
 "display.reset_auth" = "Reset display settings and show sensitive information";
 
-"display.reset_help" = "Reset the theme, background, language, currency display, decimal places and display privacy preferences. Pay, schedules, time off and history stay unchanged. The language follows macOS, with English as the fallback.";
+"display.reset_help" = "Reset the theme, background, currency display, decimal places and display privacy settings. The app will use the system language. Pay, schedules, time off and history stay unchanged.";
 "display.reset_confirm" = "Restore default display settings?";
 
 "schedule.calendar" = "Work calendar";
@@ -1089,7 +1088,7 @@
 "leave.calendar_help" = "• Click a date to view or change that day’s schedule\n• Select Record leave before choosing a start and end date\n• Click the same date twice for one day of leave";
 "workstatus.title" = "Activities";
 "workstatus.enable" = "Track activities";
-"workstatus.help" = "• Records time in each activity between starting work and clocking out\n• A non-work status pauses earnings tracking; a work status resumes it\n• Default Work and Rest cannot be deleted; their colors are editable\n• No status is active after clock-out; the gap is recorded as Rest only when work resumes within the same workday\n• Turning this off keeps history; correcting tracked time does not create activity records";
+"workstatus.help" = "• Records time in each activity between starting work and clocking out\n• A non-work status pauses earnings tracking; a work status resumes it\n• Default Work and Rest cannot be deleted; their colors are editable\n• No status is active after clock-out; the gap is recorded as Rest only when work resumes within the same workday\n• Turning this off keeps your history. Reallocating time leaves the timeline intact.";
 "workstatus.options" = "Status options";
 "workstatus.add" = "Add status";
 "workstatus.edit" = "Edit status";
@@ -1102,7 +1101,7 @@
 "workstatus.duration" = "Time";
 "workstatus.total" = "Total time";
 "workstatus.empty" = "No status records in this period";
-"workstatus.report_help" = "• Uses the selected daily, weekly or monthly period above\n• The chart shows recorded time and share for each status\n• Only time recorded after enabling this feature is included; unrecorded time is unassigned";
+"workstatus.report_help" = "The chart reflects corrections. The timeline keeps the original records.";
 "workstatus.invalid" = "Check the status name, color and type. Default Work and Rest must be kept; names may contain up to 80 characters";
 "workstatus.preset.focus" = "Routine work";
 "workstatus.preset.busy" = "Busy";
@@ -1134,7 +1133,15 @@
 
 "leave.actual_days" = "Actual leave: %@ d · paid %@ · unpaid %@";
 
-"backup.overview" = "Encrypted backups require the original keychain and the same app edition on this Mac.";
+"backup.overview" = "Standard backups require the same edition on this Mac.";
+"backup.transfer" = "Export for transfer";
+"backup.transfer_detail" = "Moving to another Mac or edition? Export before TestFlight expires.";
+"backup.password_hint" = "Use at least 12 characters. You’ll need this password to import the backup. It can’t be recovered.";
+"backup.password" = "Backup password";
+"backup.repeat" = "Repeat password";
+"backup.unlock_hint" = "Enter the password you set when exporting this backup.";
+"backup.unlock" = "Unlock backup";
+"backup.password_error" = "Incorrect password or unreadable backup.";
 "backup.export_detail" = "Save a complete copy of your settings, history and background image";
 "backup.import_detail" = "Choose a backup file or the data folder containing settings.plist.";
 "backup.local_folder" = "Your data folder";
@@ -1374,6 +1381,8 @@
 "correction.no_matching_rules" = "No rules match the selected dates";
 
 "time_zone.fixed_offset" = "UTC offset";
+"time_zone.follow_system" = "Follow system";
+"time_zone.manual" = "Manual";
 
 "report.showcase" = "Showcase mode";
 "report.showcase_help" = "Hide pay and actual hours. Mask balances for days with leave and totals that include them. Show activity percentages only.";
@@ -1415,7 +1424,38 @@
 "dashboard.showcase_help" = "Hide pay and hours. Hide the balance on leave days or when time value is at most 10% of expected income.";
 
 
+"style.title" = "Visual style";
+"style.preset.title" = "App themes";
+"style.scope" = "Choose a style for colors, backgrounds and control shapes.";
+"style.custom_only" = "Switch to Custom appearance before importing an image.";
+"style.selected" = "Selected";
+"style.custom.title" = "Custom";
+"style.custom.detail" = "Your own colors and background";
+"style.cyberpunk.title" = "Cyberpunk";
+"style.cyberpunk.detail" = "Neon edges · cut corners";
+"style.monet.title" = "Post-Impressionism";
+"style.monet.detail" = "Starry Night · Night road · Translucent frames";
+"style.ink.title" = "Ink Painting";
+"style.ink.detail" = "Ink mountains · Misty water · Paper controls";
+"style.gothic.title" = "Gothic stained glass";
+"style.gothic.detail" = "Pointed arches · Stained light · Jewel switches";
+"style.ukiyoe.title" = "Ukiyo-e waves";
+"style.ukiyoe.detail" = "Hokusai artwork · Prussian blue · Woodblock paper";
+"style.anime.title" = "Anime sketch";
+"style.anime.detail" = "Sunlit riverbank · Canal at dusk · Airy controls";
+"style.artDeco.title" = "Art Deco";
+"style.artDeco.detail" = "Diamond inlay · Brass lines · Stepped controls";
+"style.bauhaus.title" = "Bauhaus";
+"style.bauhaus.detail" = "Red, yellow, blue · Circles, squares, triangles";
+"style.porcelain.title" = "Blue-and-white porcelain";
+"style.porcelain.detail" = "Cool white glaze · Fine crackle · Pale cobalt scrolls";
+"style.diner.title" = "Western cowboy";
+"style.diner.detail" = "Western cinema · Leather signs · Brass trim";
 
+"style.artNouveau.title" = "Cubism";
+"style.artNouveau.detail" = "Still-life facets · Collage planes · Ochre frames";
+"style.persian.title" = "Persian ornament";
+"style.persian.detail" = "Carpet border · Boteh motifs · Enamel accents";
 
 "correction.work_time_tab" = "Hours & schedules";
 
@@ -1423,6 +1463,15 @@
 
 "correction.records_help" = "Correct recorded hours and past schedules, or add actual payslip income and deductions. Authenticate to view past income.";
 
+"style.preview" = "Preview style";
+"style.preview.title" = "Preview: %@";
+"style.preview.description" = "Explore with sample data. Your current appearance and personal data stay unchanged.";
+"style.preview.sample" = "Sample data";
+"style.preview.window" = "App window";
+"style.preview.panel" = "Menu bar panel";
+"style.preview.previous" = "Previous style";
+"style.preview.next" = "Next style";
+"style.preview.close" = "Close preview";
 "settings.categories" = "Settings categories";
 "settings.category.appearance" = "Language & appearance";
 "settings.category.menu_bar" = "Menu bar";
@@ -1495,19 +1544,18 @@
 "bonus.policy_through_2027" = "An eligible annual one-time bonus may be taxed separately or combined with comprehensive income. These are estimates; the annual tax assessment takes precedence.";
 
 "privacy.policy.title" = "Privacy policy";
-"privacy.policy.intro" = "This notice explains how the current version handles your data. No account registration is required to use this app.";
+"privacy.policy.scope.title" = "Scope";
+"privacy.policy.scope.body" = "This policy applies to the macOS app DayPerk. The app requires no registration or sign-in. If you have questions, contact us through the “App Support” link on the App Store product page.";
 "privacy.policy.local.title" = "Data on your Mac";
-"privacy.policy.local.body" = "Salary, work time, schedules, time off, work statuses, shortcuts, language and appearance settings, and imported backgrounds are stored in the app’s local data folder. They are not uploaded to a developer server. The app uses no advertising or behavioral analytics service. Hiding information and locking data only control viewing inside the app; they do not encrypt local data files. Reward goals, reward descriptions and allocation records also stay on this Mac. Only if you enable it does the app request notification permission and send local completion notifications.";
-"privacy.policy.auth.title" = "System authentication and shortcuts";
-"privacy.policy.auth.body" = "macOS performs authentication to unlock salary information. The app receives only the success or failure result, not fingerprint images or your system password. Recording a shortcut saves the key combination you choose. During normal use, only configured shortcuts are recognized to trigger the selected functions; other keyboard input is not recorded.";
-"privacy.policy.network.title" = "Public holidays and network access";
-"privacy.policy.network.body" = "Holiday updates access GitHub or the public government data sources listed in the calendar over HTTPS. Some regions use verified reference dates bundled with the app. Online requests include the selected country or region, year, and connection information such as your IP address. Salary, work records, and background images are not sent. Source links open the relevant website in your browser, where its own privacy rules apply.";
-"privacy.policy.transfer.title" = "Import, export, and backups";
-"privacy.policy.transfer.body" = "You choose file locations through the system file picker. Exported backups include records, settings, and the background; reports may also contain income and work time. Exported files are not encrypted, so keep them secure. Import replaces current data and retains a pre-import backup on your Mac.";
-"privacy.policy.retention.title" = "Retention and deletion";
-"privacy.policy.retention.body" = "You can delete records on the relevant pages or open the local folder in “Data & Backups” and manage its records, settings, and pre-import backups after quitting the app. Legacy system preferences, exported files, and operating-system backups may remain separately and need separate cleanup. Uninstalling the app does not guarantee deletion of this data.";
-"privacy.policy.changes.title" = "Updates to this notice";
-"privacy.policy.changes.body" = "If a future version changes how data is handled, this notice will be updated. You can read it again at any time under “Privacy & authentication” in “Language & settings”.";
+"privacy.policy.local.body" = "The pay, working hours, schedules, leave, reward goals, settings and imported backgrounds you enter are stored only on your Mac, encrypted with AES-GCM. The key is kept in this Mac’s Keychain, and we cannot access this data.";
+"privacy.policy.auth.title" = "System authentication, notifications and shortcuts";
+"privacy.policy.auth.body" = "macOS performs authentication; the app receives only the result. Notifications are sent only after you allow them. Shortcuts store only the key combinations you assign.";
+"privacy.policy.network.title" = "Holiday data";
+"privacy.policy.network.body" = "When updating holidays, the app downloads dates over HTTPS from GitHub and the public government sources listed in the calendar. Requests contain only the selected region, the year and the network information needed to connect, such as your IP address.";
+"privacy.policy.transfer.title" = "Backups, exports and deletion";
+"privacy.policy.transfer.body" = "Full backups are encrypted. Excel files and images you export are not encrypted and may contain pay and working hours; review them before sharing. Data on your Mac is kept until you delete it: delete records on the relevant pages, or open the local folder from “Data & Backups” to manage your data. Uninstalling the app may not delete this data.";
+"privacy.policy.changes.title" = "Changes to this policy";
+"privacy.policy.changes.body" = "We will update this policy if the way data is handled changes. You can read it at any time under “Privacy & authentication” in “Language & settings”. Effective date: December 28, 2026.";
 "privacy.policy.done" = "Done";
 
 "shortcut.status.enter" = "Enter a status";
@@ -1521,6 +1569,45 @@
 "shortcut.drag_reorder" = "Drag to reorder shortcuts";
 "shortcut.reordered" = "Shortcut order changed. Save to apply.";
 
+"style.preview.highlight.custom.material" = "Your own backdrop";
+"style.preview.highlight.custom.controls" = "Custom colors";
+"style.preview.highlight.custom.charts" = "Clean charts";
+"style.preview.highlight.cyberpunk.material" = "Dark panels";
+"style.preview.highlight.cyberpunk.controls" = "Neon cut corners";
+"style.preview.highlight.cyberpunk.charts" = "Electric outlines";
+"style.preview.highlight.monet.material" = "Starry brushwork";
+"style.preview.highlight.monet.controls" = "Day and night clouds";
+"style.preview.highlight.monet.charts" = "Painted rings";
+"style.preview.highlight.ink.material" = "Rice-paper fibers";
+"style.preview.highlight.ink.controls" = "Ink-pool ripples";
+"style.preview.highlight.ink.charts" = "Brushstroke washes";
+"style.preview.highlight.gothic.material" = "Textured stained glass";
+"style.preview.highlight.gothic.controls" = "Daylight and moonlight";
+"style.preview.highlight.gothic.charts" = "Leaded divisions";
+"style.preview.highlight.ukiyoe.material" = "Parchment grain";
+"style.preview.highlight.ukiyoe.controls" = "Folding fan";
+"style.preview.highlight.ukiyoe.charts" = "Woodblock waves";
+"style.preview.highlight.anime.material" = "Daylight and dusk";
+"style.preview.highlight.anime.controls" = "Turning pinwheel";
+"style.preview.highlight.anime.charts" = "Outlined color blocks";
+"style.preview.highlight.artDeco.material" = "Lacquer and gold";
+"style.preview.highlight.artDeco.controls" = "Metal rocker · Hover sheen";
+"style.preview.highlight.artDeco.charts" = "Stepped rings";
+"style.preview.highlight.bauhaus.material" = "Matte paper";
+"style.preview.highlight.bauhaus.controls" = "Primary-color slider";
+"style.preview.highlight.bauhaus.charts" = "Geometric segments";
+"style.preview.highlight.porcelain.material" = "Soft glaze";
+"style.preview.highlight.porcelain.controls" = "Black and white Go stones";
+"style.preview.highlight.porcelain.charts" = "Blue glaze crackle";
+"style.preview.highlight.diner.material" = "Fine leather grain";
+"style.preview.highlight.diner.controls" = "Brass belt buckle";
+"style.preview.highlight.diner.charts" = "Stitched grooves";
+"style.preview.highlight.artNouveau.material" = "Collage paper";
+"style.preview.highlight.artNouveau.controls" = "Offset facets";
+"style.preview.highlight.artNouveau.charts" = "Offset facets";
+"style.preview.highlight.persian.material" = "Silk weave";
+"style.preview.highlight.persian.controls" = "Glowing oil lamp";
+"style.preview.highlight.persian.charts" = "Diamond ornament";
 
 "shortcut.expand" = "Expand shortcut";
 "shortcut.collapse" = "Collapse shortcut";
@@ -1582,6 +1669,8 @@
 "goals.save" = "Save";
 "goals.cancel" = "Cancel";
 "goals.delete" = "Permanently delete goal";
+"goals.preview.delete.title" = "Remove the goal from this preview?";
+"goals.preview.delete.help" = "The sample goal and its history return when you reopen the preview. Your own data stays unchanged.";
 "goals.delete.title" = "Permanently delete this goal and its records?";
 "goals.priority" = "Priority %@";
 "goals.move.up" = "Move up";
@@ -2314,3 +2403,17 @@
 "苏州" = "Suzhou";
 
 "payroll.refresh" = "Refresh payroll rules";
+"update.current" = "Current version";
+"update.check" = "Check for Updates";
+"update.destination" = "Check for updates in %@";
+"update.failed" = "Couldn’t open %@. Please check for updates manually.";
+"allocation.unassigned" = "Unassigned";
+"allocation.default" = "Add work time to";
+"allocation.cancel" = "Cancel split";
+"allocation.move" = "Reallocate";
+"allocation.duration" = "Duration";
+"allocation.insufficient" = "Enter a positive duration within the available time.";
+"allocation.rules" = "• With activities on, added time goes to “%@”.\n• Reductions use manual additions first, then unassigned time, then the latest work periods. Breaks stay unchanged.\n• Adding time back restores previous allocations first.";
+"allocation.all" = "Move all";
+"allocation.half" = "Split evenly";
+"allocation.drag" = "Drag to split the time. Use the arrow keys for one-minute steps or enter an exact duration.";

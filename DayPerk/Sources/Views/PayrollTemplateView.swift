@@ -251,7 +251,7 @@ struct PayrollTemplateView: View {
                             InfoHelp(text: L10n.text("templates.structure_detail")).frame(width: 18, height: 18)
                             Spacer()
                         }
-                        Text([template.policy.currency, template.policy.timeZone, String(template.policy.taxYear),
+                        Text([template.policy.currency, WorkTimeZoneOptions.title(template.policy.timeZone), String(template.policy.taxYear),
                               L10n.format("templates.rule_count", String(template.program.rules.count))].joined(separator: " · "))
                             .foregroundStyle(.secondary)
                         if template.chinaPolicy != nil || !template.policy.taxes.isEmpty || !template.policy.contributions.isEmpty || !template.policy.sources.isEmpty {
@@ -272,7 +272,7 @@ struct PayrollTemplateView: View {
                                         if next.activeTemplateID == template.id { next.activeTemplateID = nil }
                                         try store.save(next); model.refreshPayroll(); templateID = nil
                                     }
-                                } label: { Image(systemName: "trash") }
+                                }
                                     .help(L10n.text("templates.delete")).accessibilityLabel(L10n.text("templates.delete"))
                             }
                             Spacer()
@@ -439,7 +439,7 @@ struct PayrollTemplateEditor: View {
                 Spacer()
             }.padding(24)
             Form {
-                Section {
+                BrewSection {
                     BrewMenuPicker(L10n.text("templates.location"), selection: $draft.locationID) {
                         ForEach(store.library.allLocations.filter { $0.country == draft.region && (store.locationIndex.paths[$0.id] != nil || $0.id == draft.locationID) }) { node in Text(verbatim: store.locationIndex.paths[node.id] ?? node.displayName).tag(node.id) }
                     }
@@ -456,7 +456,7 @@ struct PayrollTemplateEditor: View {
                     TextField(L10n.text("templates.name"), text: $draft.name)
                     if draft.region != .custom { Text(draft.policy.currency + " · " + draft.region.name).foregroundStyle(.secondary) }
                 }
-                Section {
+                BrewSection {
                     HStack {
                         Text(L10n.text("rules.mode"))
                         InfoHelp(text: L10n.text("rules.mode_help")).frame(width: 18, height: 18)
@@ -492,7 +492,7 @@ struct PayrollTemplateEditor: View {
                             TextField(L10n.text("rules.value"), value: Binding<Decimal?>(get: { parameter.requiresInput ? nil : parameter.value }, set: {
                                 parameter.value = $0 ?? 0; parameter.requiresInput = $0 == nil
                             }), format: .number).labelsHidden().frame(width: 110)
-                            ConfirmDeleteButton(L10n.text("rules.remove_parameter"), message: parameter.name) { draft.program.parameters.removeAll { $0.id == parameter.id } } label: { Image(systemName: "trash") }
+                            ConfirmDeleteButton(L10n.text("rules.remove_parameter"), message: parameter.name) { draft.program.parameters.removeAll { $0.id == parameter.id } }
                                 .help(L10n.text("rules.remove_parameter")).accessibilityLabel(L10n.text("rules.remove_parameter"))
                         }
                     }
@@ -506,7 +506,7 @@ struct PayrollTemplateEditor: View {
                             HStack {
                                 BrewMenuPicker("", selection: $rule.role) { ForEach(PayrollRuleRole.allCases) { Text($0.title).tag($0) } }.labelsHidden()
                                 TextField(L10n.text("templates.name"), text: $rule.name).labelsHidden()
-                                ConfirmDeleteButton(L10n.text("rules.remove_rule"), message: rule.name) { draft.program.rules.removeAll { $0.id == rule.id } } label: { Image(systemName: "trash") }
+                                ConfirmDeleteButton(L10n.text("rules.remove_rule"), message: rule.name) { draft.program.rules.removeAll { $0.id == rule.id } }
                                     .help(L10n.text("rules.remove_rule")).accessibilityLabel(L10n.text("rules.remove_rule"))
                             }
                             TextField(L10n.text("rules.id"), text: $rule.id).fontDesign(.monospaced)
@@ -587,11 +587,11 @@ private struct PayrollLedgerView: View {
         VStack {
             Form {
                 ForEach($entries) { $entry in
-                    Section {
+                    BrewSection {
                         HStack {
                             DatePicker(L10n.text("rules.date"), selection: Binding(get: { ChinaHolidayCalendar.date(entry.date) ?? Date() }, set: { entry.date = WorkPlan.dayKey($0, calendar: model.workCalendar) }), displayedComponents: .date)
                             Spacer()
-                            ConfirmDeleteButton(L10n.text("rules.remove_event"), message: entry.tag) { entries.removeAll { $0.id == entry.id } } label: { Image(systemName: "trash") }
+                            ConfirmDeleteButton(L10n.text("rules.remove_event"), message: entry.tag) { entries.removeAll { $0.id == entry.id } }
                                 .help(L10n.text("rules.remove_event")).accessibilityLabel(L10n.text("rules.remove_event"))
                         }
                         HStack {
@@ -660,6 +660,8 @@ private struct PayrollSheetChrome: ViewModifier {
         content
             .background { BrewBackground(appearance: appearance) }
             .environment(\.colorScheme, appearance.palette.scheme)
+            .environment(\.brewVisualStyleOverride, appearance.style)
+            .environment(\.brewPaletteOverride, appearance.palette)
             .foregroundStyle(.primary)
             .buttonStyle(BrewButtonStyle()).textFieldStyle(BrewTextFieldStyle()).toggleStyle(BrewToggleStyle())
             .background(InputFocusDismissal()).background(GoalSheetOutsideDismissal())

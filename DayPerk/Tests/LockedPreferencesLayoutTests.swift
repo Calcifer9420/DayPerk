@@ -44,6 +44,7 @@ struct LockedPreferencesLayoutTests {
             try? store.replace(with: previous)
             appearance.reloadFromStorage()
         }
+        appearance.selectStyle(.custom); appearance.select(.cyan)
         let colorSpace = try #require(CGColorSpace(name: CGColorSpace.sRGB))
         let sentinel = try #require(CGContext(data: nil, width: 32, height: 32, bitsPerComponent: 8,
             bytesPerRow: 32 * 4, space: colorSpace,
@@ -130,6 +131,7 @@ struct LockedPreferencesLayoutTests {
         for page in [PreferencePage.salary, .display, .statistics] {
             try capture(page, name: "en-locked-" + String(describing: page), size: PreferencesWindowLayout.minimumSize)
         }
+        appearance.selectStyle(.postImpressionism)
         for language in [AppLanguage.chinese, .english] {
             LocalizationManager.shared.setLanguage(language)
             try capture(.display, name: language.rawValue + "-public-display", size: PreferencesWindowLayout.defaultSize)

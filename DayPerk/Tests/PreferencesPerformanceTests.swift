@@ -27,6 +27,18 @@ struct PreferencesPerformanceTests {
         }
     }
 
+    @Test func artworkDecodesOffMainAndKeepsThumbnailSizesSeparate() async throws {
+        let first = try #require(await Task.detached {
+            #expect(!Thread.isMainThread)
+            return BrewCollectionPainting.painting(named: "CountryRoadNight", tone: .original, pixelSize: 512)
+        }.value)
+        let cached = try #require(BrewCollectionPainting.painting(named: "CountryRoadNight", tone: .original, pixelSize: 512))
+        #expect(first.size == cached.size)
+        let larger = try #require(BrewCollectionPainting.painting(named: "CountryRoadNight", tone: .original, pixelSize: 1024))
+        #expect(larger !== first && larger.size.width > first.size.width)
+        #expect(max(first.size.width, first.size.height) <= 512)
+    }
+
     @Test func cachedTranslationsStaySeparateAcrossLanguages() {
         let manager = LocalizationManager.shared
         let key = "ui.last_day_of_month.9de7e7f4"

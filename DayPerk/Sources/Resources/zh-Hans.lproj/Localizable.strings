@@ -447,6 +447,7 @@
 "export.sheet" = "工时收入报表";
 "export.total" = "合计";
 "label.value" = "%1$@：%2$@";
+"language.es" = "Español";
 "language.de" = "Deutsch";
 "language.fr" = "Français";
 "minute" = "min";
@@ -815,7 +816,7 @@
 "ui.prorate_bonus_by_hire_date.0af4c900" = "按入职时间折算年终奖";
 "ui.prorated_bonus_months.1735f7b8" = "折算后奖金月数";
 "ui.proration_factor.7abe80c0" = "折算比例";
-"ui.protect_income_details_while_caffei.bc5ceda6" = "收入明细与薪资页面共用设定的解锁有效期，计时和防休眠照常可用。锁定或撤回授权后需重新验证；关闭本项需要 Touch ID 或 Mac 登录密码。";
+"ui.protect_income_details_while_caffei.bc5ceda6" = "收入明细与薪资页面共用设定的解锁有效期，计时和防休眠照常可用。锁定后需重新验证；关闭本项需要 Touch ID 或 Mac 登录密码。";
 "ui.quit.498e1d59" = "退出";
 "ui.rate.2fe0599d" = "比例（%）";
 "ui.rates_must_be_0_100_bonuses_at_most.37f50862" = "比例须为 0–100%，奖金不超过 24 个月，加班倍率须大于 0 且不超过 99999，最多两位小数；输入最多 5 个字符。";
@@ -846,8 +847,7 @@
 "ui.require_authentication_for_income_b.6a58b99e" = "查看收入明细需要系统验证";
 "ui.reset_to_center.83a47278" = "居中重置";
 "ui.rest.05863ec2" = "休";
-"ui.revoke_access.1d966710" = "撤回授权";
-"ui.revoke_all_access.47d109d6" = "撤回所有授权";
+"privacy.lock_salary" = "锁定薪资设置";
 "ui.salary.7f4e3a98" = "工资薪金";
 "ui.salary_income_off_service_income.084c3404" = "工资薪金（关闭为劳务报酬）";
 "ui.salary_tax_this_month.60d9b798" = "本月工资个税";
@@ -931,7 +931,6 @@
 "ui.use_generic_calculation.c4c4898b" = "改用通用计算规则";
 "ui.use_image_background.bf07114a" = "启用图片背景";
 "ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "按工作日历判断，包含节假日、调休和自定义工作日；个人登记加班不会改变发薪日。此项记录预计发薪时间，不改变工资所属月或实际已缴税额。";
-"ui.utc_offset.3784056b" = "手动设置时区";
 "ui.vertical_position.63e59c9a" = "上下位置";
 "ui.view_or_edit_personal_pay_data.4bed4781" = "查看或修改个人薪资数据";
 "ui.week.5c553ec3" = "第几周";
@@ -1064,7 +1063,7 @@
 
 "display.reset_auth" = "重置显示设置并展示敏感信息";
 
-"display.reset_help" = "重置主题、背景、语言、货币显示、小数位和本页隐私显示偏好。薪酬、作息、休假和历史记录保持不变。语言将跟随系统，暂不支持的语言将使用英语。";
+"display.reset_help" = "主题、背景、货币显示、小数位和隐私显示偏好将恢复默认，语言将跟随系统。薪酬、作息、休假和历史记录保持不变。";
 "display.reset_confirm" = "恢复默认显示设置？";
 
 "schedule.calendar" = "工作日历";
@@ -1089,7 +1088,7 @@
 "leave.calendar_help" = "• 平时点击日期，只查看或修改当天安排\n• 先点「登记休假」，再依次选择开始日期和结束日期\n• 同一天点两次，就是请一天";
 "workstatus.title" = "在岗状态";
 "workstatus.enable" = "记录在岗状态";
-"workstatus.help" = "• 上班到下班之间记录各状态的用时\n• 选择非工作状态会暂停计费，选择工作状态会继续计费\n• 默认工作与休息状态不可删除，可调整颜色\n• 下班后没有活跃状态；同一工作日内再次上班时，中间的间隔记为休息\n• 关闭功能后保留历史记录，修正工时不会追填状态";
+"workstatus.help" = "• 上班到下班之间记录各状态的用时\n• 选择非工作状态会暂停计费，选择工作状态会继续计费\n• 默认工作与休息状态不可删除，可调整颜色\n• 下班后没有活跃状态；同一工作日内再次上班时，中间的间隔记为休息\n• 关闭后保留历史记录。重新分配工时不会改动原始时间线。";
 "workstatus.options" = "状态选项";
 "workstatus.add" = "添加状态";
 "workstatus.edit" = "编辑状态";
@@ -1102,7 +1101,7 @@
 "workstatus.duration" = "用时";
 "workstatus.total" = "总用时";
 "workstatus.empty" = "这段时间还没有状态记录";
-"workstatus.report_help" = "• 跟随上方的日报、周报或月报统计\n• 饼图显示各状态的记录用时和占比\n• 只包含开启功能后的记录，未记录的时间不会分配给任何状态";
+"workstatus.report_help" = "分布图按调整后的工时统计，时间线保留原始记录。";
 "workstatus.invalid" = "请检查状态名称、颜色和类型；默认工作和休息状态必须保留，名称最多 80 字";
 "workstatus.preset.focus" = "日常工作";
 "workstatus.preset.busy" = "忙碌中";
@@ -1134,7 +1133,15 @@
 
 "leave.actual_days" = "实际休假 %@ d · 带薪 %@ d · 无薪 %@ d";
 
-"backup.overview" = "加密备份需要这台 Mac 上的原钥匙串和同一版本渠道";
+"backup.overview" = "普通备份仅限这台 Mac 的同一版本渠道使用。";
+"backup.transfer" = "导出迁移备份";
+"backup.transfer_detail" = "换 Mac 或切换版本渠道时使用。在 TestFlight 到期前导出。";
+"backup.password_hint" = "请设置至少 12 个字符的密码。导入时需要此密码，遗失后无法找回。";
+"backup.password" = "备份密码";
+"backup.repeat" = "再次输入密码";
+"backup.unlock_hint" = "输入导出这份备份时设置的密码。";
+"backup.unlock" = "解锁备份";
+"backup.password_error" = "密码不正确或备份无法读取。";
 "backup.export_detail" = "导出完整备份，包含配置、历史记录和背景图片";
 "backup.import_detail" = "选择备份文件或包含 settings.plist 的数据文件夹";
 "backup.local_folder" = "本机数据目录";
@@ -1374,6 +1381,8 @@
 "correction.no_matching_rules" = "没有命中所选日期的规则";
 
 "time_zone.fixed_offset" = "UTC 偏移";
+"time_zone.follow_system" = "跟随系统";
+"time_zone.manual" = "手动设置";
 
 "report.showcase" = "展示模式";
 "report.showcase_help" = "隐藏薪资和实际工时。休假日的差额和相关汇总也会隐藏，状态图只显示占比。";
@@ -1398,7 +1407,7 @@
 
 "authorization.manual_detail" = "本次运行中保持解锁，直到手动锁定；重启 App 后需重新验证。";
 
-"authorization.help" = "下次解锁时生效。薪资页面和收入明细共用一次授权；锁定或撤回授权会立即结束访问。";
+"authorization.help" = "下次解锁时生效。薪资设置和受保护的收入明细共用解锁时长。锁定后需重新验证。";
 
 
 "leave.kind.title" = "休假类型";
@@ -1415,7 +1424,38 @@
 "dashboard.showcase_help" = "隐藏薪资和工时。休假当天或工作价值不超过期望收入的 10% 时，也隐藏差额。";
 
 
+"style.title" = "风格";
+"style.preset.title" = "应用主题";
+"style.scope" = "选择一套风格，同时更换配色、背景和控件造型。";
+"style.custom_only" = "请先切换到自定义外观，再导入图片。";
+"style.selected" = "已选中";
+"style.custom.title" = "自定义";
+"style.custom.detail" = "自行选择主题色与背景";
+"style.cyberpunk.title" = "赛博都市";
+"style.cyberpunk.detail" = "霓虹描边 · 切角控件";
+"style.monet.title" = "后印象";
+"style.monet.detail" = "星月夜 · 夜行路 · 透光画框";
+"style.ink.title" = "水墨";
+"style.ink.detail" = "墨色山岸 · 烟波水面 · 纸白控件";
+"style.gothic.title" = "哥特彩窗";
+"style.gothic.detail" = "尖拱金框 · 彩窗透光 · 宝石开关";
+"style.ukiyoe.title" = "浮世绘";
+"style.ukiyoe.detail" = "北斋原画 · 普鲁士蓝 · 木版留白";
+"style.anime.title" = "动漫手绘";
+"style.anime.detail" = "晴光河畔 · 暮色水岸 · 轻透控件";
+"style.artDeco.title" = "摩登装饰";
+"style.artDeco.detail" = "菱形镶嵌 · 黄铜金线 · 阶梯控件";
+"style.bauhaus.title" = "包豪斯";
+"style.bauhaus.detail" = "红黄蓝 · 圆方三角 · 无衬线字";
+"style.porcelain.title" = "青花雅韵";
+"style.porcelain.detail" = "冷白瓷釉 · 细腻开片 · 淡青缠枝";
+"style.diner.title" = "西部牛仔";
+"style.diner.detail" = "西部胶片 · 皮革牌面 · 黄铜细边";
 
+"style.artNouveau.title" = "立体主义";
+"style.artNouveau.detail" = "多视角静物 · 拼纸切面 · 赭色画框";
+"style.persian.title" = "波斯纹饰";
+"style.persian.detail" = "地毯花框 · 弯头水滴纹 · 金边釉色";
 
 "correction.work_time_tab" = "工时与排班";
 
@@ -1423,6 +1463,15 @@
 
 "correction.records_help" = "在这里修正已记录的工时、调整过去的排班，或补录工资单上的实际收入与扣款。历史收入需验证身份后查看。";
 
+"style.preview" = "预览皮肤";
+"style.preview.title" = "%@ 预览";
+"style.preview.description" = "使用演示数据查看效果，不会更改当前外观和个人数据。";
+"style.preview.sample" = "演示数据";
+"style.preview.window" = "App 窗口";
+"style.preview.panel" = "顶部浮窗";
+"style.preview.previous" = "上一款皮肤";
+"style.preview.next" = "下一款皮肤";
+"style.preview.close" = "关闭预览";
 "settings.categories" = "设置分类";
 "settings.category.appearance" = "语言与外观";
 "settings.category.menu_bar" = "菜单栏";
@@ -1495,19 +1544,18 @@
 "bonus.policy_through_2027" = "符合条件的全年一次性奖金可选择单独计税或并入综合所得。此处为估算，最终以个人年度汇算为准。";
 
 "privacy.policy.title" = "隐私政策";
-"privacy.policy.intro" = "本说明介绍当前版本如何处理你的数据。使用本App不需要注册账号。";
+"privacy.policy.scope.title" = "适用范围";
+"privacy.policy.scope.body" = "本政策适用于 macOS 应用“偷闲”（DayPerk）。本应用无需注册或登录。如有疑问，请通过 App Store 产品页上的“App 支持”链接联系我们。";
 "privacy.policy.local.title" = "本机数据";
-"privacy.policy.local.body" = "薪资、工时、排班、休假、工作状态、快捷键、语言与外观设置及导入背景保存在本机App数据文件夹，不上传至开发者服务器。App不使用广告或行为分析服务。信息隐藏和数据锁只控制App内查看，不加密本机数据文件。 奖励目标、奖励内容及分配记录也只保存在本机。仅当你主动允许时，App 才会申请系统通知权限并在目标达成时发送本机通知。";
-"privacy.policy.auth.title" = "系统验证与快捷键";
-"privacy.policy.auth.body" = "薪资解锁由macOS系统验证完成。App只接收成功或失败结果，不读取指纹图像或系统密码。录制快捷键时保存你选择的组合键；日常只识别已配置的快捷键，用于触发所选功能，不记录其他键盘输入。";
-"privacy.policy.network.title" = "公共节假日与网络";
-"privacy.policy.network.body" = "更新节假日时，App 通过 HTTPS 访问 GitHub 或日历中列明的政府公开数据源。部分地区使用随 App 提供的已核对日期。在线请求包含所选国家或地区、年份及连接所需的网络信息，例如 IP 地址，不发送薪资、工作记录或背景图片。点击来源链接时，浏览器会访问相应网站，该网站按其隐私规则处理访问。";
-"privacy.policy.transfer.title" = "导入、导出与备份";
-"privacy.policy.transfer.body" = "文件位置由你通过系统文件选择器选定。导出备份包含记录、设置和背景，报表也可能包含收入与工时。导出文件不加密，请自行保管。导入会替换当前数据，并在本机保留导入前备份。";
-"privacy.policy.retention.title" = "保留与删除";
-"privacy.policy.retention.body" = "你可以在相应页面删除记录，也可以在“数据与备份”打开本地文件夹，在退出App后管理其中的记录、设置及导入前备份。旧版系统偏好、已导出的文件和操作系统备份可能另行保留，需要你单独清理。卸载App不保证删除上述数据。";
-"privacy.policy.changes.title" = "说明更新";
-"privacy.policy.changes.body" = "若后续版本改变数据处理方式，本说明也会同步更新。你可以随时在“语言与设置”的“隐私与验证”中再次阅读。";
+"privacy.policy.local.body" = "你录入的薪资、工时、排班、休假、奖励目标、设置和导入的背景图片只保存在你的 Mac 上，以 AES-GCM 加密，密钥存放在本机钥匙串中，我们无法访问。";
+"privacy.policy.auth.title" = "系统验证、通知与快捷键";
+"privacy.policy.auth.body" = "身份验证由 macOS 完成，本应用只获得验证结果。通知仅在你授权后发送。快捷键只保存你设定的按键组合。";
+"privacy.policy.network.title" = "节假日数据";
+"privacy.policy.network.body" = "更新节假日时，本应用通过 HTTPS 从 GitHub 和日历中列明的政府公开数据源下载日期。请求只包含所选地区、年份和建立连接所需的网络信息，例如 IP 地址。";
+"privacy.policy.transfer.title" = "备份、导出与删除";
+"privacy.policy.transfer.body" = "完整备份经过加密。你导出的 Excel 表格和图片不加密，可能包含薪资和工时，分享前请自行检查。本机数据保存至你删除为止，你可以在相应页面删除记录，或在“数据与备份”中打开本地文件夹管理数据；卸载本应用不一定会删除这些数据。";
+"privacy.policy.changes.title" = "政策更新";
+"privacy.policy.changes.body" = "数据处理方式发生变化时，我们会更新本政策。你可以在“语言与设置”的“隐私与验证”中随时查看。生效日期：2026 年 12 月 28 日。";
 "privacy.policy.done" = "完成";
 
 "shortcut.status.enter" = "进入指定状态";
@@ -1521,6 +1569,45 @@
 "shortcut.drag_reorder" = "拖动调整快捷键顺序";
 "shortcut.reordered" = "快捷键顺序已调整，保存后生效。";
 
+"style.preview.highlight.custom.material" = "自选背景";
+"style.preview.highlight.custom.controls" = "自定配色";
+"style.preview.highlight.custom.charts" = "简洁图表";
+"style.preview.highlight.cyberpunk.material" = "暗色底板";
+"style.preview.highlight.cyberpunk.controls" = "霓虹切角";
+"style.preview.highlight.cyberpunk.charts" = "电光线条";
+"style.preview.highlight.monet.material" = "星夜笔触";
+"style.preview.highlight.monet.controls" = "昼夜云光";
+"style.preview.highlight.monet.charts" = "油彩环纹";
+"style.preview.highlight.ink.material" = "宣纸纤维";
+"style.preview.highlight.ink.controls" = "墨池涟漪";
+"style.preview.highlight.ink.charts" = "笔锋晕染";
+"style.preview.highlight.gothic.material" = "彩玻质感";
+"style.preview.highlight.gothic.controls" = "昼夜窗光";
+"style.preview.highlight.gothic.charts" = "铅线分格";
+"style.preview.highlight.ukiyoe.material" = "羊皮纸纹";
+"style.preview.highlight.ukiyoe.controls" = "折扇开合";
+"style.preview.highlight.ukiyoe.charts" = "木版波纹";
+"style.preview.highlight.anime.material" = "晴空与暮光";
+"style.preview.highlight.anime.controls" = "风车旋转";
+"style.preview.highlight.anime.charts" = "描边色块";
+"style.preview.highlight.artDeco.material" = "漆面金线";
+"style.preview.highlight.artDeco.controls" = "金属拨片 · 悬浮掠光";
+"style.preview.highlight.artDeco.charts" = "阶梯环纹";
+"style.preview.highlight.bauhaus.material" = "哑光纸纹";
+"style.preview.highlight.bauhaus.controls" = "原色滑块";
+"style.preview.highlight.bauhaus.charts" = "几何分块";
+"style.preview.highlight.porcelain.material" = "温润釉面";
+"style.preview.highlight.porcelain.controls" = "黑白棋子";
+"style.preview.highlight.porcelain.charts" = "青花开片";
+"style.preview.highlight.diner.material" = "细纹皮革";
+"style.preview.highlight.diner.controls" = "黄铜皮带扣";
+"style.preview.highlight.diner.charts" = "缝线刻纹";
+"style.preview.highlight.artNouveau.material" = "拼贴纸纹";
+"style.preview.highlight.artNouveau.controls" = "错位拼接";
+"style.preview.highlight.artNouveau.charts" = "错位切面";
+"style.preview.highlight.persian.material" = "丝织纹理";
+"style.preview.highlight.persian.controls" = "油灯明灭";
+"style.preview.highlight.persian.charts" = "菱格纹饰";
 
 "shortcut.expand" = "展开快捷键";
 "shortcut.collapse" = "收起快捷键";
@@ -1582,6 +1669,8 @@
 "goals.save" = "保存";
 "goals.cancel" = "取消";
 "goals.delete" = "永久删除目标";
+"goals.preview.delete.title" = "从本次预览中删除目标？";
+"goals.preview.delete.help" = "重新打开预览时，示例目标及其记录会恢复。你的实际数据不受影响。";
 "goals.delete.title" = "永久删除该目标及记录？";
 "goals.priority" = "优先级 %@";
 "goals.move.up" = "提高优先级";
@@ -2314,3 +2403,17 @@
 "苏州" = "苏州";
 
 "payroll.refresh" = "刷新薪税规则";
+"update.current" = "当前版本";
+"update.check" = "检查更新";
+"update.destination" = "在 %@ 中检查更新";
+"update.failed" = "无法打开 %@，请手动检查更新。";
+"allocation.unassigned" = "未分配";
+"allocation.default" = "新增工时默认计入";
+"allocation.cancel" = "取消分配";
+"allocation.move" = "重新分配";
+"allocation.duration" = "转移时长";
+"allocation.insufficient" = "时长须大于零且不超过可转出的工时。";
+"allocation.rules" = "• 开启在岗状态后，新增工时默认计入「%@」。\n• 减少工时先扣手动增加的部分，再扣未分配的时间，最后从最近的工作记录往前扣，不扣休息时间。\n• 加回扣掉的工时，会先恢复原来的分配。";
+"allocation.all" = "全部转入";
+"allocation.half" = "均分";
+"allocation.drag" = "拖动分界点分配工时，用左右键微调一分钟。也可以输入转移时长。";

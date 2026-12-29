@@ -4,13 +4,33 @@ import Testing
 @testable import DayPerk
 
 struct DisplayResetAndDefaultsTests {
+    #if DEBUG
+    @Test func testsNeverOpenTheInstalledAppsDataDirectory() {
+        #expect(UserDataStore.isTestHost)
+        #expect(UserDataStore.directory.deletingLastPathComponent().standardizedFileURL.path == FileManager.default.temporaryDirectory.standardizedFileURL.path)
+        #expect(UserDataStore.shared.readError == nil)
+    }
+    #endif
+
+    @Test func regionalChangesRespectSystemSettings() {
+        let city = "America/Los_Angeles"
+        let system = WorkTimeZoneOptions.switchingRegion(from: "system", to: city)
+        #expect(system == "system")
+        #expect(WorkTimeZoneOptions.zone(system).identifier == TimeZone.autoupdatingCurrent.identifier)
+        #expect(WorkTimeZoneOptions.switchingRegion(from: "GMT+0800", to: city) == "GMT+0800")
+        #expect(WorkTimeZoneOptions.switchingRegion(from: "Europe/Paris", to: city) == city)
+        #expect(LocalizationManager.languageCode(for: "zh-Hans-US") == "zh-Hans")
+        #expect(LocalizationManager.languageCode(for: "en-CN") == "en")
+    }
+
     @Test func languageDefaultsRespectSystemAndExplicitSelection() {
         #expect(AppLanguage.preference(nil) == .system)
         #expect(AppLanguage.preference("unknown") == .system)
         for language in AppLanguage.allCases {
             #expect(AppLanguage.preference(language.rawValue) == language)
         }
-        #expect(LocalizationManager.languageCode(for: "es-MX") == "en")
+        #expect(LocalizationManager.languageCode(for: "es-MX") == "es")
+        #expect(LocalizationManager.languageCode(for: "pt-BR") == "en")
         #expect(LocalizationManager.languageCode(for: "ja-JP") == "ja")
     }
 

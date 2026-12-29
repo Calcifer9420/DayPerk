@@ -24,6 +24,7 @@ struct OvertimeDashboardRenderingTests {
         for deduct in [false, true] {
             try OvertimeTimeValueTests().withIncomeModel(foreign: false, deduct: deduct, additionalPreferences: settings, overtimeRule: nil) { model, now in
                 model.access.unlockAllData()
+                model.appearance.selectStyle(.custom)
                 let key = model.businessTodayKey
                 let reference = model.tracking.plan.scheduledReferenceSeconds(for: key)
                 try model.tracking.correctToday(seconds: reference / 4, at: now)

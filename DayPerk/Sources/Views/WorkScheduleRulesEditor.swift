@@ -83,10 +83,10 @@ struct WorkScheduleRulesEditor: View {
                     rowHeights[rule.id] = nil
                     if expandedID == rule.id { expandedID = nil }
                     ActionToastCenter.shared.show(L10n.text("schedule.rule_removed"))
-                } label: { Label(L10n.text("ui.remove.c3812fc4"), systemImage: "trash") }
+                }
                     .labelStyle(.iconOnly).help(L10n.text("ui.remove.c3812fc4"))
                 if rules.count > 1 {
-                    Image(systemName: "line.3.horizontal").frame(width: 28, height: 28).contentShape(Rectangle())
+                    BrewManagementIcon(action: .reorder).frame(width: 28, height: 28).contentShape(Rectangle())
                     .highPriorityGesture(DragGesture(minimumDistance: 3, coordinateSpace: .global)
                         .updating($draggingHandle) { _, active, _ in active = true }
                         .onChanged { value in
@@ -145,9 +145,9 @@ struct WorkScheduleRulesEditor: View {
             }
         }.padding(14)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: expandedID == rule.id)
-            .background(draggingID == rule.id ? appearance.palette.surface : Color.secondary.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(appearance.palette.color.opacity(draggingID == rule.id ? 0.9 : 0), lineWidth: 2))
-            .shadow(color: .black.opacity(draggingID == rule.id ? 0.24 : 0), radius: 8, y: 4)
+            .brewCard(fill: draggingID == rule.id ? appearance.palette.surface : Color.secondary.opacity(0.06))
+            .overlay(BrewContour(style: appearance.style, radius: 10).stroke(appearance.palette.color.opacity(draggingID == rule.id ? 0.9 : 0), lineWidth: 2).allowsHitTesting(false))
+            .shadow(color: .black.opacity(draggingID == rule.id ? 0.18 : 0), radius: 8, y: 4)
     }
 
     private func finishDrag() {

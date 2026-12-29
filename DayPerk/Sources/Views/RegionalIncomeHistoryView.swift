@@ -74,7 +74,7 @@ struct RegionalIncomeHistoryView: View {
     var body: some View {
         ScrollViewReader { reader in
             Form {
-                Section {
+                BrewSection {
                     BrewDatePicker(title: L10n.text("ui.reporting_month.04bf8d83"), selection: $date, calendar: model.workCalendar, monthsOnly: true)
                     field("ui.actual_gross_pay.5f0e8273", text: $draft.gross)
                     field("ui.actual_tax_paid.16474e07", text: $draft.tax)
@@ -89,7 +89,7 @@ struct RegionalIncomeHistoryView: View {
                             .disabled(hidden || draft.gross.isEmpty || draft.tax.isEmpty || draft.contributions.isEmpty)
                     }
                 }.id("incomeEditor")
-                Section {
+                BrewSection {
                     if filtered.isEmpty {
                         Text(L10n.text("history.empty")).foregroundStyle(.secondary).padding(.vertical, 20)
                     } else {
@@ -125,12 +125,12 @@ struct RegionalIncomeHistoryView: View {
                     Text(money(row.tax))
                     Text(money(row.employeeContributions))
                     Text(money(row.net))
-                    Button(L10n.text("history.edit"), systemImage: "square.and.pencil") {
+                    BrewManagementButton(action: .edit) {
                         if let target = model.workCalendar.date(from: DateComponents(year: Int(row.month.prefix(4)), month: Int(row.month.suffix(2)), day: 1)) {
                             date = target
                             reader.scrollTo("incomeEditor", anchor: .top)
                         }
-                    }.disabled(hidden).labelStyle(.iconOnly).buttonStyle(.plain).help(L10n.text("history.edit"))
+                    }.disabled(hidden).accessibilityLabel(L10n.text("history.edit")).help(L10n.text("history.edit"))
                         .accessibilityLabel(L10n.text("history.edit") + " " + row.month)
                 }.lineLimit(1).minimumScaleFactor(0.75)
             }

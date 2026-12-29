@@ -10,6 +10,38 @@ import Testing
         #expect(!GoalSheetOutsideDismissalView.isOutside(sheet: sheet, parent: parent, point: NSPoint(x: 400, y: 500)))
         #expect(!GoalSheetOutsideDismissalView.isOutside(sheet: sheet, parent: parent, point: NSPoint(x: 1300, y: 500)))
     }
+    @Test func nestedGoalConfirmationConsumesTheClickBeforeThePreviewCanClose() async throws {
+        func makeWindow(_ width: CGFloat, _ height: CGFloat) -> NSWindow {
+            let window = ReportOutsideTestWindow(contentRect: CGRect(x: -10000, y: -10000, width: width, height: height),
+                styleMask: .borderless, backing: .buffered, defer: false)
+            window.isReleasedWhenClosed = false
+            window.alphaValue = 0
+            return window
+        }
+        let parent = makeWindow(1100, 900), preview = makeWindow(900, 740), dialog = makeWindow(560, 240)
+        let scope = BrewStylePreviewDismissalView(frame: CGRect(x: 0, y: 0, width: 900, height: 740))
+        preview.contentView = scope
+        parent.orderFront(nil)
+        parent.beginSheet(preview) { _ in }
+        defer {
+            if preview.attachedSheet != nil { preview.endSheet(dialog) }
+            parent.endSheet(preview)
+            for window in [dialog, preview, parent] { window.close() }
+        }
+        try await Task.sleep(for: .milliseconds(100))
+        preview.beginSheet(dialog) { _ in }
+        try await Task.sleep(for: .milliseconds(100))
+        try #require(preview.attachedSheet === dialog)
+        let confirm = CGPoint(x: 470, y: 40)
+        #expect(!BrewStylePreviewDismissalView.isOutside(preview: scope, eventWindow: dialog, location: confirm))
+        #expect(!BrewStylePreviewDismissalView.isOutside(preview: scope, eventWindow: parent, location: .zero))
+        preview.endSheet(dialog)
+        try await Task.sleep(for: .milliseconds(350))
+        #expect(parent.attachedSheet === preview)
+        #expect(BrewStylePreviewDismissalView.isOutside(preview: scope, eventWindow: parent, location: .zero))
+        #expect([parent, preview, dialog].allSatisfy { !$0.isKeyWindow })
+    }
+
     @Test func exportSheetKeepsControlsAndSavePanelsOpenButDismissesForOtherWindows() async throws {
         let parent = ReportOutsideTestWindow(contentRect: NSRect(x: -10000, y: -10000, width: 1200, height: 1000), styleMask: .borderless, backing: .buffered, defer: false)
         let sheet = ReportOutsideTestWindow(contentRect: NSRect(x: -10000, y: -10000, width: 1000, height: 720), styleMask: .borderless, backing: .buffered, defer: false)

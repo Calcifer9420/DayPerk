@@ -53,8 +53,8 @@ struct WithdrawableBenefitsSection: View {
                 Text(item.displayName).fontWeight(.medium)
                 Spacer()
                 Text(money(item.monthlyAmount)).monospacedDigit()
-                Button(L10n.text("ui.edit.05183656"), systemImage: "square.and.pencil") { beginEditing(item) }
-                    .labelStyle(.iconOnly).buttonStyle(.plain).help(L10n.text("ui.edit.05183656"))
+                BrewManagementButton(action: .edit) { beginEditing(item) }
+                    .accessibilityLabel(L10n.text("ui.edit.05183656")).help(L10n.text("ui.edit.05183656"))
                 deleteButton(item)
             }
             selections(item)
@@ -92,7 +92,8 @@ struct WithdrawableBenefitsSection: View {
                 HStack(spacing: 12) {
                     Spacer(minLength: 0)
                     if values.contains(where: { $0.id == item.id }) { deleteButton(item) }
-                    Button(L10n.text("ui.cancel.2cd0f3be"), systemImage: "xmark") { editing = nil }.labelStyle(.iconOnly)
+                    BrewManagementButton(action: .cancel) { editing = nil }
+                        .accessibilityLabel(L10n.text("ui.cancel.2cd0f3be"))
                         .help(L10n.text("ui.cancel.2cd0f3be"))
                     Button(L10n.text("benefits.save"), systemImage: "checkmark") { save(editing, finishEditing: true) }
                         .labelStyle(.iconOnly).buttonStyle(BrewButtonStyle(prominent: true)).help(L10n.text("benefits.save"))
@@ -105,7 +106,7 @@ struct WithdrawableBenefitsSection: View {
     private func deleteButton(_ item: WithdrawableBenefit) -> some View {
         ConfirmDeleteButton(message: item.displayName) {
             persist(values.filter { $0.id != item.id }, finishEditing: editing?.id == item.id)
-        } label: { Label(L10n.text("ui.remove.c3812fc4"), systemImage: "trash") }
+        }
             .labelStyle(.iconOnly).help(L10n.text("ui.remove.c3812fc4"))
     }
     private func save(_ item: WithdrawableBenefit?, finishEditing: Bool = false) {

@@ -2,7 +2,7 @@ import Combine
 import Foundation
 
 enum AppLanguage: String, CaseIterable, Identifiable {
-    case system, english = "en", chinese = "zh-Hans", traditionalChinese = "zh-Hant", japanese = "ja", korean = "ko", french = "fr", german = "de"
+    case system, english = "en", chinese = "zh-Hans", traditionalChinese = "zh-Hant", japanese = "ja", korean = "ko", french = "fr", german = "de", spanish = "es"
     static func preference(_ value: String?) -> Self {
         value.flatMap(Self.init(rawValue:)) ?? .system
     }
@@ -16,6 +16,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .korean: return L10n.text("ui.message.ea325228")
         case .french: return L10n.text("language.fr")
         case .german: return L10n.text("language.de")
+        case .spanish: return L10n.text("language.es")
         case .system: return L10n.text("ui.system_default.8b8d99d0")
         }
     }
@@ -23,10 +24,11 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 
 final class LocalizationManager: ObservableObject {
     static let shared = LocalizationManager()
-    private static let bundles: [String: Bundle] = Dictionary(uniqueKeysWithValues: ["en", "zh-Hans", "zh-Hant", "ja", "ko", "fr", "de"].compactMap { code in
+    private static let bundles: [String: Bundle] = Dictionary(uniqueKeysWithValues: ["en", "zh-Hans", "zh-Hant", "ja", "ko", "fr", "de", "es"].compactMap { code in
         guard let path = Bundle.main.path(forResource: code, ofType: "lproj"), let bundle = Bundle(path: path) else { return nil }
         return (code, bundle)
     })
+    private var localeChanges: AnyCancellable?
     private let strings = NSCache<NSString, NSString>()
     @Published private(set) var currentLanguage: AppLanguage
     @Published private(set) var currentLocale: Locale
@@ -41,7 +43,7 @@ final class LocalizationManager: ObservableObject {
             if parts.contains("hans") { return "zh-Hans" }
             return parts.contains(where: { ["tw", "hk", "mo"].contains($0) }) ? "zh-Hant" : "zh-Hans"
         }
-        return ["ja", "ko", "fr", "de"].first { $0 == parts.first } ?? "en"
+        return ["ja", "ko", "fr", "de", "es"].first { $0 == parts.first } ?? "en"
     }
     var languageHeading: String { languageHeading(for: effectiveLanguageCode) }
     func languageHeading(for language: String) -> String {
@@ -53,6 +55,11 @@ final class LocalizationManager: ObservableObject {
         currentLanguage = AppLanguage.preference(UserDataStore.shared.string(forKey: "appLanguage"))
         currentLocale = .current
         currentLocale = Locale(identifier: effectiveLanguageCode)
+        localeChanges = NotificationCenter.default.publisher(for: NSLocale.currentLocaleDidChangeNotification)
+            .receive(on: DispatchQueue.main).sink { [weak self] _ in
+                guard let self, self.currentLanguage == .system else { return }
+                self.currentLocale = Locale(identifier: self.systemLanguageCode)
+            }
     }
 
     func setLanguage(_ language: AppLanguage) {

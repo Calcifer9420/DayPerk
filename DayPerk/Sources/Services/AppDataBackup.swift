@@ -1,5 +1,6 @@
 import AppKit
 import CryptoKit
+import CommonCrypto
 import Foundation
 
 struct AppDataArchive: Codable {
@@ -25,7 +26,7 @@ enum AppDataBackup {
         "launchAtLoginEnabled", PayrollTemplateStore.storageKey,
         WorkStatusController.storageKey, GlobalShortcutController.storageKey, GlobalShortcutController.presetSeedKey, RewardGoalsController.storageKey,
         LeaveRequests.storageKey, OvertimePayRule.storageKey,
-        "userProfile_current", "workSchedule_current", "manualWorkTrackingV1", "appLanguage", "appCurrency", "amountDecimalPlaces", "menuBarDecimalPlaces", "brewTheme", "brewBackground",
+        "userProfile_current", "workSchedule_current", "manualWorkTrackingV1", "appLanguage", "appCurrency", "amountDecimalPlaces", "menuBarDecimalPlaces", "brewTheme", "brewBackground", "brewVisualStyle",
         "isPrivacyModeEnabled", "isMenuBarAmountHidden", "menuBarAmountContent", "menuBarAmountColors", "allDataLocked", "salaryDashboardProtected", "hideAmountWhenPaused", "hideAmountAfterClockOut", "showcaseAfterClockOut", LeaveGainPolicy.key, SalaryAccessController.durationKey,
         "dayperkLeaveDays", "dayperkBaseSalary", "includeHousingFundInRate", "includeHousingFundInEstimate", "dayperkBreakMode", "dayperkBreakPeriods", "dayperkLinkCaffeine", "dayperkOvertimeDates", "dayperkDailyBreakMinutes", "dayperkDayStartMinute", "dayperkPaydayRule", "dayperkWorkRhythm", "dayperkAutomationRules", "dayperkOvertimeMultiplier", "dayperkWorkdayOverrides",
         "payrollFollowsCurrentMonth", "payrollPolicyV1", "payrollIncludeAnnualBonus", "payrollAnnualBonusBase", "payrollAnnualBonusMonths", "payrollAnnualBonusTaxMethod", "payrollDeductionEnabled", "payrollContributionBase", "payrollHousingFundBase", "payrollHousingFundRate", "payrollMonthlySpecialAdditionalDeduction", "payrollTaxMonth", "payrollTaxYear", "payrollEmploymentStartMonth", "payrollEmploymentStartYear", "payrollProrateAnnualBonus", "payrollAnnualBonusStartDate", "payrollIncomeRecords",
@@ -47,11 +48,42 @@ enum AppDataBackup {
         return try vault.seal(encoded(archive), purpose: "archive")
     }
 
+    struct PasswordRequired: Error {}
+    private static let transferHeader = Data("DayPerk.Transfer.1:".utf8)
+    private static let saltSize = 16
+
+    private static func transferVault(password: String, salt: Data) throws -> LocalVault {
+        let normalized = password.precomposedStringWithCanonicalMapping
+        guard normalized.trimmingCharacters(in: .whitespacesAndNewlines).count >= 12, salt.count == saltSize else { throw invalid() }
+        var key = Data(count: 32)
+        defer { key.resetBytes(in: 0..<32) }
+        let status = normalized.withCString { pass in
+            salt.withUnsafeBytes { saltBytes in
+                key.withUnsafeMutableBytes { result in
+                    CCKeyDerivationPBKDF(CCPBKDFAlgorithm(kCCPBKDF2), pass, normalized.utf8.count,
+                                          saltBytes.bindMemory(to: UInt8.self).baseAddress, saltSize,
+                                          CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256), 600_000,
+                                          result.bindMemory(to: UInt8.self).baseAddress, 32)
+                }
+            }
+        }
+        guard status == kCCSuccess else { throw invalid() }
+        return LocalVault(key: SymmetricKey(data: key))
+    }
+
+    static func portable(_ archive: AppDataArchive, password: String) throws -> Data {
+        let salt = SymmetricKey(size: .bits128).withUnsafeBytes { Data($0) }
+        let vault = try transferVault(password: password, salt: salt)
+        let result = try transferHeader + salt + vault.seal(encoded(archive), purpose: "transfer-v1")
+        guard result.count <= 100 * 1024 * 1024 else { throw invalid() }
+        return result
+    }
+
     static func read(_ url: URL) throws -> AppDataArchive {
         try read(url, vault: UserDataStore.shared.vault)
     }
 
-    static func read(_ url: URL, vault: LocalVault?) throws -> AppDataArchive {
+    static func read(_ url: URL, vault: LocalVault?, password: String? = nil) throws -> AppDataArchive {
         let access = url.startAccessingSecurityScopedResource(); defer { if access { url.stopAccessingSecurityScopedResource() } }
         let folder = try url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true
         let source = folder ? url.appendingPathComponent("settings.plist") : url
@@ -60,7 +92,15 @@ enum AppDataBackup {
         let local = folder || source.pathExtension == "plist"
         if local && !source.lastPathComponent.hasPrefix("settings.") && !source.lastPathComponent.hasPrefix("before-schema-") { throw invalid() }
         var bytes = try Data(contentsOf: source)
-        if bytes.starts(with: LocalVault.magic) {
+        if bytes.starts(with: transferHeader) {
+            let offset = transferHeader.count + saltSize
+            guard !local, bytes.count >= offset + LocalVault.magic.count + 28 else { throw invalid() }
+            guard let password else { throw PasswordRequired() }
+            let key = try transferVault(password: password, salt: bytes.subdata(in: transferHeader.count..<offset))
+            bytes = try key.open(bytes.dropFirst(offset), purpose: "transfer-v1")
+        } else if password != nil {
+            throw invalid()
+        } else if bytes.starts(with: LocalVault.magic) {
             guard let vault else { throw invalid() }
             bytes = try vault.open(bytes, purpose: local ? "settings" : "archive")
         }
@@ -149,6 +189,7 @@ enum AppDataBackup {
                       [day.seconds, day.overtimeSeconds, day.earned].allSatisfy({ $0.isFinite && $0 >= 0 }),
                       [day.manualAdjustment, day.ratePerSecond, day.expectedIncome, day.overtimeMultiplier, day.grossRatePerSecond, day.referenceSeconds, day.registeredDailyGross].compactMap({ $0 }).allSatisfy(\.isFinite),
                       [day.settledAt, day.clockedInAt, day.scheduledStart, day.scheduledEnd].compactMap({ $0 }).allSatisfy({ $0.timeIntervalSince1970.isFinite }) else { throw invalid() }
+                if let allocation = day.allocation, !allocation.isValid { throw invalid() }
                 if let weighted = day.timeValueSeconds {
                     guard weighted.isFinite, weighted >= 0, weighted <= day.seconds * 99999 else { throw invalid() }
                 }
@@ -180,7 +221,7 @@ enum AppDataBackup {
         case LeaveLedger.storageKey: try LeaveLedger.validate(decode(LossyDictionary<LeaveDay>.self).values)
         case LeaveRequests.storageKey:
             var calendar = Calendar(identifier: .gregorian)
-            calendar.timeZone = (values["dayperkWorkTimeZone"] as? String).flatMap(TimeZone.init(identifier:)) ?? .current
+            calendar.timeZone = WorkTimeZoneOptions.zone(values["dayperkWorkTimeZone"] as? String ?? WorkTimeZoneOptions.system)
             try LeaveRequests.validate(decode(LossyArray<LeaveRequest>.self).values, calendar: calendar)
         case "dayperkWorkRhythm": try decode(WorkRhythm.self).validate()
         case "dayperkAutomationRules": try decode(WorkAutomationRules.self).validate()
@@ -192,8 +233,10 @@ enum AppDataBackup {
         case "dayperkPaydayRule": _ = try decode(PaydayRule.self)
         case "dayperkBreakPeriods": _ = try decode(LossyArray<WorkBreak>.self)
         case "brewBackground": _ = try decode(BackgroundPreferences.self)
+        case "brewVisualStyle":
+            guard let name = value as? String, BrewVisualStyle(rawValue: name) != nil else { throw invalid() }
         case "dayperkWorkTimeZone":
-            guard let zone = value as? String, TimeZone(identifier: zone) != nil else { throw invalid() }
+            guard let zone = value as? String, WorkTimeZoneOptions.isValid(zone) else { throw invalid() }
         default: break
         }
         return quarantine.failedInPlace

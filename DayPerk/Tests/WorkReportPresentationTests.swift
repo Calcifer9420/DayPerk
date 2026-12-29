@@ -70,8 +70,8 @@ struct WorkReportPresentationTests {
     }
 
     @Test func futureRowsMuteEveryNumericColumnAndPreserveDateAndHistoricalColors() {
-        do {
-            let palette = AppearanceSettings.shared.palette
+        for style in BrewVisualStyle.allCases {
+            let palette = style.palette()
             let colors: [Color] = [.primary, palette.success, palette.danger, .secondary]
             for color in colors {
                 #expect(WorkReportPresentation.columnColor(color, index: 0, isFuture: true) == color)

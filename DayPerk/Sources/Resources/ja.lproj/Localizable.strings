@@ -447,6 +447,7 @@
 "export.sheet" = "勤務レポート";
 "export.total" = "合計";
 "label.value" = "%1$@：%2$@";
+"language.es" = "Español";
 "language.de" = "Deutsch";
 "language.fr" = "Français";
 "minute" = "min";
@@ -846,8 +847,7 @@
 "ui.require_authentication_for_income_b.6a58b99e" = "収入明細にシステム認証を要求";
 "ui.reset_to_center.83a47278" = "中央に戻す";
 "ui.rest.05863ec2" = "休み";
-"ui.revoke_access.1d966710" = "認証を取り消す";
-"ui.revoke_all_access.47d109d6" = "認証を取り消す";
+"privacy.lock_salary" = "給与設定をロック";
 "ui.salary.7f4e3a98" = "給与所得";
 "ui.salary_income_off_service_income.084c3404" = "給与所得（オフなら業務報酬）";
 "ui.salary_tax_this_month.60d9b798" = "今月の給与所得税";
@@ -931,7 +931,6 @@
 "ui.use_generic_calculation.c4c4898b" = "汎用ルールを使用";
 "ui.use_image_background.bf07114a" = "画像背景を使う";
 "ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "祝日・振替・独自勤務日を含む勤務カレンダーに従います。個別登録の残業では給料日を変えません。予想日だけを記録し、給与の所属月や実納税額は変えません";
-"ui.utc_offset.3784056b" = "タイムゾーンを手動設定";
 "ui.vertical_position.63e59c9a" = "上下の位置";
 "ui.view_or_edit_personal_pay_data.4bed4781" = "個人の給与データを表示・編集";
 "ui.week.5c553ec3" = "週";
@@ -1064,7 +1063,7 @@
 
 "display.reset_auth" = "表示設定を初期化して機密情報を表示";
 
-"display.reset_help" = "テーマ、背景、言語、通貨表示、小数桁、表示プライバシー設定を初期化します。給与、勤務予定、休暇、履歴は変わりません。言語はシステム設定に従い、未対応の場合は英語になります。";
+"display.reset_help" = "テーマ、背景、通貨表示、小数桁数、表示に関するプライバシー設定を初期化し、システムの言語を使用します。給与、勤務予定、休暇、履歴は変わりません。";
 "display.reset_confirm" = "表示設定を初期状態に戻しますか？";
 
 "schedule.calendar" = "勤務カレンダー";
@@ -1089,7 +1088,7 @@
 "leave.calendar_help" = "• 通常は日付をクリックして当日の勤務を確認・変更します\n• 「休暇を登録」を選んでから開始日と終了日をクリックします\n• 同じ日を2回クリックすると1日の休暇になります";
 "workstatus.title" = "勤務中の状態";
 "workstatus.enable" = "勤務中の状態を記録";
-"workstatus.help" = "• 勤務開始から退勤まで状態ごとの時間を記録します\n• 非勤務状態では収益計測を一時停止し、勤務状態では再開します\n• 既定の勤務・休憩は削除できません。色は変更できます\n• 退勤後は有効な状態がありません。同じ勤務日に再開した場合のみ、間の時間を休憩として記録します\n• 無効にしても履歴は残ります。時間の修正で状態は追加されません";
+"workstatus.help" = "• 勤務開始から退勤まで状態ごとの時間を記録します\n• 非勤務状態では収益計測を一時停止し、勤務状態では再開します\n• 既定の勤務・休憩は削除できません。色は変更できます\n• 退勤後は有効な状態がありません。同じ勤務日に再開した場合のみ、間の時間を休憩として記録します\n• 無効にしても履歴は残ります。再配分しても元のタイムラインは変わりません。";
 "workstatus.options" = "状態一覧";
 "workstatus.add" = "状態を追加";
 "workstatus.edit" = "状態を編集";
@@ -1102,7 +1101,7 @@
 "workstatus.duration" = "時間";
 "workstatus.total" = "合計時間";
 "workstatus.empty" = "この期間に状態の記録はありません";
-"workstatus.report_help" = "• 上で選んだ日報・週報・月報の期間を集計します\n• 各状態の記録時間と割合を表示します\n• 有効にした後の記録だけを含み、未記録の時間は割り当てません";
+"workstatus.report_help" = "グラフには修正が反映され、タイムラインには元の記録が残ります。";
 "workstatus.invalid" = "名前・色・種類を確認してください。既定の勤務と休憩は残す必要があります。名前は80文字以内です";
 "workstatus.preset.focus" = "通常業務";
 "workstatus.preset.busy" = "多忙";
@@ -1134,7 +1133,15 @@
 
 "leave.actual_days" = "実際の休暇 %@ d · 有給 %@ d · 無給 %@ d";
 
-"backup.overview" = "暗号化したバックアップの復元には、この Mac の元のキーチェーンと同じ配布元のアプリが必要です。";
+"backup.overview" = "通常のバックアップは、この Mac の同じ配布元のアプリでのみ使用できます。";
+"backup.transfer" = "移行用に書き出す";
+"backup.transfer_detail" = "別の Mac や配布元に移行する場合は、TestFlight の有効期限が切れる前に書き出してください。";
+"backup.password_hint" = "12 文字以上で設定してください。読み込み時に必要です。忘れると復旧できません。";
+"backup.password" = "バックアップのパスワード";
+"backup.repeat" = "パスワードを再入力";
+"backup.unlock_hint" = "書き出し時に設定したパスワードを入力してください。";
+"backup.unlock" = "ロック解除";
+"backup.password_error" = "パスワードが正しくないか、バックアップを読み込めません。";
 "backup.export_detail" = "設定、履歴、背景画像を含む完全なバックアップを保存";
 "backup.import_detail" = "バックアップまたは settings.plist を含むフォルダを選択します。";
 "backup.local_folder" = "この Mac のデータフォルダ";
@@ -1374,6 +1381,8 @@
 "correction.no_matching_rules" = "選択した日付に一致するルールはありません";
 
 "time_zone.fixed_offset" = "UTC オフセット";
+"time_zone.follow_system" = "システムに従う";
+"time_zone.manual" = "手動設定";
 
 "report.showcase" = "共有表示モード";
 "report.showcase_help" = "給与と実働時間、休暇日の差額とそれを含む合計を隠します。活動は割合のみ表示します。";
@@ -1415,7 +1424,38 @@
 "dashboard.showcase_help" = "給与と勤務時間を隠します。休暇日や時間価値が予定収入の10%以下の日は差額も隠します。";
 
 
+"style.title" = "ビジュアルスタイル";
+"style.preset.title" = "アプリテーマ";
+"style.scope" = "配色、背景、コントロールの形をまとめて切り替えます。";
+"style.custom_only" = "画像を読み込む前にカスタム外観へ切り替えてください。";
+"style.selected" = "選択中";
+"style.custom.title" = "カスタム";
+"style.custom.detail" = "お好みの配色と背景";
+"style.cyberpunk.title" = "サイバーパンク";
+"style.cyberpunk.detail" = "ネオンの縁取り・カットコーナー";
+"style.monet.title" = "ポスト印象派";
+"style.monet.detail" = "星月夜 · 夜の道 · 透ける額縁";
+"style.ink.title" = "水墨画";
+"style.ink.detail" = "墨の山岸 · 霞む水面 · 白い紙の操作部";
+"style.gothic.title" = "ゴシックの彩色窓";
+"style.gothic.detail" = "尖頭アーチ · 彩色光 · 宝石スイッチ";
+"style.ukiyoe.title" = "浮世絵の波";
+"style.ukiyoe.detail" = "北斎の原画 · プルシアンブルー · 版画の余白";
+"style.anime.title" = "アニメスケッチ";
+"style.anime.detail" = "陽光の川辺 · 夕暮れの水路 · 軽やかなコントロール";
+"style.artDeco.title" = "アール・デコ";
+"style.artDeco.detail" = "菱形の象嵌 · 真鍮の細線 · 階段状の操作部";
+"style.bauhaus.title" = "バウハウス";
+"style.bauhaus.detail" = "赤・黄・青 · 円・四角・三角";
+"style.porcelain.title" = "青花のやすらぎ";
+"style.porcelain.detail" = "白い釉薬 · 繊細な貫入 · 淡い藍の唐草";
+"style.diner.title" = "西部のカウボーイ";
+"style.diner.detail" = "西部劇フィルム · 革のプレート · 真鍮の縁取り";
 
+"style.artNouveau.title" = "キュビスム";
+"style.artNouveau.detail" = "多視点の静物 · コラージュ · 黄土色の枠";
+"style.persian.title" = "ペルシャ文様";
+"style.persian.detail" = "絨毯の縁飾り・ボテ文様・エナメル";
 
 "correction.work_time_tab" = "勤務時間・シフト";
 
@@ -1423,6 +1463,15 @@
 
 "correction.records_help" = "記録した勤務時間や過去のシフトを修正し、給与明細の収入や控除を追加できます。過去の収入を表示するには本人認証が必要です。";
 
+"style.preview" = "テーマをプレビュー";
+"style.preview.title" = "%@ のプレビュー";
+"style.preview.description" = "サンプルデータで表示を確認できます。現在の外観と個人データは変更されません。";
+"style.preview.sample" = "サンプルデータ";
+"style.preview.window" = "アプリウインドウ";
+"style.preview.panel" = "メニューバーパネル";
+"style.preview.previous" = "前のテーマ";
+"style.preview.next" = "次のテーマ";
+"style.preview.close" = "プレビューを閉じる";
 "settings.categories" = "設定カテゴリー";
 "settings.category.appearance" = "言語と外観";
 "settings.category.menu_bar" = "メニューバー";
@@ -1495,19 +1544,18 @@
 "bonus.policy_through_2027" = "要件を満たす年間一時金は分離課税または総合所得への合算を選べます。これは試算であり、最終的な年次申告を優先してください。";
 
 "privacy.policy.title" = "プライバシーポリシー";
-"privacy.policy.intro" = "現在のバージョンにおけるデータの扱いを説明します。このAppの利用にアカウント登録は不要です。";
-"privacy.policy.local.title" = "Mac内のデータ";
-"privacy.policy.local.body" = "給与、勤務時間、勤務予定、休暇、勤務状態、ショートカット、言語と外観の設定、読み込んだ背景は、Mac内のAppデータフォルダに保存され、開発者のサーバーには送信されません。広告や行動分析サービスは使用しません。情報の非表示やデータロックはApp内の閲覧を制御する機能であり、ローカルのデータファイルを暗号化するものではありません。 ごほうび目標、内容、配分記録もこのMacにのみ保存されます。有効にした場合のみ通知許可を求め、達成時にローカル通知を送ります。";
-"privacy.policy.auth.title" = "システム認証とショートカット";
-"privacy.policy.auth.body" = "給与情報のロック解除はmacOSのシステム認証で行います。Appは認証の成功または失敗のみを受け取り、指紋画像やシステムのパスワードは取得しません。ショートカットの登録時には、選んだキーの組み合わせを保存します。通常の使用中は、設定したショートカットだけを検出して選択した機能を実行し、それ以外のキー入力は記録しません。";
-"privacy.policy.network.title" = "祝日情報とネットワーク";
-"privacy.policy.network.body" = "祝日を更新するときは、HTTPSでGitHubまたはカレンダーに記載された政府の公開データ源に接続します。一部地域ではアプリに同梱した確認済みの日付を使用します。オンラインのリクエストには、選択した国や地域、年、IPアドレスなど接続に必要な情報が含まれます。給与、勤務記録、背景画像は送信しません。出典リンクを開くとブラウザが該当サイトに接続し、そのサイトのプライバシー規則が適用されます。";
-"privacy.policy.transfer.title" = "読み込み、書き出し、バックアップ";
-"privacy.policy.transfer.body" = "ファイルの保存先や読み込み元は、システムのファイル選択画面で指定します。書き出したバックアップには記録、設定、背景が含まれ、レポートにも収入や勤務時間が含まれる場合があります。書き出したファイルは暗号化されないため、ご自身で安全に保管してください。読み込むと現在のデータを置き換え、読み込み前のバックアップをMac内に残します。";
-"privacy.policy.retention.title" = "保存と削除";
-"privacy.policy.retention.body" = "各ページで記録を削除できます。「データとバックアップ」からローカルフォルダを開き、Appの終了後に記録、設定、読み込み前のバックアップを管理することもできます。旧バージョンのシステム環境設定、書き出したファイル、OSのバックアップは別に残る場合があるため、個別に整理する必要があります。Appをアンインストールしても、これらのデータが削除されるとは限りません。";
-"privacy.policy.changes.title" = "説明の更新";
-"privacy.policy.changes.body" = "今後のバージョンでデータの扱いが変わる場合は、この説明も更新します。「言語と設定」の「プライバシーと認証」から、いつでも読み直せます。";
+"privacy.policy.scope.title" = "適用範囲";
+"privacy.policy.scope.body" = "本ポリシーは macOS アプリ「DayPerk」に適用されます。本アプリは登録やサインインを必要としません。ご不明な点は、App Store の製品ページにある「App サポート」リンクからご連絡ください。";
+"privacy.policy.local.title" = "Mac 上のデータ";
+"privacy.policy.local.body" = "入力した給与、勤務時間、シフト、休暇、報酬目標、設定、読み込んだ背景画像はお客様の Mac にのみ保存され、AES-GCM で暗号化されます。鍵はこの Mac のキーチェーンに保管され、当方はアクセスできません。";
+"privacy.policy.auth.title" = "システム認証、通知、ショートカット";
+"privacy.policy.auth.body" = "本人確認は macOS が行い、本アプリは結果のみを受け取ります。通知はお客様が許可した場合にのみ送信します。ショートカットは設定したキーの組み合わせのみを保存します。";
+"privacy.policy.network.title" = "祝日データ";
+"privacy.policy.network.body" = "祝日を更新する際、本アプリは HTTPS で GitHub およびカレンダーに記載された政府の公開データソースから日付をダウンロードします。リクエストには、選択した地域、年、接続に必要なネットワーク情報（IP アドレスなど）のみが含まれます。";
+"privacy.policy.transfer.title" = "バックアップ、書き出し、削除";
+"privacy.policy.transfer.body" = "完全バックアップは暗号化されます。書き出した Excel ファイルや画像は暗号化されず、給与や勤務時間が含まれる場合があるため、共有前に内容をご確認ください。Mac 上のデータはお客様が削除するまで保存されます。各ページで記録を削除するか、「データとバックアップ」からローカルフォルダを開いて管理できます。本アプリを削除しても、これらのデータが削除されない場合があります。";
+"privacy.policy.changes.title" = "本ポリシーの変更";
+"privacy.policy.changes.body" = "データの取り扱いが変わる場合は、本ポリシーを更新します。「言語と設定」の「プライバシーと認証」からいつでもご確認いただけます。施行日：2026 年 12 月 28 日。";
 "privacy.policy.done" = "完了";
 
 "shortcut.status.enter" = "指定の状態に切り替える";
@@ -1521,6 +1569,45 @@
 "shortcut.drag_reorder" = "ドラッグしてショートカットを並べ替え";
 "shortcut.reordered" = "順序を変更しました。保存すると適用されます。";
 
+"style.preview.highlight.custom.material" = "好きな背景";
+"style.preview.highlight.custom.controls" = "自由な配色";
+"style.preview.highlight.custom.charts" = "シンプルなグラフ";
+"style.preview.highlight.cyberpunk.material" = "暗色のパネル";
+"style.preview.highlight.cyberpunk.controls" = "ネオンの切り角";
+"style.preview.highlight.cyberpunk.charts" = "光る輪郭";
+"style.preview.highlight.monet.material" = "星夜の筆致";
+"style.preview.highlight.monet.controls" = "昼夜の雲と光";
+"style.preview.highlight.monet.charts" = "油彩の環";
+"style.preview.highlight.ink.material" = "宣紙の繊維";
+"style.preview.highlight.ink.controls" = "墨池の波紋";
+"style.preview.highlight.ink.charts" = "筆のにじみ";
+"style.preview.highlight.gothic.material" = "彩色ガラスの質感";
+"style.preview.highlight.gothic.controls" = "昼光と月光";
+"style.preview.highlight.gothic.charts" = "鉛線の区切り";
+"style.preview.highlight.ukiyoe.material" = "羊皮紙の風合い";
+"style.preview.highlight.ukiyoe.controls" = "扇の開閉";
+"style.preview.highlight.ukiyoe.charts" = "木版の波紋";
+"style.preview.highlight.anime.material" = "青空と夕映え";
+"style.preview.highlight.anime.controls" = "回る風車";
+"style.preview.highlight.anime.charts" = "輪郭のある色面";
+"style.preview.highlight.artDeco.material" = "漆と金線";
+"style.preview.highlight.artDeco.controls" = "金属スイッチ · 光沢";
+"style.preview.highlight.artDeco.charts" = "段状の環";
+"style.preview.highlight.bauhaus.material" = "マットな紙";
+"style.preview.highlight.bauhaus.controls" = "原色のスライダー";
+"style.preview.highlight.bauhaus.charts" = "幾何学の区切り";
+"style.preview.highlight.porcelain.material" = "柔らかな釉薬";
+"style.preview.highlight.porcelain.controls" = "白黒の碁石";
+"style.preview.highlight.porcelain.charts" = "青い釉薬の貫入";
+"style.preview.highlight.diner.material" = "細かな革目";
+"style.preview.highlight.diner.controls" = "真鍮のバックル";
+"style.preview.highlight.diner.charts" = "縫い目の溝";
+"style.preview.highlight.artNouveau.material" = "コラージュの紙";
+"style.preview.highlight.artNouveau.controls" = "ずらした面構成";
+"style.preview.highlight.artNouveau.charts" = "ずれた面";
+"style.preview.highlight.persian.material" = "絹の織り目";
+"style.preview.highlight.persian.controls" = "灯るオイルランプ";
+"style.preview.highlight.persian.charts" = "菱形の装飾";
 
 "shortcut.expand" = "ショートカットを展開";
 "shortcut.collapse" = "ショートカットを折りたたむ";
@@ -1582,6 +1669,8 @@
 "goals.save" = "保存";
 "goals.cancel" = "キャンセル";
 "goals.delete" = "目標を完全に削除";
+"goals.preview.delete.title" = "このプレビューから目標を削除しますか？";
+"goals.preview.delete.help" = "プレビューを開き直すと、サンプルの目標と履歴が元に戻ります。実際のデータには影響しません。";
 "goals.delete.title" = "この目標と記録を完全に削除しますか？";
 "goals.priority" = "優先順位 %@";
 "goals.move.up" = "上へ移動";
@@ -2314,3 +2403,17 @@
 "苏州" = "蘇州";
 
 "payroll.refresh" = "給与・税の規則を更新";
+"update.current" = "現在のバージョン";
+"update.check" = "アップデートを確認";
+"update.destination" = "%@ でアップデートを確認";
+"update.failed" = "%@ を開けません。手動でアップデートを確認してください。";
+"allocation.unassigned" = "未割り当て";
+"allocation.default" = "追加時間の割り当て先";
+"allocation.cancel" = "再配分を取消";
+"allocation.move" = "再配分";
+"allocation.duration" = "移動時間";
+"allocation.insufficient" = "移動できる範囲で、0 より長い時間を入力してください。";
+"allocation.rules" = "• 活動の記録がオンのとき、追加時間は「%@」に計上されます。\n• 時間を減らすときは手動で追加した分、未割り当ての分、新しい勤務記録の順に差し引きます。休憩は対象外です。\n• 時間を戻すと、元の割り当てが優先されます。";
+"allocation.all" = "すべて移動";
+"allocation.half" = "半分ずつ";
+"allocation.drag" = "ドラッグして配分します。矢印キーで1分ずつ調整するか、移動時間を入力できます。";

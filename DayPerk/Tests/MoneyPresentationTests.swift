@@ -5,8 +5,8 @@ import Testing
 
 struct MoneyPresentationTests {
     @Test func dashboardBalanceColorsFollowTodayWorkAndDisplayedSignForEverySkin() {
-        do {
-            let palette = AppearanceSettings.shared.palette
+        for style in BrewVisualStyle.allCases {
+            let palette = style.palette()
             for balance in [-100.0, 0, 100] {
                 #expect(WorkBalancePresentation.dashboardColor(for: balance, visible: true, hasStartedWork: false, palette: palette) == .primary)
                 #expect(WorkBalancePresentation.dashboardColor(for: balance, visible: false, hasStartedWork: true, palette: palette) == .primary)
@@ -23,8 +23,8 @@ struct MoneyPresentationTests {
     }
 
     @Test func previewPalettesPreserveBalanceSemanticsRoundingAndPrivacy() {
-        do {
-            let palette = AppearanceSettings.shared.palette
+        for style in BrewVisualStyle.allCases {
+            let palette = style.palette()
             #expect(WorkBalancePresentation.timeColor(for: 3600, palette: palette) == palette.danger)
             #expect(WorkBalancePresentation.timeColor(for: -3600, palette: palette) == palette.success)
             #expect(WorkBalancePresentation.timeColor(for: 0, palette: palette) == .secondary)

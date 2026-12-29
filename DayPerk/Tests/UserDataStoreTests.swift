@@ -156,6 +156,39 @@ struct UserDataStoreTests {
 import CryptoKit
 
 extension UserDataStoreTests {
+    @Test func passwordBackupTransfersBetweenIndependentVaults() throws {
+        let first = LocalVault(key: SymmetricKey(size: .bits256))
+        let second = LocalVault(key: SymmetricKey(size: .bits256))
+        let source = UserDataStore(directory: directory(), vault: first)
+        let destination = UserDataStore(directory: directory(), vault: second)
+        source.set(43210, forKey: "dayperkBaseSalary")
+        source.set("Asia/Shanghai", forKey: "dayperkWorkTimeZone")
+        source.set("private-token", forKey: "store.session")
+        destination.set("local-only", forKey: "store.session")
+        let archive = try AppDataBackup.create(defaults: source, backgroundURL: source.directory.appendingPathComponent("none"))
+        let url = source.directory.appendingPathComponent("move.dayperk.json")
+        let password = "跨版本恢复 démo " + UUID().uuidString
+        let bytes = try AppDataBackup.portable(archive, password: password)
+        #expect(try AppDataBackup.portable(archive, password: password) != bytes)
+        #expect(throws: (any Error).self) { try AppDataBackup.portable(archive, password: "short") }
+        try bytes.write(to: url)
+        #expect(throws: AppDataBackup.PasswordRequired.self) { try AppDataBackup.read(url, vault: second) }
+        #expect(throws: (any Error).self) { try AppDataBackup.read(url, vault: first, password: password + "x") }
+        let restored = try AppDataBackup.read(url, vault: nil, password: password.decomposedStringWithCanonicalMapping)
+        try AppDataBackup.restore(restored, defaults: destination, backgroundURL: destination.directory.appendingPathComponent("none"))
+        let reopened = UserDataStore(directory: destination.directory, vault: second)
+        #expect(reopened.double(forKey: "dayperkBaseSalary") == 43210)
+        #expect(reopened.string(forKey: "dayperkWorkTimeZone") == "Asia/Shanghai")
+        #expect(reopened.string(forKey: "store.session") == "local-only")
+        #expect(UserDataStore(directory: destination.directory, vault: first).readError != nil)
+        var damaged = bytes
+        damaged[damaged.count - 1] ^= 1
+        try damaged.write(to: url)
+        #expect(throws: (any Error).self) { try AppDataBackup.read(url, vault: second, password: password) }
+        try AppDataBackup.encoded(archive).write(to: url)
+        #expect(throws: (any Error).self) { try AppDataBackup.read(url, vault: nil, password: password) }
+    }
+
     @Test func encryptedMigrationAndRecovery() throws {
         let folder = directory()
         let old = UserDataStore(directory: folder)

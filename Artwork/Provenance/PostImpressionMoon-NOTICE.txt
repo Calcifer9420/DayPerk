@@ -1,0 +1,5 @@
+PostImpressionMoon — original AI-generated impasto crescent moon illustration.
+Created for DayPerk with the built-in image_gen.imagegen tool from a text prompt, without external reference images.
+The original PNG bytes are preserved unchanged. Complete prompt, generation identifiers and SHA-256 records are in PostImpressionMoon-Prompt.txt and PostImpressionMoon-Provenance.json.
+Use is governed by the applicable OpenAI service terms: https://openai.com/policies/terms-of-use/ .
+No Public Domain, CC0, exclusive copyright or third-party copyright/trademark-clearance claim is made.

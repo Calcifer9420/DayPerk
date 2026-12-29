@@ -18,7 +18,7 @@ struct LeaveEditorSections: View {
         let requests = model.leaveRequests
         Group {
             if !draft.isSelecting {
-                Section {
+                BrewSection {
                     Toggle(L10n.text("leave.gain"), isOn: Binding(get: { model.leaveGain.enabled }, set: { _ in
                         if model.leaveDays.keys.contains(where: { $0 < model.businessTodayKey || ($0 == model.businessTodayKey && model.isTodaySettled) }) {
                             askHistory = true
@@ -31,7 +31,7 @@ struct LeaveEditorSections: View {
                     }
                 }
             } else {
-                Section {
+                BrewSection {
                     VStack(alignment: .leading, spacing: 14) {
                         rangeEditor($draft.selection, bounds: draft.selectionBounds ?? Date.distantPast ... Date.distantFuture)
                             .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["leave-inputs"] = anchor }
@@ -46,10 +46,10 @@ struct LeaveEditorSections: View {
                                     summary(draft.base)
                                 }
                                 Spacer()
-                                Button(L10n.text("ui.edit.05183656"), systemImage: "square.and.pencil") { selectSegment(nil) }
-                                    .labelStyle(.iconOnly).buttonStyle(.plain).help(L10n.text("ui.edit.05183656"))
+                                BrewManagementButton(action: .edit) { selectSegment(nil) }
+                                    .accessibilityLabel(L10n.text("ui.edit.05183656")).help(L10n.text("ui.edit.05183656"))
                                     .disabled(draft.selectedSegmentID == nil)
-                                ConfirmDeleteButton(L10n.text("leave.remove_period"), message: LeaveRequestTimeline.label(draft.base, calendar: model.workCalendar)) { removeRequest(draft.id) } label: { Image(systemName: "trash") }
+                                ConfirmDeleteButton(L10n.text("leave.remove_period"), message: LeaveRequestTimeline.label(draft.base, calendar: model.workCalendar)) { removeRequest(draft.id) }
                                     .accessibilityLabel(L10n.text("leave.remove_period")).help(L10n.text("leave.remove_period"))
                             }
                         }
@@ -61,14 +61,14 @@ struct LeaveEditorSections: View {
                                     summary(range, showsYear: false)
                                 }
                                 Spacer()
-                                Button(L10n.text("ui.edit.05183656"), systemImage: "square.and.pencil") { selectSegment(range.id) }
-                                    .labelStyle(.iconOnly).buttonStyle(.plain).help(L10n.text("ui.edit.05183656"))
+                                BrewManagementButton(action: .edit) { selectSegment(range.id) }
+                                    .accessibilityLabel(L10n.text("ui.edit.05183656")).help(L10n.text("ui.edit.05183656"))
                                     .disabled(draft.selectedSegmentID == range.id)
-                                ConfirmDeleteButton(L10n.text("leave.remove_range"), message: LeaveRequestTimeline.label(range, calendar: model.workCalendar, showsYear: false)) { removeDraftSegment(range.id) } label: { Image(systemName: "trash") }
+                                ConfirmDeleteButton(L10n.text("leave.remove_range"), message: LeaveRequestTimeline.label(range, calendar: model.workCalendar, showsYear: false)) { removeDraftSegment(range.id) }
                                     .accessibilityLabel(L10n.text("leave.remove_range")).help(L10n.text("leave.remove_range"))
                             }.padding(14)
                                 .background(model.appearance.palette.surface.opacity(draft.selectedSegmentID == range.id ? 0.90 : 0.76),
-                                    in: RoundedRectangle(cornerRadius: 10))
+                                    in: BrewContour(style: model.appearance.style, radius: 10))
                                 .padding(.leading, 16)
                         }
                         HStack {
@@ -96,9 +96,9 @@ struct LeaveEditorSections: View {
                             HStack {
                                 requestSummary(request)
                                 Spacer()
-                                Button(L10n.text("ui.edit.05183656"), systemImage: "square.and.pencil") { draft.edit(request) }
-                                    .labelStyle(.iconOnly).buttonStyle(.plain).help(L10n.text("ui.edit.05183656"))
-                                ConfirmDeleteButton(L10n.text("leave.remove_period"), message: LeaveRequestTimeline.label(request.base, calendar: model.workCalendar)) { removeRequest(request.id) } label: { Image(systemName: "trash") }
+                                BrewManagementButton(action: .edit) { draft.edit(request) }
+                                    .accessibilityLabel(L10n.text("ui.edit.05183656")).help(L10n.text("ui.edit.05183656"))
+                                ConfirmDeleteButton(L10n.text("leave.remove_period"), message: LeaveRequestTimeline.label(request.base, calendar: model.workCalendar)) { removeRequest(request.id) }
                                     .accessibilityLabel(L10n.text("leave.remove_period")).help(L10n.text("leave.remove_period"))
                             }
                             if !request.segments.isEmpty {
@@ -109,12 +109,12 @@ struct LeaveEditorSections: View {
                                     Text(L10n.format("leave.change_title", String(index + 1))).foregroundStyle(.secondary)
                                     summary(segment, showsYear: false)
                                     Spacer()
-                                    Button(L10n.text("ui.edit.05183656"), systemImage: "square.and.pencil") { draft.edit(request, segmentID: segment.id) }
-                                        .labelStyle(.iconOnly).buttonStyle(.plain).help(L10n.text("ui.edit.05183656"))
-                                    ConfirmDeleteButton(L10n.text("leave.remove_range"), message: LeaveRequestTimeline.label(segment, calendar: model.workCalendar, showsYear: false)) { removeSavedSegment(segment.id, from: request) } label: { Image(systemName: "trash") }
+                                    BrewManagementButton(action: .edit) { draft.edit(request, segmentID: segment.id) }
+                                        .accessibilityLabel(L10n.text("ui.edit.05183656")).help(L10n.text("ui.edit.05183656"))
+                                    ConfirmDeleteButton(L10n.text("leave.remove_range"), message: LeaveRequestTimeline.label(segment, calendar: model.workCalendar, showsYear: false)) { removeSavedSegment(segment.id, from: request) }
                                         .accessibilityLabel(L10n.text("leave.remove_range")).help(L10n.text("leave.remove_range"))
                                 }.padding(14)
-                                    .background(model.appearance.palette.surface.opacity(0.76), in: RoundedRectangle(cornerRadius: 10))
+                                    .background(model.appearance.palette.surface.opacity(0.76), in: BrewContour(style: model.appearance.style, radius: 10))
                                     .padding(.leading, 16)
                             }
                         }.padding(.vertical, 8)

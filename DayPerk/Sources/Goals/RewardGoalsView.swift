@@ -10,9 +10,19 @@ struct RewardGoalsView: View {
     var masked = false
     var compact = false
     var isTodaySettled = false
+
+    private struct Deletion: Identifiable {
+        let goal: RewardGoal
+        let index: Int
+        let progress: RewardGoalProgress?
+        let share: Double
+        var id: UUID { goal.id }
+    }
+
     @State private var editing: RewardGoal?
     @State private var deciding: RewardGoal?
-    @State private var deleting: RewardGoal?
+    @State private var deleting: Deletion?
+    @State private var departing: Deletion?
     @State private var cancelling: RewardGoal?
     @State private var transferring: RewardGoal?
     @State private var retrying: RewardGoal?
@@ -23,11 +33,16 @@ struct RewardGoalsView: View {
     @State private var dragCoordinator = RewardGoalDragCoordinator()
     @Environment(\.rewardGoalDangerColor) private var danger
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.rewardGoalDeletionEffect) private var deletionEffect
     private var reorderAnimation: Animation? { reduceMotion ? nil : .interactiveSpring(response: 0.25, dampingFraction: 0.85) }
     private var cardSpacing: CGFloat { compact ? 10 : 14 }
     private var activeGoals: [RewardGoal] { controller.goals.filter { $0.state == .active } }
     private var visibleGoals: [RewardGoal] {
-        controller.goals.filter { selectedState.isFailed ? $0.state.isFailed : $0.state == selectedState }
+        var goals = controller.goals.filter { selectedState.isFailed ? $0.state.isFailed : $0.state == selectedState }
+        if let departing, !goals.contains(where: { $0.id == departing.id }) {
+            goals.insert(departing.goal, at: min(departing.index, goals.count))
+        }
+        return goals
     }
 
     var body: some View {
@@ -41,20 +56,23 @@ struct RewardGoalsView: View {
                 .accessibilityIdentifier("goals.history.tabs")
             toolbar.padding(.horizontal, 24).padding(.vertical, compact ? 4 : 8)
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: cardSpacing) {
-                    if !errorText.isEmpty { Text(errorText).foregroundStyle(danger).font(.callout).accessibilityIdentifier("goals.error") }
-                    if let error = controller.lastError { Text(error).foregroundStyle(danger).font(.callout) }
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    if !errorText.isEmpty {
+                        Text(errorText).foregroundStyle(danger).font(.callout).padding(.bottom, cardSpacing).accessibilityIdentifier("goals.error")
+                    }
+                    if let error = controller.lastError { Text(error).foregroundStyle(danger).font(.callout).padding(.bottom, cardSpacing) }
                     if visibleGoals.isEmpty {
                         ContentUnavailableView(L10n.text(selectedState == .active ? "goals.empty.title" :
                             selectedState.isFailed ? "goals.history.empty.failed" :
                             selectedState == .cancelled ? "goals.history.empty.cancelled" : "goals.history.empty.completed"), systemImage: "target")
-                            .frame(maxWidth: .infinity).padding(.vertical, 52)
-                    } else {
-                        ForEach(Array(visibleGoals.enumerated()), id: \.element.id) { index, goal in
-                            goalCard(goal, at: index)
-                        }
+                            .frame(maxWidth: .infinity).padding(.vertical, 52).transition(.opacity)
                     }
-                }.padding(.horizontal, 24).padding(.bottom, compact ? 12 : 24)
+                    ForEach(Array(visibleGoals.enumerated()), id: \.element.id) { index, goal in
+                        goalCard(goal, at: index)
+                            .padding(.bottom, departing?.id == goal.id ? 0 : cardSpacing)
+                            .zIndex(departing?.id == goal.id ? 1 : 0)
+                    }
+                }.padding(.horizontal, 24).padding(.bottom, (compact ? 12 : 24) - (visibleGoals.isEmpty ? 0 : cardSpacing))
             }
         }.background(InputFocusDismissal())
             .sheet(item: $editing, onDismiss: {
@@ -81,9 +99,11 @@ struct RewardGoalsView: View {
                 RewardGoalAllocationEditor(controller: controller, calendar: calendar, businessDay: businessDay,
                     isTodaySettled: isTodaySettled).presentationBackground(.clear)
             }
-            .sheet(item: $deleting) { goal in
-                RewardGoalDeleteConfirmation(goal: goal, controller: controller, masked: masked) { deleting = nil }
-                    .presentationBackground(.clear)
+            .sheet(item: $deleting) { item in
+                RewardGoalDeleteConfirmation(goal: item.goal, controller: controller, masked: masked, onConfirm: {
+                    if deletionEffect != nil { departing = item }
+                }) { deleting = nil }
+                .presentationBackground(.clear)
             }
             .sheet(item: $cancelling) { goal in
                 RewardGoalDeleteConfirmation(goal: goal, controller: controller, operationMode: .cancel, masked: masked,
@@ -110,24 +130,32 @@ struct RewardGoalsView: View {
             .onChange(of: activeGoals.map(\.id)) { _, ids in
                 dragCoordinator.configure(ids: ids, spacing: cardSpacing)
             }
-            .onChange(of: selectedState) { _, _ in cancelDrag() }
+            .onChange(of: selectedState) { _, _ in departing = nil; cancelDrag() }
+            .onChange(of: deletionEffect) { _, _ in departing = nil }
+            .task(id: deletionEffect) { if deletionEffect == .wash { await RewardGoalPaper.prepare() } }
             .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { _ in cancelDrag() }
             .onDisappear { cancelDrag() }
     }
 
     @ViewBuilder private func goalCard(_ goal: RewardGoal, at index: Int) -> some View {
         let active = goal.state == .active
-        let card = RewardGoalCard(goal: goal, progress: controller.progress[goal.id], masked: masked, compact: compact,
+        let removal = departing?.id == goal.id ? departing : nil
+        let card = RewardGoalCard(goal: goal, progress: removal?.progress ?? controller.progress[goal.id], masked: masked, compact: compact,
             priority: active && controller.allocationMode == .priority ? index + 1 : nil,
-            share: active && controller.allocationMode == .weighted ? share(of: goal) : nil,
-            edit: { editing = goal }, delete: { deleting = goal },
+            share: active && controller.allocationMode == .weighted ? removal?.share ?? share(of: goal) : nil,
+            edit: { editing = goal }, delete: {
+                deleting = Deletion(goal: goal, index: index, progress: controller.progress[goal.id], share: share(of: goal))
+            },
             decide: { deciding = goal },
             dragHandle: active ? AnyView(RewardGoalReorderHandle(id: goal.id, name: goal.name,
                 coordinator: dragCoordinator, move: { move(goal.id, by: $0) })) : nil,
             retry: { retrying = goal }, transfer: { transferring = goal },
             cancelGoal: active ? { cancelling = goal } : nil)
-        if active { RewardGoalReorderRow(id: goal.id, index: index, coordinator: dragCoordinator, content: card) }
-        else { card }
+        if removal != nil, let deletionEffect {
+            card.modifier(RewardGoalDeparture(effect: deletionEffect, spacing: cardSpacing) { finishDeparture(goal.id) })
+        } else if active {
+            RewardGoalReorderRow(id: goal.id, index: index, coordinator: dragCoordinator, content: card)
+        } else { card }
     }
 
     private var toolbar: some View {
@@ -168,6 +196,12 @@ struct RewardGoalsView: View {
         do { try action(); errorText = "" } catch { errorText = L10n.message(error) }
     }
 
+    private func finishDeparture(_ id: UUID) {
+        guard departing?.id == id else { return }
+        let emptied = visibleGoals.count == 1
+        withAnimation(emptied && !reduceMotion ? .easeOut(duration: 0.24) : nil) { departing = nil }
+    }
+
     private func cancelDrag() {
         withAnimation(reorderAnimation) { dragCoordinator.cancel() }
         NSCursor.arrow.set()
@@ -195,6 +229,8 @@ struct RewardGoalCard: View {
     var retry: (() -> Void)?
     var transfer: (() -> Void)?
     var cancelGoal: (() -> Void)?
+    @Environment(\.isRewardGoalPreview) private var isPreview
+    private var deleteLabel: String { L10n.text(isPreview ? "ui.remove.c3812fc4" : "goals.delete") }
     @Environment(\.rewardGoalDangerColor) private var danger
 
     var body: some View {
@@ -206,23 +242,23 @@ struct RewardGoalCard: View {
                 }.frame(maxWidth: .infinity, alignment: .leading)
                 HStack(alignment: .center, spacing: 12) {
                     if let edit {
-                        Button(action: edit) { Image(systemName: "square.and.pencil") }.buttonStyle(.plain)
+                        BrewManagementButton(action: .edit, perform: edit)
                             .help(L10n.text("goals.edit")).accessibilityLabel(L10n.text("goals.edit"))
                             .accessibilityIdentifier("goals.edit." + goal.id.uuidString)
                     }
                     if let cancelGoal {
-                        Button(action: cancelGoal) { Image(systemName: "xmark.circle") }
+                        BrewManagementButton(action: .cancel, perform: cancelGoal)
                             .help(L10n.text("goals.cancel_goal.action")).accessibilityLabel(L10n.text("goals.cancel_goal.action"))
                             .accessibilityIdentifier("goals.cancel_goal." + goal.id.uuidString)
                     }
                     if let delete {
-                        Button(role: .destructive, action: delete) { Image(systemName: "trash").foregroundStyle(danger) }.buttonStyle(.plain)
-                            .help(L10n.text("goals.delete")).accessibilityLabel(L10n.text("goals.delete"))
+                        BrewManagementButton(action: .trash, perform: delete)
+                            .help(deleteLabel).accessibilityLabel(deleteLabel)
                             .accessibilityIdentifier("goals.delete." + goal.id.uuidString)
                     }
                     if let dragHandle { dragHandle }
                     else if moveUp != nil || moveDown != nil {
-                        Button {} label: { Image(systemName: "line.3.horizontal").frame(width: 18, height: 20) }.buttonStyle(.plain)
+                        BrewManagementButton(action: .reorder) {}
                             .help(L10n.text("workstatus.drag_reorder")).accessibilityLabel(L10n.text("workstatus.drag_reorder"))
                             .accessibilityAction(named: Text(L10n.text("goals.move.up"))) { moveUp?() }
                             .accessibilityAction(named: Text(L10n.text("goals.move.down"))) { moveDown?() }
@@ -340,13 +376,18 @@ private struct RewardGoalMetadata: View {
     var help: String? = nil
     var compact = false
     @Environment(\.rewardGoalProgressAccent) private var accent
+    @Environment(\.isRewardGoalDeparting) private var departing
 
     var body: some View {
         HStack(spacing: 5) {
             Image(systemName: icon).foregroundStyle(accent)
             Text(label).foregroundStyle(.secondary)
             Text(value).fontWeight(.medium)
-            if let help { InfoHelp(text: help, preferredEdge: .maxY, anchorsToControl: true).frame(width: 14, height: 14) }
+            if help != nil && departing {
+                Image(systemName: "questionmark.circle").font(.system(size: 12)).foregroundStyle(.secondary).frame(width: 14, height: 14)
+            } else if let help {
+                InfoHelp(text: help, preferredEdge: .maxY, anchorsToControl: true).frame(width: 14, height: 14)
+            }
         }.font(compact ? .caption2 : .caption).padding(.horizontal, compact ? 6 : 8).padding(.vertical, compact ? 3 : 6).rewardGoalSurface(.metadata)
             .fixedSize(horizontal: true, vertical: false).accessibilityElement(children: help == nil ? .ignore : .contain)
             .accessibilityLabel(label).accessibilityValue(value)
@@ -919,14 +960,20 @@ struct RewardGoalDeleteConfirmation: View {
     private var sourceAmount: Double { controller.progress[goal.id]?.rawAmount ?? 0 }
     private var validTarget: Bool { targetID.map { id in targets.contains { $0.id == id } } ?? false }
     private var isCancelling: Bool { operationMode == .cancel }
+    @Environment(\.isRewardGoalPreview) private var isPreview
+    private var messagePrefix: String { isPreview && !isCancelling ? "goals.preview.delete" : keyPrefix }
+    private var confirmLabel: String {
+        if isCancelling { return L10n.text("goals.cancel_goal.confirm") }
+        return L10n.text(isPreview ? "ui.remove.c3812fc4" : "goals.delete")
+    }
     private var keyPrefix: String { isCancelling ? "goals.cancel_goal" : "goals.delete" }
     private var isActive: Bool { controller.goals.first { $0.id == goal.id }?.state == .active }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 8) {
-                Text(L10n.text(keyPrefix + ".title")).font(.title2.weight(.semibold))
-                InfoHelp(text: L10n.text(keyPrefix + ".help"), preferredEdge: .maxY, anchorsToControl: true).frame(width: 18, height: 18)
+                Text(L10n.text(messagePrefix + ".title")).font(.title2.weight(.semibold))
+                InfoHelp(text: L10n.text(messagePrefix + ".help"), preferredEdge: .maxY, anchorsToControl: true).frame(width: 18, height: 18)
                 Spacer()
             }
             Text(goal.name).font(.headline).lineLimit(2)
@@ -981,7 +1028,7 @@ struct RewardGoalDeleteConfirmation: View {
             HStack {
                 Spacer()
                 Button(L10n.text("goals.cancel"), action: close).keyboardShortcut(.cancelAction)
-                Button(L10n.text(isCancelling ? "goals.cancel_goal.confirm" : "goals.delete"), role: isCancelling ? nil : .destructive, action: confirm)
+                Button(confirmLabel, role: isCancelling ? nil : .destructive, action: confirm)
                     .keyboardShortcut(.defaultAction)
                     .disabled(isCancelling ? !isActive || cancellationDisposition == nil || cancellationDisposition == .transfer && !validTarget : transferring && !validTarget)
                     .accessibilityIdentifier(keyPrefix + ".confirm")
@@ -1013,8 +1060,9 @@ struct RewardGoalDeleteConfirmation: View {
         do {
             if isCancelling, let disposition = cancellationDisposition {
                 try controller.cancel(goal.id, disposition: disposition, transferringTo: needsTarget ? targetID : nil)
+            } else {
+                try controller.remove(goal.id, transferringTo: transferring ? targetID : nil)
             }
-            else { try controller.remove(goal.id, transferringTo: transferring ? targetID : nil) }
             onConfirm()
             close()
         }

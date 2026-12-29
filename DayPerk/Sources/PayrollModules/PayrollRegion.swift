@@ -101,7 +101,7 @@ struct RegionalPayrollPolicy: Codable, Equatable, Identifiable {
             numbers += (rule.amountTable ?? []).flatMap { [$0.lower, $0.employee, $0.employer] }
         }
         numbers += inputs.compactMap { $0.defaultValue }
-        guard numbers.allSatisfy({ $0.isFinite && $0 >= 0 && $0 < 1e15 }), TimeZone(identifier: timeZone) != nil,
+        guard numbers.allSatisfy({ $0.isFinite && $0 >= 0 && $0 < 1e15 }), WorkTimeZoneOptions.isValid(timeZone),
               currency.count == 3, SupportedCurrency(rawValue: currency) != nil,
               sources.allSatisfy({ URL(string: $0.url)?.scheme == "https" }),
               !id.isEmpty, taxes.count <= 40, contributions.count <= 60, deductions.count <= 40, inputs.count <= 60, functions.count <= 40, values.count <= 400,
@@ -224,12 +224,12 @@ final class RegionalPayrollSettings: ObservableObject {
         }
         benefitLists = savedLists ?? [:]
         if savedLists == nil, defaults.object(forKey: "dayperkWithdrawableBenefitsV2") != nil { benefitStorageError = CocoaError(.propertyListReadCorrupt) }
-        timeZoneID = defaults.string(forKey: "dayperkWorkTimeZone") ?? TimeZone.current.identifier
+        timeZoneID = defaults.string(forKey: "dayperkWorkTimeZone") ?? WorkTimeZoneOptions.system
     }
 
     var calendar: Calendar {
         var c = Calendar(identifier: .gregorian)
-        c.timeZone = TimeZone(identifier: timeZoneID) ?? .current
+        c.timeZone = WorkTimeZoneOptions.zone(timeZoneID)
         c.firstWeekday = 2
         return c
     }
@@ -238,7 +238,7 @@ final class RegionalPayrollSettings: ObservableObject {
         region = PayrollRegion(rawValue: defaults.string(forKey: "dayperkPayrollRegion") ?? "CN") ?? .china
         input = defaults.stored(RegionalPayInput.self, forKey: "dayperkRegionalPayInput") ?? RegionalPayInput()
         selectedPolicy = (defaults.stored(RegionalPayrollPolicy.self, forKey: "dayperkRegionalPolicy") ?? .custom).refreshedFromCatalog()
-        timeZoneID = defaults.string(forKey: "dayperkWorkTimeZone") ?? "Asia/Shanghai"
+        timeZoneID = defaults.string(forKey: "dayperkWorkTimeZone") ?? WorkTimeZoneOptions.system
     }
 
     static func benefitKey(region: PayrollRegion, currency: String) -> String { region.rawValue + ":" + currency }
@@ -307,7 +307,7 @@ final class RegionalPayrollSettings: ObservableObject {
     func save(region: PayrollRegion, input: RegionalPayInput, policy: RegionalPayrollPolicy, timeZoneID: String) throws {
         try policy.validate()
         try input.validate()
-        guard TimeZone(identifier: timeZoneID) != nil, region == .china || policy.country == region else { throw DayPerkInputError(message: L10n.text("ui.invalid_payroll_input_or_time_zone.1e7fd3fe")) }
+        guard WorkTimeZoneOptions.isValid(timeZoneID), region == .china || policy.country == region else { throw DayPerkInputError(message: L10n.text("ui.invalid_payroll_input_or_time_zone.1e7fd3fe")) }
         let encodedInput = try JSONEncoder().encode(input), encodedPolicy = try JSONEncoder().encode(policy)
         try defaults.persist(["dayperkRegionalPayInput": encodedInput, "dayperkRegionalPolicy": encodedPolicy,
                               "dayperkPayrollRegion": region.rawValue, "dayperkWorkTimeZone": timeZoneID])

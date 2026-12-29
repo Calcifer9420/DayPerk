@@ -447,6 +447,7 @@
 "export.sheet" = "근무 보고서";
 "export.total" = "합계";
 "label.value" = "%1$@: %2$@";
+"language.es" = "Español";
 "language.de" = "Deutsch";
 "language.fr" = "Français";
 "minute" = "min";
@@ -846,8 +847,7 @@
 "ui.require_authentication_for_income_b.6a58b99e" = "소득 명세에 시스템 인증 필요";
 "ui.reset_to_center.83a47278" = "중앙으로 초기화";
 "ui.rest.05863ec2" = "휴무";
-"ui.revoke_access.1d966710" = "인증 철회";
-"ui.revoke_all_access.47d109d6" = "모든 인증 취소";
+"privacy.lock_salary" = "급여 설정 잠그기";
 "ui.salary.7f4e3a98" = "근로소득";
 "ui.salary_income_off_service_income.084c3404" = "근로소득(끄면 용역소득)";
 "ui.salary_tax_this_month.60d9b798" = "이번 달 급여 소득세";
@@ -931,7 +931,6 @@
 "ui.use_generic_calculation.c4c4898b" = "일반 계산 방식 사용";
 "ui.use_image_background.bf07114a" = "이미지 배경 사용";
 "ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "공휴일·대체근무·사용자 지정 근무일을 반영합니다. 개인 초과근무 등록은 급여일을 바꾸지 않습니다. 예상 지급일만 기록하며 귀속 월과 실제 납부 세액은 바꾸지 않습니다";
-"ui.utc_offset.3784056b" = "시간대 직접 설정";
 "ui.vertical_position.63e59c9a" = "상하 위치";
 "ui.view_or_edit_personal_pay_data.4bed4781" = "개인 급여 데이터 보기·수정";
 "ui.week.5c553ec3" = "주";
@@ -1064,7 +1063,7 @@
 
 "display.reset_auth" = "표시 설정을 초기화하고 민감 정보 표시";
 
-"display.reset_help" = "테마, 배경, 언어, 통화 표시, 소수 자릿수와 표시 개인정보 설정을 초기화합니다. 급여, 근무 일정, 휴가와 기록은 유지됩니다. 시스템 언어를 따르며 지원하지 않는 언어인 경우 영어로 표시됩니다.";
+"display.reset_help" = "테마, 배경, 통화 표시, 소수 자릿수 및 화면 개인정보 보호 설정을 초기화하고 시스템 언어를 사용합니다. 급여, 근무 일정, 휴가 및 기록은 그대로 유지됩니다.";
 "display.reset_confirm" = "표시 설정을 기본값으로 되돌릴까요?";
 
 "schedule.calendar" = "근무 달력";
@@ -1089,7 +1088,7 @@
 "leave.calendar_help" = "• 평소에는 날짜를 클릭해 당일 근무를 확인하거나 수정합니다\n• 휴가 등록을 누른 뒤 시작일과 종료일을 선택합니다\n• 같은 날짜를 두 번 클릭하면 하루 휴가입니다";
 "workstatus.title" = "근무 중 상태";
 "workstatus.enable" = "근무 중 상태 기록";
-"workstatus.help" = "• 근무 시작부터 퇴근까지 상태별 시간을 기록합니다\n• 비근무 상태는 수입 추적을 일시 정지하고 근무 상태는 재개합니다\n• 기본 근무와 휴식은 삭제할 수 없으며 색상은 바꿀 수 있습니다\n• 퇴근 후에는 활성 상태가 없습니다. 같은 근무일 안에 다시 시작한 경우에만 그 사이를 휴식으로 기록합니다\n• 기능을 꺼도 기록은 유지되며 시간 수정 시 상태를 추가하지 않습니다";
+"workstatus.help" = "• 근무 시작부터 퇴근까지 상태별 시간을 기록합니다\n• 비근무 상태는 수입 추적을 일시 정지하고 근무 상태는 재개합니다\n• 기본 근무와 휴식은 삭제할 수 없으며 색상은 바꿀 수 있습니다\n• 퇴근 후에는 활성 상태가 없습니다. 같은 근무일 안에 다시 시작한 경우에만 그 사이를 휴식으로 기록합니다\n• 기록을 꺼도 내역은 유지됩니다. 시간을 재배정해도 원래 타임라인은 바뀌지 않습니다.";
 "workstatus.options" = "상태 목록";
 "workstatus.add" = "상태 추가";
 "workstatus.edit" = "상태 편집";
@@ -1102,7 +1101,7 @@
 "workstatus.duration" = "시간";
 "workstatus.total" = "총시간";
 "workstatus.empty" = "이 기간에는 상태 기록이 없습니다";
-"workstatus.report_help" = "• 위에서 선택한 일간·주간·월간 기간을 따릅니다\n• 상태별 기록 시간과 비율을 표시합니다\n• 기능을 켠 뒤의 기록만 포함하며 미기록 시간은 배정하지 않습니다";
+"workstatus.report_help" = "차트에는 수정된 시간이 반영되고 타임라인에는 원래 기록이 유지됩니다.";
 "workstatus.invalid" = "이름, 색상, 유형을 확인하세요. 기본 근무와 휴식은 유지해야 하며 이름은 80자 이내여야 합니다";
 "workstatus.preset.focus" = "일상 업무";
 "workstatus.preset.busy" = "바쁨";
@@ -1134,7 +1133,15 @@
 
 "leave.actual_days" = "실제 휴가 %@ d · 유급 %@ d · 무급 %@ d";
 
-"backup.overview" = "암호화된 백업을 복원하려면 이 Mac의 원래 키체인과 동일한 배포 버전이 필요합니다.";
+"backup.overview" = "일반 백업은 이 Mac에서 같은 배포처의 앱으로만 열 수 있습니다.";
+"backup.transfer" = "이전용 백업 내보내기";
+"backup.transfer_detail" = "다른 Mac이나 배포 버전으로 옮기려면 TestFlight 만료 전에 내보내세요.";
+"backup.password_hint" = "12자 이상으로 설정하세요. 가져올 때 필요하며 분실 시 복구할 수 없습니다.";
+"backup.password" = "백업 암호";
+"backup.repeat" = "암호 다시 입력";
+"backup.unlock_hint" = "백업을 내보낼 때 설정한 암호를 입력하세요.";
+"backup.unlock" = "백업 잠금 해제";
+"backup.password_error" = "암호가 틀렸거나 백업을 읽을 수 없습니다.";
 "backup.export_detail" = "설정, 기록과 배경 이미지를 포함한 전체 백업 저장";
 "backup.import_detail" = "백업 파일 또는 settings.plist가 있는 폴더를 선택하세요.";
 "backup.local_folder" = "이 Mac의 데이터 폴더";
@@ -1374,6 +1381,8 @@
 "correction.no_matching_rules" = "선택한 날짜에 적용되는 규칙이 없습니다";
 
 "time_zone.fixed_offset" = "UTC 시차";
+"time_zone.follow_system" = "시스템 설정 따르기";
+"time_zone.manual" = "직접 설정";
 
 "report.showcase" = "공유 표시 모드";
 "report.showcase_help" = "급여와 실제 근무 시간, 휴가일의 차액과 해당 날짜가 포함된 합계를 숨깁니다. 활동은 비율만 표시합니다.";
@@ -1415,7 +1424,38 @@
 "dashboard.showcase_help" = "급여와 근무 시간을 숨깁니다. 휴가일이거나 시간 가치가 예상 소득의 10% 이하이면 차액도 숨깁니다.";
 
 
+"style.title" = "비주얼 스타일";
+"style.preset.title" = "앱 테마";
+"style.scope" = "색상, 배경, 컨트롤 모양을 한 번에 바꿉니다.";
+"style.custom_only" = "이미지를 가져오기 전에 사용자 지정 모양으로 전환하세요.";
+"style.selected" = "선택됨";
+"style.custom.title" = "사용자 설정";
+"style.custom.detail" = "원하는 색상과 배경";
+"style.cyberpunk.title" = "사이버펑크";
+"style.cyberpunk.detail" = "네온 테두리 · 잘린 모서리";
+"style.monet.title" = "후기 인상주의";
+"style.monet.detail" = "별이 빛나는 밤 · 밤길 · 빛이 비치는 액자";
+"style.ink.title" = "수묵화";
+"style.ink.detail" = "먹빛 산기슭 · 안개 낀 수면 · 종이빛 컨트롤";
+"style.gothic.title" = "고딕 스테인드글라스";
+"style.gothic.detail" = "첨두 아치 · 색유리 빛 · 보석 스위치";
+"style.ukiyoe.title" = "우키요에 파도";
+"style.ukiyoe.detail" = "호쿠사이 원화 · 프러시안 블루 · 목판 여백";
+"style.anime.title" = "애니메이션 스케치";
+"style.anime.detail" = "햇살 비치는 강변 · 노을진 수로 · 가벼운 컨트롤";
+"style.artDeco.title" = "아르 데코";
+"style.artDeco.detail" = "마름모 상감 · 황동 선 · 계단형 컨트롤";
+"style.bauhaus.title" = "바우하우스";
+"style.bauhaus.detail" = "빨강·노랑·파랑 · 원·사각형·삼각형";
+"style.porcelain.title" = "청화백자";
+"style.porcelain.detail" = "차가운 흰 유약 · 섬세한 빙렬 · 옅은 청화 덩굴";
+"style.diner.title" = "서부 카우보이";
+"style.diner.detail" = "서부 영화 · 가죽 명판 · 황동 테두리";
 
+"style.artNouveau.title" = "입체주의";
+"style.artNouveau.detail" = "다시점 정물 · 콜라주 면 · 황토빛 테두리";
+"style.persian.title" = "페르시아 문양";
+"style.persian.detail" = "카펫 테두리 · 보테 문양 · 에나멜";
 
 "correction.work_time_tab" = "근무 시간 및 일정";
 
@@ -1423,6 +1463,15 @@
 
 "correction.records_help" = "기록된 근무 시간과 과거 일정을 수정하거나 급여 명세서의 실제 소득과 공제액을 추가합니다. 과거 소득을 보려면 본인 인증이 필요합니다.";
 
+"style.preview" = "테마 미리 보기";
+"style.preview.title" = "%@ 미리 보기";
+"style.preview.description" = "샘플 데이터로 화면을 확인합니다. 현재 모양과 개인 데이터는 변경되지 않습니다.";
+"style.preview.sample" = "샘플 데이터";
+"style.preview.window" = "앱 윈도우";
+"style.preview.panel" = "메뉴 막대 패널";
+"style.preview.previous" = "이전 테마";
+"style.preview.next" = "다음 테마";
+"style.preview.close" = "미리 보기 닫기";
 "settings.categories" = "설정 분류";
 "settings.category.appearance" = "언어 및 모양";
 "settings.category.menu_bar" = "메뉴 막대";
@@ -1495,19 +1544,18 @@
 "bonus.policy_through_2027" = "요건을 충족한 연간 일시 상여금은 별도 과세 또는 종합소득 합산을 선택할 수 있습니다. 추정치이며 최종 연간 세금 정산이 우선합니다.";
 
 "privacy.policy.title" = "개인정보 처리방침";
-"privacy.policy.intro" = "현재 버전이 데이터를 처리하는 방식을 안내합니다. 이 App은 계정 등록 없이 사용할 수 있습니다.";
-"privacy.policy.local.title" = "Mac에 저장되는 데이터";
-"privacy.policy.local.body" = "급여, 근무 시간, 근무 일정, 휴가, 근무 상태, 단축키, 언어 및 외관 설정, 가져온 배경은 Mac의 App 데이터 폴더에 저장되며 개발자 서버로 업로드되지 않습니다. 광고나 행동 분석 서비스는 사용하지 않습니다. 정보 숨김과 데이터 잠금은 App 안에서 보기를 제어할 뿐, 로컬 데이터 파일을 암호화하지 않습니다. 보상 목표, 보상 내용과 배분 기록도 이 Mac에만 저장됩니다. 직접 켠 경우에만 알림 권한을 요청하고 목표 달성 시 로컬 알림을 보냅니다.";
-"privacy.policy.auth.title" = "시스템 인증 및 단축키";
-"privacy.policy.auth.body" = "급여 정보 잠금 해제는 macOS 시스템 인증으로 처리합니다. App은 성공 또는 실패 결과만 받으며 지문 이미지나 시스템 암호를 읽지 않습니다. 단축키를 녹화할 때 선택한 키 조합을 저장합니다. 평소에는 설정된 단축키만 인식하여 선택한 기능을 실행하며 다른 키보드 입력은 기록하지 않습니다.";
-"privacy.policy.network.title" = "공휴일 및 네트워크";
-"privacy.policy.network.body" = "공휴일을 갱신할 때 HTTPS로 GitHub 또는 달력에 명시된 정부 공개 데이터 출처에 접속합니다. 일부 지역은 앱에 포함된 확인된 날짜를 사용합니다. 온라인 요청에는 선택한 국가나 지역, 연도, IP 주소 등 연결에 필요한 정보가 포함됩니다. 급여, 근무 기록 및 배경 이미지는 보내지 않습니다. 출처 링크를 열면 브라우저가 해당 사이트에 접속하며 그 사이트의 개인정보 규칙이 적용됩니다.";
-"privacy.policy.transfer.title" = "가져오기, 내보내기 및 백업";
-"privacy.policy.transfer.body" = "시스템 파일 선택기에서 파일 위치를 직접 선택합니다. 내보낸 백업에는 기록, 설정, 배경이 포함되며 보고서에도 수입과 근무 시간이 포함될 수 있습니다. 내보낸 파일은 암호화되지 않으므로 안전하게 보관해 주세요. 가져오기는 현재 데이터를 대체하고 가져오기 전 백업을 Mac에 남깁니다.";
-"privacy.policy.retention.title" = "보관 및 삭제";
-"privacy.policy.retention.body" = "해당 페이지에서 기록을 삭제할 수 있습니다. 또는 “데이터 및 백업”에서 로컬 폴더를 열고 App을 종료한 뒤 기록, 설정, 가져오기 전 백업을 관리할 수 있습니다. 이전 버전의 시스템 환경설정, 내보낸 파일, 운영체제 백업은 별도로 남을 수 있으므로 따로 정리해야 합니다. App을 제거해도 이 데이터가 모두 삭제되는 것은 아닙니다.";
-"privacy.policy.changes.title" = "안내 업데이트";
-"privacy.policy.changes.body" = "향후 버전에서 데이터 처리 방식이 바뀌면 이 안내도 업데이트합니다. “언어 및 설정”의 “개인정보 및 인증”에서 언제든 다시 읽을 수 있습니다.";
+"privacy.policy.scope.title" = "적용 범위";
+"privacy.policy.scope.body" = "본 방침은 macOS 앱 “DayPerk”에 적용됩니다. 본 앱은 회원가입이나 로그인이 필요하지 않습니다. 문의 사항은 App Store 제품 페이지의 “App 지원” 링크를 통해 연락해 주십시오.";
+"privacy.policy.local.title" = "Mac의 데이터";
+"privacy.policy.local.body" = "입력한 급여, 근무 시간, 근무 일정, 휴가, 보상 목표, 설정 및 가져온 배경 이미지는 이용자의 Mac에만 저장되며 AES-GCM으로 암호화됩니다. 키는 이 Mac의 키체인에 보관되며 당사는 접근할 수 없습니다.";
+"privacy.policy.auth.title" = "시스템 인증, 알림 및 단축키";
+"privacy.policy.auth.body" = "본인 확인은 macOS가 수행하며 본 앱은 결과만 받습니다. 알림은 이용자가 허용한 경우에만 보냅니다. 단축키는 이용자가 지정한 키 조합만 저장합니다.";
+"privacy.policy.network.title" = "공휴일 데이터";
+"privacy.policy.network.body" = "공휴일을 업데이트할 때 본 앱은 HTTPS로 GitHub 및 달력에 명시된 정부 공개 데이터 출처에서 날짜를 내려받습니다. 요청에는 선택한 지역, 연도, 연결에 필요한 네트워크 정보(예: IP 주소)만 포함됩니다.";
+"privacy.policy.transfer.title" = "백업, 내보내기 및 삭제";
+"privacy.policy.transfer.body" = "전체 백업은 암호화됩니다. 내보낸 Excel 파일과 이미지는 암호화되지 않으며 급여와 근무 시간이 포함될 수 있으므로 공유하기 전에 확인하십시오. Mac의 데이터는 이용자가 삭제할 때까지 보관됩니다. 해당 페이지에서 기록을 삭제하거나 “데이터 및 백업”에서 로컬 폴더를 열어 관리할 수 있으며, 앱을 제거해도 이 데이터가 삭제되지 않을 수 있습니다.";
+"privacy.policy.changes.title" = "방침 변경";
+"privacy.policy.changes.body" = "데이터 처리 방식이 바뀌면 본 방침을 업데이트합니다. “언어 및 설정”의 “개인정보 및 인증”에서 언제든지 확인할 수 있습니다. 시행일: 2026년 12월 28일.";
 "privacy.policy.done" = "완료";
 
 "shortcut.status.enter" = "지정 상태로 전환";
@@ -1521,6 +1569,45 @@
 "shortcut.drag_reorder" = "드래그하여 단축키 순서 변경";
 "shortcut.reordered" = "순서를 변경했습니다. 저장하면 적용됩니다.";
 
+"style.preview.highlight.custom.material" = "직접 고른 배경";
+"style.preview.highlight.custom.controls" = "자유로운 색상";
+"style.preview.highlight.custom.charts" = "간결한 차트";
+"style.preview.highlight.cyberpunk.material" = "어두운 패널";
+"style.preview.highlight.cyberpunk.controls" = "네온 모서리";
+"style.preview.highlight.cyberpunk.charts" = "빛나는 윤곽선";
+"style.preview.highlight.monet.material" = "별밤 붓 터치";
+"style.preview.highlight.monet.controls" = "낮과 밤의 구름";
+"style.preview.highlight.monet.charts" = "유화 고리";
+"style.preview.highlight.ink.material" = "선지 섬유";
+"style.preview.highlight.ink.controls" = "먹물 물결";
+"style.preview.highlight.ink.charts" = "붓 번짐";
+"style.preview.highlight.gothic.material" = "스테인드글라스 질감";
+"style.preview.highlight.gothic.controls" = "햇빛과 달빛";
+"style.preview.highlight.gothic.charts" = "납선 구획";
+"style.preview.highlight.ukiyoe.material" = "양피지 질감";
+"style.preview.highlight.ukiyoe.controls" = "접고 펴는 부채";
+"style.preview.highlight.ukiyoe.charts" = "목판 물결";
+"style.preview.highlight.anime.material" = "하늘과 노을";
+"style.preview.highlight.anime.controls" = "돌아가는 바람개비";
+"style.preview.highlight.anime.charts" = "윤곽이 있는 색면";
+"style.preview.highlight.artDeco.material" = "옻칠과 금빛 선";
+"style.preview.highlight.artDeco.controls" = "금속 스위치 · 광택";
+"style.preview.highlight.artDeco.charts" = "계단형 고리";
+"style.preview.highlight.bauhaus.material" = "무광 종이";
+"style.preview.highlight.bauhaus.controls" = "원색 슬라이더";
+"style.preview.highlight.bauhaus.charts" = "기하학 구획";
+"style.preview.highlight.porcelain.material" = "은은한 유약";
+"style.preview.highlight.porcelain.controls" = "흑백 바둑돌";
+"style.preview.highlight.porcelain.charts" = "청색 유약 균열";
+"style.preview.highlight.diner.material" = "고운 가죽 결";
+"style.preview.highlight.diner.controls" = "황동 벨트 버클";
+"style.preview.highlight.diner.charts" = "바느질 홈";
+"style.preview.highlight.artNouveau.material" = "콜라주 종이";
+"style.preview.highlight.artNouveau.controls" = "엇갈린 면 구성";
+"style.preview.highlight.artNouveau.charts" = "엇갈린 면";
+"style.preview.highlight.persian.material" = "비단 짜임";
+"style.preview.highlight.persian.controls" = "빛나는 오일 램프";
+"style.preview.highlight.persian.charts" = "마름모 장식";
 
 "shortcut.expand" = "단축키 펼치기";
 "shortcut.collapse" = "단축키 접기";
@@ -1582,6 +1669,8 @@
 "goals.save" = "저장";
 "goals.cancel" = "취소";
 "goals.delete" = "목표 영구 삭제";
+"goals.preview.delete.title" = "이 미리보기에서 목표를 삭제할까요?";
+"goals.preview.delete.help" = "미리보기를 다시 열면 예시 목표와 기록이 복원됩니다. 실제 데이터는 변경되지 않습니다.";
 "goals.delete.title" = "이 목표와 기록을 영구 삭제할까요?";
 "goals.priority" = "우선순위 %@";
 "goals.move.up" = "위로 이동";
@@ -2314,3 +2403,17 @@
 "苏州" = "쑤저우";
 
 "payroll.refresh" = "급여 및 세금 규칙 새로 고침";
+"update.current" = "현재 버전";
+"update.check" = "업데이트 확인";
+"update.destination" = "%@에서 업데이트 확인";
+"update.failed" = "%@을(를) 열 수 없습니다. 수동으로 업데이트를 확인하세요.";
+"allocation.unassigned" = "미배정";
+"allocation.default" = "추가 근무 시간 배정";
+"allocation.cancel" = "재분배 취소";
+"allocation.move" = "재배정";
+"allocation.duration" = "이동 시간";
+"allocation.insufficient" = "0보다 크고 이동 가능한 시간 이내로 입력하세요.";
+"allocation.rules" = "• 활동 기록을 켜면 추가 시간이 기본적으로 ‘%@’에 배정됩니다.\n• 시간을 줄일 때는 수동으로 추가한 시간, 미배정 시간, 최근 근무 기록 순으로 차감합니다. 휴식 시간은 유지됩니다.\n• 시간을 다시 더하면 기존 배정부터 복원됩니다.";
+"allocation.all" = "전부 이동";
+"allocation.half" = "균등 배정";
+"allocation.drag" = "드래그하여 배정하세요. 화살표 키로 1분씩 조절하거나 이동 시간을 입력할 수 있습니다.";

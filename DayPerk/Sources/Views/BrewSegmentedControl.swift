@@ -38,6 +38,7 @@ struct BrewSegmentedControl<Value: Hashable>: View {
     var showsLabel = true
     var accent: Color? = nil
     @ObservedObject private var appearance = AppearanceSettings.shared
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
     @Environment(\.brewPaletteOverride) private var paletteOverride
     @Environment(\.isEnabled) private var enabled
     @Environment(\.controlSize) private var controlSize
@@ -53,18 +54,18 @@ struct BrewSegmentedControl<Value: Hashable>: View {
     }
 
     private var segments: some View {
-        let palette = paletteOverride ?? appearance.palette
+        let style = styleOverride ?? appearance.style, palette = paletteOverride ?? appearance.palette
         let compact = controlSize == .small || controlSize == .mini
         let inset: CGFloat = options.count >= 4 ? 5 : (compact ? 8 : 10)
         return SegmentRow {
             ForEach(options) { option in
                 let selected = option.value == selection
                 let tint = option.accent ?? accent ?? palette.color
-                let shape = RoundedRectangle(cornerRadius: 6)
+                let shape = BrewContour(style: style, radius: 6)
                 Button {
                     selectOption(option.value)
                 } label: {
-                    Text(option.title).font(.system(size: compact ? 12 : 13, weight: selected ? .semibold : .medium))
+                    Text(option.title).font(.system(size: compact ? 12 : 13, weight: selected ? .semibold : .medium, design: style.skin.fontDesign))
                         .lineLimit(2).multilineTextAlignment(.center)
                         .allowsTightening(true).minimumScaleFactor(0.85)
                         .frame(maxWidth: .infinity, minHeight: compact ? 14 : 16, maxHeight: .infinity)
@@ -74,14 +75,16 @@ struct BrewSegmentedControl<Value: Hashable>: View {
                             shape.fill(selected ? tint : palette.surface)
                             if !selected { shape.fill(tint.opacity(hovered == option.value ? 0.16 : 0.05)) }
                         }
-                        .overlay(shape.stroke(tint.opacity(selected || focused == option.value ? 0.8 : 0.22), lineWidth: focused == option.value ? 2 : 1))
+                        .overlay(shape.stroke(tint.opacity(selected || focused == option.value ? 0.8 : 0.22), lineWidth: focused == option.value ? 2 : style.skin.borderWidth))
+                        .overlay(BrewInteractionAccent(treatment: style.skin.chartTreatment, palette: palette,
+                            active: enabled && (selected || hovered == option.value || focused == option.value)).clipShape(shape))
                         .contentShape(shape)
                 }.buttonStyle(.plain).focused($focused, equals: option.value)
                     .onHover { hovered = $0 ? option.value : nil }
                     .accessibilityLabel(option.title).accessibilityAddTraits(selected ? .isSelected : [])
             }
         }.padding(2)
-            .background(palette.color.opacity(0.07), in: RoundedRectangle(cornerRadius: 8))
+            .background(palette.color.opacity(0.07), in: BrewContour(style: style, radius: 8))
             .opacity(enabled ? 1 : 0.4)
             .onMoveCommand { direction in
                 guard enabled, direction == .left || direction == .right else { return }

@@ -36,23 +36,33 @@ extension WorkStatusDefinition {
 struct WorkStatusMenu: View {
     @ObservedObject var controller: WorkStatusController
     var body: some View {
+        WorkStatusPicker(data: controller.data, active: controller.currentStatusActive) { controller.select($0) }
+    }
+}
+
+struct WorkStatusPicker: View {
+    let data: WorkStatusData
+    let active: Bool
+    let select: (String) -> Void
+
+    var body: some View {
         Menu {
-            ForEach(controller.data.available) { status in
-                Button { controller.select(status.id) } label: {
+            ForEach(data.available) { status in
+                Button { select(status.id) } label: {
                     Label {
                         Text(verbatim: status.title)
-                    } icon: { Image(nsImage: status.menuSwatch(selected: controller.currentStatusActive && status.id == controller.data.selectedID)).renderingMode(.original) }
+                    } icon: { Image(nsImage: status.menuSwatch(selected: active && status.id == data.selectedID)).renderingMode(.original) }
                 }
                 .accessibilityLabel(status.title + " · " + L10n.text(status.isWorking ? "workstatus.working" : "workstatus.nonworking"))
             }
         } label: {
             HStack(spacing: 4) {
-                Circle().fill(controller.currentStatusActive ? controller.data.selected.color : .secondary).frame(width: 7, height: 7)
-                Text(verbatim: controller.currentStatusActive ? controller.data.selected.title : L10n.text("ui.clocked_out.c437314b")).lineLimit(1).truncationMode(.tail)
+                Circle().fill(active ? data.selected.color : .secondary).frame(width: 7, height: 7)
+                Text(verbatim: active ? data.selected.title : L10n.text("ui.clocked_out.c437314b")).lineLimit(1).truncationMode(.tail)
             }.frame(maxWidth: 94)
-        }.fixedSize(horizontal: false, vertical: true)
+        }.fixedSize(horizontal: false, vertical: true).brewMenuTheme()
             .accessibilityLabel(L10n.text("workstatus.current"))
-            .accessibilityValue(Text(verbatim: controller.currentStatusActive ? controller.data.selected.title : L10n.text("ui.clocked_out.c437314b")))
+            .accessibilityValue(Text(verbatim: active ? data.selected.title : L10n.text("ui.clocked_out.c437314b")))
             .help(L10n.text("workstatus.help"))
     }
 }
@@ -64,7 +74,7 @@ struct WorkStatusSettingsView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var editingID: String?
     @State private var name = ""
-    @State private var originalEditingName = ""
+    @State private var nameEdited = false
     @State private var color: Color = .cyan
     @State private var showsColorPicker = false
     @State private var isWorking = true
@@ -85,7 +95,7 @@ struct WorkStatusSettingsView: View {
     }
     var body: some View {
         Form {
-            Section {
+            BrewSection {
                 HStack {
                     Text(L10n.text("workstatus.enable"))
                     InfoHelp(text: L10n.text("workstatus.help"), preferredEdge: .maxX).frame(width: 18, height: 18)
@@ -113,7 +123,7 @@ struct WorkStatusSettingsView: View {
                     Text(L10n.text("automation.seconds_unit"))
                 }
             }
-            Section(L10n.text("workstatus.options")) {
+            BrewSection(L10n.text("workstatus.options")) {
                 VStack(spacing: 0) {
                     ForEach(Array(statuses.enumerated()), id: \.element.id) { index, status in
                         statusRow(status, index: index)
@@ -124,10 +134,11 @@ struct WorkStatusSettingsView: View {
                     }
                 }
             }
-            Section {
+            BrewSection {
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
                     Text(L10n.text("workstatus.name")).frame(minWidth: 72, alignment: .leading)
-                    TextField("", text: $name).labelsHidden().textFieldStyle(BrewTextFieldStyle())
+                    TextField("", text: Binding(get: { name }, set: { name = $0; nameEdited = true }))
+                        .labelsHidden().textFieldStyle(BrewTextFieldStyle())
                         .multilineTextAlignment(.leading).frame(maxWidth: .infinity)
                         .focused($nameFocused).accessibilityLabel(L10n.text("workstatus.name"))
                         .accessibilityIdentifier("workstatus.name")
@@ -154,12 +165,12 @@ struct WorkStatusSettingsView: View {
                         ConfirmDeleteButton(message: name) {
                             do { try controller.remove(editingID); reset(); ActionToastCenter.shared.show(L10n.text("workstatus.removed")) }
                             catch { self.error = L10n.message(error) }
-                        } label: { Image(systemName: "trash") }
+                        }
                             .disabled(!canRemove(editingID))
                             .accessibilityLabel(L10n.format("workstatus.remove", name))
                             .help(defaultHint(editingID) ?? L10n.format("workstatus.remove", name))
-                        Button(L10n.text("ui.cancel.2cd0f3be"), systemImage: "xmark", action: reset)
-                            .labelStyle(.iconOnly).help(L10n.text("ui.cancel.2cd0f3be"))
+                        BrewManagementButton(action: .cancel) { reset() }
+                            .accessibilityLabel(L10n.text("ui.cancel.2cd0f3be")).help(L10n.text("ui.cancel.2cd0f3be"))
                     }
                     saveButton
                 } }
@@ -170,15 +181,15 @@ struct WorkStatusSettingsView: View {
                     if editingID == nil { saveButton }
                 }
             }
-        }.formStyle(.grouped).actionFeedback($error, isError: true)
+        }.formStyle(.grouped).modifier(BrewFormSurface()).actionFeedback($error, isError: true)
             .onAppear(perform: refreshHandoff)
             .onChange(of: handoffFocused) { _, focused in if !focused { commitHandoff() } }
             .onChange(of: controller.data.effectiveHandoffSeconds) { _, _ in if !handoffFocused { refreshHandoff() } }
             .onChange(of: language.currentLanguage) { _, _ in
                 if !handoffFocused { refreshHandoff() }
                 if let definition = statuses.first(where: { $0.id == editingID }),
-                   definition.usesPresetName, name == originalEditingName {
-                    name = definition.title; originalEditingName = name
+                   definition.usesPresetName, !nameEdited {
+                    name = definition.title
                 }
             }
             .onChange(of: draggingHandle) { _, active in
@@ -189,7 +200,7 @@ struct WorkStatusSettingsView: View {
 
     private var saveButton: some View {
         Button(L10n.text(editingID == nil ? "workstatus.add" : "workstatus.save"), systemImage: editingID == nil ? "plus" : "checkmark") {
-            do { try controller.saveDefinition(id: editingID, name: name, colorHex: WorkStatusDefinition.hex(color), isWorking: isWorking); reset(); ActionToastCenter.shared.show(L10n.text("action.saved")) }
+            do { try controller.saveDefinition(id: editingID, name: name, colorHex: WorkStatusDefinition.hex(color), isWorking: isWorking, nameEdited: nameEdited); reset(); ActionToastCenter.shared.show(L10n.text("action.saved")) }
             catch { self.error = L10n.message(error) }
         }.labelStyle(.iconOnly).help(L10n.text(editingID == nil ? "workstatus.add" : "workstatus.save"))
             .buttonStyle(BrewButtonStyle(prominent: true)).disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -204,25 +215,24 @@ struct WorkStatusSettingsView: View {
                 Text(L10n.text(status.isWorking ? "workstatus.working" : "workstatus.nonworking"))
                     .font(.caption).foregroundStyle(.secondary)
                 Spacer()
-                Button(L10n.text("ui.edit.05183656"), systemImage: "square.and.pencil") {
-                    showsColorPicker = false; editingID = status.id; name = status.title; originalEditingName = name; color = status.color; isWorking = status.isWorking; error = ""; nameFocused = true
-                }.labelStyle(.iconOnly).buttonStyle(.plain).help(L10n.text("ui.edit.05183656") + " · " + status.title)
+                BrewManagementButton(action: .edit) {
+                    showsColorPicker = false; editingID = status.id; name = status.title; nameEdited = false; color = status.color; isWorking = status.isWorking; error = ""; nameFocused = true
+                }.accessibilityLabel(L10n.text("ui.edit.05183656")).help(L10n.text("ui.edit.05183656") + " · " + status.title)
                     .accessibilityIdentifier("workstatus.edit." + status.id)
                 if status.isDefault {
-                    Button {} label: { Image(systemName: "lock.fill").frame(width: 16, height: 16) }
-                        .disabled(true).accessibilityLabel(defaultHint(status.id) ?? status.title)
+                    BrewTitleIcon(kind: .lock(open: false)).opacity(0.48).frame(width: 28, height: 28)
+                        .accessibilityLabel(defaultHint(status.id) ?? status.title)
                         .help(defaultHint(status.id) ?? status.title)
                 } else {
                     ConfirmDeleteButton(message: status.title) {
                         do { try controller.remove(status.id); if editingID == status.id { reset() }; ActionToastCenter.shared.show(L10n.text("workstatus.removed")) }
                         catch { self.error = L10n.message(error) }
-                    } label: { Image(systemName: "trash").frame(width: 16, height: 16) }
+                    }
                         .disabled(!canRemove(status.id))
                         .accessibilityLabel(L10n.format("workstatus.remove", status.title))
                         .help(L10n.format("workstatus.remove", status.title))
                 }
-                Button {} label: { Image(systemName: "line.3.horizontal").frame(width: 16, height: 16) }
-                    .buttonStyle(.plain)
+                BrewManagementButton(action: .reorder) {}
                     .highPriorityGesture(LongPressGesture(minimumDuration: 0.25).sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
                         .updating($draggingHandle) { value, active, _ in
                             if case .second(true, _) = value { active = true }
@@ -248,9 +258,9 @@ struct WorkStatusSettingsView: View {
             }.padding(.vertical, 10).padding(.horizontal, 6)
             if index < statuses.count - 1 { Divider() }
         }
-        .background(draggingID == status.id ? appearance.palette.surface : .clear, in: RoundedRectangle(cornerRadius: 8))
-        .overlay(RoundedRectangle(cornerRadius: 8).stroke(appearance.palette.color.opacity(draggingID == status.id ? 0.9 : 0), lineWidth: 2))
-        .shadow(color: .black.opacity(draggingID == status.id ? 0.24 : 0), radius: 8, y: 4)
+        .background(draggingID == status.id ? appearance.palette.surface : .clear, in: BrewContour(style: appearance.style, radius: 10))
+        .overlay(BrewContour(style: appearance.style, radius: 10).stroke(appearance.palette.color.opacity(draggingID == status.id ? 0.9 : 0), lineWidth: 2))
+        .shadow(color: .black.opacity(draggingID == status.id ? 0.18 : 0), radius: 8, y: 4)
     }
 
     private func finishDrag() {
@@ -292,7 +302,7 @@ struct WorkStatusSettingsView: View {
         }
         controller.setHandoffSeconds(value); refreshHandoff()
     }
-    private func reset() { nameFocused = false; showsColorPicker = false; editingID = nil; name = ""; originalEditingName = ""; color = .cyan; isWorking = true; error = "" }
+    private func reset() { nameFocused = false; showsColorPicker = false; editingID = nil; name = ""; nameEdited = false; color = .cyan; isWorking = true; error = "" }
 }
 
 struct WorkStatusStatisticsView: View {
@@ -308,6 +318,8 @@ struct WorkStatusStatisticsView: View {
     var maskDurations = false
     var snapshotDate: Date? = nil
     @Environment(\.locale) private var locale
+    @Environment(\.brewPaletteOverride) private var paletteOverride
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
     var body: some View {
         Group {
             if let snapshotDate { content(at: snapshotDate) }
@@ -317,7 +329,8 @@ struct WorkStatusStatisticsView: View {
     private func content(at date: Date) -> some View {
             let segments = controller.recordedSegments(at: date)
             let timeline = day == nil ? nil : WorkStatusTimeline.make(segments: segments, days: days, plan: plan, interval: interval, calendar: calendar, now: date)
-            let totals = WorkStatusReport.totals(segments, definitions: controller.data.definitions, interval: timeline?.interval ?? interval)
+            let ledger = WorkAllocationLedger(segments: segments, definitions: controller.data.definitions, interval: interval, plan: plan, calendar: calendar)
+            let totals = ledger.totals(days: days, at: date)
             return VStack(alignment: .leading, spacing: 16) {
                 HStack(spacing: 6) {
                     Text(title).font(.headline)
@@ -325,8 +338,8 @@ struct WorkStatusStatisticsView: View {
                     Spacer()
                     if let daySelection {
                         if daySelection.wrappedValue != nil {
-                            Button(L10n.text("workstatus.all_days"), systemImage: "xmark") { daySelection.wrappedValue = nil }
-                                .labelStyle(.iconOnly).help(L10n.text("workstatus.all_days"))
+                            BrewManagementButton(action: .cancel) { daySelection.wrappedValue = nil }
+                                .accessibilityLabel(L10n.text("workstatus.all_days")).help(L10n.text("workstatus.all_days"))
                         }
                         BrewDatePicker(title: L10n.text("workstatus.choose_day"), selection: Binding(
                             get: { daySelection.wrappedValue ?? interval.start }, set: { daySelection.wrappedValue = $0 }),
@@ -341,8 +354,14 @@ struct WorkStatusStatisticsView: View {
                     definitions: controller.data.definitions, calendar: calendar, maskDurations: maskDurations)
                     .id(interval)
             }.padding(18)
-                .background(RoundedRectangle(cornerRadius: 12)
-                    .fill(appearance.palette.surface.opacity(appearance.usesBackgroundImage ? 0.58 : 1)))
+                .background {
+                    if (styleOverride ?? appearance.style).skin.isPlain && !appearance.usesBackgroundImage {
+                        RoundedRectangle(cornerRadius: 12).fill((paletteOverride ?? appearance.palette).surface)
+                    } else {
+                        BrewSurface(appearance: appearance)
+                            .opacity((paletteOverride ?? appearance.palette).isDark ? 0.54 : 0.62)
+                    }
+                }
         }
 
     private var title: String {

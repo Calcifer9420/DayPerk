@@ -1,0 +1,7 @@
+Use case: stylized-concept
+Asset type: a single transparent painted sun cutout for a macOS day/night UI toggle, clearly recognizable at only 9–11 points.
+Primary request: one small round golden-yellow sun, with an ochre-and-gold circular body and a few broad painterly ray dabs around it. A simple unmistakable sun silhouette, not a ring and not a flower.
+Style and pigment: tactile post-Impressionist impasto oil paint, short thick broken directional brush strokes and layered pigment. Warm gold, yellow and ochre with creamy yellow highlights; a few restrained lavender shadows to harmonize with a blue/lavender impasto cloud. Soft irregular painted edges and visible brush texture.
+Composition: one isolated sun centered on a square canvas, largely filling it while retaining a small transparent margin on every side; entire object in frame.
+Background: genuinely transparent alpha, including spaces between the ray dabs. No background color, no painted checkerboard and no cast shadow.
+Constraints: original standalone illustration. No face, eyes, stars, moon, cloud, sky, landscape, frame, track, button, text, watermark, vector contour or thin hairline rays. Do not draw a UI mockup.

@@ -6,6 +6,7 @@ struct WorkDataCorrectionView: View {
     @State private var endDate: Date
     @State private var range = false
     @State private var timeDraft: String?
+    @State private var allocation = WorkAllocationDraft()
     @State private var shift = DayWorkSchedule()
     @State private var useRule = false
     @State private var ruleID: UUID?
@@ -29,7 +30,7 @@ struct WorkDataCorrectionView: View {
 
     var body: some View {
         Form {
-            Section {
+            BrewSection {
                 HStack {
                     Text(L10n.text("correction.choose_date"))
                     Spacer()
@@ -44,7 +45,7 @@ struct WorkDataCorrectionView: View {
             }
             if !range { actualSection }
             scheduleSection
-        }.formStyle(.grouped).onAppear {
+        }.formStyle(.grouped).modifier(BrewFormSurface()).onAppear {
             guard !hasLoaded else { return }
             hasLoaded = true
             load()
@@ -54,18 +55,23 @@ struct WorkDataCorrectionView: View {
     }
 
     private var actualSection: some View {
-        let seconds = try? WorkDurationInput.parse(time)
+        let seconds = timeDraft == nil ? record.seconds : try? WorkDurationInput.parse(time)
+        let context = seconds.flatMap { model.allocationContext(for: key, seconds: $0) }
         let expectedSeconds = model.expectedWorkSeconds(for: record)
         let difference = seconds.map { Int(($0 - expectedSeconds).rounded()) }
         let showAmount = model.access.settingsUnlocked && !model.privacy.isPrivacyModeEnabled && !model.privacy.isStatisticsShowcaseEnabled
         let preview = showAmount ? seconds.map { model.previewWorkCorrection(key, seconds: $0) } : nil
-        return Section {
+        return BrewSection {
             HStack {
                 Text(L10n.text("ui.tracked_time_hh_mm_ss.9fa0699c"))
+                InfoHelp(text: model.workStatus.data.allocationHelp).frame(width: 18, height: 18)
                 Spacer()
                 TextField("00:00:00", text: Binding(get: { time }, set: { timeDraft = $0 })).labelsHidden().multilineTextAlignment(.trailing)
                     .monospacedDigit().textFieldStyle(BrewTextFieldStyle()).frame(width: 150)
                     .accessibilityLabel(L10n.text("ui.tracked_time_hh_mm_ss.9fa0699c"))
+            }
+            if allocation.moving, let context {
+                WorkAllocationEditor(context: context, draft: $allocation)
             }
             if seconds == nil {
                 Text(L10n.text("ui.enter_hours_minutes_seconds_for_exa.62260422"))
@@ -84,18 +90,21 @@ struct WorkDataCorrectionView: View {
             }
             HStack {
                 Button(L10n.text("ui.clear_inputs.3d661180")) {
+                    allocation = .init()
                     timeDraft = "00:00:00"
                     ActionToastCenter.shared.show(L10n.text("correction.input_cleared"))
                 }.buttonStyle(BrewButtonStyle()).disabled(seconds == 0)
                 Spacer()
+                WorkAllocationButton(initial: context?.initialTransfer, draft: $allocation)
                 Button(L10n.text("correction.reload_actual"), systemImage: "arrow.counterclockwise") {
+                    allocation = .init()
                     timeDraft = nil
                     ActionToastCenter.shared.show(L10n.text("correction.actual_reloaded"))
                 }.labelStyle(.iconOnly).help(L10n.text("correction.reload_actual")).buttonStyle(BrewButtonStyle())
-                    .disabled(timeDraft == nil)
+                    .disabled(timeDraft == nil && !allocation.hasChange)
                 Button(L10n.text("correction.save_actual"), systemImage: "checkmark", action: saveActual)
                     .labelStyle(.iconOnly).help(L10n.text("correction.save_actual")).buttonStyle(BrewButtonStyle(prominent: true))
-                    .disabled(timeDraft == nil || seconds == nil || time == WorkDurationInput.format(record.seconds))
+                    .disabled(seconds == nil || (!allocation.hasChange && (timeDraft == nil || time == WorkDurationInput.format(record.seconds))))
             }
         } header: {
             sectionTitle("correction.actual_hours")
@@ -117,7 +126,7 @@ struct WorkDataCorrectionView: View {
         let available = useRule ? rules.filter { rule in (try? rule.validate()) != nil && dates.contains(where: rule.matchesRecurrence) } : []
         let selected = available.first { $0.id == ruleID } ?? available.first
         let count = useRule ? selected.map { dates.filter($0.matchesRecurrence).count } ?? 0 : dates.count
-        return Section {
+        return BrewSection {
             BrewSegmentedControl(title: L10n.text("correction.method"), selection: $useRule, options: [
                 .init(value: false, title: L10n.text("correction.manual_schedule")),
                 .init(value: true, title: L10n.text("correction.use_rule")),
@@ -159,14 +168,17 @@ struct WorkDataCorrectionView: View {
     }
 
     private func load() {
+        allocation = .init()
         timeDraft = nil
         shift = model.rhythm.schedule(for: key, fallback: model.configuration.referenceSchedule)
         if ruleID == nil { ruleID = model.rhythm.scheduleRules?.first { $0.matches(key) }?.id }
     }
     private func saveActual() {
-        guard let timeDraft else { return }
+        guard timeDraft != nil || allocation.hasChange else { return }
         do {
-            try model.correctWorkTime(key, seconds: WorkDurationInput.parse(timeDraft))
+            let total = try timeDraft.map(WorkDurationInput.parse) ?? record.seconds
+            try model.correctWorkTime(key, seconds: total, allocation: allocation)
+            allocation = .init()
             self.timeDraft = nil
             ActionToastCenter.shared.show(L10n.text("correction.actual_saved"))
         } catch { ActionToastCenter.shared.show(L10n.message(error), isError: true) }

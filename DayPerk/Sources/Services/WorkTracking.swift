@@ -22,6 +22,7 @@ struct WorkDayTotal: Codable, Identifiable, Equatable {
     var scheduledEnd: Date?
     var timeValueSeconds: Double?
     var leaveWork: [DateInterval]?
+    var allocation: WorkAllocation?
 
     var effectiveTimeValueSeconds: Double { timeValueSeconds ?? seconds }
 
@@ -625,10 +626,12 @@ struct WorkTrackingState: Codable, Equatable {
         checkDepartureSurplus(at: now, plan: plan, calendar: calendar)
     }
 
-    mutating func replaceCorrectedDay(_ day: WorkDayTotal) {
+    mutating func replaceCorrectedDay(_ day: WorkDayTotal, allocationOnly: Bool = false) {
         func replace(_ values: inout [WorkDayTotal]) {
-            if let i = values.firstIndex(where: { $0.id == day.id }) { values[i] = day }
-            else { values.append(day); values.sort { $0.id < $1.id } }
+            if let i = values.firstIndex(where: { $0.id == day.id }) {
+                if allocationOnly { values[i].allocation = day.allocation }
+                else { values[i] = day }
+            } else if !allocationOnly { values.append(day); values.sort { $0.id < $1.id } }
         }
         replace(&days)
         if var baseline = sessionBaseline { replace(&baseline); sessionBaseline = baseline }
@@ -768,28 +771,33 @@ final class WorkTrackingController: ObservableObject {
         persist(at: now)
     }
 
-    func correctToday(seconds: Double, at now: Date = Date()) throws {
+    func correctToday(seconds: Double, allocation: WorkAllocation? = nil, at now: Date = Date()) throws {
         guard seconds.isFinite, (0 ... Double(WorkDurationInput.maximumSeconds)).contains(seconds) else {
             throw DayPerkInputError(message: L10n.text("ui.enter_a_valid_duration_of_no_more_t.6e00b440"))
         }
-        state.accrue(until: now, plan: plan, calendar: calendar)
-        let key = state.workdayKey(at: now, plan: plan, calendar: calendar)
-        state.pendingPause = nil; state.pendingClockOut = nil
-        let previous = state.days.first { $0.id == key }
+        var next = state
+        next.accrue(until: now, plan: plan, calendar: calendar)
+        let key = next.workdayKey(at: now, plan: plan, calendar: calendar)
+        next.pendingPause = nil; next.pendingClockOut = nil
+        let previous = next.days.first { $0.id == key }
         var day = WorkDayTotal(id: key, seconds: seconds, overtimeSeconds: plan.overtimeDates[key] == nil ? 0 : seconds, settledAt: previous?.settledAt, clockedInAt: previous?.clockedInAt, timeValueSeconds: plan.weightedTimeValueSeconds(seconds, for: key))
+        day.allocation = allocation ?? previous?.allocation
         day.earned = plan.amount(for: day)
         plan.stamp(&day, calendar: calendar)
-        if let i = state.days.firstIndex(where: { $0.id == key }) {
-            state.days[i] = day
+        if let i = next.days.firstIndex(where: { $0.id == key }) {
+            next.days[i] = day
         } else {
-            state.days.append(day)
+            next.days.append(day)
         }
 
-        state.sessionStartedAt = nil
-        state.sessionBaseline = nil
-        state.lastTick = state.isWorking ? now : nil
-        state.checkDepartureSurplus(at: now, plan: plan, calendar: calendar)
-        persist(at: now)
+        next.sessionStartedAt = nil
+        next.sessionBaseline = nil
+        next.lastTick = next.isWorking ? now : nil
+        next.checkDepartureSurplus(at: now, plan: plan, calendar: calendar)
+        try defaults.persist(["manualWorkTrackingV1": JSONEncoder().encode(next)])
+        state = next; persistedState = next
+        lastSavedAt = now
+        stateDidChange?(state, now)
     }
 
     func previewCorrection(_ key: String, seconds: Double, using pricingPlan: WorkPlan? = nil, at now: Date = Date()) -> WorkDayTotal {
@@ -806,20 +814,29 @@ final class WorkTrackingController: ObservableObject {
         return day
     }
 
-    func correctDay(_ key: String, seconds: Double, using pricingPlan: WorkPlan? = nil, at now: Date = Date()) throws {
+    func correctDay(_ key: String, seconds: Double, using pricingPlan: WorkPlan? = nil, allocation: WorkAllocation? = nil, at now: Date = Date()) throws {
         let currentKey = plan.businessDayKey(now, calendar: calendar)
         guard key <= currentKey, ChinaHolidayCalendar.date(key) != nil,
               seconds.isFinite, (0 ... Double(WorkDurationInput.maximumSeconds)).contains(seconds) else {
             throw DayPerkInputError(message: L10n.text("correction.invalid_record"))
         }
-        if key == state.workdayKey(at: now, plan: plan, calendar: calendar) { try correctToday(seconds: seconds, at: now); return }
+        if let allocation, var day = state.days.first(where: { $0.id == key }), day.seconds == seconds {
+            var next = state
+            day.allocation = allocation
+            next.replaceCorrectedDay(day, allocationOnly: true)
+            try defaults.persist(["manualWorkTrackingV1": JSONEncoder().encode(next)])
+            state = next; persistedState = next
+            return
+        }
+        if key == state.workdayKey(at: now, plan: plan, calendar: calendar) { try correctToday(seconds: seconds, allocation: allocation, at: now); return }
         let old = state.days.first { $0.id == key }
         guard old == nil || (old?.currencyCode ?? "CNY") == plan.currencyCode else {
             throw DayPerkInputError(message: L10n.text("correction.currency_mismatch"))
         }
         var next = state
         next.accrue(until: now, plan: plan, calendar: calendar)
-        let day = previewCorrection(key, seconds: seconds, using: pricingPlan, at: now)
+        var day = previewCorrection(key, seconds: seconds, using: pricingPlan, at: now)
+        day.allocation = allocation ?? old?.allocation
         next.replaceCorrectedDay(day)
         try defaults.persist(["manualWorkTrackingV1": JSONEncoder().encode(next)])
         state = next; persistedState = next
@@ -1032,6 +1049,7 @@ extension WorkDayTotal {
         seconds = try values.decodeIfPresent(Double.self, forKey: .seconds) ?? seconds
         overtimeSeconds = try values.decodeIfPresent(Double.self, forKey: .overtimeSeconds) ?? overtimeSeconds
         earned = try values.decodeIfPresent(Double.self, forKey: .earned) ?? earned
+        allocation = try values.decodeIfPresent(WorkAllocation.self, forKey: .allocation)
         leaveWork = try values.decodeIfPresent([DateInterval].self, forKey: .leaveWork)
         manualAdjustment = try values.decodeIfPresent(Double.self, forKey: .manualAdjustment)
         ratePerSecond = try values.decodeIfPresent(Double.self, forKey: .ratePerSecond)

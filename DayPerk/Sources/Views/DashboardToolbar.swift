@@ -70,6 +70,7 @@ struct CorrectionSteps: DynamicProperty {
 }
 
 struct CorrectionStepsEditor: View {
+    var statuses = WorkStatusData()
     var steps = CorrectionSteps()
     @State private var draft: [String]?
     @State private var invalid = false
@@ -80,29 +81,32 @@ struct CorrectionStepsEditor: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text(L10n.text("steps.title"))
-                InfoHelp(text: L10n.text("steps.help")).frame(width: 18, height: 18)
+                InfoHelp(text: RuleHelpText.bulleted(L10n.text("steps.help")) + "\n\n" + statuses.allocationHelp).frame(width: 18, height: 18)
                 Spacer()
                 if draft != nil {
                     Button(L10n.text("ui.cancel.2cd0f3be")) { draft = nil; invalid = false }
                     Button(L10n.text("ui.save_settings.6e584e3d"), action: save)
                 }
             }
-            HStack(spacing: 8) {
-                Text(L10n.text("steps.less"))
-                field(0)
-                field(1)
-                Spacer().frame(width: 12)
-                Text(L10n.text("steps.more"))
-                field(2)
-                field(3)
+            HStack(spacing: 6) {
+                ForEach(0..<4) { index in
+                    field(index)
+                }
             }
+            .controlSize(.small)
+            .frame(maxWidth: 416)
+            .frame(maxWidth: .infinity, alignment: .center)
             if invalid { Text(L10n.text("steps.invalid")).font(.caption).foregroundStyle(.red) }
         }
     }
 
+    @FocusState private var focused: Int?
+
     private func field(_ index: Int) -> some View {
-        HStack(spacing: 3) {
-            Text(verbatim: index < 2 ? "−" : "+")
+        let less = index < 2
+        let label = Text(verbatim: "\(L10n.text(less ? "steps.less" : "steps.more")) \(index % 2 + 1) · min")
+        return BrewButtonBody(label: HStack(spacing: 2) {
+            Text(verbatim: less ? "<<−" : "+").fixedSize()
             TextField("", text: Binding(get: { fields[index] }, set: { value in
                 var next = fields
                 next[index] = value
@@ -110,11 +114,17 @@ struct CorrectionStepsEditor: View {
                 invalid = false
             }))
             .labelsHidden().multilineTextAlignment(.trailing)
-            .monospacedDigit().textFieldStyle(BrewTextFieldStyle()).frame(width: 44)
-            .accessibilityLabel(Text(verbatim: "\(L10n.text(index < 2 ? "steps.less" : "steps.more")) \(index % 2 + 1) · min"))
+            .monospacedDigit().textFieldStyle(.plain)
+            .frame(width: CGFloat(min(4, max(1, fields[index].count))) * 8 + 2)
+            .focused($focused, equals: index)
+            .accessibilityLabel(label)
+            .accessibilityIdentifier("correction-step-\(index)")
             .onSubmit(save)
-            Text(L10n.text("minute")).font(.caption).foregroundStyle(.secondary).fixedSize()
-        }
+            Text(verbatim: less ? "min" : "min>>").fixedSize()
+        }.frame(maxWidth: .infinity), isPressed: false, role: nil, prominent: false)
+        .contentShape(Rectangle())
+        .onTapGesture { focused = index }
+        .environment(\.brewButtonInteractionOverride, focused == index ? .hovered : nil)
     }
 
     private func save() {
@@ -129,16 +139,58 @@ struct CorrectionStepsEditor: View {
 }
 
 struct QuickTimeCorrection: View {
-    var steps = CorrectionSteps()
     @ObservedObject var model: DayPerkModel
-    @ObservedObject private var appearance = AppearanceSettings.shared
     let day: String
     let dismiss: () -> Void
-    @State private var draft = QuickTimeDraft()
-    @State private var error: String?
     @State private var target: Double?
 
-    private var recorded: Double { model.tracking.state.days.first { $0.id == day }?.seconds ?? 0 }
+    var body: some View {
+        QuickTimeEditor(recorded: model.tracking.state.days.first { $0.id == day }?.seconds ?? 0,
+            help: model.workStatus.data.allocationHelp,
+            contextFor: { model.allocationContext(for: day, seconds: $0) },
+            amounts: amounts, dismiss: dismiss) { seconds, allocation in
+            guard day == model.businessTodayKey, !model.access.isDataLocked else { return }
+            try model.correctWorkTime(day, seconds: seconds, allocation: allocation)
+            dismiss()
+            ActionToastCenter.shared.show(L10n.text("correction.actual_saved"))
+        }
+        .onAppear {
+            let today = model.today
+            target = model.balance(for: today) + today.earned
+        }
+        .onChange(of: model.businessTodayKey) { _, _ in dismiss() }
+    }
+
+    private func amounts(_ seconds: Double) -> QuickTimeEditor.Amounts {
+        guard !model.privacy.isPrivacyModeEnabled, !model.privacy.isStatisticsShowcaseEnabled else {
+            return ("•••", "•••", .secondary)
+        }
+        let plan = model.tracking.plan
+        let value = WorkDayTotal(id: day, seconds: seconds, timeValueSeconds: plan.weightedTimeValueSeconds(seconds, for: day))
+        let earned = plan.amount(for: value)
+        let places = model.currency.displayDecimalPlaces
+        let shown = MoneyDisplaySettings.normalizedForDisplay((target ?? 0) - earned, decimalPlaces: places)
+        return (model.currency.formatAmount(earned, currencyCode: plan.currencyCode),
+                (shown > 0 ? "+" : "") + model.currency.formatAmount(shown, currencyCode: plan.currencyCode),
+                shown == 0 ? .primary : WorkBalancePresentation.color(for: shown, visible: true, decimalPlaces: places))
+    }
+}
+
+struct QuickTimeEditor: View {
+    typealias Amounts = (earned: String, balance: String, color: Color)
+    var steps = CorrectionSteps()
+    @ObservedObject private var appearance = AppearanceSettings.shared
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
+    let recorded: Double
+    let help: String
+    let contextFor: (Double) -> WorkAllocationContext?
+    let amounts: (Double) -> Amounts
+    let dismiss: () -> Void
+    let onSave: (Double, WorkAllocationDraft) throws -> Void
+    @State private var draft = QuickTimeDraft()
+    @State private var allocation = WorkAllocationDraft()
+    @State private var error: String?
+
     private var seconds: Double? { draft.seconds(recorded: recorded) }
 
     private var adjustments: some View {
@@ -161,22 +213,22 @@ struct QuickTimeCorrection: View {
     }
 
     private func save() {
-        guard let seconds, day == model.businessTodayKey, !model.access.isDataLocked else { return }
-        do {
-            try model.correctWorkTime(day, seconds: seconds)
-            dismiss()
-            ActionToastCenter.shared.show(L10n.text("correction.actual_saved"))
-        } catch { self.error = L10n.message(error) }
+        guard let seconds else { return }
+        do { try onSave(seconds, allocation) }
+        catch { self.error = L10n.message(error) }
     }
 
     var body: some View {
-        ZStack {
+        let context = seconds.flatMap(contextFor)
+        let initial = context?.initialTransfer
+        return ZStack {
             Color.black.opacity(0.35).onTapGesture(perform: dismiss)
             VStack(spacing: 14) {
                 HStack {
                     Text(L10n.text("correction.quick")).font(.headline)
+                    InfoHelp(text: help).frame(width: 18, height: 18)
                     Spacer()
-                    Button { draft = QuickTimeDraft(); error = nil } label: {
+                    Button { draft = QuickTimeDraft(); allocation = .init(); error = nil } label: {
                         Image(systemName: "arrow.counterclockwise")
                     }.buttonStyle(BrewButtonStyle()).help(L10n.text("correction.reload_actual")).accessibilityLabel(L10n.text("correction.reload_actual"))
                 }
@@ -186,25 +238,20 @@ struct QuickTimeCorrection: View {
                     .font(.system(size: 24, weight: .medium, design: .monospaced))
                     .accessibilityLabel(L10n.text("ui.tracked_time_hh_mm_ss.9fa0699c"))
                 adjustments.controlSize(.small)
-                if let preview = draft.preview(recorded: recorded) {
-                    let plan = model.tracking.plan
-                    let value = WorkDayTotal(id: day, seconds: preview, timeValueSeconds: plan.weightedTimeValueSeconds(preview, for: day))
-                    let earned = plan.amount(for: value)
-                    let balance = (target ?? 0) - earned
-                    let hidden = model.privacy.isPrivacyModeEnabled || model.privacy.isStatisticsShowcaseEnabled
+                if allocation.moving, let context {
+                    WorkAllocationEditor(context: context, draft: $allocation)
+                } else if let preview = draft.preview(recorded: recorded) {
+                    let values = amounts(preview)
                     VStack(spacing: 8) {
                         HStack {
                             Text(L10n.text("ui.recalculated_time_value.8cd7163d"))
                             Spacer()
-                            Text(hidden ? "•••" : model.currency.formatAmount(earned, currencyCode: plan.currencyCode))
+                            Text(verbatim: values.earned)
                         }
                         HStack {
                             Text(L10n.text("report.money_difference"))
                             Spacer()
-                            let shown = MoneyDisplaySettings.normalizedForDisplay(balance, decimalPlaces: model.currency.displayDecimalPlaces)
-                            Text(hidden ? "•••" : (shown > 0 ? "+" : "") + model.currency.formatAmount(shown, currencyCode: plan.currencyCode))
-                                .foregroundStyle(hidden ? Color.secondary : shown == 0 ? Color.primary :
-                                    WorkBalancePresentation.color(for: shown, visible: true, decimalPlaces: model.currency.displayDecimalPlaces))
+                            Text(verbatim: values.balance).foregroundStyle(values.color)
                         }
                     }
                     .monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
@@ -215,22 +262,21 @@ struct QuickTimeCorrection: View {
                 if let error { Text(error).foregroundStyle(.red) }
                 HStack {
                     Button(L10n.text("ui.cancel.2cd0f3be"), action: dismiss).buttonStyle(BrewButtonStyle()).keyboardShortcut(.cancelAction)
-                    Spacer()
+                    Spacer(minLength: 0)
+                    WorkAllocationButton(initial: initial, draft: $allocation)
                     Button(L10n.text("correction.save_actual"), action: save)
                         .buttonStyle(BrewButtonStyle(prominent: true)).keyboardShortcut(.defaultAction)
-                        .disabled(seconds == nil || (draft.typed == nil && draft.adjustment == 0))
-                }
+                        .disabled(seconds == nil || (draft.typed == nil && draft.adjustment == 0 && !allocation.hasChange))
+                }.lineLimit(1).minimumScaleFactor(0.78)
+                    .controlSize(initial != nil || allocation.moving ? .small : .regular)
             }
+            .onChange(of: allocation) { _, _ in error = nil }
             .padding(22).frame(width: 386)
             .background(BrewBackground(appearance: appearance, panel: true))
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .overlay(BrewPanelTrim(appearance: appearance, panel: true))
+            .clipShape(BrewPanelOutline(style: styleOverride ?? appearance.style))
             .shadow(color: .black.opacity(0.26), radius: 14, y: 6)
         }
-        .onAppear {
-            let today = model.today
-            target = model.balance(for: today) + today.earned
-        }
-        .onChange(of: model.businessTodayKey) { _, _ in dismiss() }
     }
 }
 

@@ -129,7 +129,7 @@ extension DayPerkModel {
             tax = result.annualTax / 12; contributions = (result.employeeContributions + result.employeeDeductions) / 12
         }
         let benefit = withdrawableBenefits(region: template.region, currency: template.policy.currency).filter { $0.isConfigured && $0.includeInRate }.reduce(0) { $0 + $1.monthlyAmount }
-        var calendar = workCalendar; calendar.timeZone = TimeZone(identifier: template.policy.timeZone) ?? workCalendar.timeZone
+        var calendar = workCalendar; calendar.timeZone = WorkTimeZoneOptions.zone(template.policy.timeZone)
         var plan = businessPlan
         if template.region == .china { plan.dateOverrides = dateOverrides }
         else {
@@ -179,7 +179,7 @@ extension DayPerkModel {
             throw DayPerkInputError(message: L10n.text("templates.base_required"))
         }
         let oldCalendar = workCalendar
-        var targetCalendar = oldCalendar; targetCalendar.timeZone = TimeZone(identifier: template.policy.timeZone) ?? oldCalendar.timeZone
+        var targetCalendar = oldCalendar; targetCalendar.timeZone = WorkTimeZoneOptions.zone(template.policy.timeZone)
         func wallTime(_ date: Date) -> Date {
             targetCalendar.date(bySettingHour: oldCalendar.component(.hour, from: date), minute: oldCalendar.component(.minute, from: date), second: 0, of: Date()) ?? date
         }

@@ -63,7 +63,10 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
     private var popoverPreparationWindow: NSWindow?
     private var windowPreparation: Task<Void, Never>?
     private var presentationCancellable: AnyCancellable?
+    private var preferencesPaperMaskApplied = false
     private var dashboardWindow: NSWindow?
+    private var hiddenWindowRelease: Task<Void, Never>?
+    var hiddenWindowGrace: Duration = .seconds(90)
     private var cancellable: AnyCancellable?
     private var outsideMonitor: Any?
     private var localMonitor: Any?
@@ -180,7 +183,8 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
     @discardableResult func preparePanelWhenIdle() -> Task<Void, Never> {
         windowPreparation?.cancel()
         let preparation = Task { @MainActor [weak self] in
-            await Task.yield()
+            guard let style = self?.model.appearance.style else { return }
+            await Task.detached(priority: .utility) { BrewStyleArtworkPreparation.prepare(style) }.value
             guard !Task.isCancelled else { return }
             self?.preparePopoverContent()
         }
@@ -279,6 +283,39 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
         guard let window, window.isVisible || window.isMiniaturized else { return }
         window.orderOut(nil)
         model.privacy.endShowcase()
+        scheduleHiddenWindowRelease()
+    }
+
+    private func scheduleHiddenWindowRelease() {
+        hiddenWindowRelease?.cancel()
+        hiddenWindowRelease = Task { @MainActor [weak self, grace = hiddenWindowGrace] in
+            try? await Task.sleep(for: grace)
+            guard !Task.isCancelled else { return }
+            self?.releaseHiddenWindows()
+        }
+    }
+
+    func releaseHiddenWindows() {
+        if let window = preferencesWindow, !window.isVisible, !window.isMiniaturized, preferencesHostingController != nil {
+            releasePreferencesContent()
+        }
+        if let window = dashboardWindow, !window.isVisible, !window.isMiniaturized {
+            releaseDashboardWindow()
+        }
+    }
+
+    private func releasePreferencesContent() {
+        preferencesHostingController?.view.removeFromSuperview()
+        preferencesHostingController = nil
+        preferencesNavigation = nil
+        BrewArtworkCache.clearDecodedImages()
+    }
+
+    private func releaseDashboardWindow() {
+        guard let window = dashboardWindow else { return }
+        dashboardWindow = nil
+        window.delegate = nil
+        window.contentViewController = nil
     }
 
     private func closePopoverForWindowSwitch() {
@@ -313,7 +350,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
             let settings = NSMenuItem(title: L10n.text("ui.settings.148d195e"), action: #selector(openSettings), keyEquivalent: ",")
             settings.target = self; menu.addItem(settings)
             menu.addItem(NSMenuItem(title: L10n.text("ui.quit.498e1d59"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
-            BrewNativeMenuTheme.apply(menu, palette: model.appearance.palette)
+            BrewNativeMenuTheme.apply(menu, style: model.appearance.style, palette: model.appearance.palette)
             menu.popUp(positioning: nil, at: NSPoint(x: 0, y: sender.bounds.height), in: sender)
         case .togglePanel:
             showPopover.toggle()
@@ -335,7 +372,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
             hosting.sizingOptions = []; hosting.safeAreaRegions = []
             (hosting.view as? NSHostingView<DayPerkDashboardView>)?.sizingOptions = []
             let window = NSWindow(contentViewController: hosting)
-            window.appearance = model.appearance.palette.appKitAppearance
+            window.appearance = model.appearance.style.palette(custom: model.appearance.theme).appKitAppearance
             window.backgroundColor = .clear
             window.isOpaque = false
             window.setContentSize(NSSize(width: 430, height: model.preferredPanelHeight))
@@ -398,10 +435,14 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
             window.orderOut(nil)
             model.privacy.endShowcase()
         }
-        guard window === preferencesWindow else { return }
-        preferencesHostingController?.view.removeFromSuperview()
-        preferencesHostingController = nil
-        preferencesNavigation = nil
+        if window === dashboardWindow {
+            DispatchQueue.main.async { [weak self] in
+                guard let self, let current = self.dashboardWindow, current === window, !current.isVisible else { return }
+                self.releaseDashboardWindow()
+            }
+            return
+        }
+        releasePreferencesContent()
     }
 
     func windowDidResize(_ notification: Notification) {
@@ -410,6 +451,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
     }
 
     func shutdown() {
+        hiddenWindowRelease?.cancel()
         hideHint()
         windowPreparation?.cancel()
         removeMonitors(); model.shortcuts.stop(); model.tracking.shutdown()
@@ -459,7 +501,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
     }
 
     private func updatePanelWindowAppearance() {
-        let palette = model.appearance.palette
+        let palette = model.appearance.style.palette(custom: model.appearance.theme)
         if let dashboardWindow {
             if dashboardWindow.backgroundColor != .clear { dashboardWindow.backgroundColor = .clear }
             if dashboardWindow.isOpaque { dashboardWindow.isOpaque = false }
@@ -473,15 +515,27 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSWindowDelegate {
 
         if let host = popover.contentViewController?.view,
            let frame = host.window?.contentView?.superview {
-            if PanelWindowOutline.apply(to: frame, content: host) { host.window?.invalidateShadow() }
+            if PanelWindowOutline.apply(to: frame, content: host, style: model.appearance.style) { host.window?.invalidateShadow() }
         }
     }
 
     private func updatePreferencesWindowAppearance() {
         guard let window = preferencesWindow else { return }
-        let background = model.appearance.palette.canvasNSColor
+        let paper = model.appearance.style.skin.usesParchment
+        let background: NSColor = paper ? .clear : model.appearance.palette.canvasNSColor
         if window.backgroundColor != background { window.backgroundColor = background }
-        if !window.isOpaque { window.isOpaque = true }
+        if window.isOpaque == paper { window.isOpaque = !paper }
+        guard let content = window.contentView, let frame = content.superview else { return }
+        if paper {
+            if PanelWindowOutline.apply(to: frame, content: content, style: model.appearance.style) { window.invalidateShadow() }
+            preferencesPaperMaskApplied = true
+        } else if preferencesPaperMaskApplied {
+            CATransaction.begin(); CATransaction.setDisableActions(true)
+            frame.layer?.mask = nil
+            CATransaction.commit()
+            preferencesPaperMaskApplied = false
+            window.invalidateShadow()
+        }
     }
 }
 

@@ -447,6 +447,7 @@
 "export.sheet" = "Arbeitsbericht";
 "export.total" = "Gesamt";
 "label.value" = "%1$@: %2$@";
+"language.es" = "Español";
 "language.de" = "Deutsch";
 "language.fr" = "Français";
 "minute" = "min";
@@ -846,8 +847,7 @@
 "ui.require_authentication_for_income_b.6a58b99e" = "Einkommensdetails durch Anmeldung schützen";
 "ui.reset_to_center.83a47278" = "Zentrieren";
 "ui.rest.05863ec2" = "Frei";
-"ui.revoke_access.1d966710" = "Zugriff widerrufen";
-"ui.revoke_all_access.47d109d6" = "Alle Zugriffe widerrufen";
+"privacy.lock_salary" = "Gehaltseinstellungen sperren";
 "ui.salary.7f4e3a98" = "Gehalt";
 "ui.salary_income_off_service_income.084c3404" = "Gehaltseinkommen (aus: Dienstleistungsvergütung)";
 "ui.salary_tax_this_month.60d9b798" = "Lohnsteuer dieses Monats";
@@ -931,7 +931,6 @@
 "ui.use_generic_calculation.c4c4898b" = "Generische Berechnung verwenden";
 "ui.use_image_background.bf07114a" = "Hintergrundbild verwenden";
 "ui.uses_holidays_makeup_workdays_and_c.fa68de76" = "Berücksichtigt Feiertage, Ausgleichstage und eigene Arbeitstage. Persönliche Überstunden ändern den Zahltag nicht. Dies schätzt nur den Zahlungstermin und ändert keinen Gehalts- oder Steuermonat.";
-"ui.utc_offset.3784056b" = "Manuelle Zeitzone";
 "ui.vertical_position.63e59c9a" = "Vertikale Position";
 "ui.view_or_edit_personal_pay_data.4bed4781" = "Persönliche Gehaltsdaten ansehen oder bearbeiten";
 "ui.week.5c553ec3" = "Woche";
@@ -1064,7 +1063,7 @@
 
 "display.reset_auth" = "Anzeige zurücksetzen und sensible Informationen anzeigen";
 
-"display.reset_help" = "Setzt Design, Hintergrund, Sprache, Währungsanzeige, Dezimalstellen und Anzeige-Datenschutz zurück. Gehalt, Arbeitsplan, Urlaub und Verlauf bleiben erhalten. Die App verwendet die Systemsprache oder ersatzweise Englisch.";
+"display.reset_help" = "Design, Hintergrund, Währungsanzeige, Dezimalstellen und Privatsphäre der Anzeige werden zurückgesetzt. Die App verwendet die Systemsprache. Gehalt, Arbeitsplan, Urlaub und Verlauf bleiben erhalten.";
 "display.reset_confirm" = "Anzeigeeinstellungen zurücksetzen?";
 
 "schedule.calendar" = "Arbeitskalender";
@@ -1089,7 +1088,7 @@
 "leave.calendar_help" = "• Ein Klick auf ein Datum zeigt oder ändert den Dienstplan dieses Tages\n• Wähle Urlaub eintragen, bevor du Anfang und Ende auswählst\n• Klicke zweimal auf dasselbe Datum für einen Urlaubstag";
 "workstatus.title" = "Aktivitäten";
 "workstatus.enable" = "Aktivitäten erfassen";
-"workstatus.help" = "• Erfasst die Zeit je Status zwischen Arbeitsbeginn und Feierabend\n• Ein Nichtarbeitsstatus pausiert die Verdienstmessung, ein Arbeitsstatus setzt sie fort\n• Die Standardstatus Arbeit und Pause sind nicht löschbar; ihre Farben sind anpassbar\n• Nach Feierabend ist kein Status aktiv; die Lücke wird nur bei Fortsetzung am selben Arbeitstag als Pause erfasst\n• Deaktivieren behält den Verlauf; Zeitkorrekturen erzeugen keine Statusdaten";
+"workstatus.help" = "• Erfasst die Zeit je Status zwischen Arbeitsbeginn und Feierabend\n• Ein Nichtarbeitsstatus pausiert die Verdienstmessung, ein Arbeitsstatus setzt sie fort\n• Die Standardstatus Arbeit und Pause sind nicht löschbar; ihre Farben sind anpassbar\n• Nach Feierabend ist kein Status aktiv; die Lücke wird nur bei Fortsetzung am selben Arbeitstag als Pause erfasst\n• Nach dem Ausschalten bleibt der Verlauf erhalten. Umbuchungen ändern die Zeitleiste nicht.";
 "workstatus.options" = "Statusoptionen";
 "workstatus.add" = "Status hinzufügen";
 "workstatus.edit" = "Status bearbeiten";
@@ -1102,7 +1101,7 @@
 "workstatus.duration" = "Dauer";
 "workstatus.total" = "Gesamtdauer";
 "workstatus.empty" = "Keine Statusaufzeichnungen in diesem Zeitraum";
-"workstatus.report_help" = "• Nutzt den oben gewählten Tages-, Wochen- oder Monatszeitraum\n• Zeigt die erfasste Dauer und den Anteil jedes Status\n• Nur Aufzeichnungen nach der Aktivierung zählen; nicht erfasste Zeit bleibt ohne Zuordnung";
+"workstatus.report_help" = "Das Diagramm berücksichtigt Korrekturen. Die Zeitleiste zeigt die ursprünglichen Einträge.";
 "workstatus.invalid" = "Prüfe Name, Farbe und Typ. Die Standardstatus Arbeit und Pause müssen erhalten bleiben; Namen dürfen höchstens 80 Zeichen enthalten";
 "workstatus.preset.focus" = "Alltagsarbeit";
 "workstatus.preset.busy" = "Beschäftigt";
@@ -1134,7 +1133,15 @@
 
 "leave.actual_days" = "Tatsächlicher Urlaub: %@ d · bezahlt %@ · unbezahlt %@";
 
-"backup.overview" = "Verschlüsselte Backups erfordern den ursprünglichen Schlüsselbund und dieselbe App-Edition auf diesem Mac.";
+"backup.overview" = "Lokale Sicherungen benötigen dieselbe App-Version auf diesem Mac.";
+"backup.transfer" = "Für Umzug exportieren";
+"backup.transfer_detail" = "Für einen anderen Mac oder einen Wechsel der Bezugsquelle vor Ablauf von TestFlight exportieren.";
+"backup.password_hint" = "Mindestens 12 Zeichen. Du brauchst das Passwort zum Importieren. Es kann nicht wiederhergestellt werden.";
+"backup.password" = "Passwort für die Sicherung";
+"backup.repeat" = "Passwort wiederholen";
+"backup.unlock_hint" = "Gib das beim Export festgelegte Passwort ein.";
+"backup.unlock" = "Entsperren";
+"backup.password_error" = "Das Passwort ist falsch oder die Sicherung ist nicht lesbar.";
 "backup.export_detail" = "Vollständige Kopie der Einstellungen, des Verlaufs und des Hintergrundbilds speichern";
 "backup.import_detail" = "Backup oder Datenordner mit settings.plist auswählen.";
 "backup.local_folder" = "Datenordner auf diesem Mac";
@@ -1374,6 +1381,8 @@
 "correction.no_matching_rules" = "Keine Regel passt zu den ausgewählten Tagen";
 
 "time_zone.fixed_offset" = "UTC-Abstand";
+"time_zone.follow_system" = "System folgen";
+"time_zone.manual" = "Manuell";
 
 "report.showcase" = "Präsentationsmodus";
 "report.showcase_help" = "Blendet Gehalt, Arbeitszeit sowie Differenzen an Urlaubstagen und zugehörige Summen aus. Aktivitäten werden nur in Prozent angezeigt.";
@@ -1415,7 +1424,38 @@
 "dashboard.showcase_help" = "Blendet Gehalt und Arbeitszeit aus. An Urlaubstagen und bei einem Zeitwert von höchstens 10 % des erwarteten Einkommens bleibt auch die Differenz verborgen.";
 
 
+"style.title" = "Gestaltung";
+"style.preset.title" = "App-Themes";
+"style.scope" = "Ein Stil gestaltet Farben, Hintergrund und Bedienelemente gemeinsam.";
+"style.custom_only" = "Wechseln Sie vor dem Bildimport zur eigenen Gestaltung.";
+"style.selected" = "Ausgewählt";
+"style.custom.title" = "Eigene Gestaltung";
+"style.custom.detail" = "Eigene Farben und Hintergrund";
+"style.cyberpunk.title" = "Cyberpunk";
+"style.cyberpunk.detail" = "Neonkanten · abgeschrägte Ecken";
+"style.monet.title" = "Postimpressionismus";
+"style.monet.detail" = "Sternennacht · Nachtweg · Lichtdurchlässige Rahmen";
+"style.ink.title" = "Tuschemalerei";
+"style.ink.detail" = "Tuscheberge · Nebliges Wasser · Papierflächen";
+"style.gothic.title" = "Gotische Glasfenster";
+"style.gothic.detail" = "Spitzbögen · Farbiges Licht · Juwelenschalter";
+"style.ukiyoe.title" = "Ukiyo-e-Wellen";
+"style.ukiyoe.detail" = "Hokusais Original · Preußischblau · Holzschnittpapier";
+"style.anime.title" = "Anime-Skizze";
+"style.anime.detail" = "Sonniges Flussufer · Kanal im Abendlicht · Leichte Elemente";
+"style.artDeco.title" = "Art déco";
+"style.artDeco.detail" = "Rautenintarsien · Messinglinien · Gestufte Elemente";
+"style.bauhaus.title" = "Bauhaus";
+"style.bauhaus.detail" = "Rot, Gelb, Blau · Kreis, Quadrat, Dreieck";
+"style.porcelain.title" = "Blau-weißes Porzellan";
+"style.porcelain.detail" = "Kühle weiße Glasur · Feines Krakelee · Blasse Kobaltranken";
+"style.diner.title" = "Wilder Westen";
+"style.diner.detail" = "Westernfilm · Lederschilder · Messingkanten";
 
+"style.artNouveau.title" = "Kubismus";
+"style.artNouveau.detail" = "Stillleben · Collageflächen · Ockerrahmen";
+"style.persian.title" = "Persische Ornamente";
+"style.persian.detail" = "Teppichbordüre · Boteh-Motive · Emaille";
 
 "correction.work_time_tab" = "Zeit & Dienstplan";
 
@@ -1423,6 +1463,15 @@
 
 "correction.records_help" = "Erfasste Arbeitszeiten und frühere Dienstpläne korrigieren oder tatsächliche Einkünfte und Abzüge nachtragen. Frühere Einkünfte sind erst nach der Authentifizierung sichtbar.";
 
+"style.preview" = "Designvorschau";
+"style.preview.title" = "Vorschau: %@";
+"style.preview.description" = "Sehen Sie sich das Design mit Beispieldaten an. Ihr aktuelles Erscheinungsbild und Ihre persönlichen Daten bleiben unverändert.";
+"style.preview.sample" = "Beispieldaten";
+"style.preview.window" = "App-Fenster";
+"style.preview.panel" = "Menüleistenfenster";
+"style.preview.previous" = "Vorheriges Design";
+"style.preview.next" = "Nächstes Design";
+"style.preview.close" = "Vorschau schließen";
 "settings.categories" = "Einstellungskategorien";
 "settings.category.appearance" = "Sprache und Darstellung";
 "settings.category.menu_bar" = "Menüleiste";
@@ -1495,19 +1544,18 @@
 "bonus.policy_through_2027" = "Ein berechtigter jährlicher Einmalbonus kann getrennt oder als Teil des Gesamteinkommens besteuert werden. Dies sind Schätzwerte; maßgeblich ist die Jahresveranlagung.";
 
 "privacy.policy.title" = "Datenschutzerklärung";
-"privacy.policy.intro" = "Diese Erklärung beschreibt den Umgang mit Daten in der aktuellen Version. Für die Nutzung der App ist keine Kontoregistrierung erforderlich.";
-"privacy.policy.local.title" = "Daten auf dem Mac";
-"privacy.policy.local.body" = "Gehalt, Arbeitszeiten, Dienstpläne, Abwesenheiten, Arbeitsstatus, Tastenkürzel, Sprach- und Darstellungseinstellungen sowie importierte Hintergründe werden im lokalen Datenordner der App gespeichert. Sie werden nicht an einen Server des Entwicklers hochgeladen. Die App verwendet weder Werbung noch Dienste zur Verhaltensanalyse. Ausblenden und Datensperre steuern nur die Anzeige innerhalb der App; lokale Datendateien werden dadurch nicht verschlüsselt. Belohnungsziele, Beschreibungen und Verteilungsdaten bleiben ebenfalls auf diesem Mac. Nur wenn du es aktivierst, fragt die App nach der Erlaubnis für lokale Erfolgsmitteilungen.";
-"privacy.policy.auth.title" = "Systembestätigung und Tastenkürzel";
-"privacy.policy.auth.body" = "Das Entsperren von Gehaltsdaten erfolgt über die macOS-Systemauthentifizierung. Die App erhält nur das Ergebnis, nicht Fingerabdruckbilder oder das Systempasswort. Beim Aufzeichnen eines Tastenkürzels wird die gewählte Tastenkombination gespeichert. Im normalen Betrieb werden nur konfigurierte Kürzel zum Ausführen der gewählten Funktionen erkannt; andere Tastatureingaben werden nicht protokolliert.";
-"privacy.policy.network.title" = "Feiertage und Netzwerkzugriff";
-"privacy.policy.network.body" = "Feiertagsaktualisierungen greifen per HTTPS auf GitHub oder die im Kalender genannten öffentlichen Regierungsquellen zu. Manche Regionen verwenden geprüfte, mitgelieferte Datumsangaben. Onlineanfragen enthalten das gewählte Land oder die Region, das Jahr und notwendige Verbindungsdaten wie die IP-Adresse. Gehalt, Arbeitsaufzeichnungen und Hintergrundbilder werden nicht gesendet. Quellenlinks öffnen die jeweilige Website im Browser; dort gelten deren Datenschutzregeln.";
-"privacy.policy.transfer.title" = "Import, Export und Sicherungen";
-"privacy.policy.transfer.body" = "Dateipfade wählen Sie über die Dateiauswahl des Systems. Exportierte Sicherungen enthalten Aufzeichnungen, Einstellungen und den Hintergrund; Berichte können auch Einkommen und Arbeitszeiten enthalten. Exportdateien sind nicht verschlüsselt und müssen sicher aufbewahrt werden. Ein Import ersetzt die aktuellen Daten und behält auf dem Mac eine Sicherung des Zustands vor dem Import.";
-"privacy.policy.retention.title" = "Aufbewahrung und Löschung";
-"privacy.policy.retention.body" = "Sie können Aufzeichnungen auf den jeweiligen Seiten löschen oder unter „Daten und Sicherungen“ den lokalen Ordner öffnen und dessen Aufzeichnungen, Einstellungen und Sicherungen vor dem Import nach Beenden der App verwalten. Alte Systemeinstellungen, exportierte Dateien und Sicherungen des Betriebssystems können separat erhalten bleiben und müssen gesondert bereinigt werden. Die Deinstallation der App garantiert nicht, dass diese Daten gelöscht werden.";
+"privacy.policy.scope.title" = "Geltungsbereich";
+"privacy.policy.scope.body" = "Diese Erklärung gilt für die macOS-App DayPerk. Die App erfordert weder Registrierung noch Anmeldung. Bei Fragen wenden Sie sich über den Link „App-Support“ auf der Produktseite im App Store an uns.";
+"privacy.policy.local.title" = "Daten auf Ihrem Mac";
+"privacy.policy.local.body" = "Gehalt, Arbeitszeiten, Dienstpläne, Urlaub, Belohnungsziele, Einstellungen und importierte Hintergründe, die Sie erfassen, werden ausschließlich auf Ihrem Mac gespeichert und mit AES-GCM verschlüsselt. Der Schlüssel liegt im Schlüsselbund dieses Macs; wir haben keinen Zugriff auf diese Daten.";
+"privacy.policy.auth.title" = "Systemauthentifizierung, Mitteilungen und Tastenkürzel";
+"privacy.policy.auth.body" = "Die Authentifizierung übernimmt macOS; die App erhält nur das Ergebnis. Mitteilungen werden nur nach Ihrer Erlaubnis gesendet. Tastenkürzel speichern nur die von Ihnen festgelegten Tastenkombinationen.";
+"privacy.policy.network.title" = "Feiertagsdaten";
+"privacy.policy.network.body" = "Beim Aktualisieren von Feiertagen lädt die App die Daten über HTTPS von GitHub und den im Kalender genannten amtlichen Quellen. Die Anfragen enthalten nur die gewählte Region, das Jahr und die für die Verbindung nötigen Netzwerkangaben, etwa Ihre IP-Adresse.";
+"privacy.policy.transfer.title" = "Sicherungen, Export und Löschung";
+"privacy.policy.transfer.body" = "Vollständige Sicherungen sind verschlüsselt. Von Ihnen exportierte Excel-Dateien und Bilder sind nicht verschlüsselt und können Gehalt und Arbeitszeiten enthalten; prüfen Sie diese vor der Weitergabe. Daten auf Ihrem Mac bleiben gespeichert, bis Sie sie löschen: Löschen Sie Aufzeichnungen auf den jeweiligen Seiten oder öffnen Sie unter „Daten und Sicherungen“ den lokalen Ordner, um Ihre Daten zu verwalten. Durch das Deinstallieren der App werden diese Daten möglicherweise nicht gelöscht.";
 "privacy.policy.changes.title" = "Änderungen dieser Erklärung";
-"privacy.policy.changes.body" = "Ändert eine künftige Version den Umgang mit Daten, wird auch diese Erklärung angepasst. Sie können sie jederzeit unter „Datenschutz und Bestätigung“ in „Sprache und Einstellungen“ erneut lesen.";
+"privacy.policy.changes.body" = "Ändert sich der Umgang mit Daten, aktualisieren wir diese Erklärung. Sie können sie jederzeit unter „Datenschutz und Bestätigung“ in „Sprache und Einstellungen“ lesen. Gültig ab: 28. Dezember 2026.";
 "privacy.policy.done" = "Fertig";
 
 "shortcut.status.enter" = "In einen Status wechseln";
@@ -1521,6 +1569,45 @@
 "shortcut.drag_reorder" = "Kurzbefehle durch Ziehen sortieren";
 "shortcut.reordered" = "Reihenfolge geändert. Zum Anwenden speichern.";
 
+"style.preview.highlight.custom.material" = "Eigener Hintergrund";
+"style.preview.highlight.custom.controls" = "Eigene Farben";
+"style.preview.highlight.custom.charts" = "Klare Diagramme";
+"style.preview.highlight.cyberpunk.material" = "Dunkle Flächen";
+"style.preview.highlight.cyberpunk.controls" = "Neon-Schnittkanten";
+"style.preview.highlight.cyberpunk.charts" = "Leuchtende Konturen";
+"style.preview.highlight.monet.material" = "Sternennacht-Pinselzüge";
+"style.preview.highlight.monet.controls" = "Tag- und Nachtwolken";
+"style.preview.highlight.monet.charts" = "Gemalte Ringe";
+"style.preview.highlight.ink.material" = "Reispapierfasern";
+"style.preview.highlight.ink.controls" = "Tuschewellen";
+"style.preview.highlight.ink.charts" = "Pinselverläufe";
+"style.preview.highlight.gothic.material" = "Strukturiertes Buntglas";
+"style.preview.highlight.gothic.controls" = "Tages- und Mondlicht";
+"style.preview.highlight.gothic.charts" = "Bleiglas-Segmente";
+"style.preview.highlight.ukiyoe.material" = "Pergamentstruktur";
+"style.preview.highlight.ukiyoe.controls" = "Faltfächer";
+"style.preview.highlight.ukiyoe.charts" = "Holzschnittwellen";
+"style.preview.highlight.anime.material" = "Himmel und Abendlicht";
+"style.preview.highlight.anime.controls" = "Drehendes Windrad";
+"style.preview.highlight.anime.charts" = "Umrandete Farbflächen";
+"style.preview.highlight.artDeco.material" = "Lack und Gold";
+"style.preview.highlight.artDeco.controls" = "Metallwippe · Glanz beim Zeigen";
+"style.preview.highlight.artDeco.charts" = "Gestufte Ringe";
+"style.preview.highlight.bauhaus.material" = "Mattes Papier";
+"style.preview.highlight.bauhaus.controls" = "Schieber in Grundfarben";
+"style.preview.highlight.bauhaus.charts" = "Geometrische Segmente";
+"style.preview.highlight.porcelain.material" = "Sanfte Glasur";
+"style.preview.highlight.porcelain.controls" = "Schwarze und weiße Go-Steine";
+"style.preview.highlight.porcelain.charts" = "Blaue Glasurrisse";
+"style.preview.highlight.diner.material" = "Feine Ledernarbung";
+"style.preview.highlight.diner.controls" = "Messingschnalle";
+"style.preview.highlight.diner.charts" = "Genähte Rillen";
+"style.preview.highlight.artNouveau.material" = "Collagepapier";
+"style.preview.highlight.artNouveau.controls" = "Versetzte Flächen";
+"style.preview.highlight.artNouveau.charts" = "Versetzte Facetten";
+"style.preview.highlight.persian.material" = "Seidengewebe";
+"style.preview.highlight.persian.controls" = "Leuchtende Öllampe";
+"style.preview.highlight.persian.charts" = "Rautenornamente";
 
 "shortcut.expand" = "Kurzbefehl ausklappen";
 "shortcut.collapse" = "Kurzbefehl einklappen";
@@ -1582,6 +1669,8 @@
 "goals.save" = "Speichern";
 "goals.cancel" = "Abbrechen";
 "goals.delete" = "Ziel endgültig löschen";
+"goals.preview.delete.title" = "Ziel aus dieser Vorschau entfernen?";
+"goals.preview.delete.help" = "Beim nächsten Öffnen der Vorschau sind das Beispielziel und sein Verlauf wieder da. Deine eigenen Daten bleiben unverändert.";
 "goals.delete.title" = "Dieses Ziel und seine Einträge endgültig löschen?";
 "goals.priority" = "Priorität %@";
 "goals.move.up" = "Nach oben";
@@ -2314,3 +2403,17 @@
 "苏州" = "Suzhou";
 
 "payroll.refresh" = "Abgabenregeln aktualisieren";
+"update.current" = "Aktuelle Version";
+"update.check" = "Nach Updates suchen";
+"update.destination" = "In %@ nach Updates suchen";
+"update.failed" = "%@ konnte nicht geöffnet werden. Bitte manuell nach Updates suchen.";
+"allocation.unassigned" = "Nicht zugeordnet";
+"allocation.default" = "Zusätzliche Arbeitszeit buchen auf";
+"allocation.cancel" = "Aufteilung verwerfen";
+"allocation.move" = "Umbuchen";
+"allocation.duration" = "Dauer";
+"allocation.insufficient" = "Die Dauer muss positiv sein und darf die verfügbare Zeit nicht überschreiten.";
+"allocation.rules" = "• Bei aktiver Erfassung wird zusätzliche Zeit „%@“ zugeordnet.\n• Zuerst werden manuelle Ergänzungen abgezogen, dann nicht zugeordnete Zeit und zuletzt die jüngsten Arbeitszeiten. Pausen bleiben unverändert.\n• Beim Hinzufügen wird zuerst die frühere Zuordnung wiederhergestellt.";
+"allocation.all" = "Alles übertragen";
+"allocation.half" = "Halbieren";
+"allocation.drag" = "Regler ziehen, mit Pfeiltasten minutenweise anpassen oder die genaue Dauer eingeben.";

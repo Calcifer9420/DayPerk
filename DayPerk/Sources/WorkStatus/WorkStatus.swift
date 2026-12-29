@@ -11,14 +11,8 @@ struct WorkStatusDefinition: Codable, Equatable, Identifiable {
     var isRest: Bool { id == "rest" }
     var isDefault: Bool { id == "work" || isRest }
     var isWorking: Bool { !isRest && (countsAsWork ?? true) }
-    var usesPresetName: Bool {
-        guard let name else { return true }
-        if isNameCustomized == true { return false }
-        guard Self.presets.contains(where: { $0.id == id }) else { return false }
-
-        return AppLanguage.allCases.contains { $0 != .system && LocalizationManager.shared.string(for: "workstatus.preset." + id, language: $0.rawValue) == name }
-    }
-    var title: String { usesPresetName ? L10n.text("workstatus.preset." + id) : name! }
+    var usesPresetName: Bool { name == nil }
+    var title: String { name ?? L10n.text("workstatus.preset." + id) }
     static let work = Self(id: "work", colorHex: "2ACDEB", countsAsWork: true)
     static let rest = Self(id: "rest", colorHex: "A3ADB8", countsAsWork: false)
     static let presets: [Self] = [work] + zip(["focus", "busy", "repetitive", "lowvalue", "meaningful", "challenging"],
@@ -31,6 +25,8 @@ struct WorkStatusSegment: Codable, Equatable, Identifiable {
     var statusID: String
     var start: Date
     var end: Date
+    var businessDay: String?
+    var countedAsWork: Bool?
     var seconds: Double { max(0, end.timeIntervalSince(start)) }
 }
 
@@ -43,6 +39,12 @@ struct WorkStatusData: Codable, Equatable {
     var enabled = false
     var definitions = WorkStatusDefinition.presets
     var selectedID = "work"
+    var addedTimeStatusID: String?
+    var addedTimeStatus: WorkStatusDefinition {
+        available.first { $0.id == (addedTimeStatusID ?? "work") && $0.isWorking } ??
+            definitions.first { $0.id == "work" } ?? .work
+    }
+    var allocationHelp: String { L10n.format("allocation.rules", addedTimeStatus.title) }
     var segments: [WorkStatusSegment] = []
     var handoffSeconds: Double?
     var allowsDirectWorkToggle: Bool?
@@ -53,13 +55,14 @@ struct WorkStatusData: Codable, Equatable {
     var selected: WorkStatusDefinition { definitions.first { $0.id == selectedID } ?? WorkStatusDefinition.presets[0] }
 
     init() {}
-    private enum CodingKeys: String, CodingKey { case enabled, definitions, selectedID, segments, handoffSeconds, allowsDirectWorkToggle, clockOutGap }
+    private enum CodingKeys: String, CodingKey { case enabled, definitions, selectedID, addedTimeStatusID, segments, handoffSeconds, allowsDirectWorkToggle, clockOutGap }
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         enabled = try values.decodeIfPresent(Bool.self, forKey: .enabled) ?? false
         definitions = try values.decodeIfPresent([WorkStatusDefinition].self, forKey: .definitions) ?? WorkStatusDefinition.presets
         if !definitions.contains(where: { $0.id == "work" }) { definitions.insert(.work, at: 0) }
         if !definitions.contains(where: \.isRest) { definitions.append(.rest) }
+        addedTimeStatusID = try values.decodeIfPresent(String.self, forKey: .addedTimeStatusID)
         selectedID = try values.decodeIfPresent(String.self, forKey: .selectedID) ?? "work"
         segments = try values.decodeLossyIfPresent([WorkStatusSegment].self, forKey: .segments) ?? []
         handoffSeconds = try values.decodeIfPresent(Double.self, forKey: .handoffSeconds)
@@ -85,7 +88,9 @@ struct WorkStatusData: Codable, Equatable {
         let ids = Set(definitions.map(\.id))
         let ordered = segments.sorted { $0.start < $1.start }
         for (index, segment) in ordered.enumerated() {
-            guard ids.contains(segment.statusID), segment.start.timeIntervalSince1970.isFinite,
+            guard segment.businessDay.map({ ChinaHolidayCalendar.date($0) != nil }) ?? true,
+                  !(segment.statusID == "rest" && segment.countedAsWork == true),
+                  ids.contains(segment.statusID), segment.start.timeIntervalSince1970.isFinite,
                   segment.end.timeIntervalSince1970.isFinite, segment.end >= segment.start,
                   index == 0 || ordered[index - 1].end <= segment.start else { throw Self.invalid() }
         }
@@ -148,7 +153,7 @@ final class WorkStatusController: ObservableObject {
         if enabled, let gap = data.clockOutGap {
             if gap.businessDay == businessDay, now >= gap.start {
                 let start = max(gap.start, data.segments.map(\.end).max() ?? gap.start)
-                if now > start { data.segments.append(WorkStatusSegment(statusID: "rest", start: start, end: now)) }
+                if now > start { data.segments.append(WorkStatusSegment(statusID: "rest", start: start, end: now, businessDay: businessDay, countedAsWork: false)) }
             }
             data.clockOutGap = nil
             clockOutGapChanged = true
@@ -158,11 +163,17 @@ final class WorkStatusController: ObservableObject {
         if data.selectedID != selectedID { data.selectedID = selectedID }
         if active == nil {
             let start = max(now, latestSegmentEnd ?? now)
-            active = WorkStatusSegment(statusID: selectedID, start: start, end: start)
+            active = WorkStatusSegment(statusID: selectedID, start: start, end: start, businessDay: businessDay, countedAsWork: enabled)
         }
         if var current = active { current.end = max(current.end, now); active = current }
         lastPulse = now
         if clockOutGapChanged || now.timeIntervalSince(lastSaved) >= 10 { checkpoint(at: now) }
+    }
+
+    func setAddedTimeStatus(_ id: String, at now: Date = Date()) {
+        guard data.available.contains(where: { $0.id == id && $0.isWorking }), id != data.addedTimeStatus.id else { return }
+        data.addedTimeStatusID = id
+        checkpoint(at: now)
     }
 
     func setEnabled(_ enabled: Bool, at now: Date = Date()) {
@@ -202,20 +213,20 @@ final class WorkStatusController: ObservableObject {
         checkpoint(at: now)
     }
 
-    func saveDefinition(id: String? = nil, name: String, colorHex: String, isWorking: Bool = true, at now: Date = Date()) throws {
-        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty, name.count <= 80 else { throw WorkStatusData.invalid() }
+    func saveDefinition(id: String? = nil, name: String, colorHex: String, isWorking: Bool = true, nameEdited: Bool = false, at now: Date = Date()) throws {
+        guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, name.count <= 80 else { throw WorkStatusData.invalid() }
         var next = data
         if let index = next.definitions.firstIndex(where: { $0.id == id }) {
             let definition = next.definitions[index]
 
-            let keepsLocalizedName = definition.usesPresetName && name == definition.title
+            let keepsLocalizedName = !nameEdited && definition.usesPresetName && name == definition.title
             next.definitions[index].name = keepsLocalizedName ? nil : name
             next.definitions[index].isNameCustomized = keepsLocalizedName ? nil : true
             next.definitions[index].colorHex = colorHex
             next.definitions[index].countsAsWork = definition.isDefault ? !definition.isRest : isWorking
         } else { next.definitions.append(WorkStatusDefinition(id: UUID().uuidString, name: name, colorHex: colorHex, countsAsWork: isWorking, isNameCustomized: true)) }
         try next.validate()
+        if next.addedTimeStatusID != next.addedTimeStatus.id { next.addedTimeStatusID = nil }
         let typeChanged = next.selected.isWorking != data.selected.isWorking
         if typeChanged { close(at: now) }
         data = next
@@ -229,6 +240,7 @@ final class WorkStatusController: ObservableObject {
         guard let index = data.definitions.firstIndex(where: { $0.id == id }), !data.definitions[index].isDefault,
               data.available.contains(where: { $0.id != id && $0.isWorking }) else { throw WorkStatusData.invalid() }
         if data.selectedID == id, let replacement = data.available.first(where: { $0.id != id && $0.isWorking == data.selected.isWorking }) ?? data.available.first(where: { $0.id != id }) { select(replacement.id, at: now) }
+        if data.addedTimeStatusID == id { data.addedTimeStatusID = nil }
         data.definitions[index].archived = true
         checkpoint(at: now)
     }
@@ -324,6 +336,8 @@ extension WorkStatusSegment {
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         self.init(statusID: try values.decode(String.self, forKey: .statusID), start: try values.decode(Date.self, forKey: .start), end: try values.decode(Date.self, forKey: .end))
+        businessDay = try values.decodeIfPresent(String.self, forKey: .businessDay)
+        countedAsWork = try values.decodeIfPresent(Bool.self, forKey: .countedAsWork)
         id = try values.decodeIfPresent(UUID.self, forKey: .id) ?? id
     }
 }

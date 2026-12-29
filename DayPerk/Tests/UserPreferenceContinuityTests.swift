@@ -22,7 +22,7 @@ struct UserPreferenceContinuityTests {
                 let translated = localization.string(for: key, language: language.rawValue)
                 #expect(translated != key)
                 var legacy = definition; legacy.name = translated
-                #expect(legacy.usesPresetName && legacy.title == L10n.text(key))
+                #expect(!legacy.usesPresetName && legacy.title == translated)
             }
         }
         #expect(!WorkStatusDefinition(id: "challenging", name: "我的站会", colorHex: "ABCDEF").usesPresetName)

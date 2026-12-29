@@ -1,6 +1,17 @@
 import SwiftUI
 
 enum WorkTimeZoneOptions {
+    static let system = "system"
+    static func zone(_ identifier: String) -> TimeZone {
+        identifier == system ? .autoupdatingCurrent : TimeZone(identifier: identifier) ?? .current
+    }
+    static func switchingRegion(from identifier: String, to city: String) -> String {
+        identifier == system || isFixed(identifier) ? identifier : city
+    }
+    static func isValid(_ identifier: String) -> Bool { identifier == system || TimeZone(identifier: identifier) != nil }
+    static func title(_ identifier: String) -> String {
+        identifier == system ? L10n.text("time_zone.follow_system") + " · " + TimeZone.autoupdatingCurrent.identifier : identifier
+    }
     static let explanationKey = "ui.regional_presets_use_the_local_time.951e9a21"
     static var explanation: String { L10n.text(explanationKey) }
     static let cities = Array(Set(PayrollCatalog.bundled.locations.map(\.timeZone) + ["Asia/Shanghai"])).sorted()
@@ -18,30 +29,42 @@ enum WorkTimeZoneOptions {
 }
 
 struct WorkTimeZonePicker: View {
+    enum Mode: Hashable { case system, city, manual }
     @Binding var identifier: String
     var preferredCity: String
-    private var seconds: Int { TimeZone(identifier: identifier)?.secondsFromGMT() ?? 0 }
-    private var fixed: Bool { WorkTimeZoneOptions.isFixed(identifier) }
-    private var mode: Binding<Bool> {
-        Binding(get: { fixed }, set: { value in
-            guard value != fixed else { return }
-            if value { identifier = WorkTimeZoneOptions.fixedIdentifier(seconds) ?? "GMT" }
-            else { identifier = WorkTimeZoneOptions.cities.contains(preferredCity) ? preferredCity : "Asia/Shanghai" }
+    private var seconds: Int { WorkTimeZoneOptions.zone(identifier).secondsFromGMT() }
+    private var currentMode: Mode {
+        identifier == WorkTimeZoneOptions.system ? .system : WorkTimeZoneOptions.isFixed(identifier) ? .manual : .city
+    }
+    private var mode: Binding<Mode> {
+        Binding(get: { currentMode }, set: { value in
+            guard value != currentMode else { return }
+            switch value {
+            case .system: identifier = WorkTimeZoneOptions.system
+            case .manual: identifier = WorkTimeZoneOptions.fixedIdentifier(seconds) ?? "GMT"
+            case .city:
+                let system = TimeZone.autoupdatingCurrent.identifier
+                identifier = [preferredCity, system].first { WorkTimeZoneOptions.cities.contains($0) } ?? WorkTimeZoneOptions.cities.first ?? system
+            }
         })
     }
     var body: some View {
         HStack(spacing: 8) {
             BrewMenuPicker(L10n.text("ui.time_zone_mode.7760fd87"), selection: mode) {
-                Text(L10n.text("ui.common_cities.fbb40c6b")).tag(false)
-                Text(L10n.text("ui.utc_offset.3784056b")).tag(true)
+                Text(L10n.text("time_zone.follow_system")).tag(Mode.system)
+                Text(L10n.text("ui.common_cities.fbb40c6b")).tag(Mode.city)
+                Text(L10n.text("time_zone.manual")).tag(Mode.manual)
             }.labelsHidden().fixedSize()
-            if fixed {
+            switch currentMode {
+            case .system:
+                Text(TimeZone.autoupdatingCurrent.identifier).foregroundStyle(.secondary).monospacedDigit()
+            case .manual:
                 BrewMenuPicker(L10n.text("time_zone.fixed_offset"), selection: Binding(get: { seconds }, set: { offset in
                     if let id = WorkTimeZoneOptions.fixedIdentifier(offset) { identifier = id }
                 })) {
                     ForEach(WorkTimeZoneOptions.offsets, id: \.self) { Text(WorkTimeZoneOptions.label($0)).tag($0) }
                 }.labelsHidden().monospacedDigit().fixedSize()
-            } else {
+            case .city:
                 BrewMenuPicker(L10n.text("ui.city_time_zone.66ff1401"), selection: $identifier) {
                     ForEach(Array(Set(WorkTimeZoneOptions.cities + [identifier])).sorted(), id: \.self) { Text($0).tag($0) }
                 }.labelsHidden().fixedSize()
@@ -133,7 +156,7 @@ struct RegionalPayrollView: View {
         _region = State(initialValue: selectedRegion)
         _input = State(initialValue: model.regional.input)
         _policy = State(initialValue: selectedPolicy)
-        _timeZone = State(initialValue: selectedRegion == model.regional.region ? model.regional.timeZoneID : selectedPolicy.timeZone)
+        _timeZone = State(initialValue: selectedRegion == model.regional.region ? model.regional.timeZoneID : WorkTimeZoneOptions.switchingRegion(from: model.regional.timeZoneID, to: selectedPolicy.timeZone))
     }
     private func text(_ key: String) -> Text { Text(L10n.text(key)) }
     private var canShowAmounts: Bool { model.access.settingsUnlocked && !model.privacy.isPrivacyModeEnabled }
@@ -178,7 +201,9 @@ struct RegionalPayrollView: View {
     }
 
     private func select(_ selected: RegionalPayrollPolicy) {
-        policy = selected; timeZone = selected.timeZone; input = input.adapted(to: selected)
+        policy = selected
+        timeZone = WorkTimeZoneOptions.switchingRegion(from: timeZone, to: selected.timeZone)
+        input = input.adapted(to: selected)
     }
     private func selectEmploymentKind(_ kind: PayrollEmploymentKind) {
         let candidates = choices.filter { $0.effectiveEmploymentKind == kind }
@@ -197,7 +222,7 @@ struct RegionalPayrollView: View {
     private var outdated: Bool { policy.isOutdated(on: WorkPlan.dayKey(Date(), calendar: model.workCalendar)) }
     var body: some View {
         Form {
-            Section {
+            BrewSection {
                 Group {
                 HStack {
                     text("ui.payroll_region.6e425cd7")
@@ -233,7 +258,7 @@ struct RegionalPayrollView: View {
             }
             if region != .china {
                 if canShowAmounts {
-                    Section {
+                    BrewSection {
                         Group {
                             BrewMenuPicker(selection: $input.frequency) { ForEach(PayFrequency.allCases) { text($0.rawValue).tag($0) } } label: { text(L10n.text("ui.pay_frequency.69918bf2")) }
                             ForEach(policy.inputs.filter { $0.kind == .choice }) { spec in personalInput(spec) }
@@ -247,7 +272,7 @@ struct RegionalPayrollView: View {
                         BrewSectionHeading(title: L10n.text("payroll.section.income"), help: L10n.text("payroll.personal_inputs_help"))
                     }
                     withdrawableBenefitSection
-                    Section {
+                    BrewSection {
                         if let result = estimate { estimateRows(result) }
                         else { Text(estimateError).font(.callout).foregroundStyle(model.appearance.palette.danger) }
                     } header: {
@@ -255,11 +280,11 @@ struct RegionalPayrollView: View {
                             help: L10n.text("ui.all_figures_are_annualized_estimate.8c5bf1b8"))
                     }
                 } else if model.privacy.isPrivacyModeEnabled {
-                    Section { text("ui.sensitive_information_is_hidden_sho.c47db71b").foregroundStyle(.secondary) }
+                    BrewSection { text("ui.sensitive_information_is_hidden_sho.c47db71b").foregroundStyle(.secondary) }
                 } else {
-                    Section { SalaryUnlockView(access: model.access, settings: true).frame(height: 200).modifier(BrewSectionContentSurface()) }
+                    BrewSection { SalaryUnlockView(access: model.access, settings: true).frame(height: 200).modifier(BrewSectionContentSurface()) }
                 }
-                Section {
+                BrewSection {
                     DisclosureGroup {
                         policyEditor
                     } label: {
@@ -269,7 +294,7 @@ struct RegionalPayrollView: View {
                         .modifier(BrewSectionContentSurface())
                 }
                 if !policy.sources.isEmpty {
-                    Section {
+                    BrewSection {
                         if ReferenceData.supports(policy) {
                             Button(L10n.text("payroll.refresh")) { refreshPolicy() }
                                 .disabled(refreshingPolicy || !model.access.settingsUnlocked || model.privacy.isPrivacyModeEnabled)
@@ -298,7 +323,7 @@ struct RegionalPayrollView: View {
                 if value != .custom || policy.country != .custom {
                     select(PayrollCatalog.bundledPolicies(for: value).first ?? .custom)
                 }
-                if value == .china { timeZone = "Asia/Shanghai" }
+                if value == .china { timeZone = WorkTimeZoneOptions.switchingRegion(from: timeZone, to: "Asia/Shanghai") }
                 onRegionChange(value)
             }
     }
@@ -496,7 +521,7 @@ struct RegionalPayrollView: View {
                 contributionAmount(employee: false, fixed: $rule.employerFixed, rate: $rule.employerRate, period: rule.period)
                 number(L10n.text("payroll.period_floor"), value: Binding(get: { rule.floor ?? 0 }, set: { rule.floor = $0 > 0 ? $0 : nil }), unit: policy.currency)
                 number(L10n.text("payroll.period_cap"), value: Binding(get: { rule.ceiling ?? 0 }, set: { rule.ceiling = $0 > 0 ? $0 : nil }), unit: policy.currency)
-                ConfirmDeleteButton(message: L10n.text(rule.name)) { policy.contributions.removeAll { $0.id == rule.id } } label: { Label(L10n.text("ui.remove.c3812fc4"), systemImage: "trash") }
+                ConfirmDeleteButton(message: L10n.text(rule.name)) { policy.contributions.removeAll { $0.id == rule.id } }
                     .labelStyle(.iconOnly).help(L10n.text("ui.remove.c3812fc4"))
             }
         }
@@ -528,7 +553,7 @@ struct RegionalPayrollView: View {
                     percent(L10n.text("payroll.tax_rate"), value: items[index].rate)
                     ConfirmDeleteButton(message: L10n.text(title) + " · " + band.lower.formatted()) {
                         if let index = items.wrappedValue.firstIndex(of: band) { items.wrappedValue.remove(at: index) }
-                    } label: { Label(L10n.text("ui.remove.c3812fc4"), systemImage: "trash") }
+                    }
                         .labelStyle(.iconOnly).help(L10n.text("ui.remove.c3812fc4"))
                 }
             }

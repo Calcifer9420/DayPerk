@@ -26,6 +26,7 @@ enum RuleHelpText {
 struct InfoHelp: NSViewRepresentable {
     @ObservedObject private var language = LocalizationManager.shared
     @ObservedObject private var appearance = AppearanceSettings.shared
+    @Environment(\.brewVisualStyleOverride) private var styleOverride
     @Environment(\.brewPaletteOverride) private var paletteOverride
     let text: String
     var formula: [HelpFormulaRow]? = nil
@@ -41,7 +42,7 @@ struct InfoHelp: NSViewRepresentable {
     }
 
     func updateNSView(_ button: HoverHelpButton, context _: Context) {
-        button.theme = BrewMenuTheme(palette: paletteOverride ?? appearance.palette)
+        button.theme = BrewMenuTheme(style: styleOverride ?? appearance.style, palette: paletteOverride ?? appearance.palette)
         button.access = access
         button.explanation = protectedText(text)
         button.highlightedText = highlightedText.map(protectedText)
@@ -82,7 +83,7 @@ private final class HelpContainer: NSView {
     private func refreshBackdrop() {
         var surface = BrewSecondarySurface()
         surface.pointer = pointer; surface.level = level
-        surface.providedPalette = theme?.palette
+        surface.visualStyle = theme?.style; surface.providedPalette = theme?.palette
         backdrop.rootView = surface
     }
     override var isOpaque: Bool { false }
@@ -150,6 +151,7 @@ final class HoverHelpButton: NSButton {
     private var pointerWasInside = false
     private var rendered = ""
     private var renderedGeometry: Geometry?
+    private weak var previewSource: BrewStylePreviewDismissalView?
     private var geometryObservers: [NSObjectProtocol] = []
 
     private struct Geometry: Equatable {
@@ -238,12 +240,12 @@ final class HoverHelpButton: NSButton {
     }
 
     private var resolvedTheme: BrewMenuTheme {
-        theme ?? parentHelp?.resolvedTheme ?? BrewMenuTheme(palette: AppearanceSettings.shared.palette)
+        theme ?? parentHelp?.resolvedTheme ?? BrewMenuTheme(style: AppearanceSettings.shared.style, palette: AppearanceSettings.shared.palette)
     }
 
     private var fingerprint: String {
         let palette = resolvedTheme.palette
-        return [palette.nsColor, palette.canvasNSColor, palette.surfaceNSColor, palette.sidebarNSColor, palette.secondaryNSColor].map(\.description).joined()
+        return resolvedTheme.style.rawValue + [palette.nsColor, palette.canvasNSColor, palette.surfaceNSColor, palette.sidebarNSColor, palette.secondaryNSColor].map(\.description).joined()
             + String(access?.canViewIncomeDetails ?? true) + String(access?.settingsUnlocked ?? false) + String(access?.isAuthenticating ?? false) + explanation + (highlightedText ?? "") + (hours?.title ?? "") + (hours?.detail ?? "") + (formula ?? []).map { $0.amount + $0.label }.joined() + options.map { $0.title + String($0.isOn) }.joined()
     }
 
@@ -263,6 +265,7 @@ final class HoverHelpButton: NSButton {
         panel.hasShadow = true; panel.hidesOnDeactivate = false; panel.level = .popUpMenu
         panel.acceptsMouseMovedEvents = true
         panel.identifier = NSUserInterfaceItemIdentifier("DayPerk-help")
+        if parentHelp == nil { previewSource = BrewStylePreviewDismissalView.containing(self) }
         guard position(panel) else { closeExplanation(); return }
         helpPanel = panel; rendered = fingerprint
         contentTintColor = resolvedTheme.palette.nsColor
@@ -284,7 +287,7 @@ final class HoverHelpButton: NSButton {
         let screens = NSScreen.screens
         guard question.width > 0, question.height > 0,
               let index = HelpBubbleLayout.screenIndex(question: question, frames: screens.map(\.frame)) else { return nil }
-        let preview: NSRect? = nil
+        let preview = rootHelp.previewSource?.screenFrame
         if parentHelp == nil, let preview, !preview.intersects(question) { return nil }
         return Geometry(source: source.frame, question: question, screen: screens[index].visibleFrame, preview: preview)
     }
@@ -361,6 +364,7 @@ final class HoverHelpButton: NSButton {
         var views: [NSView] = []
         var view: NSView? = self
         while let current = view { views.append(current); view = current.superview }
+        if let preview = rootHelp.previewSource { views.append(preview) }
         var visited: Set<ObjectIdentifier> = []
         for view in views where visited.insert(ObjectIdentifier(view)).inserted {
             view.postsFrameChangedNotifications = true
@@ -383,6 +387,7 @@ final class HoverHelpButton: NSButton {
     func makeContent(width requestedWidth: CGFloat? = nil) -> NSView {
         if let access, !access.canViewIncomeDetails {
             let view = NSHostingView(rootView: SalaryUnlockView(access: access).frame(width: 342, height: 230)
+                .environment(\.brewVisualStyleOverride, resolvedTheme.style)
                 .environment(\.brewPaletteOverride, resolvedTheme.palette)
                 .preferredColorScheme(resolvedTheme.palette.scheme))
             view.sizingOptions = []
@@ -406,14 +411,9 @@ final class HoverHelpButton: NSButton {
         }
         let textHeight = ceil(label.cell?.cellSize(forBounds: NSRect(x: 0, y: 0, width: bodyWidth, height: 1200)).height ?? 18)
         let optionHeight = options.isEmpty ? 0 : CGFloat(options.count) * 26 + 14
-        let showsRevoke = access?.settingsUnlocked == true
-        let revoke = showsRevoke ? NSButton(title: L10n.text("ui.revoke_access.1d966710"), target: self, action: #selector(revokeAuthorization)) : nil
-        revoke?.bezelStyle = .rounded
-        let revokeWidth = min(bodyWidth, max(88, ceil(revoke?.fittingSize.width ?? 0) + 12))
-        let footerWidth = max(1, bodyWidth - (showsRevoke ? revokeWidth + 12 : 0))
         let footer = NSTextField(wrappingLabelWithString: L10n.text(formulaFooter))
         footer.font = .systemFont(ofSize: 11); footer.textColor = .secondaryLabelColor
-        let footerHeight = max(showsRevoke ? 24 : 0, ceil(footer.cell?.cellSize(forBounds: NSRect(x: 0, y: 0, width: footerWidth, height: 200)).height ?? 16))
+        let footerHeight = ceil(footer.cell?.cellSize(forBounds: NSRect(x: 0, y: 0, width: bodyWidth, height: 200)).height ?? 16)
         let rowHeights = formula?.map { row -> CGFloat in
             let name = NSTextField(wrappingLabelWithString: row.label)
             name.font = .systemFont(ofSize: 13, weight: row.isTotal ? .semibold : .regular)
@@ -475,12 +475,7 @@ final class HoverHelpButton: NSButton {
                 }
                 view.addSubview(amount); view.addSubview(name)
             }
-            footer.frame = NSRect(x: 16, y: 16, width: footerWidth, height: footerHeight); view.addSubview(footer)
-            if let revoke {
-                revoke.setAccessibilityLabel(L10n.text("ui.revoke_all_access.47d109d6"))
-                revoke.frame = NSRect(x: width - 16 - revokeWidth, y: 16, width: revokeWidth, height: 24)
-                view.addSubview(revoke)
-            }
+            footer.frame = NSRect(x: 16, y: 16, width: bodyWidth, height: footerHeight); view.addSubview(footer)
         } else {
             label.frame = NSRect(x: 16, y: 16, width: bodyWidth, height: textHeight); view.addSubview(label)
         }
@@ -490,10 +485,6 @@ final class HoverHelpButton: NSButton {
     @objc private func changeOption(_ sender: NSButton) {
         guard options.indices.contains(sender.tag) else { return }
         options[sender.tag].change(sender.state == .on)
-    }
-
-    @objc private func revokeAuthorization() {
-        access?.revokeAuthorization()
     }
 
     private func cancelClose() {
@@ -575,6 +566,7 @@ final class HoverHelpButton: NSButton {
         if let helpPanel { helpPanel.parent?.removeChildWindow(helpPanel); helpPanel.orderOut(nil) }
         helpPanel = nil
         renderedGeometry = nil
+        previewSource = nil
         geometryObservers.forEach { NotificationCenter.default.removeObserver($0) }
         geometryObservers.removeAll()
         contentTintColor = .secondaryLabelColor
@@ -718,10 +710,7 @@ struct DayPerkDashboardView: View {
         self.openSettings = openSettings
     }
 
-    private var panelPalette: AppearancePalette { appearance.palette }
-    private var dashboardLabelColor: Color {
-        .secondary
-    }
+    private var panelPalette: BrewPalette { appearance.style.palette(custom: appearance.theme) }
     private var showcaseMode: Bool { model.privacy.isStatisticsShowcaseEnabled }
     private var workStatus: DashboardWorkStatus {
         DashboardWorkStatus(isWorking: model.tracking.state.isWorking, isSettled: model.isTodaySettled,
@@ -738,7 +727,7 @@ struct DayPerkDashboardView: View {
             }
         }
         .animation(mode == .details && !reduceMotion ? .easeOut(duration: 0.15) : nil, value: mode)
-        .fixedSize(horizontal: false, vertical: true)
+        .padding(.top, appearance.style.skin.panelTopInset).fixedSize(horizontal: false, vertical: true)
             .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["panel-content"] = anchor }
             .onGeometryChange(for: PanelMeasurement.self) {
                 PanelMeasurement(mode: mode, height: ceil($0.size.height))
@@ -748,17 +737,20 @@ struct DayPerkDashboardView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .preferredColorScheme(panelPalette.scheme).tint(panelPalette.color).environment(\.locale, language.currentLocale)
             .environment(\.rewardGoalProgressAccent, panelPalette.color)
-            .buttonStyle(BrewButtonStyle()).toggleStyle(BrewToggleStyle()).modifier(RewardGoalsCelebrationOverlay(controller: model.goals, enabled: !model.access.isDataLocked && !model.privacy.isPrivacyModeEnabled))
+            .buttonStyle(BrewButtonStyle()).toggleStyle(BrewToggleStyle()).modifier(RewardGoalsCelebrationOverlay(controller: model.goals, enabled: !model.access.isDataLocked && !model.privacy.isPrivacyModeEnabled)).modifier(BrewRewardGoalsTheme())
             .background(BrewBackground(appearance: appearance, panel: true))
+            .fontDesign(appearance.style.skin.fontDesign)
+            .overlay(BrewPanelTrim(appearance: appearance, panel: true))
+            .onChange(of: appearance.style) { _, _ in HoverHelpButton.closeActive() }
             .modifier(PaydayBackdrop(started: model.paydayCelebration?.started))
             .overlay {
                 if let celebration = model.clockOutCelebration, !model.access.isDataLocked, !model.privacy.isPrivacyModeEnabled {
-                    ClockOutCelebration(started: celebration.started)
+                    ClockOutCelebration(started: celebration.started, animationStyleID: appearance.style.skin.celebration.styleID(for: .clockOut))
                         .allowsHitTesting(false).accessibilityHidden(true)
                 }
                 if let celebration = model.paydayCelebration, !model.access.isDataLocked, !model.privacy.isPrivacyModeEnabled {
                     PaydayCelebrationView(language: language.effectiveLanguageCode, theme: appearance.theme, accent: panelPalette.nsColor,
-                        animationStyleID: PaydayAnimationRenderer.bean.rawValue,
+                        animationStyleID: appearance.style.skin.celebration.styleID(for: .payday),
                         didStart: { model.paydayAnimationDidStart(id: celebration.id) },
                         didFinish: { model.endPaydayCelebration(id: celebration.id) })
                         .id(celebration.id).allowsHitTesting(false).accessibilityHidden(true)
@@ -781,7 +773,7 @@ struct DayPerkDashboardView: View {
             }
             .onChange(of: model.access.isDataLocked) { _, locked in if locked { correctionDay = nil; model.endClockOutCelebration() } }
             .onChange(of: showcaseMode) { _, _ in HoverHelpButton.closeActive() }
-            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .clipShape(BrewPanelOutline(style: appearance.style))
             .environment(\.brewPaletteOverride, panelPalette)
     }
 
@@ -792,62 +784,43 @@ struct DayPerkDashboardView: View {
         let balanceColor = WorkBalancePresentation.dashboardColor(for: balance,
             visible: !model.privacy.isPrivacyModeEnabled || showcaseMode,
             hasStartedWork: model.hasStartedWorkToday, decimalPlaces: model.currency.displayDecimalPlaces, palette: panelPalette)
-        return VStack(alignment: .leading, spacing: 20) {
-            DashboardHeaderSection(appearance: appearance, earned: amount(today.earned, currencyCode: today.currencyCode), status: workStatus)
-                .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["header"] = anchor }
-            DashboardTrackingSection(appearance: appearance, summary: {
-                let summary = L10n.text(today.trackingSummary(registeredOvertime: model.overtimeDates[today.id] != nil))
-                return showcaseMode ? WorkReportPresentation.maskNumbers(summary) : summary
-            }()).transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["tracking-summary"] = anchor }
-            VStack(spacing: 16) {
-                switchRow(L10n.text("ui.caffeine_keep_awake.06a5f5a3"), value: Binding(get: { model.tracking.state.caffeineEnabled }, set: { model.tracking.setCaffeine($0) }), help: model.caffeineRuleExplanation)
-                Divider()
-                switchRow(L10n.text("ui.working_track_earnings.6c6c56ea"), value: Binding(get: { model.tracking.state.isWorking }, set: { model.tracking.setWorking($0) }), help: model.trackingRuleExplanation,
-                    enabled: model.workStatus.canDirectlySetWorking)
-            }.padding(DashboardContentPresentation.contentInset).background(BrewDashboardSurface(appearance: appearance))
-                .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { $0["dashboard-controls-card"] = $1 }
-                .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["work-controls"] = anchor }
-            DashboardSummarySection(appearance: appearance, settled: today.settledAt != nil, settledTitle: model.settledBalanceTitle(for: balance),
-                settledValue: amount(abs(balance), currencyCode: today.currencyCode, balanceIncome: income), settledColor: balanceColor,
-                rate: { rateMetric(large: $0) }, month: { monthMetric(large: $0) }, expected: { expectedMetric(income, large: $0) },
-                balance: metric(L10n.text("dashboard.today_balance"), value: amount(balance, currencyCode: today.currencyCode, balanceIncome: income), alignment: .center,
-                    help: L10n.text("ui.a_positive_balance_is_time_value_ga.546054ae"),
-                    warning: balanceColor == panelPalette.danger,
-                    success: balanceColor == panelPalette.success, large: true))
-                .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["daily-summary"] = anchor }
-            DashboardPaySummarySection(appearance: appearance, estimate: model.takeHomeEstimateFormula,
+        let rate = amount(model.minuteRate, currencyCode: model.isTodaySettled ? today.currencyCode : nil)
+        return DashboardContent(appearance: appearance, today: today, status: workStatus,
+            registeredOvertime: model.overtimeDates[today.id] != nil,
+            caffeine: Binding(get: { model.tracking.state.caffeineEnabled }, set: { model.tracking.setCaffeine($0) }),
+            linkCaffeine: model.linkCaffeine,
+            working: Binding(get: { model.tracking.state.isWorking }, set: { model.tracking.setWorking($0) }),
+            automation: model.automation, allowsDirectWork: model.workStatus.canDirectlySetWorking,
+            rate: L10n.format("ui.1.aee4ea58", rate), rateHelp: rateHelp, month: amount(model.monthEarned),
+            income: income, balance: balance, balanceColor: balanceColor,
+            amount: { amount($0, currencyCode: today.currencyCode, balanceIncome: $1 ? income : nil) },
+            pay: DashboardPaySummarySection(appearance: appearance, estimate: model.takeHomeEstimateFormula,
                 estimateSize: model.benefitForEstimate > 0 ? 14 : 17, paydayLabel: model.paydayLabel,
                 help: InfoHelp(text: model.salaryExplanation, formula: model.salaryFormulaRows, options: model.withdrawableBenefits.map { item in
                     HelpOption(title: L10n.format("benefits.show_item", item.displayName), isOn: item.showInEstimate) {
                         model.updateBenefitOptions(id: item.id, showInEstimate: $0)
                     }
-                }, access: model.access, maskValues: showcaseMode), openPaySchedule: { openSettings(.work) })
-                .transformAnchorPreference(key: PanelAreaAnchors.self, value: .bounds) { value, anchor in value["pay-summary"] = anchor }
-            RewardGoalsDashboardSummary(controller: model.goals, masked: model.privacy.isPrivacyModeEnabled || showcaseMode, open: { openSettings(.goals) })
-            toolbar
-        }.padding(DashboardContentPresentation.outerInset).frame(width: 430).preferredColorScheme(panelPalette.scheme).tint(panelPalette.color)
+                }, access: model.access, maskValues: showcaseMode), openPaySchedule: { openSettings(.work) }),
+            toolbar: toolbar) {
+                RewardGoalsDashboardSummary(controller: model.goals, masked: model.privacy.isPrivacyModeEnabled || showcaseMode, open: { openSettings(.goals) })
+            }
+            .preferredColorScheme(panelPalette.scheme).tint(panelPalette.color)
             .environment(\.locale, language.currentLocale)
     }
 
-    private func rateMetric(large: Bool = false) -> some View {
-        metric(L10n.text("ui.time_value_rate.7f5be965"), value: L10n.text(L10n.format("ui.1.aee4ea58", String(describing: amount(model.minuteRate, currencyCode: model.isTodaySettled ? model.today.currencyCode : nil)))), alignment: .center, help: model.rateExplanation, highlightedText: model.rateOvertimeHighlight, options: [
-                        HelpOption(title: L10n.text("ui.include_annual_bonus.e30ae43d"), isOn: model.payroll.includeAnnualBonus) { model.updateRateOptions(annualBonus: $0) },
-                    ] + model.withdrawableBenefits.map { item in
-                        HelpOption(title: L10n.format("benefits.include_item", item.displayName), isOn: item.includeInRate) {
-                            model.updateBenefitOptions(id: item.id, includeInRate: $0)
-                        }
-                    } + [
-                        HelpOption(title: L10n.text("ui.deduct_tax_employee_contributions.176b107c"), isOn: model.payroll.isEnabled) { model.updateRateOptions(deduct: $0) },
-                    ], hours: model.workHoursExplanation, large: large)
-    }
-    private func monthMetric(large: Bool = false) -> some View {
-        metric(L10n.text("ui.monthly_time_value.f7582b0b"), value: amount(model.monthEarned), alignment: .center, large: large)
-    }
-    private func expectedMetric(_ income: Double, large: Bool = false) -> some View {
-        metric(L10n.text("ui.today_s_expected_income.2bf2322e"), value: amount(income, currencyCode: model.today.currencyCode), alignment: .center, large: large)
+    private var rateHelp: InfoHelp {
+        InfoHelp(text: model.rateExplanation, highlightedText: model.rateOvertimeHighlight, options: [
+            HelpOption(title: L10n.text("ui.include_annual_bonus.e30ae43d"), isOn: model.payroll.includeAnnualBonus) { model.updateRateOptions(annualBonus: $0) },
+        ] + model.withdrawableBenefits.map { item in
+            HelpOption(title: L10n.format("benefits.include_item", item.displayName), isOn: item.includeInRate) {
+                model.updateBenefitOptions(id: item.id, includeInRate: $0)
+            }
+        } + [
+            HelpOption(title: L10n.text("ui.deduct_tax_employee_contributions.176b107c"), isOn: model.payroll.isEnabled) { model.updateRateOptions(deduct: $0) },
+        ], hours: model.workHoursExplanation, maskValues: showcaseMode)
     }
 
-    var toolbar: some View {
+    var toolbar: DashboardToolbar {
         DashboardToolbar(privacyHidden: model.privacy.isPrivacyModeEnabled,
             showcaseEnabled: model.privacy.isStatisticsShowcaseEnabled,
             clockOutTitle: model.isTodaySettled ? L10n.text("ui.back_to_work.671b04a8")
@@ -862,17 +835,6 @@ struct DayPerkDashboardView: View {
             else { model.finishToday() }
         }, toggleShowcase: { ShowcaseModeButton.toggle(model: model, showsFeedback: false) },
             quit: { NSApplication.shared.terminate(nil) })
-    }
-
-    private func switchRow(_ title: String, value: Binding<Bool>, help: String, enabled: Bool = true) -> some View {
-        DashboardSwitchRow(appearance: appearance, title: title, value: value, help: InfoHelp(text: help), enabled: enabled,
-            lockedReason: enabled ? nil : L10n.text("workstatus.direct_work_toggle_locked"))
-    }
-
-    private func metric(_ title: String, value: String, alignment: HorizontalAlignment, help: String? = nil, highlightedText: String? = nil, options: [HelpOption] = [], hours: WorkHoursExplanation? = nil, preferredEdge: NSRectEdge? = nil, warning: Bool = false, success: Bool = false, large: Bool = false) -> some View {
-        DashboardMetricView(appearance: appearance, title: title, value: value, alignment: alignment,
-            labelColor: dashboardLabelColor, valueColor: success ? panelPalette.success : warning ? panelPalette.danger : .primary,
-            large: large, help: help.map { InfoHelp(text: $0, highlightedText: highlightedText, options: options, hours: hours, preferredEdge: preferredEdge, maskValues: showcaseMode) })
     }
 
     private func amount(_ value: Double, currencyCode: String? = nil, balanceIncome: Double? = nil) -> String {
@@ -892,8 +854,8 @@ struct ShowcaseModeButton: View {
 
     var body: some View {
         Button { Self.toggle(model: model, showsFeedback: showsFeedback) } label: {
-            Image(systemName: "camera").frame(width: 16, height: 16)
-        }.buttonStyle(BrewButtonStyle(prominent: model.privacy.isStatisticsShowcaseEnabled))
+            BrewTitleIcon(kind: .camera(active: model.privacy.isStatisticsShowcaseEnabled))
+        }.buttonStyle(BrewTitleActionStyle())
             .accessibilityLabel(L10n.text("report.showcase"))
             .accessibilityIdentifier("showcase-mode")
             .accessibilityValue(L10n.text(model.privacy.isStatisticsShowcaseEnabled ? "report.showcase_on" : "report.showcase_off"))
