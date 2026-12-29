@@ -1,0 +1,14 @@
+{
+  "use": "AppIcon and the application icon shown in README",
+  "sidebarAndMenuBar": "Existing CoffeeStatusIcon is retained",
+  "source": "Previously approved analytic coffee-cup drawing",
+  "designReference": "User-authorized generated prototype preserved in the original conversation",
+  "embeddedRasterInSVG": false,
+  "approved1024PixelsUnchanged": true,
+  "files": {
+    "geometry.json": "241eb0484e46fca53ded06d1f953b391887871e0b06cb8fda3b1fed7a2172562",
+    "touxian-analytic-square.svg": "e59691ef166429c798f37f04dc21db616d2d4aebe70a6d6c084500832b15a6f0",
+    "touxian-analytic-square-4096.png": "541656258801ad4672a1db7e2cec95256df606d28cdc218424842c921f95be15",
+    "draw_logo.py": "c13090d5699f8ced5baf5ea50dcf9ec2f61cd5a807898cb1c45dc74f1f073cdb"
+  }
+}

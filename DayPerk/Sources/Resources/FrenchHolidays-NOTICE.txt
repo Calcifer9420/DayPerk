@@ -1,0 +1,22 @@
+French public holiday reference dates
+
+Source authority: Direction interministérielle du numérique (DINUM), France.
+Source dataset: Jours fériés en France.
+Dataset and current source update information:
+https://www.data.gouv.fr/datasets/jours-feries-en-france
+API:
+https://calendrier.api.gouv.fr/jours-feries/
+
+Licence Ouverte / Open Licence 2.0:
+https://github.com/etalab/licence-ouverte/blob/master/LO.md
+
+The licence permits commercial and non-commercial reuse worldwide. Attribution
+is provided through the source authority and effective dataset URL above, which
+also publishes source update information. Individual JSON responses do not
+provide a separate source-update timestamp. An app download or cache fetch date
+must not be presented as the source dataset's last-update date.
+
+Adaptation: national reference dates and Alsace-Moselle additions are normalized
+to the app calendar format. This reuse is not an official government service or
+endorsement. Local or professional exceptions are not exhaustively represented.
+Manual work schedules take precedence over these reference dates.
